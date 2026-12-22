@@ -1,4 +1,4 @@
-// Form Atlas 확장: 조명 셋업 34 + 리액트 컴포넌트 18
+// Form Atlas 확장: 조명 셋업 34 + 리액트 컴포넌트
 import { createRoot } from 'react-dom/client';
 import { Component as ReactComponent } from 'react';
 import { LIGHT_LIST, label, thumb, openLight, download } from './light.js';
@@ -17,8 +17,14 @@ class Guard extends ReactComponent {
   static getDerivedStateFromError(err) { return { err }; }
   render() { return this.state.err ? <p style={{ font: '13px system-ui', color: '#b42318' }}>미리보기를 그리지 못했어요</p> : this.props.children; }
 }
+// 미리보기는 섀도 DOM 안에 그린다: 사이트 CSS와 컴포넌트 CSS가 서로 섞이지 않아 복사한 코드와 같은 모습이 된다
+function sealed(host) {
+  const box = el(host.attachShadow({ mode: 'open' }), 'div'); box.style.colorScheme = 'light';
+  host.addEventListener('keydown', e => { if (e.key !== 'Escape') e.stopPropagation(); }); // 글자 입력이 사이트 단축키를 누르지 않게
+  return createRoot(box);
+}
 function mount(node, Comp) {
-  const fit = el(node, 'div', 'xFit'), r = createRoot(fit); r.render(<Guard><Comp /></Guard>); roots.push(r);
+  const fit = el(node, 'div', 'xFit'), r = sealed(fit); r.render(<Guard><Comp /></Guard>); roots.push(r);
   // 카드보다 큰 컴포넌트는 비율을 유지한 채 축소
   const ro = new ResizeObserver(() => { const W = node.clientWidth - 36, H = node.clientHeight - 28, w = fit.scrollWidth, h = fit.scrollHeight; fit.style.transform = w && h ? 'translate(-50%,-50%) scale(' + Math.min(1, W / w, H / h) + ')' : ''; });
   ro.observe(node); ro.observe(fit); r._ro = ro; return r;
@@ -87,12 +93,15 @@ function openReact(item, items, ctx) {
   document.documentElement.classList.add('xOpen');
   const $ = q => dlg.querySelector(q), stage = $('.xStageReact');
   function show() {
-    const it = items[idx]; root?.unmount(); stage.replaceChildren(); const host = el(stage, 'div', 'xMountBig'); root = createRoot(host); root.render(<Guard><it.Comp /></Guard>);
+    const it = items[idx]; root?.unmount(); stage.replaceChildren(); const host = el(stage, 'div', 'xMountBig'); root = sealed(host); root.render(<Guard><it.Comp /></Guard>); fit();
     $('h2').textContent = it.ko; $('.xEn').textContent = it.en; $('.xDesc').textContent = it.desc; $('.xPos').textContent = (idx + 1) + ' / ' + items.length;
     $('.xTags').replaceChildren(el(null, 'span', '', it.group), el(null, 'span', '', it.src.split('\n').length + '줄'));
     $('.xCode').textContent = it.src;
   }
-  function close() { root?.unmount(); dlg.remove(); document.documentElement.classList.remove('xOpen'); removeEventListener('keydown', key, true); }
+  // 화면보다 넓은 컴포넌트는 잘리지 않게 줄여서 보여 준다
+  function fit() { const h = stage.firstChild; if (h?.offsetWidth) h.style.transform = `translate(-50%,-50%) scale(${Math.min(1.15, (stage.clientWidth - 24) / h.offsetWidth, (stage.clientHeight - 24) / h.offsetHeight)})`; }
+  const ro = new ResizeObserver(() => { fit(); for (const n of stage.children) ro.observe(n); }); ro.observe(stage);
+  function close() { ro.disconnect(); root?.unmount(); dlg.remove(); document.documentElement.classList.remove('xOpen'); removeEventListener('keydown', key, true); }
   function key(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (!/INPUT|TEXTAREA/.test(e.target.tagName) && !e.target.closest('.xStageReact') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.stopPropagation(); e.preventDefault(); idx = (idx + (e.key === 'ArrowLeft' ? -1 : 1) + items.length) % items.length; show(); } }
   addEventListener('keydown', key, true);
   $('.xBack').onclick = close; $('.xPrev').onclick = () => { idx = (idx - 1 + items.length) % items.length; show(); }; $('.xNext').onclick = () => { idx = (idx + 1) % items.length; show(); };

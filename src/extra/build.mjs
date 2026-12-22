@@ -6,7 +6,8 @@ import path from 'node:path';
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const dir = path.join(here, 'src/react');
 const files = fs.readdirSync(dir).filter(f => f.endsWith('.jsx')).sort();
-const order = ['MagneticButton', 'LikeButton', 'CopyButton', 'GlassToggle', 'StarRating', 'OTPInput', 'QuantityStepper', 'RangeSlider', 'SegmentedControl', 'CommandPalette', 'Accordion', 'TiltCard', 'ImageCompare', 'SkeletonCard', 'ToastStack', 'Tooltip', 'ProgressRing', 'AvatarStack'];
+const order = ['MagneticButton', 'LikeButton', 'CopyButton', 'GlassToggle', 'StarRating', 'OTPInput', 'QuantityStepper', 'RangeSlider', 'SegmentedControl', 'CommandPalette', 'Accordion', 'TiltCard', 'ImageCompare', 'SkeletonCard', 'ToastStack', 'Tooltip', 'ProgressRing', 'AvatarStack',
+  'DatePicker', 'TagInput', 'PasswordField', 'FileDrop', 'Combobox', 'ColorPicker', 'StepProgress', 'DockMenu', 'TreeView', 'Carousel', 'BottomSheet', 'KanbanBoard', 'DataTable', 'BarChart'];
 files.sort((a, b) => order.indexOf(a.slice(0, -4)) - order.indexOf(b.slice(0, -4)));
 let idx = '';
 files.forEach((f, i) => { idx += `import C${i}, { meta as m${i} } from './react/${f}';\nimport s${i} from './react/${f}?raw';\n`; });

@@ -27,6 +27,7 @@ node build.mjs
 | `src/pbr-core.js`, `src/pbr-list.js` | 3D 소재 무늬와 목록 |
 | `src/v20-relief.js` | 소재 무늬만큼 3D 모형을 실제로 튀어나오게 하는 기능 |
 | `src/v21-fit.js` | 불러온 3D 파일(GLB·OBJ·STL)의 크기와 모양에 무늬를 맞추는 기능 |
+| `src/v22-more.js`, `src/v22-list.js` | 추가한 스타일 도감·SNS 템플릿·유리 버튼의 그림과 목록 |
 | `src/extra/` | 조명, 리액트 컴포넌트, 프레임, 유리, 캐릭터 모션 |
 | `src/baked/` | 미리 만든 썸네일 (`src/bake.js`로 생성) |
 

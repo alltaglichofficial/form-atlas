@@ -12,7 +12,7 @@ const imgsFor = (st, kinds) => st && st.custom ? kinds.map((_, i) => st.custom[i
 
 // ───── 이미지 프레임 ─────
 const frameState = { group: '' };
-const FRAME_GROUPS = { stamp: '우표', duo: '우표', pair: '우표', cut: '우표', window: '콜라주', archive: '콜라주', polaroid: '인화·필름', film: '인화·필름', contact: '인화·필름', arch: '크롭', torn: '크롭', slices: '크롭', ring: '크롭' };
+const FRAME_GROUPS = { stamp: '우표', duo: '우표', pair: '우표', cut: '우표', window: '콜라주', archive: '콜라주', polaroid: '인화·필름', film: '인화·필름', contact: '인화·필름', arch: '크롭', torn: '크롭', slices: '크롭', ring: '크롭', ...Object.fromEntries(FRAMES.filter(f => f.group).map(f => [f.id, f.group])) };
 const frameSize = (f, big) => { const w = big ? 1440 : 480; return [w, Math.round(w * f.ratio[1] / f.ratio[0])]; };
 const FRAME_MOD = {
   eyebrow: 'IMAGE FRAME', title: '이미지 프레임', photos: true,

@@ -19,6 +19,27 @@ function once(oldText, newText, label) {
 once(":'같은 조명에서 금속의 색과 결을 비교하세요. 회전으로 가공 방향을 바꿀 수 있어요.'", ":s.v18?'반복을 올려 무늬 크기를, 돌출 높이로 실제로 튀어나오는 깊이를 맞춰 보세요. 색상·노멀·거칠기 맵은 1024px로 저장돼요.':'같은 조명에서 금속의 색과 결을 비교하세요. 회전으로 가공 방향을 바꿀 수 있어요.'", 'v18 소재 설명')
 once("oc(i,i.mat),q2(i,s)}nn()}function ps()","oc(i,i.mat),q2(i,s)}window.__relief?.open(Ql(),Ti,s,t[1],{Geo:M0,F32:Je,draw:nn,parts:Ql});window.__fur?.(Ql(),s,{Mesh:Qe,Mat:V0,Tex:S0,rep:bt,Color:_e});nn()}function ps()","v19 털 · v20 돌출 레이어")
 once("function fr(s){tc=s,","function fr(s){window.__relief?.plain(s);tc=s,","v20 원본 비교")
+// v22 적은 메뉴 채우기: 스타일 도감 · SNS 템플릿 · 유리 버튼 (그림은 v22-more.js, 목록은 v22-list.js)
+const v22 = require('./v22-list.js'), n22 = v22.styles.split('\n').length
+once("layered paper cut art poster|페이퍼컷 포스터`)", "layered paper cut art poster|페이퍼컷 포스터\n" + v22.styles + "`)", 'v22 도감 목록')
+once("g.lineTo(735,490);g.fill()}break\n }", "g.lineTo(735,490);g.fill()}break\n default:__more22.poster(i,g)\n }", 'v22 도감 그림')
+once("order.unshift(...order.splice(-3))", "order.unshift(...order.splice(-" + n22 + "))", 'v22 도감 순서')
+once("(isStyle?i>=arr.length-3:", "(isStyle?i>=arr.length-" + n22 + ":", 'v22 도감 신규 표시')
+once("그래픽 스타일 도감 · 27", "그래픽 스타일 도감 · " + (27 + n22), 'v22 도감 제목')
+once("k==='guide'?27:", "k==='guide'?" + (27 + n22) + ":", 'v22 도감 개수')
+once("['감성 기록','Diary','COLLECTED MOMENTS','#e9deca','#3c4730']]", "['감성 기록','Diary','COLLECTED MOMENTS','#e9deca','#3c4730']," + v22.templates.map(t => JSON.stringify(t)).join(',\n') + "]", 'v22 템플릿 목록')
+once("type(title,540,H-155,164*n,'italic Georgia');type(sub,540,H-63,29);break\n }", "type(title,540,H-155,164*n,'italic Georgia');type(sub,540,H-63,29);break\n default:__more22.post(i-8,{g,o,img,H,a,b})\n }", 'v22 템플릿 그림')
+once("img=photo||pics[i%pics.length],art", "img=photo||(i>7?__more22.pic(i):pics[i%pics.length]),art", 'v22 템플릿 사진')
+once("font:100},pics[j%pics.length],true)", "font:100},j>7?__more22.pic(j):pics[j%pics.length],true)", 'v22 템플릿 카드')
+once("['sub','설명','text']", "['sub',i>7?'설명 · / 로 나누기':'설명','text']", 'v22 템플릿 설명 칸')
+once("v=fields[key]=field(p,name,o[key],type,60)", "v=fields[key]=field(p,name,o[key],type,key==='sub'?160:60)", 'v22 템플릿 글자 수')
+once("edit((i+1)%8,", "edit((i+1)%templates.length,", 'v22 다음 디자인')
+once("SNS 템플릿 · 8'", "SNS 템플릿 · " + (8 + v22.templates.length) + "'", 'v22 템플릿 제목')
+once("k==='posts'?8:", "k==='posts'?" + (8 + v22.templates.length) + ":", 'v22 템플릿 개수')
+once("'신규 컬렉션 · 44'", "'신규 컬렉션 · '+wave2.length", 'v22 신규 개수')
+once("신규 소스 27개를 아래에 모았어요. SNS 템플릿 8개와 모션·오버레이·도감 각 3개는 바로가기로 확인하세요.", "신규 소스를 아래에 모았어요. 템플릿·프레임·도감·리액트의 새 항목은 바로가기로 확인하세요.", 'v22 신규 안내')
+once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [['posts'," + v22.templates.length + "],['frame',16],['guide'," + n22 + "],['react',14]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
+once("if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", "if(glass&&s.rim)skin+=';'+s.rim;if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", 'v22 유리 테두리')
 // v21 불러온 3D 파일: 무늬 맞춤 방식 고르기 (계산은 v21-fit.js)
 once('<select id=part></select>','<select id=part></select><select id=fitMode aria-label="무늬 맞춤 방식" title="불러온 모델에 무늬를 입히는 방식" hidden><option value=auto>무늬 자동 맞춤</option><option value=box>입체로 감싸기</option><option value=tube>원통으로 감싸기</option><option value=uv>파일의 UV 그대로</option></select>','v21 무늬 맞춤')
 once('if(s.attributes.uv)return;s.computeBoundingBox()','if(s.attributes.uv)return;s._noUV=true;s.computeBoundingBox()','v21 UV 없는 파일')
@@ -259,6 +280,7 @@ window.__still19=${fs.existsSync(__dirname+'/baked/stills.json')?fs.readFileSync
 ${fs.readFileSync(__dirname + "/v19-pbr.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v21-fit.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v20-relief.js", "utf8")}
+${fs.readFileSync(__dirname + "/v22-more.js", "utf8")}
 // 주소(#/탭/소스)로 현재 화면 기억 → 새로고침·뒤로 가기·링크 공유
 let routing=false,pushed=false,closingBack=false
 const here=()=>'#/'+tab+(active&&!$('lab').hidden?'/'+encodeURIComponent(active.key):'')

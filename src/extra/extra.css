@@ -26,9 +26,9 @@ html.xOpen{overflow:hidden}
 .xStage{position:relative;margin:18px;border-radius:18px;overflow:hidden;background:#111;min-height:0}
 .xStage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 .xStage canvas:active{cursor:grabbing}
-.xStageReact{display:grid;place-items:center;background:#f4f5f8;overflow:auto;padding:24px;color:#1b1e27}
+.xStageReact{position:relative;display:grid;place-items:center;background:#f4f5f8;overflow:auto;padding:24px;color:#1b1e27}
 .xStageReact[data-bg=dark]{background:#14161c}
-.xMountBig{transform:scale(1.15);transform-origin:center}
+.xMountBig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:center;width:max-content;max-width:640px}
 .xSide{overflow:auto;padding:22px 22px 28px;border-left:1px solid #e6e8ec;background:#fff}
 .xEyebrow{font:600 11px var(--mono,monospace);letter-spacing:.12em;color:var(--accent,#2449e8)}
 .xSide h2{margin:6px 0 2px;font-size:24px;letter-spacing:-.02em}
