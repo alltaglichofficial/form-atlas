@@ -114,5 +114,5 @@ function openReact(item, items, ctx) {
 export function reset() { filterState.light = ''; filterState.react = ''; fightState.group = ''; }
 export const counts = { light: LIGHT_LIST.length, react: REACT_ITEMS.length, actor: fightCount + v16Counts.pixel, frame: v16Counts.frame, glass: v16Counts.glass };
 export { glassCards };
-export { photo, mono } from './photos.js';
+export { photo, mono, grain } from './photos.js';
 export { FIGHT_GROUPS };

@@ -39,9 +39,9 @@ const GLASS_MOD = {
   init: gI => ({ ...gI.def, imgs: [gI.photo], custom: null }),
   controls: gI => Object.keys(gI.def).map(k => ({ key: k, label: GLASS_CONTROLS[k][0], min: GLASS_CONTROLS[k][1], max: GLASS_CONTROLS[k][2], unit: GLASS_CONTROLS[k][3] })),
   draw(c, gI, st) { const out = renderGlass(gI, imgsFor(st, [gI.photo])[0], st, 900, 1125); c.getContext('2d').drawImage(out, 0, 0); },
-  exports: (gI, st, ctx) => [['적용 이미지 PNG', s => { savePng(renderGlass(gI, imgsFor(s, [gI.photo])[0], s, 1440, 1800), 'glass-' + gI.id); ctx.say?.('PNG로 저장했어요'); }],
-    ['질감만 PNG', s => savePng(glassTexture(gI, s, 1440, 1800), 'glass-texture-' + gI.id)]],
-  note: '질감만 저장한 PNG는 회색 기준이라 포토샵·피그마에서 오버레이·소프트 라이트로 겹쳐 쓰면 돼요. 사진 비침은 호일·크롬에서만 쓰입니다.',
+  exports: (gI, st, ctx) => [['적용 이미지 PNG', s => { savePng(renderGlass(gI, imgsFor(s, [gI.photo])[0], s, 2880, 3600), 'glass-' + gI.id); ctx.say?.('PNG로 저장했어요'); }],
+    ['질감만 PNG', s => savePng(glassTexture(gI, s, 2880, 3600), 'glass-texture-' + gI.id)]],
+  note: '질감만 저장하면 유리는 빛과 그늘만 남은 투명 PNG, 호일·크롬은 금속 면 그대로예요. 포토샵·피그마에서 사진 위에 겹쳐 쓰세요. 사진 비침은 호일·크롬에서만 쓰입니다.',
 };
 export function glassCards(ctx) {
   const g = ctx.grid, items = GLASS.filter(x => match(ctx.query, [x.ko, x.en, x.desc, '유리 호일 glass foil'].join(' ')));
@@ -51,9 +51,9 @@ export function glassCards(ctx) {
   const wrap = el(null, 'div', 'xGlassGrid'); g.prepend(head, wrap);
   for (const [i, it] of items.entries()) {
     const card = el(wrap, 'button', 'gCard xCard xStudioCard xGlassCard'); card.setAttribute('aria-label', it.ko + ' 열기');
-    const tile = el(card, 'div', 'xThumb'); tile.style.aspectRatio = '4/5'; const c = el(tile, 'canvas'); c.width = 400; c.height = 500; el(tile, 'em', 'xBadge', '신규');
+    const tile = el(card, 'div', 'xThumb'); tile.style.aspectRatio = '4/5'; const c = el(tile, 'canvas'); c.width = 560; c.height = 700;
     el(card, 'strong', '', it.ko); el(card, 'small', '', it.en); card.onclick = () => openStudio(GLASS_MOD, i, items, ctx);
-    setTimeout(() => { if (c.isConnected) { c.getContext('2d').drawImage(renderGlass(it, photo(it.photo, 1200, 900), {}, 400, 500), 0, 0); tile.classList.add('ready'); } }, 40 + i * 30);
+    setTimeout(() => { if (c.isConnected) { c.getContext('2d').drawImage(renderGlass(it, photo(it.photo, 1200, 900), {}, 1120, 1400), 0, 0, c.width, c.height); tile.classList.add('ready'); } }, 40 + i * 30);
   }
 }
 

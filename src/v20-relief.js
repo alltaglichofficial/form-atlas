@@ -15,6 +15,8 @@ function fft(re,im,o,st,inv){
 function fft2(re,im,inv){for(let j=0;j<N;j++)fft(re,im,j*N,1,inv);for(let i=0;i<N;i++)fft(re,im,i,N,inv)}
 // 노멀 이미지 → {amp: 타일 한 칸 대비 높낮이, mips: 0~1 높이}
 function heightOf(img){
+ return finish(heightField(img),N*N)}
+function heightField(img){
  const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(img,0,0,N,N)
  const d=g.getImageData(0,0,N,N).data,A=()=>new Float64Array(N*N),xr=A(),xi=A(),yr=A(),yi=A()
  for(let i=0;i<N*N;i++){const z=Math.max(12,d[i*4+2]-128);xr[i]=(128-d[i*4])/z;yr[i]=(d[i*4+1]-128)/z}
@@ -23,15 +25,17 @@ function heightOf(img){
   if(!f){xr[k]=xi[k]=0;continue}
   // 타일 전체에 걸친 완만한 기울기는 압축 잡음이라 줄임
   const w=f/(f+.5)/(2*Math.PI*f),a=(u*xr[k]+v*yr[k])*w,b=(u*xi[k]+v*yi[k])*w;xr[k]=b;xi[k]=-a}
- fft2(xr,xi,true)
+ fft2(xr,xi,true);return xr}
+function finish(xr,K){
  const pick=[];for(let i=0;i<N*N;i+=13)pick.push(xr[i]);pick.sort((a,b)=>a-b)
  const lo=pick[Math.floor(pick.length*.01)],hi=pick[Math.floor(pick.length*.99)],span=hi-lo,m0=new Float32Array(N*N)
  // 역변환은 N²로 나누고, 기울기를 타일 단위(0~1) 좌표에서 적분했으므로 그대로 타일 대비 높이
  for(let i=0;i<N*N;i++)m0[i]=span>0?Math.min(1,Math.max(0,(xr[i]-lo)/span)):1
  const mips=[m0];for(let n=N;n>8;n>>=1){const p=mips.at(-1),h=n>>1,q=new Float32Array(h*h);for(let j=0;j<h;j++)for(let i=0;i<h;i++){const a=2*j*n+2*i;q[j*h+i]=(p[a]+p[a+1]+p[a+n]+p[a+n+1])/4}mips.push(q)}
- return {amp:span/(N*N),mips}
+ return {amp:span/K,mips}
 }
-function remember(id,img){let h=heights.get(id);if(!h){h=heightOf(img);heights.set(id,h);if(heights.size>16)heights.delete(heights.keys().next().value)}return h}
+const mine=new Map(),kid=s=>s.hk||s.id
+function remember(id,img){let h=mine.get(id)||heights.get(id);if(!h){h=heightOf(img);heights.set(id,h);if(heights.size>16)heights.delete(heights.keys().next().value)}return h}
 
 // ── 모형을 촘촘하게 ──
 function refine(m,g,target,K){
@@ -140,8 +144,8 @@ const api=window.__relief={
  open(parts,every,s,img,k){K=k;all=every;for(const r of store.values())r.plain=false;for(const p of parts)p._worn={flip:p.mat.map.flipY}
   const rise=wanted(s),from=s.heightFrom
   if(!rise)for(const p of parts)p._rise=null
-  else if(from&&!heights.has(s.id)){for(const p of parts)p._rise=null;const im=new Image,now=parts.map(p=>p.mat);im.onload=()=>{const h=remember(s.id,im);parts.forEach((p,i)=>{if(p.mat===now[i])p._rise={h,rise}});build();K.draw()};im.src=from}
-  else{const h=remember(s.id,img);for(const p of parts)p._rise={h,rise}}
+  else if(from&&!mine.has(kid(s))&&!heights.has(kid(s))){for(const p of parts)p._rise=null;const im=new Image,now=parts.map(p=>p.mat);im.onload=()=>{const h=remember(kid(s),im);parts.forEach((p,i)=>{if(p.mat===now[i])p._rise={h,rise}});build();K.draw()};im.src=from}
+  else{const h=remember(kid(s),img);for(const p of parts)p._rise={h,rise}}
   build()},
  // 슬라이더 조정
  adjust(parts,s){const rise=wanted(s);for(const p of parts)if(p._rise)p._rise.rise=rise;if(!queued)queued=requestAnimationFrame(()=>{queued=0;build();K?.draw()})},
@@ -149,8 +153,13 @@ const api=window.__relief={
  plain(on){for(const [m,r] of store){r.plain=on;put(m,r)}},
  clear(parts){for(const p of parts)p._rise=p._worn=null;build()},
  // 소재 ZIP용: 높이 맵과 반지름 1 구체 기준 권장 깊이
- info(s){const h=heights.get(s.id);if(!h||!wanted(s))return null;const L=Math.sqrt(2*Math.PI)/((s.tile||1)*Math.sqrt(s.ratio||1));return {h,depth:+(LIMIT*(1-Math.exp(-GAIN*h.amp*L/LIMIT))*wanted(s)/100).toFixed(4)}},
+ info(s){const h=mine.get(kid(s))||heights.get(kid(s));if(!h||!wanted(s))return null;const L=Math.sqrt(2*Math.PI)/((s.tile||1)*Math.sqrt(s.ratio||1));return {h,depth:+(LIMIT*(1-Math.exp(-GAIN*h.amp*L/LIMIT))*wanted(s)/100).toFixed(4)}},
  png(s){const i=api.info(s);if(!i)return null;const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),d=g.createImageData(N,N),a=i.h.mips[0];for(let k=0;k<N*N;k++){d.data[k*4]=d.data[k*4+1]=d.data[k*4+2]=a[k]*255;d.data[k*4+3]=255}g.putImageData(d,0,0);return c.toDataURL('image/png')},
+ // 직접 올린 높이 이미지: 깊이는 노멀에서 구한 원래 깊이를 따르되, 평평한 소재면 기본값을 씀
+ custom(id,img,normal){const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(img,0,0,N,N);const d=g.getImageData(0,0,N,N).data,f=new Float64Array(N*N);for(let i=0;i<N*N;i++)f[i]=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255
+  const h=finish(f,1);h.amp=Math.max(.025,heightOf(normal).amp);if(mine.size>24)mine.delete(mine.keys().next().value);mine.set(id,h)},
+ // 화면·내려받기용 높이 그림 (512px)
+ async grid(s,normal){let h=mine.get(kid(s))||heights.get(kid(s));if(!h){const im=new Image;im.src=normal;await im.decode();h=remember(kid(s),im)}const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),d=g.createImageData(N,N),a=h.mips[0];for(let k=0;k<N*N;k++){d.data[k*4]=d.data[k*4+1]=d.data[k*4+2]=a[k]*255;d.data[k*4+3]=255}g.putImageData(d,0,0);return c},
  store,heights
 }
 for(const s of new Set([...allSources,...mats]))if(s.cat==='pbr'&&!s.liquid&&!s.fur)s.rise=100

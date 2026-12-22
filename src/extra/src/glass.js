@@ -27,21 +27,28 @@ const HEIGHT = {
 };
 
 export const GLASS = [
-  { id: 'foil', ko: '은박 호일', en: 'Crinkled Silver Foil', desc: '구겨진 은박 위로 빛이 번지는 금속 질감. 사진은 반사 속에 흐리게 비쳐요.', metal: [228, 228, 230], photo: 'wall', def: { scale: 100, depth: 120, gloss: 110, show: 25, angle: -40 } },
-  { id: 'chrome', ko: '리퀴드 크롬', en: 'Warm Liquid Chrome', desc: '크게 일렁이는 굴곡과 잔주름이 겹친 따뜻한 크롬 막.', metal: [236, 230, 214], photo: 'night', def: { scale: 100, depth: 100, gloss: 130, show: 30, angle: -30 } },
-  { id: 'grid', ko: '격자 유리', en: 'Grid Pattern Glass', desc: '작은 사각 렌즈가 촘촘한 유리 너머로 사진이 모자이크처럼 번져요.', photo: 'wall', def: { scale: 100, depth: 100, gloss: 60, blur: 10, angle: -45 } },
-  { id: 'wave', ko: '물결 유리', en: 'Wavy Glass', desc: '가로로 흐르는 물결 골이 사진을 출렁이게 굴절시켜요.', photo: 'coast', def: { scale: 100, depth: 100, gloss: 70, blur: 3, angle: -60 } },
-  { id: 'frost', ko: '서리 유리', en: 'Frosted Glass', desc: '미세한 요철이 빛을 흩어 사진을 부드럽게 가리는 반투명 유리.', photo: 'night', def: { scale: 100, depth: 100, gloss: 40, blur: 14, angle: -45 } },
-  { id: 'dots', ko: '렌즈 도트 유리', en: 'Lens Dot Glass', desc: '볼록 렌즈 알갱이마다 사진이 뒤집혀 맺히는 장식 유리.', photo: 'night', def: { scale: 100, depth: 100, gloss: 80, blur: 2, angle: -45 } },
-  { id: 'prism', ko: '프리즘 골유리', en: 'Prism Reeded Glass', desc: '사선 골을 따라 색이 갈라지는 분광 유리.', photo: 'wall', def: { scale: 100, depth: 120, gloss: 25, blur: 2, angle: -20, split: 90 } },
+  { id: 'foil', ko: '은박 호일', en: 'Crinkled Silver Foil', desc: '면마다 꺾여 다르게 빛나는 구겨진 은박. 사진은 반사 속에 흐리게 비쳐요.', metal: [228, 228, 230], photo: 'wall', def: { scale: 100, depth: 120, gloss: 110, show: 25, angle: -140 } },
+  { id: 'chrome', ko: '리퀴드 크롬', en: 'Warm Liquid Chrome', desc: '녹은 금속처럼 흐르며 주변을 비추는 따뜻한 크롬.', metal: [236, 230, 214], photo: 'night', def: { scale: 100, depth: 100, gloss: 130, show: 30, angle: -130 } },
+  { id: 'grid', ko: '격자 유리', en: 'Grid Pattern Glass', desc: '작은 사각 렌즈가 촘촘한 유리 너머로 사진이 모자이크처럼 번져요.', photo: 'wall', def: { scale: 100, depth: 100, gloss: 60, blur: 2, angle: -135 } },
+  { id: 'wave', ko: '물결 유리', en: 'Wavy Glass', desc: '가로로 흐르는 물결 골이 사진을 출렁이게 굴절시켜요.', photo: 'coast', def: { scale: 100, depth: 100, gloss: 70, blur: 2, angle: -120 } },
+  { id: 'frost', ko: '서리 유리', en: 'Frosted Glass', desc: '미세한 요철이 빛을 흩어 사진을 부드럽게 가리는 반투명 유리.', photo: 'night', def: { scale: 100, depth: 100, gloss: 60, blur: 7, angle: -135 } },
+  { id: 'dots', ko: '렌즈 도트 유리', en: 'Lens Dot Glass', desc: '볼록 렌즈 알갱이마다 사진이 뒤집혀 맺히는 장식 유리.', photo: 'night', def: { scale: 100, depth: 100, gloss: 80, blur: 1, angle: -135 } },
+  { id: 'prism', ko: '프리즘 골유리', en: 'Prism Reeded Glass', desc: '사선 골을 따라 색이 갈라지는 분광 유리.', photo: 'wall', def: { scale: 100, depth: 120, gloss: 60, blur: 1, angle: -110, split: 80 } },
 ];
 export const GLASS_CONTROLS = { scale: ['무늬 크기', 40, 260, '%'], depth: ['굴곡 깊이', 0, 250, '%'], gloss: ['반사광', 0, 200, '%'], show: ['사진 비침', 0, 100, '%'], blur: ['흐림', 0, 30, 'px'], angle: ['광원 방향', -180, 180, '°'], split: ['색 갈라짐', 0, 150, '%'] };
 export const glassKeys = g => Object.keys(g.def);
 
 const hCache = new Map(), mCache = new Map();
 function macroMap(W, H, seed) { const k = W + 'x' + H + seed; if (mCache.has(k)) return mCache.get(k); const n = noiseField(seed), m = new Float32Array(W * H), f = 1 / (Math.max(W, H) * .3); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = .5 + fbm(n, x * f, y * f, 3) * 1.5; m[y * W + x] = v < 0 ? 0 : v > 1 ? 1 : v; } mCache.set(k, m); return m; }
+// 새 엔진(WebGL2) 번호와 값 순서. 지원하지 않는 기기에서는 아래 예전 방식으로 그림
+const SHADER = { foil: 100, chrome: 101, grid: 102, wave: 103, frost: 104, dots: 105, prism: 106 };
+function shade(item, base, p, W, H) {
+  const v = [p.scale, p.depth, p.gloss, p.show ?? p.blur ?? 0, p.angle, p.split ?? 0];
+  return window.__ov24?.render(SHADER[item.id], W, H, 0, { v, seed: 879211, flip: false }, base) || null;
+}
 export function renderGlass(item, photo, p, W, H) {
-  p = { ...item.def, ...p }; p.scale = p.scale / 100;
+  p = { ...item.def, ...p };
+  { const b = canvas(W, H), g = b.getContext('2d'), iw = photo.width || photo.naturalWidth, ih = photo.height || photo.naturalHeight, s = Math.max(W / iw, H / ih); g.imageSmoothingQuality = 'high'; g.drawImage(photo, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s); const out = shade(item, b, p, W, H); if (out) return out; } p.scale = p.scale / 100;
   const key = item.id + W + 'x' + H + ':' + p.scale; let h = hCache.get(key);
   if (!h) { h = HEIGHT[item.id](W, H, p, noiseField(7), noiseField(19)); if (hCache.size > 12) hCache.clear(); hCache.set(key, h); }
   const src = canvas(W, H), sg = src.getContext('2d');
@@ -75,6 +82,6 @@ export function renderGlass(item, photo, p, W, H) {
 }
 // 사진 없이 질감만 (투명 PNG, screen/overlay 블렌드용)
 export function glassTexture(item, p, W, H) {
-  p = { ...item.def, ...p }; const flat = canvas(8, 8), fg = flat.getContext('2d'); fg.fillStyle = '#7f7f7f'; fg.fillRect(0, 0, 8, 8);
+  p = { ...item.def, ...p }; const own = shade(item, null, p, W, H); if (own) return own; const flat = canvas(8, 8), fg = flat.getContext('2d'); fg.fillStyle = '#7f7f7f'; fg.fillRect(0, 0, 8, 8);
   return renderGlass(item, flat, { ...p, show: 0, blur: 0 }, W, H);
 }

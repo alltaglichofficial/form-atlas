@@ -63,19 +63,37 @@ once("export async function createMaterial(THREE, { gltf = false } = {}) {", "${
 once("Promise.all(['color.webp','normal-gl.webp','roughness.webp'].map(", "Promise.all(['color.webp','normal-gl.webp','roughness.webp',...(displacement ? ['height.png'] : [])].map(", 'v20 코드 맵')
 once("const [map,normalMap,roughnessMap] = textures", "const [map,normalMap,roughnessMap,displacementMap = null] = textures", 'v20 코드 맵 받기')
 once("color: settings.tint, map, normalMap, roughnessMap, side: THREE.DoubleSide,", "color: settings.tint, map, normalMap, roughnessMap, side: THREE.DoubleSide,\n    displacementMap, displacementScale: displacement, displacementBias: -displacement,", 'v20 코드 돌출')
+// v24 소재 이미지 내려받기·다시 올리기 (화면은 v24-maps.js)
+once("else if(s.proc)ensureMaps(s);pbr.open(resolveState(s))","else if(s.proc)ensureMaps(s);__maps24.ready(o,s);pbr.open(resolveState(s))","v24 올린 이미지 다시 입히기")
+once("s.files=surfaceMaps(s,1024);let img=d.querySelector('.maps img');if(img)img.src=s.files[0];","__maps24.base(o,s,surfaceMaps(s,1024));","v24 원색 바꾸기")
+once("let r=el(d,'div','maps');s.files.forEach((x,i)=>{let b=btn(r,['색상','노멀 GL','거칠기'][i],()=>dl(decode(s.files[i]),mapNames[i]));let im=new Image;im.src=x;b.prepend(im)})\nel(d,'small','','맵을 눌러 개별 저장 · 1024 × 1024')","__maps24.panel(o,s,d)","v24 소재 이미지 칸")
 // 구체·매듭 모형: 무늬가 가로로 늘어나지 않게 UV 비율 보정
 once("new zs(1,96,64)","__uvFix(new zs(1,96,64),2)","v19 구체 UV")
 once("new ks(.63,.21,240,36)","__uvFix(new ks(.63,.21,240,36),8)","v19 매듭 UV")
 once("function ic(s){let e=new G0;","function __uvFix(g,k){let a=g.attributes.uv;for(let i=0;i<a.count;i++)a.setX(i,a.getX(i)*k);return g}function ic(s){let e=new G0;","v19 UV 보정 함수")
 // 오버레이: 모든 효과가 같은 그라디언트 위에 얹혀 잘 안 보이던 것을 효과별 어울리는 예시로 교체
-once("let sample,source,activeStyle=1","const SAMPLE19=['night','coast','film','wall',15,'wall',24,'wall','night','night',21,22,'wall','sea','wall',0,'coast',16,22,'sea','night','wall','coast','night','night','sea','wall','night',5,17,15,4,'coast',13,'wall',5],sampleCache={}\nfunction sampleFor(i){const k=SAMPLE19[i]??5;return sampleCache[k]??=typeof k==='number'?poster(k):k==='film'?AtlasExtra.mono(AtlasExtra.photo('field',1200,800),1.25,18):AtlasExtra.photo(k,1200,800)}\nlet sample,source,activeStyle=1","v19 오버레이 예시")
+const OV24=require('./v24-list.js')
+once("let sample,source,activeStyle=1",`const list24=${JSON.stringify(OV24.list)},text24=${JSON.stringify(OV24.text)},sampleCache={}
+function sampleFor(i){const k=list24[i]?.[4]??5;return sampleCache[k]??=typeof k==='number'?poster(k):['film','dusk','pool','dune','citrus'].includes(k)?__ov24.photo(k,1500,1000,AtlasExtra):AtlasExtra.photo(k,1500,1000)}
+// 새 그림 엔진(WebGL2)을 쓸 수 있을 때만 기본값·합성 방식·조절 항목을 바꿈. 아니면 예전 방식 그대로
+let up24=()=>{up24=()=>{};if(!__ov24.ready())return;for(const i in list24){const [mode,alpha,v,extra]=list24[i];fx[i][5]=mode;fx[i][6]=alpha;if(text24[i])fx[i][2]=text24[i];v.forEach((x,j)=>specs[i][j][3]=x);specs[i].push(...extra)}}
+const photoOn=i=>fx[i][5]==='source-over'||i===1
+let sample,source,activeStyle=1`,"v24 오버레이 기본값·예시")
+once("function texture(i,w,h,angle,opt=defaults(i),base=null){","function texture(i,w,h,angle,opt=defaults(i),base=null){up24();\n if(__ov24.has(i)){const c=__ov24.render(i,w,h,angle,opt,photoOn(i)&&(opt.mode===fx[i][5]||opt.mode===undefined)?base:null,plastic);if(c)return c}","v24 오버레이 그림")
+once("if(k!==prev||[5,8,14,23,24,34].includes(o.second))","if(k!==prev||photoOn(o.second))","v24 두 번째 질감")
+once("let token=++ticket,isStyle=k==='guide'","up24();let token=++ticket,isStyle=k==='guide'","v24 목록 준비")
+once(":i>=23&&i<35)?'NEW · ':''",":false)?'NEW · ':''","v24 오래된 신규 표시")
+once("let order=Array.from(arr.keys());if(!isStyle){let first=[4,8,0,23,24,14,33,34,25,29,26,27,28,30,31,32]","let order=Array.from(arr.keys());if(!isStyle){let first=[0,24,26,4,8,7,28,29,14,23,25,6,20,33,34,9,3,5,10,27]","v24 순서")
+once("if([0,33,35].includes(i)){","if(quick24[i]){const row=el(p,'div','gLine');for(const [name,part] of quick24[i])btn(row,name,()=>{o.v=specs[i].map((a,j)=>part[j]??a[3]);sync();change()})}\n if([0,33,35].includes(i)){","v24 빠른 설정")
+once("const photoOn=i=>",`const quick24=${JSON.stringify(OV24.quick)}\nconst photoOn=i=>`,"v24 빠른 설정 값")
+once("합성은 활성화된 두 질감과 원본의 굴절을 포함합니다. 단독 텍스처는 첫 질감의 빛·음영만 저장해요.","합성은 두 질감과 사진의 굴절까지 담아요. 단독 텍스처는 첫 질감의 빛·그늘만 투명하게 저장해요. 무늬는 저장 크기에 맞춰 새로 그려서 8K에서도 흐려지지 않아요.","v24 저장 안내")
 once("let o=edits[i]??=defaults(i),out,layer,cache","sample=sampleFor(i);let o=edits[i]??=defaults(i),out,layer,cache","v19 효과별 예시 선택")
 once("btn(more,'예시 이미지로',()=>{source=sample;","btn(more,'예시 이미지로',()=>{source=null;","v19 예시 되돌리기")
 once("img.src=stills11[i];card.append(img)","img.src=(window.__still19||[])[i]||stills11[i];card.append(img)","v19 오버레이 카드")
 // 릴스 UI의 벡터 풍경을 사진으로
 once("background:radial-gradient(circle at 70% 28%,#fff2aa 0 8%,transparent 8.5%),linear-gradient(150deg,#253581,var(--c),#ffbcc4)","background:url("+JSON.parse(fs.readFileSync(__dirname+"/baked/land.json","utf8"))+") center/cover","v19 사진 열기 그림")
 once('.land:after{content:""',".land:after{content:none","v19 사진 열기 산 그림 제거")
-once("return {list,async use(img)","return {list,async bake19(i,q=.86){await loaded;const im=sampleFor(i),p=canvas(1080,720),k=Math.max(1080/im.width,720/im.height),g=p.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,(1080-im.width*k)/2,(720-im.height*k)/2,im.width*k,im.height*k);const d=defaults(i),o=compose(p,texture(i,1080,720,0,d,p),d.mode,d.alpha),c=canvas(720,480),h=c.getContext('2d');h.imageSmoothingQuality='high';h.drawImage(o,0,0,720,480);return c.toDataURL('image/webp',q)},async use(img)","v19 카드 굽기")
+once("return {list,async use(img)","return {list,async bake19(i,q=.86){await loaded;up24();const im=sampleFor(i),p=canvas(1440,960),k=Math.max(1440/im.width,960/im.height),g=p.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,(1440-im.width*k)/2,(960-im.height*k)/2,im.width*k,im.height*k);const d=defaults(i);if(i===10)d.v[0]=16;const o=compose(p,texture(i,1440,960,0,d,p),d.mode,d.alpha),c=canvas(960,640),h=c.getContext('2d');h.imageSmoothingQuality='high';h.drawImage(o,0,0,960,640);return c.toDataURL('image/webp',q)},async use(img)","v19 카드 굽기")
 once('switchSet(2);go("audio")', 'switchSet(false);go("home")', '시작 탭')
 // 시작 시 '엄선'이 잠깐 선택돼 보이던 문제 (실제 기본값은 고품질)
 once('<button id=curate class=on>엄선</button><button id=quality>고품질</button>',
@@ -286,10 +304,12 @@ ${fs.readFileSync(__dirname + "/v15-glue.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v15-scenes.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v16-glue.js", "utf8")}
 window.__pbrOrbs=${bakedOrbs()};
+${fs.readFileSync(__dirname + "/v24-overlay.js", "utf8")}
 window.__still19=${fs.existsSync(__dirname+'/baked/stills.json')?fs.readFileSync(__dirname+'/baked/stills.json','utf8'):'[]'};
 ${fs.readFileSync(__dirname + "/v19-pbr.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v21-fit.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v20-relief.js", "utf8")}
+${fs.readFileSync(__dirname + "/v24-maps.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v22-more.js", "utf8")}
 const __icons23=${JSON.stringify(ICONS23)}
 ${fs.readFileSync(__dirname + "/v23-icons.js", "utf8")}

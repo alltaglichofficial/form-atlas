@@ -2,7 +2,7 @@
 import { photo, PHOTO_KINDS } from './photos.js';
 import { download } from './light.js';
 
-const PHOTO_KO = { sea: '윤슬 바다', coast: '해안 요트', crowd: '군중', leaves: '잎 그림자', blinds: '창 그림자', field: '산과 들판' };
+const PHOTO_KO = { sea: '윤슬 바다', coast: '해안 요트', crowd: '군중', leaves: '잎 그림자', blinds: '창 그림자', field: '산과 들판', night: '밤거리', wall: '거실 벽' };
 export function el(p, tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; p && p.append(e); return e; }
 export function savePng(c, name) { c.toBlob(b => download(b, name + '.png'), 'image/png'); }
 
