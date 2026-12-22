@@ -30,3 +30,6 @@ node build.mjs
 
 ## 출처
 사진 소재 대부분은 [Poly Haven](https://polyhaven.com) (CC0)입니다. 소재별 출처는 앱에 표시됩니다.
+
+## 새 버전 내기
+`git tag v20 && git push origin v20` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.

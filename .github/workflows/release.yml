@@ -1,0 +1,18 @@
+# v로 시작하는 태그(v19, v20 …)를 올리면 완성본 HTML을 만들어 릴리스에 첨부
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node build.js "dist/Atlas-HD-$GITHUB_REF_NAME.html"
+      - run: sha256sum dist/*.html
+      - run: gh release create "$GITHUB_REF_NAME" "dist/Atlas-HD-$GITHUB_REF_NAME.html" --title "Form Atlas $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
