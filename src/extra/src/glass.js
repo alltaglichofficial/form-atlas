@@ -32,8 +32,8 @@ export const GLASS = [
   { id: 'grid', ko: '격자 유리', en: 'Grid Pattern Glass', desc: '작은 사각 렌즈가 촘촘한 유리 너머로 사진이 모자이크처럼 번져요.', photo: 'wall', def: { scale: 100, depth: 100, gloss: 60, blur: 2, angle: -135 } },
   { id: 'wave', ko: '물결 유리', en: 'Wavy Glass', desc: '가로로 흐르는 물결 골이 사진을 출렁이게 굴절시켜요.', photo: 'coast', def: { scale: 100, depth: 100, gloss: 70, blur: 2, angle: -120 } },
   { id: 'frost', ko: '서리 유리', en: 'Frosted Glass', desc: '미세한 요철이 빛을 흩어 사진을 부드럽게 가리는 반투명 유리.', photo: 'night', def: { scale: 100, depth: 100, gloss: 60, blur: 7, angle: -135 } },
-  { id: 'dots', ko: '렌즈 도트 유리', en: 'Lens Dot Glass', desc: '볼록 렌즈 알갱이마다 사진이 뒤집혀 맺히는 장식 유리.', photo: 'night', def: { scale: 100, depth: 100, gloss: 80, blur: 1, angle: -135 } },
-  { id: 'prism', ko: '프리즘 골유리', en: 'Prism Reeded Glass', desc: '사선 골을 따라 색이 갈라지는 분광 유리.', photo: 'wall', def: { scale: 100, depth: 120, gloss: 60, blur: 1, angle: -110, split: 80 } },
+  { id: 'dots', ko: '렌즈 도트 유리', en: 'Lens Dot Glass', desc: '볼록 렌즈 알갱이마다 사진이 뒤집혀 맺히는 장식 유리.', photo: 'leaves', def: { scale: 100, depth: 100, gloss: 80, blur: 1, angle: -135 } },
+  { id: 'prism', ko: '프리즘 골유리', en: 'Prism Reeded Glass', desc: '사선 골을 따라 색이 갈라지는 분광 유리.', photo: 'crowd', def: { scale: 100, depth: 120, gloss: 60, blur: 1, angle: -110, split: 80 } },
 ];
 export const GLASS_CONTROLS = { scale: ['무늬 크기', 40, 260, '%'], depth: ['굴곡 깊이', 0, 250, '%'], gloss: ['반사광', 0, 200, '%'], show: ['사진 비침', 0, 100, '%'], blur: ['흐림', 0, 30, 'px'], angle: ['광원 방향', -180, 180, '°'], split: ['색 갈라짐', 0, 150, '%'] };
 export const glassKeys = g => Object.keys(g.def);

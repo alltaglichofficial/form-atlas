@@ -6,6 +6,13 @@ import REACT_ITEMS from './react-index.js';
 import { listFight, fightCount, FIGHT_GROUPS } from './fight.js';
 import { listFrames, glassCards, pixelExt, v16Counts } from './v16.js';
 import { studioCleanup } from './studio.js';
+import { listFabric, fabricCount, resetFabric, PATTERNS } from './fabric.js';
+import { listMockup, mockCount, resetMockup, samplePrint, sampleReady, loadSampleFonts, MOCKS } from './mockup.js';
+import { listText, textCount, resetText, TEXTFX } from './textfx.js';
+import { listGrad, gradCount, resetGrad, GRADS } from './grads.js';
+import { listSticker, stickerCount, resetSticker, STICKERS } from './stickers.js';
+import { loadShots, shotsReady, shot, hasShot } from './assets25.js';
+const LIST25 = { fabric: listFabric, mockup: listMockup, textfx: listText, gradient: listGrad, sticker: listSticker };
 const fightState = { group: '' };
 
 const el = (p, tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; p && p.append(e); return e; };
@@ -51,6 +58,7 @@ export function list(tabKey, ctx) {
   cleanup();
   if (tabKey === 'actor') return listFight(ctx, fightState, pixelExt(ctx));
   if (tabKey === 'frame') return listFrames(ctx);
+  if (LIST25[tabKey]) return LIST25[tabKey](ctx);
   const g = ctx.grid; g.replaceChildren(); g.className = 'gList xList'; ctx.more.hidden = true;
   ctx.heading.textContent = ctx.types[tabKey][2]; ctx.desc.textContent = ctx.types[tabKey][3];
   if (tabKey === 'light') {
@@ -111,8 +119,13 @@ function openReact(item, items, ctx) {
   show(); $('.xBack').focus();
 }
 
-export function reset() { filterState.light = ''; filterState.react = ''; fightState.group = ''; }
-export const counts = { light: LIGHT_LIST.length, react: REACT_ITEMS.length, actor: fightCount + v16Counts.pixel, frame: v16Counts.frame, glass: v16Counts.glass };
+export function reset() { filterState.light = ''; filterState.react = ''; fightState.group = ''; resetFabric(); resetMockup(); resetText(); resetGrad(); resetSticker(); }
+export const counts = { fabric: fabricCount, get mockup() { return mockCount(); }, textfx: textCount, gradient: gradCount, sticker: stickerCount, light: LIGHT_LIST.length, react: REACT_ITEMS.length, actor: fightCount + v16Counts.pixel, frame: v16Counts.frame, glass: v16Counts.glass };
 export { glassCards };
 export { photo, mono, grain } from './photos.js';
 export { FIGHT_GROUPS };
+// v25: 렌더한 예시 사진과 인쇄물 (이미지 오버레이에서 사용)
+const PRINTS = ['sleeve', 'cover', 'summer', 'exhibit', 'blue', 'sunday', 'type', 'dark', 'pop', 'raw', 'gold', 'invite'];
+export const samples25 = { ready: () => shotsReady() && sampleReady(), load: () => Promise.all([loadShots(), loadSampleFonts()]), has: k => hasShot(k) || PRINTS.includes(k), get: k => hasShot(k) ? shot(k) : samplePrint(k) };
+export { loadShots, shotsReady };
+export const names25 = { fabric: PATTERNS, mockup: MOCKS, textfx: TEXTFX, gradient: GRADS, sticker: STICKERS };

@@ -31,13 +31,19 @@ node build.mjs
 | `src/v23-icons.js`, `src/v23-icons.json` | 추가한 아이콘의 그림·분류와 한글 검색 낱말 |
 | `src/v24-overlay.js`, `src/v24-list.js` | 이미지 오버레이 43종의 그림(WebGL2)과 기본값·설명·빠른 설정. WebGL2가 없으면 예전 방식으로 그림 |
 | `src/v24-maps.js` | 3D 소재의 색 바꾸기, 색상·노멀·거칠기·높이 이미지 내려받기와 다시 올리기 |
-| `src/extra/` | 조명, 리액트 컴포넌트, 프레임, 유리, 캐릭터 모션 |
+| `src/v25-view.js`, `src/v25-view.css` | 3D 소재 상세의 좌우·위아래·전체화면 보기 |
+| `src/v25-tabs.js` | 원단·패턴, 목업, 글자 효과, 그라디언트, 스티커 메뉴를 앱에 붙이는 부분 |
+| `src/assets25/` | 직접 렌더한 예시 사진 12장(`shots/`)과 목업 장면(`mock/`). 장면마다 흰 디자인을 씌운 장, 검은 디자인을 씌운 장, 좌표 장이 하나씩 있음 |
+| `src/fonts25/` | 글자 효과·목업·스티커용 글꼴과 라이선스 |
+| `src/extra/` | 조명, 리액트 컴포넌트, 프레임, 유리, 캐릭터 모션, 원단·패턴(`patterns.js`, `weave.js`, `fabric.js`), 목업(`mock.js`, `mockup.js`), 글자 효과(`textfx.js`), 그라디언트(`grads.js`), 스티커(`stickers.js`) |
 | `src/baked/` | 미리 만든 썸네일 (`src/bake.js`로 생성) |
 
 ## 출처
 사진 소재 대부분은 [Poly Haven](https://polyhaven.com) (CC0)입니다. 소재별 출처는 앱에 표시됩니다.
 
 아이콘은 [Lucide](https://lucide.dev) (ISC)와 [Tabler Icons](https://tabler.io/icons) (MIT)이고, 한국 아이콘은 이 프로젝트에서 직접 그렸습니다. 저장한 SVG 안에 해당 라이선스가 함께 들어갑니다.
+
+예시 사진과 목업 장면은 Blender로 직접 만들고 렌더했습니다. 장면의 나무·벽·천 표면에는 Poly Haven(CC0) 소재를 썼고, 예시에 나오는 상표와 문구는 지어낸 것입니다. 글꼴은 모두 SIL Open Font License이며 출처는 `src/fonts25/LICENSES.md`에 있습니다.
 
 ## 새 버전 내기
 `git tag v20 && git push origin v20` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.

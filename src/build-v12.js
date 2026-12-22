@@ -45,8 +45,8 @@ once("edit((i+1)%8,", "edit((i+1)%templates.length,", 'v22 다음 디자인')
 once("SNS 템플릿 · 8'", "SNS 템플릿 · " + (8 + v22.templates.length) + "'", 'v22 템플릿 제목')
 once("k==='posts'?8:", "k==='posts'?" + (8 + v22.templates.length) + ":", 'v22 템플릿 개수')
 once("'신규 컬렉션 · 44'", "'신규 컬렉션 · '+wave2.length", 'v22 신규 개수')
-once("신규 소스 27개를 아래에 모았어요. SNS 템플릿 8개와 모션·오버레이·도감 각 3개는 바로가기로 확인하세요.", "신규 소스를 아래에 모았어요. 3D 소재·아이콘을 비롯한 다른 메뉴의 새 항목은 바로가기로 확인하세요.", 'v22 신규 안내')
-once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [['pbr'," + FRESH.pbr + "],['icon'," + FRESH.icon + "],['posts'," + v22.templates.length + "],['frame',16],['guide'," + n22 + "],['react',14]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
+once("신규 소스 27개를 아래에 모았어요. SNS 템플릿 8개와 모션·오버레이·도감 각 3개는 바로가기로 확인하세요.", "신규 소스를 아래에 모았어요. 원단·목업·글자 효과를 비롯한 다른 메뉴의 새 항목은 바로가기로 확인하세요.", 'v22 신규 안내')
+once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [...(window.AtlasExtra?.counts.fabric?['fabric','mockup','textfx','gradient','sticker'].map(k=>[k,AtlasExtra.counts[k]]):[]),['pbr'," + FRESH.pbr + "],['icon'," + FRESH.icon + "],['posts'," + v22.templates.length + "],['frame',16],['guide'," + n22 + "],['react',14]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
 once("if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", "if(glass&&s.rim)skin+=';'+s.rim;if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", 'v22 유리 테두리')
 // v21 불러온 3D 파일: 무늬 맞춤 방식 고르기 (계산은 v21-fit.js)
 once('<select id=part></select>','<select id=part></select><select id=fitMode aria-label="무늬 맞춤 방식" title="불러온 모델에 무늬를 입히는 방식" hidden><option value=auto>무늬 자동 맞춤</option><option value=box>입체로 감싸기</option><option value=tube>원통으로 감싸기</option><option value=uv>파일의 UV 그대로</option></select>','v21 무늬 맞춤')
@@ -74,9 +74,11 @@ once("function ic(s){let e=new G0;","function __uvFix(g,k){let a=g.attributes.uv
 // 오버레이: 모든 효과가 같은 그라디언트 위에 얹혀 잘 안 보이던 것을 효과별 어울리는 예시로 교체
 const OV24=require('./v24-list.js')
 once("let sample,source,activeStyle=1",`const list24=${JSON.stringify(OV24.list)},text24=${JSON.stringify(OV24.text)},sampleCache={}
-function sampleFor(i){const k=list24[i]?.[4]??5;return sampleCache[k]??=typeof k==='number'?poster(k):['film','dusk','pool','dune','citrus'].includes(k)?__ov24.photo(k,1500,1000,AtlasExtra):AtlasExtra.photo(k,1500,1000)}
+const before24=${JSON.stringify(OV24.before)},S25=()=>window.AtlasExtra?.samples25
+function sampleFor(i){const n=list24[i]?.[4];if(S25()?.has(n)&&S25().ready())return S25().get(n);const k=before24[i]??5;return sampleCache[k]??=typeof k==='number'?poster(k):['film','dusk','pool','dune','citrus'].includes(k)?__ov24.photo(k,1500,1000,AtlasExtra):AtlasExtra.photo(k,1500,1000)}
 // 새 그림 엔진(WebGL2)을 쓸 수 있을 때만 기본값·합성 방식·조절 항목을 바꿈. 아니면 예전 방식 그대로
 let up24=()=>{up24=()=>{};if(!__ov24.ready())return;for(const i in list24){const [mode,alpha,v,extra]=list24[i];fx[i][5]=mode;fx[i][6]=alpha;if(text24[i])fx[i][2]=text24[i];v.forEach((x,j)=>specs[i][j][3]=x);specs[i].push(...extra)}}
+const NAME25={perfume:'향수',citrus:'감귤',tulip:'튤립',wall:'거실 벽',coffee:'커피',shapes:'아치 조형',chrome:'크롬 고리',pool:'수영장',dune:'모래 언덕',coast:'노을 바다',dusk:'산 능선',night:'밤거리',blue:'파란 포스터',exhibit:'전시 포스터',type:'글자 포스터',gold:'금색 로고',invite:'초대장',sunday:'그림 포스터'},picked25=new Map(),SHOW25=['perfume','citrus','tulip','wall','coffee','shapes','chrome','pool','dune','coast','dusk','night','exhibit','blue','sunday','type','gold','invite']
 const photoOn=i=>fx[i][5]==='source-over'||i===1
 let sample,source,activeStyle=1`,"v24 오버레이 기본값·예시")
 once("function texture(i,w,h,angle,opt=defaults(i),base=null){","function texture(i,w,h,angle,opt=defaults(i),base=null){up24();\n if(__ov24.has(i)){const c=__ov24.render(i,w,h,angle,opt,photoOn(i)&&(opt.mode===fx[i][5]||opt.mode===undefined)?base:null,plastic);if(c)return c}","v24 오버레이 그림")
@@ -86,9 +88,11 @@ once(":i>=23&&i<35)?'NEW · ':''",":false)?'NEW · ':''","v24 오래된 신규 �
 once("let order=Array.from(arr.keys());if(!isStyle){let first=[4,8,0,23,24,14,33,34,25,29,26,27,28,30,31,32]","let order=Array.from(arr.keys());if(!isStyle){let first=[0,24,26,4,8,7,28,29,14,23,25,6,20,33,34,9,3,5,10,27]","v24 순서")
 once("if([0,33,35].includes(i)){","if(quick24[i]){const row=el(p,'div','gLine');for(const [name,part] of quick24[i])btn(row,name,()=>{o.v=specs[i].map((a,j)=>part[j]??a[3]);sync();change()})}\n if([0,33,35].includes(i)){","v24 빠른 설정")
 once("const photoOn=i=>",`const quick24=${JSON.stringify(OV24.quick)}\nconst photoOn=i=>`,"v24 빠른 설정 값")
+// v25 예시 사진 고르기: 불러오기 단추 아래에 사진과 인쇄물을 보여 줌
+once("function choice(label,list,initial,fn){","const shelf25=el(p,'div','ov25');function pics25(){shelf25.replaceChildren();const S=S25();if(!S?.ready())return;const now=picked25.get(i)||sample;for(const k of SHOW25){if(!S.has(k))continue;const im=S.get(k),b=btn(shelf25,'',()=>{picked25.set(i,im);sample=im;source=null;dimensions();change();pics25()}),c=document.createElement('canvas');c.width=c.height=96;const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,q=Math.min(w,h);c.getContext('2d').drawImage(im,(w-q)/2,(h-q)/2,q,q,0,0,96,96);b.append(c);b.setAttribute('aria-label',(NAME25[k]||k)+' 예시로 바꾸기');b.title=NAME25[k]||k;b.setAttribute('aria-pressed',!source&&im===now)}}pics25()\n function choice(label,list,initial,fn){","v25 예시 사진 고르기")
 once("합성은 활성화된 두 질감과 원본의 굴절을 포함합니다. 단독 텍스처는 첫 질감의 빛·음영만 저장해요.","합성은 두 질감과 사진의 굴절까지 담아요. 단독 텍스처는 첫 질감의 빛·그늘만 투명하게 저장해요. 무늬는 저장 크기에 맞춰 새로 그려서 8K에서도 흐려지지 않아요.","v24 저장 안내")
-once("let o=edits[i]??=defaults(i),out,layer,cache","sample=sampleFor(i);let o=edits[i]??=defaults(i),out,layer,cache","v19 효과별 예시 선택")
-once("btn(more,'예시 이미지로',()=>{source=sample;","btn(more,'예시 이미지로',()=>{source=null;","v19 예시 되돌리기")
+once("let o=edits[i]??=defaults(i),out,layer,cache","sample=picked25.get(i)||sampleFor(i);let o=edits[i]??=defaults(i),out,layer,cache;if(S25()&&!S25().ready())S25().load().then(()=>{if(!p.isConnected)return;sample=picked25.get(i)||sampleFor(i);if(!source){dimensions();render()}pics25()})","v19 효과별 예시 선택")
+once("btn(more,'예시 이미지로',()=>{source=sample;","btn(more,'기본 예시로',()=>{source=null;picked25.delete(i);sample=sampleFor(i);","v19 예시 되돌리기")
 once("img.src=stills11[i];card.append(img)","img.src=(window.__still19||[])[i]||stills11[i];card.append(img)","v19 오버레이 카드")
 // 릴스 UI의 벡터 풍경을 사진으로
 once("background:radial-gradient(circle at 70% 28%,#fff2aa 0 8%,transparent 8.5%),linear-gradient(150deg,#253581,var(--c),#ffbcc4)","background:url("+JSON.parse(fs.readFileSync(__dirname+"/baked/land.json","utf8"))+") center/cover","v19 사진 열기 그림")
@@ -286,7 +290,14 @@ head = head.replace('</head><body>', tokens + '</head><body><div id=boot role=st
 html = head + html.slice(headEnd)
 
 /* ───────── 런타임 보강 (파일 맨 끝) ───────── */
-const extra = '<style id="v13-extra">' + fs.readFileSync(__dirname + "/extra/extra.css", "utf8") + '</style><script id="atlas-extra">' + fs.readFileSync(__dirname + "/extra/dist/extra.js", "utf8") + '</script>'
+// v25: 목업 장면·예시 사진·글꼴. 파일 하나에 모두 담고, 웹 버전에서는 web.js 가 따로 떼어 냄
+const file64 = (f, m) => `data:${m};base64,` + fs.readFileSync(f).toString('base64')
+const dir25 = __dirname + '/assets25', mockRange = JSON.parse(fs.readFileSync(dir25 + '/mock/range.json', 'utf8')), mock25 = {}, shot25 = {}, font25 = {}
+for (const k in mockRange) mock25[k] = { range: mockRange[k], w: file64(`${dir25}/mock/${k}_w.webp`, 'image/webp'), k: file64(`${dir25}/mock/${k}_k.webp`, 'image/webp'), uv: file64(`${dir25}/mock/${k}_uv.webp`, 'image/webp') }
+for (const f of fs.readdirSync(dir25 + '/shots')) shot25[f.slice(0, -5)] = file64(`${dir25}/shots/${f}`, 'image/webp')
+for (const f of fs.readdirSync(__dirname + '/fonts25')) if (f.endsWith('.woff2')) font25[f.slice(0, -6)] = file64(`${__dirname}/fonts25/${f}`, 'font/woff2')
+const data25 = [['mockData', mock25], ['shotData', shot25], ['fontData', font25]].map(([id, d]) => `<script type="application/json" id="${id}">${JSON.stringify(d)}</script>`).join('')
+const extra = data25 + '<style id="v13-extra">' + fs.readFileSync(__dirname + "/v25-view.css", "utf8") + fs.readFileSync(__dirname + "/extra/extra.css", "utf8") + '</style><script id="atlas-extra">' + fs.readFileSync(__dirname + "/extra/dist/extra.js", "utf8") + '</script>'
 const runtime = extra + `<script id="v12-runtime">
 (()=>{
 const $=id=>document.getElementById(id)
@@ -303,6 +314,7 @@ ${fs.readFileSync(__dirname + "/v14-reels.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v15-glue.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v15-scenes.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v16-glue.js", "utf8")}
+${fs.readFileSync(__dirname + "/v25-tabs.js", "utf8")}
 window.__pbrOrbs=${bakedOrbs()};
 ${fs.readFileSync(__dirname + "/v24-overlay.js", "utf8")}
 window.__still19=${fs.existsSync(__dirname+'/baked/stills.json')?fs.readFileSync(__dirname+'/baked/stills.json','utf8'):'[]'};
@@ -310,6 +322,7 @@ ${fs.readFileSync(__dirname + "/v19-pbr.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v21-fit.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v20-relief.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v24-maps.js", "utf8")}
+${fs.readFileSync(__dirname + "/v25-view.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v22-more.js", "utf8")}
 const __icons23=${JSON.stringify(ICONS23)}
 ${fs.readFileSync(__dirname + "/v23-icons.js", "utf8")}
