@@ -1,0 +1,109 @@
+// Form Atlas 확장: 조명 셋업 34 + 리액트 컴포넌트 18
+import { createRoot } from 'react-dom/client';
+import { Component as ReactComponent } from 'react';
+import { LIGHT_LIST, label, thumb, openLight, download } from './light.js';
+import REACT_ITEMS from './react-index.js';
+import { listFight, fightCount, FIGHT_GROUPS } from './fight.js';
+import { listFrames, glassCards, pixelExt, v16Counts } from './v16.js';
+import { studioCleanup } from './studio.js';
+const fightState = { group: '' };
+
+const el = (p, tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; p && p.append(e); return e; };
+let roots = [], cardIO = null, thumbQueue = [], thumbBusy = false;
+const filterState = { light: '', react: '' };
+
+class Guard extends ReactComponent {
+  constructor(p) { super(p); this.state = { err: null }; }
+  static getDerivedStateFromError(err) { return { err }; }
+  render() { return this.state.err ? <p style={{ font: '13px system-ui', color: '#b42318' }}>미리보기를 그리지 못했어요</p> : this.props.children; }
+}
+function mount(node, Comp) {
+  const fit = el(node, 'div', 'xFit'), r = createRoot(fit); r.render(<Guard><Comp /></Guard>); roots.push(r);
+  // 카드보다 큰 컴포넌트는 비율을 유지한 채 축소
+  const ro = new ResizeObserver(() => { const W = node.clientWidth - 36, H = node.clientHeight - 28, w = fit.scrollWidth, h = fit.scrollHeight; fit.style.transform = w && h ? 'translate(-50%,-50%) scale(' + Math.min(1, W / w, H / h) + ')' : ''; });
+  ro.observe(node); ro.observe(fit); r._ro = ro; return r;
+}
+export function cleanup() { studioCleanup(); roots.forEach(r => { try { r._ro?.disconnect(); r.unmount(); } catch {} }); roots = []; cardIO?.disconnect(); cardIO = null; thumbQueue = []; }
+
+function pumpThumbs() {
+  if (thumbBusy || !thumbQueue.length) return; thumbBusy = true;
+  const step = () => {
+    const job = thumbQueue.shift();
+    if (job && job.canvas.isConnected) { try { thumb(job.id, job.canvas); job.canvas.parentElement?.classList.add('ready'); } catch (e) { console.warn(e); } }
+    if (thumbQueue.length) setTimeout(step, 0); else thumbBusy = false;
+  };
+  setTimeout(step, 30);
+}
+
+function chips(ctx, tabKey, tags) {
+  const p = ctx.filters; p.replaceChildren();
+  for (const t of ['', ...tags]) { const b = el(p, 'button', filterState[tabKey] === t ? 'on' : '', t || '전체'); b.onclick = () => { filterState[tabKey] = t; list(tabKey, ctx); }; }
+}
+const match = (q, text) => !q || q.trim().split(/\s+/).every(w => text.toLowerCase().includes(w.toLowerCase()));
+
+export function list(tabKey, ctx) {
+  cleanup();
+  if (tabKey === 'actor') return listFight(ctx, fightState, pixelExt(ctx));
+  if (tabKey === 'frame') return listFrames(ctx);
+  const g = ctx.grid; g.replaceChildren(); g.className = 'gList xList'; ctx.more.hidden = true;
+  ctx.heading.textContent = ctx.types[tabKey][2]; ctx.desc.textContent = ctx.types[tabKey][3];
+  if (tabKey === 'light') {
+    chips(ctx, 'light', ['밝은 톤', '어두운 톤', '컬러', '패턴·효과', '3D 웹 기본']);
+    const items = lightItems(ctx);
+    for (const l of items) {
+      const card = el(g, 'button', 'gCard xCard xLight'); card.setAttribute('aria-label', label(l) + ' 조명 열기');
+      const tile = el(card, 'div', 'xThumb'); const c = el(tile, 'canvas'); c.width = 640; c.height = 400;
+      if (l.fx) el(tile, 'em', 'xBadge', { fire: '깜빡임', pass: '움직임', haze: '빛줄기' }[l.fx]);
+      el(card, 'strong', '', label(l)); el(card, 'small', '', l.en + ' · ' + l.tags[0]);
+      card.onclick = () => openLight(l.id, { list: () => items, say: ctx.say, dirty: id => refresh(id), closed: () => {} });
+      card.dataset.id = l.id; thumbQueue.push({ id: l.id, canvas: c });
+    }
+    pumpThumbs();
+  } else {
+    const groups = [...new Set(REACT_ITEMS.map(x => x.group))];
+    chips(ctx, 'react', groups);
+    const items = reactItems(ctx);
+        for (const it of items) {
+      const card = el(g, 'div', 'gCard xCard xReact');
+      const stage = el(card, 'div', 'xStageMini'); mount(stage, it.Comp);
+      const b = el(card, 'button', 'xMeta'); el(b, 'strong', '', it.ko + ' ↗'); el(b, 'small', '', it.en + ' · ' + it.group);
+      b.onclick = () => openReact(it, items, ctx);
+    }
+  }
+  if (!g.children.length) { const p = el(g, 'div', 'emptyState'); el(p, 'b', '', '조건에 맞는 항목이 없어요'); const b = el(p, 'button', '', '필터 해제'); b.onclick = () => { filterState[tabKey] = ''; ctx.clearQuery?.(); list(tabKey, ctx); }; }
+}
+function lightItems(ctx) { const f = filterState.light; return LIGHT_LIST.filter(l => (!f || l.tags.includes(f)) && match(ctx.query, [l.ko, l.en, l.desc, l.id, ...l.tags].join(' '))); }
+function reactItems(ctx) { const f = filterState.react; return REACT_ITEMS.filter(it => (!f || it.group === f) && match(ctx.query, [it.ko, it.en, it.desc, it.group, it.id, 'react'].join(' '))); }
+function refresh(id) { const card = document.querySelector(`.xLight[data-id="${id}"] canvas`); if (card) { thumbQueue.push({ id, canvas: card }); pumpThumbs(); } }
+
+// ───── 리액트 상세 ─────
+function openReact(item, items, ctx) {
+  let idx = items.indexOf(item), root = null, bg = 'light';
+  const dlg = el(document.body, 'div', 'xDlg xDlgReact'); dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
+  dlg.innerHTML = `<header><button class="xBack">← 목록</button><b>리액트 컴포넌트</b><span class="xSp"></span><button class="xPrev" aria-label="이전">‹</button><span class="xPos"></span><button class="xNext" aria-label="다음">›</button><button class="xBg">배경: 밝게</button></header>
+  <div class="xBody"><div class="xStage xStageReact"></div><aside class="xSide"><small class="xEyebrow">REACT COMPONENT</small><h2></h2><p class="xEn"></p><p class="xDesc"></p><div class="xTags"></div>
+  <p class="xNote">React 18 이상에서 그대로 동작해요. CSS가 컴포넌트 안에 들어 있어 파일 하나만 복사하면 됩니다. 외부 라이브러리는 쓰지 않아요.</p>
+  <div class="xCodeTabs"><button class="on">JSX</button></div><pre class="xCode"></pre><div class="xRow"><button class="xCopy xPrimary">코드 복사</button><button class="xSave">.jsx 저장</button></div></aside></div>`;
+  document.documentElement.classList.add('xOpen');
+  const $ = q => dlg.querySelector(q), stage = $('.xStageReact');
+  function show() {
+    const it = items[idx]; root?.unmount(); stage.replaceChildren(); const host = el(stage, 'div', 'xMountBig'); root = createRoot(host); root.render(<Guard><it.Comp /></Guard>);
+    $('h2').textContent = it.ko; $('.xEn').textContent = it.en; $('.xDesc').textContent = it.desc; $('.xPos').textContent = (idx + 1) + ' / ' + items.length;
+    $('.xTags').replaceChildren(el(null, 'span', '', it.group), el(null, 'span', '', it.src.split('\n').length + '줄'));
+    $('.xCode').textContent = it.src;
+  }
+  function close() { root?.unmount(); dlg.remove(); document.documentElement.classList.remove('xOpen'); removeEventListener('keydown', key, true); }
+  function key(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (!/INPUT|TEXTAREA/.test(e.target.tagName) && !e.target.closest('.xStageReact') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.stopPropagation(); e.preventDefault(); idx = (idx + (e.key === 'ArrowLeft' ? -1 : 1) + items.length) % items.length; show(); } }
+  addEventListener('keydown', key, true);
+  $('.xBack').onclick = close; $('.xPrev').onclick = () => { idx = (idx - 1 + items.length) % items.length; show(); }; $('.xNext').onclick = () => { idx = (idx + 1) % items.length; show(); };
+  $('.xBg').onclick = () => { bg = bg === 'light' ? 'dark' : 'light'; stage.dataset.bg = bg; $('.xBg').textContent = '배경: ' + (bg === 'light' ? '밝게' : '어둡게'); };
+  $('.xCopy').onclick = async () => { try { await navigator.clipboard.writeText(items[idx].src); ctx.say('코드를 복사했어요'); } catch { ctx.say('복사하지 못했어요. 코드를 직접 선택해 주세요'); } };
+  $('.xSave').onclick = () => download(new Blob([items[idx].src], { type: 'text/plain' }), items[idx].id + '.jsx');
+  show(); $('.xBack').focus();
+}
+
+export function reset() { filterState.light = ''; filterState.react = ''; fightState.group = ''; }
+export const counts = { light: LIGHT_LIST.length, react: REACT_ITEMS.length, actor: fightCount + v16Counts.pixel, frame: v16Counts.frame, glass: v16Counts.glass };
+export { glassCards };
+export { photo, mono } from './photos.js';
+export { FIGHT_GROUPS };

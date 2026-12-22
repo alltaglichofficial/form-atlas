@@ -1,0 +1,32 @@
+# Form Atlas
+
+오프라인에서 열리는 단일 HTML 소스 라이브러리입니다. 완성본은 Releases에서 받으세요.
+
+## 빌드
+Node.js만 있으면 됩니다.
+
+```
+node build.js     # dist/Atlas-HD.html 생성
+node serve.js     # http://localhost:5173 에서 확인
+```
+
+조명·리액트·프레임 코드(`src/extra/src`)를 고쳤다면 먼저 실행하세요.
+
+```
+cd src/extra
+npm install
+node build.mjs
+```
+
+## 구조
+| 위치 | 내용 |
+|---|---|
+| `assets/` | 이미지·영상·소리 원본 파일 |
+| `source/base.html` | 앱 본체. `@@asset:…@@` 자리에 assets 파일이 들어감 |
+| `src/build-v12.js` | 본체에 적용하는 수정과 기능 추가 |
+| `src/pbr-core.js`, `src/pbr-list.js` | 3D 소재 무늬와 목록 |
+| `src/extra/` | 조명, 리액트 컴포넌트, 프레임, 유리, 캐릭터 모션 |
+| `src/baked/` | 미리 만든 썸네일 (`src/bake.js`로 생성) |
+
+## 출처
+사진 소재 대부분은 [Poly Haven](https://polyhaven.com) (CC0)입니다. 소재별 출처는 앱에 표시됩니다.

@@ -1,0 +1,106 @@
+/* v13 확장: 조명 셋업 · 리액트 컴포넌트 */
+.xList{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.xCard{display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.xCard:hover{transform:translateY(-2px);box-shadow:var(--shadow-2,0 10px 30px -12px #0003)}
+.xCard strong{display:block;padding:12px 16px 0;font-size:15px}
+.xCard small{display:block;font-size:13px;color:#595f70;padding:4px 16px 16px}
+.xThumb{position:relative;aspect-ratio:16/10;background:linear-gradient(110deg,#eceae5 30%,#f6f5f2 50%,#eceae5 70%) 0 0/300% 100%;animation:xShine 1.4s linear infinite}
+.xThumb.ready{animation:none;background:#111}
+.xThumb canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .35s}
+.xThumb.ready canvas{opacity:1}
+.xBadge{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:99px;background:#000a;color:#fff;font:600 11px var(--sans,system-ui);font-style:normal;backdrop-filter:blur(6px)}
+@keyframes xShine{to{background-position:-150% 0}}
+.xReact{cursor:default}
+.xStageMini{height:210px;display:grid;place-items:center;padding:14px;background:#f4f5f8;border-bottom:1px solid #eceef2;overflow:hidden;color:#1b1e27;position:relative}
+.xFit{transform-origin:center;flex:none;width:max-content;height:max-content}
+.xMeta{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer}
+.xMeta:focus-visible{outline:var(--focus,2px solid var(--accent));outline-offset:-2px}
+html.xOpen{overflow:hidden}
+.xDlg{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:auto minmax(0,1fr);background:#f7f8f9;color:#171925;font-family:var(--sans,system-ui)}
+.xDlg header{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid #e6e8ec;background:#fff}
+.xDlg header b{font-size:15px;margin-left:6px}
+.xDlg header button,.xRow button,.xReset{border:1px solid #dcdfe5;background:#fff;color:inherit;border-radius:10px;padding:8px 13px;font:600 13px var(--sans,system-ui);cursor:pointer}
+.xDlg header button:hover,.xRow button:hover,.xReset:hover{border-color:#b9bfca}
+.xSp{flex:1}.xPos{font:12px var(--mono,monospace);color:#6b7180;min-width:56px;text-align:center}
+.xBody{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
+.xStage{position:relative;margin:18px;border-radius:18px;overflow:hidden;background:#111;min-height:0}
+.xStage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.xStage canvas:active{cursor:grabbing}
+.xStageReact{display:grid;place-items:center;background:#f4f5f8;overflow:auto;padding:24px;color:#1b1e27}
+.xStageReact[data-bg=dark]{background:#14161c}
+.xMountBig{transform:scale(1.15);transform-origin:center}
+.xSide{overflow:auto;padding:22px 22px 28px;border-left:1px solid #e6e8ec;background:#fff}
+.xEyebrow{font:600 11px var(--mono,monospace);letter-spacing:.12em;color:var(--accent,#2449e8)}
+.xSide h2{margin:6px 0 2px;font-size:24px;letter-spacing:-.02em}
+.xEn{margin:0;color:#6b7180;font-size:14px}
+.xDesc{margin:12px 0;line-height:1.55;font-size:14px}
+.xNote{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#f2f4f8;font-size:13px;line-height:1.5;color:#4a5060}
+.xTags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.xTags span{padding:4px 9px;border-radius:99px;background:var(--accent-soft,#eef2ff);color:var(--accent,#2449e8);font:600 12px var(--sans,system-ui)}
+.xCtl{display:grid;gap:10px;margin-bottom:12px}
+.xCtl label{display:grid;grid-template-columns:112px 1fr 44px;align-items:center;gap:10px;font-size:13px}
+.xCtl input{width:100%;accent-color:var(--accent,#2449e8)}
+.xCtl output{font:12px var(--mono,monospace);text-align:right;color:#4a5060}
+.xReset{margin-bottom:18px}
+.xCodeTabs{display:flex;gap:4px;margin-bottom:8px}
+.xCodeTabs button{border:0;background:none;padding:6px 10px;border-radius:8px;font:600 13px var(--sans,system-ui);color:#6b7180;cursor:pointer}
+.xCodeTabs button.on{background:#141821;color:#fff}
+.xCode{margin:0;max-height:340px;overflow:auto;padding:14px;border-radius:12px;background:#11141b;color:#d6dbe8;font:12px/1.55 var(--mono,monospace);white-space:pre;tab-size:2}
+.xRow{display:flex;gap:8px;margin-top:10px}
+.xRow .xPrimary{background:var(--accent,#2449e8);border-color:var(--accent,#2449e8);color:#fff}
+@media (max-width:900px){.xBody{grid-template-columns:1fr;grid-template-rows:minmax(300px,52vh) auto;overflow:auto}.xSide{border-left:0;border-top:1px solid #e6e8ec}.xStage{margin:10px}.xDlg header{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.xThumb{animation:none}.xCard{transition:none}}
+html.dark .xDlg{background:#0f1115;color:#e7e9ee}
+html.dark .xDlg header,html.dark .xSide{background:#15181e;border-color:#272b33}
+html.dark .xDlg header button,html.dark .xRow button,html.dark .xReset{background:#1c2027;border-color:#323743;color:#e7e9ee}
+html.dark .xRow .xPrimary{background:var(--accent,#2449e8);border-color:var(--accent,#2449e8);color:#fff}
+html.dark .xEn,html.dark .xPos,html.dark .xCard small{color:#9aa1b0}
+html.dark .xNote{background:#1c2027;color:#b8bfcc}
+html.dark .xCtl output{color:#b8bfcc}
+html.dark .xCodeTabs button{color:#9aa1b0}
+html.dark .xCodeTabs button.on{background:#e7e9ee;color:#111}
+html.dark .xStageMini{border-color:#272b33}
+html.dark .xThumb{background:linear-gradient(110deg,#1c2027 30%,#252a33 50%,#1c2027 70%) 0 0/300% 100%}
+html.dark .xThumb.ready{background:#111}
+/* 캐릭터 모션 */
+.xFight .xThumb{aspect-ratio:5/3}
+.xStageFight{display:grid;grid-template-rows:1fr auto;background:#0d0f22}
+.xStageFight canvas{position:static;width:100%;height:100%;object-fit:contain;cursor:pointer;min-height:0}
+.xTempo{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#0b0c1c;color:#cfd3ee;font:12px var(--mono,monospace)}
+.xTempo button{border:1px solid #33375a;background:#171a35;color:#fff;border-radius:9px;padding:6px 12px;font:600 12px var(--sans,system-ui);cursor:pointer;min-width:74px}
+.xTempo input{flex:1;accent-color:#ff4b3e}
+.xToggles{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.xToggles button{border:1px solid #dcdfe5;background:#fff;border-radius:99px;padding:6px 11px;font:600 12px var(--sans,system-ui);cursor:pointer;color:#596074}
+.xToggles button.on{background:#14172e;border-color:#14172e;color:#fff}
+html.dark .xToggles button{background:#1c2027;border-color:#323743;color:#9aa1b0}
+html.dark .xToggles button.on{background:#e7e9ee;color:#14172e}
+/* 게임 이펙트 · 스킬 카드 */
+.xSkillHead{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:2px 0 -4px;font:700 14px var(--sans,system-ui)}
+.xSkillHead small{font-weight:500;color:#6b7183}
+.xCtl input[type=color]{height:30px;padding:0;border:0;background:none;cursor:pointer}
+/* v16: 이미지 프레임 · 유리 질감 · 픽셀 스프라이트 */
+.xStudioCard .xThumb{background:#e9e6df}
+.xFrameCard .xThumb canvas,.xGlassCard .xThumb canvas{width:100%;height:100%;object-fit:cover}
+.xPixelCard .xThumb{background:#4a4a4c}.xPixelCard canvas{image-rendering:pixelated}
+.xSectionHead{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:2px 2px -4px}
+.xSectionHead b{font-size:15px}.xSectionHead span{font-size:13px;color:var(--muted,#6b7080)}
+.xGlassGrid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line,#e6e8ec);margin-bottom:6px}
+.xStageStudio{background:#2a2b30;display:block}
+.xStageStudio canvas{border-radius:6px}
+.xPhotos h3{font-size:13px;margin:16px 0 8px}
+.xPhotoRow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.xPhotoRow button{border:2px solid transparent;border-radius:9px;padding:0;background:none;cursor:pointer;display:grid;gap:3px;font:11px var(--sans,system-ui);color:#4a5060;overflow:hidden}
+.xPhotoRow button canvas{width:100%;aspect-ratio:4/3;display:block;border-radius:7px}
+.xPhotoRow button.on{border-color:var(--accent,#2449e8)}
+.xUpload{display:inline-flex;margin:10px 0 2px;border:1px dashed #b9bfca;border-radius:10px;padding:8px 13px;font:600 13px var(--sans,system-ui);cursor:pointer}
+.xUpload:hover{border-color:var(--accent,#2449e8);color:var(--accent,#2449e8)}
+.xHint{font-size:12px;color:#6b7080;margin:6px 0 0}
+.xChipRow{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:start;font-size:13px}
+.xChips{display:flex;flex-wrap:wrap;gap:5px}
+.xChips button{border:1px solid #dcdfe5;background:#fff;border-radius:999px;padding:5px 10px;font:600 12px var(--sans,system-ui);cursor:pointer;color:inherit}
+.xChips button.on{background:#171925;color:#fff;border-color:#171925}
+.xStudio .xRow{flex-wrap:wrap}
+html.dark .xPhotoRow button{color:#b9bfca}html.dark .xChips button{background:#1d1f27;border-color:#333744}html.dark .xChips button.on{background:#f2f3f5;color:#111}
+.xList:has(.xFrameCard){grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important}
+
+.xStageMini>.xFit{position:absolute;left:50%;top:50%;width:max-content;max-width:420px;transform:translate(-50%,-50%);transform-origin:center}
