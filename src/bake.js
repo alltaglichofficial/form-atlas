@@ -2,8 +2,9 @@
 {const mc=new MessageChannel;let q=[];const tick=()=>mc.port2.postMessage(0);mc.port1.onmessage=()=>{const n=performance.now(),a=q;q=[];for(const j of a)j[0]<=n?j[1](n):q.push(j);if(q.length)tick()}
 window.later=(f,ms)=>{q.push([performance.now()+ms,f]);if(q.length===1)tick()};window.requestAnimationFrame=f=>{later(f,8);return 1};window.zz=ms=>new Promise(r=>later(r,ms))}
 let opened;{const o=pbr.open;pbr.open=s=>opened=o.call(pbr,s)}
-window.shot=async(s,Z=384)=>{opened=0;openItem(s);await opened;const c=document.getElementById("canvas");await zz(s.fur?160:70)
- const o=document.createElement('canvas');o.width=o.height=Z;const k=Math.min(c.width,c.height)*.98,g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,(c.width-k)/2,(c.height-k)/2,k,k,0,0,Z,Z);return o.toDataURL('image/webp',.86)}
+// 카드와 같은 4:3으로 저장 (그림자·무늬판이 옆에서 잘리지 않음). 미리보기 창(#view)도 4:3으로 맞춰 두고 실행
+window.shot=async(s,W=512)=>{opened=0;openItem(s);await opened;const c=document.getElementById("canvas");await zz(s.liquid?700:s.fur?160:70)
+ const H=W*3/4,o=document.createElement('canvas');o.width=W;o.height=H;const k=Math.min(c.width/4,c.height/3)*.98,g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,c.width/2-k*2,c.height/2-k*1.5,k*4,k*3,0,0,W,H);return o.toDataURL('image/webp',.86)}
 window.sheet2=(items,cols)=>{document.querySelectorAll('.cs').forEach(e=>e.remove());const o=document.createElement('div');o.className='cs';o.style.cssText=`position:fixed;inset:0;background:#222;display:grid;grid-template-columns:repeat(${cols},1fr);align-content:start;gap:2px;z-index:99999;color:#fff;font:11px sans-serif;overflow:auto`;document.body.append(o);for(const [n,u] of items){const d=document.createElement('div');d.innerHTML='<img style="width:100%;display:block"><div style="white-space:nowrap;overflow:hidden"></div>';d.firstChild.src=u;d.lastChild.textContent=n;o.append(d)}}
 window.RES={};window.BST={n:0,of:0,err:[]}
 window.bake=async list=>{BST={n:0,of:list.length,err:[],t:performance.now()};for(const s of list){try{RES[s.id]=await shot(s)}catch(e){BST.err.push(s.name+': '+e.message)}BST.n++}BST.sec=(performance.now()-BST.t)/1000}

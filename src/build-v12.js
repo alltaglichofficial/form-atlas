@@ -19,6 +19,11 @@ function once(oldText, newText, label) {
 once(":'같은 조명에서 금속의 색과 결을 비교하세요. 회전으로 가공 방향을 바꿀 수 있어요.'", ":s.v18?'반복을 올려 무늬 크기를, 돌출 높이로 실제로 튀어나오는 깊이를 맞춰 보세요. 색상·노멀·거칠기 맵은 1024px로 저장돼요.':'같은 조명에서 금속의 색과 결을 비교하세요. 회전으로 가공 방향을 바꿀 수 있어요.'", 'v18 소재 설명')
 once("oc(i,i.mat),q2(i,s)}nn()}function ps()","oc(i,i.mat),q2(i,s)}window.__relief?.open(Ql(),Ti,s,t[1],{Geo:M0,F32:Je,draw:nn,parts:Ql});window.__fur?.(Ql(),s,{Mesh:Qe,Mat:V0,Tex:S0,rep:bt,Color:_e});nn()}function ps()","v19 털 · v20 돌출 레이어")
 once("function fr(s){tc=s,","function fr(s){window.__relief?.plain(s);tc=s,","v20 원본 비교")
+// v21 불러온 3D 파일: 무늬 맞춤 방식 고르기 (계산은 v21-fit.js)
+once('<select id=part></select>','<select id=part></select><select id=fitMode aria-label="무늬 맞춤 방식" title="불러온 모델에 무늬를 입히는 방식" hidden><option value=auto>무늬 자동 맞춤</option><option value=box>입체로 감싸기</option><option value=tube>원통으로 감싸기</option><option value=uv>파일의 UV 그대로</option></select>','v21 무늬 맞춤')
+once('if(s.attributes.uv)return;s.computeBoundingBox()','if(s.attributes.uv)return;s._noUV=true;s.computeBoundingBox()','v21 UV 없는 파일')
+once('...Ti.map((o,a)=>new Option(a+1+"  "+o.name,a))),W2()','...Ti.map((o,a)=>new Option(a+1+"  "+o.name,a))),window.__fit?.view(Ti),W2()','v21 화면 맞춤')
+once('tn.position.set(.8,.54,3.45*Math.max(1,1/tn.aspect))','tn.position.set(.8,.54,3.45*Math.max(1,1/tn.aspect)).multiplyScalar(window.__fit?.far||1)','v21 화면 맞춤 거리')
 // v20 실제 돌출: 켜고 끄기 · 슬라이더 · 소재 ZIP의 높이 맵 (형상 계산은 v20-relief.js)
 once("row('normal','노멀 맵 · 요철');", "if(!s.liquid&&!s.fur)row('rise','실제 돌출 · 형상');row('normal','노멀 맵 · 요철');", 'v20 켜고 끄기')
 once("if(o.normal)v.normal=0;if(o.flow)", "if(o.normal){v.normal=0;Object.defineProperty(v,'heightFrom',{value:s.files[1]})}if(o.rise)v.rise=0;if(o.flow)", 'v20 상태')
@@ -98,9 +103,8 @@ once("if(!filtered.length)el(p,'p','','조건에 맞는 소스가 없습니다.'
 once("star.innerHTML=icons.bookmark;star.title='즐겨찾기'",
      "star.innerHTML=icons.bookmark;star.title='즐겨찾기';star.setAttribute('aria-pressed',fav(s))", '즐겨찾기 상태')
 
-// 2-5 구체 썸네일: 정사각형으로 구워 오른쪽에서 잘린 그림자를 4:3 배경으로 이어 줌
-// (맞춘 타원은 baked/orbs-*.json 공통 그림자 기준. bake.js의 시점이나 조명을 바꾸면 다시 맞춰야 함)
-once("tile.style.background=s.screen?'#eeece7':'#e5e5e5'", "if(!s.screen&&window.__pbrOrbs?.[s.id]){tile.style.background='#e3e3e1';a.onload=()=>{tile.style.background='';tile.classList.add('orb')}}else tile.style.background=s.screen?'#eeece7':'#e5e5e5'", '구체 그림자')
+// 2-5 구체 썸네일: 카드와 같은 4:3으로 구웠으므로(bake.js) 그림자·배경까지 이미지로 꽉 채움
+once("a.style.cssText='height:100%;width:100%;object-fit:contain;display:block';tile.style.background=s.screen?'#eeece7':'#e5e5e5'", "a.style.cssText='height:100%;width:100%;object-fit:cover;display:block';tile.style.background='#e3e3e1'", '구체 썸네일 채움')
 
 // 2-4 파비콘·설명
 once('<title>Form Atlas · Optical Studio HD</title>', `<title>Form Atlas · Optical Studio HD</title>
@@ -184,7 +188,6 @@ button:focus-visible{outline:3px solid var(--accent-ring);outline-offset:2px}
 #extras kbd,#keys kbd{font:600 11px/1 var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 6px;margin-left:auto;color:var(--muted);background:transparent}
 #keys{width:min(460px,94vw)}#keys h2{font-size:19px}#keys table{width:100%;border-collapse:collapse;margin:14px 0 6px}#keys td{padding:9px 4px;border-top:1px solid var(--line);font-size:13px}#keys td:last-child{text-align:right;white-space:nowrap}#keys td kbd{margin-left:3px}
 .backupBar{display:flex;gap:6px;margin-left:auto}.backupBar button{font-size:13px;padding:7px 12px;border-radius:20px}
-.tile.orb{background:#e3e3e1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 384'%3E%3Cellipse cx='345.2' cy='323.2' rx='162.3' ry='54.8' transform='rotate(-3.78 345.2 323.2)' fill='%23a3a3a1'/%3E%3C/svg%3E") center/100% 100%}
 .emptyRef button{margin-top:20px}
 /* 좁은 화면·터치: 아이콘 이름을 버튼 위 한 줄로 */
 @media (max-width:760px),(pointer:coarse){.glyphs .meta{flex-wrap:wrap;gap:0}.glyphs .meta .entry{flex:0 0 100%;text-align:center;padding:4px 2px 0}.glyphs .meta>button.fav{flex:1;display:grid;place-items:center}}
@@ -254,6 +257,7 @@ ${fs.readFileSync(__dirname + "/v16-glue.js", "utf8")}
 window.__pbrOrbs=${bakedOrbs()};
 window.__still19=${fs.existsSync(__dirname+'/baked/stills.json')?fs.readFileSync(__dirname+'/baked/stills.json','utf8'):'[]'};
 ${fs.readFileSync(__dirname + "/v19-pbr.js", "utf8")}
+${fs.readFileSync(__dirname + "/v21-fit.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v20-relief.js", "utf8")}
 // 주소(#/탭/소스)로 현재 화면 기억 → 새로고침·뒤로 가기·링크 공유
 let routing=false,pushed=false,closingBack=false
