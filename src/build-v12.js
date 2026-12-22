@@ -16,8 +16,19 @@ function once(oldText, newText, label) {
 /* ───────── 1. 버그 수정 ───────── */
 
 // 1-1 시작 화면이 '악기 · 효과음'으로 열리던 문제 → 추천 컬렉션
-once(":'같은 조명에서 금속의 색과 결을 비교하세요. 회전으로 가공 방향을 바꿀 수 있어요.'", ":s.v18?'반복을 올려 무늬 크기를, 노멀 세기로 요철 깊이를 맞춰 보세요. 색상·노멀·거칠기 맵은 1024px로 저장돼요.':'같은 조명에서 금속의 색과 결을 비교하세요. 회전으로 가공 방향을 바꿀 수 있어요.'", 'v18 소재 설명')
-once("oc(i,i.mat),q2(i,s)}nn()}function ps()","oc(i,i.mat),q2(i,s)}window.__fur?.(Ql(),s,{Mesh:Qe,Mat:V0,Tex:S0,rep:bt,Color:_e});nn()}function ps()","v19 털 레이어")
+once(":'같은 조명에서 금속의 색과 결을 비교하세요. 회전으로 가공 방향을 바꿀 수 있어요.'", ":s.v18?'반복을 올려 무늬 크기를, 돌출 높이로 실제로 튀어나오는 깊이를 맞춰 보세요. 색상·노멀·거칠기 맵은 1024px로 저장돼요.':'같은 조명에서 금속의 색과 결을 비교하세요. 회전으로 가공 방향을 바꿀 수 있어요.'", 'v18 소재 설명')
+once("oc(i,i.mat),q2(i,s)}nn()}function ps()","oc(i,i.mat),q2(i,s)}window.__relief?.open(Ql(),Ti,s,t[1],{Geo:M0,F32:Je,draw:nn,parts:Ql});window.__fur?.(Ql(),s,{Mesh:Qe,Mat:V0,Tex:S0,rep:bt,Color:_e});nn()}function ps()","v19 털 · v20 돌출 레이어")
+once("function fr(s){tc=s,","function fr(s){window.__relief?.plain(s);tc=s,","v20 원본 비교")
+// v20 실제 돌출: 켜고 끄기 · 슬라이더 · 소재 ZIP의 높이 맵 (형상 계산은 v20-relief.js)
+once("row('normal','노멀 맵 · 요철');", "if(!s.liquid&&!s.fur)row('rise','실제 돌출 · 형상');row('normal','노멀 맵 · 요철');", 'v20 켜고 끄기')
+once("if(o.normal)v.normal=0;if(o.flow)", "if(o.normal){v.normal=0;Object.defineProperty(v,'heightFrom',{value:s.files[1]})}if(o.rise)v.rise=0;if(o.flow)", 'v20 상태')
+once("['노멀 강도','normal',[0,3,.05]],", "...(s.liquid||s.fur?[]:[['돌출 높이','rise',[0,300,5]]]),['노멀 강도','normal',[0,3,.05]],", 'v20 슬라이더')
+once("GLB는 정규화된 모델과 적용된 재질을 저장합니다.'", "GLB는 정규화된 모델과 적용된 재질을 저장하고, 튀어나온 형상도 그대로 담습니다.'", 'v20 안내')
+once("if(s.cat==='pbr')mapNames.forEach((n,i)=>obj[n]=decode(s.files[i]))", "if(s.cat==='pbr'){mapNames.forEach((n,i)=>obj[n]=decode(s.files[i]));const h=__relief.png(s);if(h)obj['height.png']=decode(h)}", 'v20 높이 맵 저장')
+once("export async function createMaterial(THREE, { gltf = false } = {}) {", "${__relief.info(s)?`// 실제 돌출: createMaterial(THREE, { displacement: ${__relief.info(s).depth} }) · 반지름 1 구체 기준 깊이. 촘촘한 모형(예: SphereGeometry(1, 768, 384))이 필요합니다.\n`:''}export async function createMaterial(THREE, { gltf = false, displacement = 0 } = {}) {", 'v20 코드 옵션')
+once("Promise.all(['color.webp','normal-gl.webp','roughness.webp'].map(", "Promise.all(['color.webp','normal-gl.webp','roughness.webp',...(displacement ? ['height.png'] : [])].map(", 'v20 코드 맵')
+once("const [map,normalMap,roughnessMap] = textures", "const [map,normalMap,roughnessMap,displacementMap = null] = textures", 'v20 코드 맵 받기')
+once("color: settings.tint, map, normalMap, roughnessMap, side: THREE.DoubleSide,", "color: settings.tint, map, normalMap, roughnessMap, side: THREE.DoubleSide,\n    displacementMap, displacementScale: displacement, displacementBias: -displacement,", 'v20 코드 돌출')
 // 구체·매듭 모형: 무늬가 가로로 늘어나지 않게 UV 비율 보정
 once("new zs(1,96,64)","__uvFix(new zs(1,96,64),2)","v19 구체 UV")
 once("new ks(.63,.21,240,36)","__uvFix(new ks(.63,.21,240,36),8)","v19 매듭 UV")
@@ -89,7 +100,7 @@ once("star.innerHTML=icons.bookmark;star.title='즐겨찾기'",
 
 // 2-5 구체 썸네일: 정사각형으로 구워 오른쪽에서 잘린 그림자를 4:3 배경으로 이어 줌
 // (맞춘 타원은 baked/orbs-*.json 공통 그림자 기준. bake.js의 시점이나 조명을 바꾸면 다시 맞춰야 함)
-once("tile.style.background=s.screen?'#eeece7':'#e5e5e5'", "if(!s.screen&&window.__pbrOrbs?.[s.id])tile.classList.add('orb');else tile.style.background=s.screen?'#eeece7':'#e5e5e5'", '구체 그림자')
+once("tile.style.background=s.screen?'#eeece7':'#e5e5e5'", "if(!s.screen&&window.__pbrOrbs?.[s.id]){tile.style.background='#e3e3e1';a.onload=()=>{tile.style.background='';tile.classList.add('orb')}}else tile.style.background=s.screen?'#eeece7':'#e5e5e5'", '구체 그림자')
 
 // 2-4 파비콘·설명
 once('<title>Form Atlas · Optical Studio HD</title>', `<title>Form Atlas · Optical Studio HD</title>
@@ -243,6 +254,7 @@ ${fs.readFileSync(__dirname + "/v16-glue.js", "utf8")}
 window.__pbrOrbs=${bakedOrbs()};
 window.__still19=${fs.existsSync(__dirname+'/baked/stills.json')?fs.readFileSync(__dirname+'/baked/stills.json','utf8'):'[]'};
 ${fs.readFileSync(__dirname + "/v19-pbr.js", "utf8")}
+${fs.readFileSync(__dirname + "/v20-relief.js", "utf8")}
 // 주소(#/탭/소스)로 현재 화면 기억 → 새로고침·뒤로 가기·링크 공유
 let routing=false,pushed=false,closingBack=false
 const here=()=>'#/'+tab+(active&&!$('lab').hidden?'/'+encodeURIComponent(active.key):'')

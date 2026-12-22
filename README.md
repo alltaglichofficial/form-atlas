@@ -25,6 +25,7 @@ node build.mjs
 | `source/base.html` | 앱 본체. `@@asset:…@@` 자리에 assets 파일이 들어감 |
 | `src/build-v12.js` | 본체에 적용하는 수정과 기능 추가 |
 | `src/pbr-core.js`, `src/pbr-list.js` | 3D 소재 무늬와 목록 |
+| `src/v20-relief.js` | 소재 무늬만큼 3D 모형을 실제로 튀어나오게 하는 기능 |
 | `src/extra/` | 조명, 리액트 컴포넌트, 프레임, 유리, 캐릭터 모션 |
 | `src/baked/` | 미리 만든 썸네일 (`src/bake.js`로 생성) |
 
