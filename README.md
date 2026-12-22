@@ -1,13 +1,13 @@
 # Form Atlas
 
-오프라인에서 열리는 단일 HTML 소스 라이브러리입니다. 완성본은 Releases에서 받으세요.
+오프라인에서 열리는 단일 HTML 소스 라이브러리입니다. 바로 열기: https://alltaglichofficial.github.io/form-atlas/ · 오프라인용 완성본은 Releases에서 받으세요.
 
 ## 빌드
 Node.js만 있으면 됩니다.
 
 ```
 node build.js     # dist/Atlas-HD.html 생성
-node serve.js     # http://localhost:5173 에서 확인
+node serve.js     # http://localhost:5174 에서 확인
 ```
 
 조명·리액트·프레임 코드(`src/extra/src`)를 고쳤다면 먼저 실행하세요.
@@ -33,3 +33,6 @@ node build.mjs
 
 ## 새 버전 내기
 `git tag v20 && git push origin v20` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.
+
+## 웹 버전
+`main`에 올리면 `web.js`가 이미지·영상·소리를 별도 파일로 뺀 웹용 버전을 만들어 GitHub Pages에 배포합니다. 로컬에서는 `node build.js && node web.js` 후 http://localhost:5174/web/ 에서 볼 수 있습니다.
