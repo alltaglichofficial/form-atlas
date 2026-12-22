@@ -294,5 +294,127 @@ OSB 합판|건축·바닥|osb|#cda468|#7a5226|0|.75|0|0|0|0|0|osb strand board �
 심해 수면|액체·얼음|water|#0c2f4a|#051522|0|.06|1|0|0|0|0|deep ocean 바다 물결|{"a":10}
 홀로그램 필름|특수 광택|holo|#ffffff||.9|.1|.5|0|1|0|0|holographic film 홀로 스티커|{"n":2,"blend":1,"pal":["#ff8fcf","#ffd98a","#a8f5b8","#7fd0ff","#b79bff"]}
 샴페인 글리터|특수 광택|glitter|#dcb77a|#6a4a1e|.85|.2|.6|0|.2|0|0|champagne glitter 글리터 파티|{"g":70}
-실버 글리터|특수 광택|glitter|#d4d8de|#4a4e55|.9|.16|.6|0|.35|0|0|silver glitter 은색 반짝이|{"g":80}`
-if(typeof module!=='undefined')module.exports={PBR_LEGACY,PBR_FIX,PBR_NEW}
+실버 글리터|특수 광택|glitter|#d4d8de|#4a4e55|.9|.16|.6|0|.35|0|0|silver glitter 은색 반짝이|{"g":80}
+호랑이|동물 무늬|tiger|#d9822b|#17100c|0|.85|0|0|0|.05|0|tiger 호피 줄무늬 타이거|{"hex3":"#f6ead6"}
+치타|동물 무늬|spots|#dcae6c|#1c1410|0|.85|0|0|0|.05|0|cheetah 점박이 치타|{"n":15,"r":0.3,"vr":0.35}
+달마시안|동물 무늬|spots|#f5f2ec|#161414|0|.85|0|0|0|.05|0|dalmatian 강아지 점박이|{"n":7,"r":0.38,"vr":0.7,"p":0.85,"wb":0.05,"j":1}
+무당벌레 등|동물 무늬|spots|#c41a14|#0d0b0b|0|.1|1|0|0|0|0|ladybug 무당벌레 딱지날개|{"n":4,"r":0.26,"vr":0.25,"wb":0.004,"j":0.35,"c":0.02,"f":0.02}
+공작 깃털|동물 무늬|peacock|#1f6b4a||.35|.45|.3|0|.6|.2|0|peacock feather 공작새 눈꼴|{"n":4,"pal":["#1f6b3f","#a87a2c","#12a3a8","#141a5e","#6f9a34"]}
+흰 깃털|동물 무늬|feather|#ddd8cc|#6f6a62|0|.85|0|0|0|.1|0|white feather 거위 백조 날개|{"n":5}
+모르포 나비|동물 무늬|wing|#1d6fe0|#0a0c14|.4|.35|.3|0|.7|0|0|morpho butterfly 나비 날개 시맥|{"hex3":"#7fe0ff"}
+비단잉어|동물 무늬|koi|#f2ede4|#a39a8c|0|.25|.8|0|.15|0|0|koi 잉어 비늘 홍백|{"hex3":"#e2521b"}
+산호뱀|동물 무늬|bandsnake|#b3161a||0|.35|.4|0|0|0|0|coral snake 뱀 줄무늬|{"pal":["#b3161a","#e6c133","#141212"]}
+거북 등딱지|동물 무늬|shellback|#8a6a2f|#2c2412|0|.55|.2|0|0|0|0|turtle shell 거북이 등갑|{"hex3":"#d9b65c"}
+성게 껍데기|동물 무늬|urchin|#b98aa5|#5f3a55|0|.75|0|0|0|0|0|sea urchin 성게 바다|{"n":9}
+물감 튀김|도장·코팅|splat|#f4f1ea||0|.5|.1|0|0|0|0|paint splatter 페인트 튀김 스플래시|{"pal":["#f3efe6","#e4382b","#1f4fd1","#f5b921","#151515","#22a06b"]}
+두꺼운 유화|도장·코팅|impasto|#2d5fa0||0|.5|.25|0|0|0|0|impasto oil painting 유화 붓터치|{"pal":["#17315f","#2a68b0","#6fb4d6","#f2e3b4","#e9a13a","#c9512c"]}
+벗겨진 철판 도장|도장·코팅|peel|#3c7d86|#6b3218|0|.6|0|0|0|0|0|peeling paint rust 녹 벗겨진 페인트|{"hex3":"#b5622b"}
+위험 사선|도장·코팅|hazard|#f4b400|#161616|0|.5|.1|0|0|0|0|hazard stripe 안전 경고 줄무늬|{"n":3}
+에브루 마블링|도장·코팅|ebru|#27418f||0|.5|.2|0|0|0|0|ebru marbling 마블링 물감|{"pal":["#1d2f6f","#e8dcc4","#c23b3b","#2f8a86","#eab548"],"hex3":"#f7f0df"}
+재귀반사 시트|도장·코팅|retro|#e8ecee|#8c959c|.55|.25|.4|0|0|0|0|retroreflective 반사 시트 안전 표지|{"n":13}
+캔디 플레이크 퍼플|도장·코팅|flake|#5a1b9c||.75|.25|1|0|.2|0|0|candy flake purple 메탈플레이크 보라|{"g":80,"a":1.6,"w":0.45,"hex3":"#e3b8ff"}
+스톤 스프레이|도장·코팅|granite|#b7b0a4|#4c463f|0|.85|0|0|0|0|0|stone spray 석재 스프레이|{"g":80,"relief":1.6,"dark":0.25,"light":0.3}
+허니콤 완충지|패키지|honeypaper|#c79a63|#4f3216|0|.95|0|0|0|0|0|honeycomb paper 완충 포장 벌집|{"n":7}
+신문지|패키지|newsprint|#e2dccd|#2a2826|0|.95|0|0|0|0|0|newspaper newsprint 신문 활자|{}
+모눈종이|패키지|ruled|#f6f7f3|#5aa3c9|0|.9|0|0|0|0|0|graph paper 모눈 제도 방안지|{"n":30}
+바코드 라벨|패키지|barcode|#fbfbf9|#121212|0|.5|.1|0|0|0|0|barcode label 바코드 스티커|{"hex3":"#c2a274"}
+물방울 포장지|패키지|polka|#f7c9d3|#d92b4b|0|.4|.3|0|0|0|0|polka wrapping paper 선물 포장지 도트|{"n":7}
+셀로판 사탕지|패키지|fold|#ff4f7d||0|.06|1|.75|.4|0|0|cellophane candy wrapper 사탕 껍질|{"n":3,"a":9,"thickness":0.2}
+덕트 테이프|패키지|tape|#a9aeb2|#5c6166|.6|.42|.1|0|0|0|0|duct tape 덕테이프 은색 테이프|{"n":4}
+구겨진 종이|패키지|fold|#d3cec0|#a29d90|0|.95|0|0|0|0|0|crumpled paper 구긴 종이|{"n":2,"a":13}
+기름막|특수 광택|swirl|#2a2a35||.7|.06|1|0|1|0|0|oil slick 기름띠 무지개|{"k":7,"blend":1,"a":0.6,"pal":["#3b1c6e","#1f6fd0","#25c2a0","#e8d34a","#e0528f","#3b1c6e"],"dk":0.5}
+비스무트 결정|특수 광택|hopper|#c0a0d0||.95|.16|.5|0|.6|0|0|bismuth crystal 비스무트 계단 결정|{"n":3,"blend":1,"pal":["#e25fa0","#f2c14a","#58c98a","#3aa0e0","#8a5ad6","#e25fa0"]}
+CD 표면|특수 광택|disc|#d5d8dc||.95|.08|1|0|.9|0|0|cd compact disc 광디스크 시디|{"n":3,"blend":1,"hex3":"#dfe3e6","pal":["#ff5f6d","#ffd166","#5ee38f","#4fb6ff","#a66bff","#ff5f6d"]}
+렌티큘러|특수 광택|lenti|#ffffff||.1|.15|1|0|.4|0|0|lenticular 렌티큘러 입체 카드|{"n":28,"blend":1,"pal":["#ff3f8e","#ffb03a","#2fd6c3","#3d5bff","#ff3f8e"]}
+구긴 로즈골드 포일|특수 광택|fold|#e6a58f||1|.16|.3|0|0|0|0|rose gold foil 로즈골드 호일 은박|{"n":3,"a":8}
+은하수|특수 광택|nebula|#1a1440||0|.2|1|0|.2|0|0|galaxy nebula 우주 별 성운|{"blend":1,"hex3":"#ffffff","pal":["#0a0a24","#2b1d6b","#a02c86","#ef6f6c","#ffd9a0"]}
+다이아몬드|보석·결정|crystal|#f4faff|#cfe4f2|0|.02|1|.85|.5|0|0|diamond 다이아 투명 보석|{"n":7,"a":5.5,"thickness":1.2}
+황철석|보석·결정|cubes|#d8bd6a|#5c4a1c|1|.25|0|0|0|0|0|pyrite 황철석 정육면체 광물|{"n":4}
+운석 단면|보석·결정|widman|#a9adb0|#5a5e62|1|.3|.1|0|0|0|0|meteorite widmanstatten 운석 철질|{"n":6}
+문스톤|보석·결정|pearl|#b4c4da|#7f9cc4|0|.1|1|.35|.5|0|0|moonstone 월장석 청백광|{"hex3":"#7fb0ff","c3":0.35,"thickness":0.8}
+호박|보석·결정|ice|#d9820f|#7a3204|0|.06|1|.55|0|0|0|amber 호박 송진 보석|{"hex3":"#ffd27a","a":0.4,"thickness":1.4}
+로도크로사이트|보석·결정|agate|#e8778a|#f7dfe0|0|.15|.8|0|0|0|0|rhodochrosite 분홍 줄무늬 광물|{"n":2,"k":12,"hex3":"#a8324a"}
+이끼 마노|보석·결정|dendr|#dfe5dc|#1f4a2c|0|.12|1|.2|0|0|0|moss agate 이끼 마노 수지상|{"hex3":"#f2f4ee","thickness":0.6}
+블랙 오팔|보석·결정|fireopal|#101426||.1|.08|1|0|.6|0|0|black opal 블랙오팔 유색 효과|{"blend":1,"pal":["#1f49e0","#12c4c9","#2fd95f","#f0d13a","#f0482f"]}
+LED 전광판|테크·SF|led|#111114||0|.4|.5|0|0|0|0|led panel 전광판 도트 매트릭스|{"n":26,"blend":1,"hex3":"#ffffff","pal":["#2a4bff","#19c6ff","#33ff9a","#ffd400","#ff2f5f"]}
+키보드 키캡|테크·SF|keys|#e9e6df||0|.6|0|0|0|0|0|keyboard keycap 키캡 자판|{"n":5,"hex3":"#e2733b"}
+배터리 셀|테크·SF|cells|#c9ced3|#0c0d10|.6|.3|.2|0|0|0|0|battery cell 18650 배터리 원통|{"n":5,"hex3":"#2f7fe0"}
+태양광 패널|테크·SF|solar|#14234f||.3|.12|1|0|.2|0|0|solar panel 태양전지 솔라|{"n":4,"hex3":"#cfd6dd"}
+데이터 글리치|테크·SF|glitch|#0b0c12||0|.4|.4|0|0|0|0|data glitch 글리치 노이즈 화면|{"pal":["#0c0e18","#00e5ff","#ff2e88","#f4f7ff","#c6ff3d"]}
+광섬유 다발|테크·SF|optic|#1b2c4a||0|.1|1|0|0|0|0|fiber optic 광케이블 섬유 빛|{"n":16,"hex3":"#ffffff","pal":["#2f7dff","#28d7ff","#b06bff","#ff6fb1"]}
+에너지 실드|테크·SF|shield|#0e4f78|#062033|0|.1|1|.35|.4|0|0|energy shield 보호막 육각 에너지|{"n":8,"hex3":"#7ff4ff","thickness":0.3}
+함선 그리블|테크·SF|greeble|#a4a9ad|#24272b|.5|.55|0|0|0|0|0|greeble spaceship 우주선 부품 디테일|{"hex3":"#d9632a"}
+방열판|테크·SF|fins|#b4b9be|#111214|1|.35|0|0|0|0|.3|heatsink fin 히트싱크 냉각|{"n":14}
+꽃무늬 조각 가죽|가죽|floral|#8a4a22|#a9632f|0|.5|.15|0|0|0|0|tooled leather floral 카빙 공예 안장|{"n":3,"a":7,"r":0.34,"dn":1,"j":0.3,"c":0.2,"f":0.6}
+위빙 가죽|가죽|intrec|#3f5a3c|#0f1a0f|0|.45|.15|0|0|0|0|woven leather intrecciato 엮은 가죽 가방|{"n":5}
+펀칭 가죽|가죽|dots|#a4472c|#2a0f08|0|.55|.1|0|0|0|0|perforated leather 타공 시트 운전대|{"n":20}
+가오리 가죽|가죽|bead|#23262e|#07080a|0|.25|.6|0|0|0|0|stingray shagreen 가오리 샤그린|{"g":40,"a":3.4,"hex3":"#cfd6dc"}
+갈라진 헌 가죽|가죽|crack|#6b3f22|#2a150a|0|.7|0|0|0|0|0|cracked old leather 낡은 소파 가죽|{"n":14,"w":0.1,"cup":1,"k2":0.7}
+3D 프린트 적층|제품 마감|layers|#e8743b|#a3431a|0|.6|.05|0|0|0|0|3d print layer 적층 결 FDM|{"n":40}
+파도 그립|제품 마감|waves|#23272d||0|.75|0|0|0|0|0|wave grip 물결 손잡이|{"n":9,"a":4}
+골프공|제품 마감|golf|#dfe1de|#a3a9a5|0|.25|.8|0|0|0|0|golf ball dimple 골프공 딤플|{"n":8}
+삼각 그립|제품 마감|tri|#2f3338|#121417|0|.6|0|0|0|0|0|triangle grip 삼각 피라미드 손잡이|{"n":7}
+페를라주|제품 마감|perlage|#c5c9cd||1|.3|.1|0|0|0|.4|perlage 시계 무브먼트 원형 연마|{"n":7}
+제네바 스트라이프|제품 마감|geneva|#c9ccd0||1|.28|.1|0|0|0|.5|cotes de geneve 시계 줄무늬 연마|{"n":4}
+색동|한국 전통|pstripe|#d8323c||0|.5|0|0|0|.5|0|saekdong 색동 한복 저고리|{"n":2,"pal":["#d42f3a","#f3c53a","#2b6fb8","#f6f1e6","#2f8f57","#e98aa8","#5b3a86"]}
+금박 비단|한국 전통|floral|#7a1230|#e2b856|.15|.4|.1|0|0|.5|0|gold leaf silk 한복 금박 비단|{"n":3,"a":0.6,"r":0.3,"j":0.35,"cloth":1,"gl":0.5}
+띠살 창호|한국 전통|ttisal|#f5efdf|#6d4524|0|.85|0|0|0|0|0|띠살문 창호 한옥 문살|{}
+돌담|한국 전통|doldam|#8b8478|#8a6f4e|0|.95|0|0|0|0|0|stone wall 돌담 담장 한옥 제주|{"hex3":"#5f5c58"}
+초가지붕|한국 전통|thatch|#c9a45c|#6e4f22|0|.95|0|0|0|0|0|thatched roof 초가집 이엉|{}
+장판지|한국 전통|jangpan|#d9a441|#9c6716|0|.22|.6|0|0|0|0|jangpan 장판 온돌 콩댐 기름종이|{"n":2}
+떡살 무늬|한국 전통|tteok|#f3efe4|#b9ad94|0|.5|.2|0|0|.2|0|tteoksal 떡살 절편 문양|{"n":3}
+먹 번짐|한국 전통|inkwash|#f2ede2|#17181b|0|.9|0|0|0|0|0|ink wash 수묵 먹 번짐 화선지|{}
+청화백자|한국 전통|floral|#eef1ef|#1f3f93|0|.08|1|0|0|0|0|blue white porcelain 청화 도자기 꽃|{"n":3,"r":0.29,"dn":2,"j":0.35,"c":0.03,"f":0.05,"a":0.15}
+김|공예와 식품|gim|#33462c|#121b0f|0|.45|.1|0|0|0|0|seaweed laver 김 해조 구운김|{"hex3":"#6f8a4c"}
+쌀밥|공예와 식품|grains|#e9e2d0|#a89e88|0|.25|.4|.08|0|0|0|cooked rice 밥알 쌀|{"g":13,"len":0.56,"w":0.27,"sh":0.35}
+라면 사리|공예와 식품|noodle|#ecc878|#9a6420|0|.45|.2|0|0|0|0|ramen noodle 라면 국수 면발|{"n":11}
+오렌지 단면|공예와 식품|slice|#f08a1c||0|.2|.8|0|0|0|0|orange slice 귤 레몬 과일 단면|{"n":3,"hex3":"#ffd48a","pal":["#e8720c","#fbeccb","#f28a1a","#fff4dc"]}
+키위 단면|공예와 식품|slice|#7fae2e||0|.2|.8|0|0|0|0|kiwi slice 키위 과일 단면|{"n":3,"kiwi":1,"hex3":"#d5e88a","pal":["#6b5128","#f0efc9","#74a823","#14120c","#e9f2c8"]}
+커피 원두|공예와 식품|grains|#5b3219|#1d0d05|0|.5|.08|0|0|0|0|coffee bean 원두 커피콩 로스팅|{"g":9,"len":0.6,"w":0.42,"crease":1,"a":1.5}
+젤리빈|공예와 식품|grains|#e8455a||0|.08|1|0|0|0|0|jelly bean 젤리빈 사탕 알록달록|{"g":8,"len":0.56,"w":0.36,"a":1.6,"pal":["#3b2a33","#e8364f","#ffc42e","#35b36b","#3f7be8","#ff8fc0","#f7f1e6"]}
+베이컨|공예와 식품|bacon|#a8322a|#f0cfb4|0|.25|.6|0|0|0|0|bacon 베이컨 삼겹살 고기 결|{"hex3":"#5e130f"}
+파인애플 껍질|공예와 식품|pineapple|#c9932c|#5a4a1c|0|.7|0|0|0|0|0|pineapple 파인애플 과일 껍질|{"n":4,"hex3":"#7f9a3a"}
+옥수수알|공예와 식품|corn|#f5c62e|#a8730c|0|.25|.6|0|0|0|0|corn kernel 옥수수 알갱이|{"n":12,"hex3":"#fff0b0"}
+구멍 치즈|공예와 식품|cheese|#f3c74a|#b57f16|0|.45|.2|0|0|0|0|emmental cheese 에멘탈 치즈 구멍|{}
+살라미|공예와 식품|spots|#8f2321|#f0d5c4|0|.35|.4|0|0|0|0|salami 살라미 햄 지방|{"n":18,"r":0.34,"vr":0.7,"p":0.75,"wb":0.03,"j":1,"c":0.5,"f":0.7,"L":1}
+선인장|자연·식물|cactus|#3f8a4a|#143d20|0|.55|.1|0|0|0|0|cactus 선인장 가시|{"n":7,"hex3":"#f4ecc8"}
+솔잎 바닥|자연·식물|straw|#6d8a35|#2c1c0e|0|.9|0|0|0|0|0|pine needle 솔잎 숲 바닥|{"g":14,"sp":6.28}
+조개껍데기|자연·식물|shell|#f2d9c6|#c47a5c|0|.3|.5|0|.25|0|0|seashell 가리비 조개 바다|{"n":12,"hex3":"#fbf3ea"}
+버섯 갓 주름|자연·식물|gills|#e9d7bd|#6e4f35|0|.9|0|0|0|.2|0|mushroom gills 버섯 주름살|{"n":30}
+이슬 맺힌 잎|자연·식물|dew|#2f7a35|#154a1f|0|.35|.7|0|0|0|0|dew leaf 이슬 물방울 나뭇잎|{"hex3":"#e6ffe0"}
+들꽃밭|자연·식물|floral|#2f5a26||0|.85|0|0|0|.2|0|flower field 꽃밭 들꽃 정원|{"n":5,"dn":3,"layers":3,"a":5,"r":0.4,"j":0.8,"pal":["#2b5423","#ffd94a","#f4f1ea","#e8467c","#8a5be0","#ff9a3c","#3f7f33"]}
+벚꽃잎 바닥|자연·식물|grains|#f6bccb||0|.7|0|0|0|.3|0|cherry blossom petal 벚꽃 꽃잎 봄|{"g":9,"len":0.46,"w":0.36,"a":0.16,"sh":0.15,"k":4,"notch":1,"pal":["#4a4643","#f9d3dc","#f4aebf","#fde9ed","#f7c2cf","#ee9db2"]}
+자작나무 껍질|자연·식물|birch|#ece7dd|#2b2522|0|.8|0|0|0|0|0|birch bark 자작나무 수피|{"hex3":"#c98f63"}
+스트라이프 셔츠|원단 패턴|pstripe|#f7f8fa||0|.85|0|0|0|.3|0|shirt stripe 줄무늬 와이셔츠|{"n":12,"th":0.36,"pal":["#f7f8fa","#3567b0"]}
+아가일|원단 패턴|argyle|#23395b||0|.95|0|0|0|.3|0|argyle 아가일 니트 마름모|{"n":3,"hex3":"#f3ead6","pal":["#23395b","#9c2f3b","#c9a45a"]}
+도트 원단|원단 패턴|polka|#1c2f55|#f5f1e8|0|.85|0|0|0|.3|0|polka dot fabric 물방울 무늬 도트|{"n":9,"cloth":1,"r":0.2}
+헤링본 트위드|원단 패턴|hbone|#c9bfae|#4a4038|0|1|0|0|0|.4|0|herringbone tweed 헤링본 코트 울|{"n":9}
+시어서커|원단 패턴|seersucker|#f4f6f7|#7fa6cf|0|.9|0|0|0|.2|0|seersucker 지지미 여름 원단|{"n":11}
+플리츠|원단 패턴|pleats|#5d7a6c|#24352d|0|.55|0|0|0|.5|0|pleats 주름치마 플리츠|{"n":9}
+이카트|원단 패턴|ikat|#17456b||0|.9|0|0|0|.3|0|ikat 이카트 염색 직물|{"n":2,"pal":["#17456b","#f2e6cc","#c4452f","#e0a63c"]}
+와플 직물|원단 패턴|waffle|#d8cdbb|#9a8d78|0|1|0|0|0|.4|0|waffle weave 와플 조직 수건|{"n":18}
+타이다이|원단 패턴|tiedye|#ffffff||0|.9|0|0|0|.2|0|tie dye 홀치기 염색 히피|{"k":5,"blend":1,"hex3":"#fdfaf4","pal":["#e63e6d","#f7a52b","#f2e24a","#2fae7a","#2f6fd6","#7a3fc0","#e63e6d"]}
+리버티 꽃무늬|원단 패턴|floral|#f4ead8||0|.85|0|0|0|0|0|ditsy floral 꽃무늬 원피스 잔꽃|{"n":6,"dn":3,"r":0.32,"cloth":1,"pal":["#f4ead8","#f2b632","#d8475c","#3f5fa8","#e88fa0","#5f8a52"]}
+점자블록|건축·바닥|tactile|#f0b81c|#9a6d0a|0|.85|0|0|0|0|0|tactile paving 점자 보도 유도블록|{}
+유리 블록|건축·바닥|glassblock|#bfe3e2|#7fb7b8|0|.08|1|.45|0|0|0|glass block 유리벽돌 레트로|{"n":4,"hex3":"#e6e6e0","thickness":0.8}
+부채꼴 타일|건축·바닥|fantile|#2f7f8f|#e9e4d8|0|.15|.8|0|0|0|0|fish scale tile 비늘 타일 욕실|{"n":6}
+모로코 타일|건축·바닥|quatre|#c4744f|#f4eee2|0|.18|.8|0|0|0|0|moroccan quatrefoil 아라베스크 타일|{"n":4}
+시멘트 문양 타일|건축·바닥|encaustic|#e9e4d9||0|.75|0|0|0|0|0|encaustic cement tile 스페인 타일|{"n":3,"pal":["#e9e4d9","#2f4d6b","#c98a3a","#8fa9a6"]}
+나무 싱글|건축·바닥|shingle|#a3876a|#4a3524|0|.9|0|0|0|0|0|cedar shingle 너와 지붕 외벽|{"rows":6}
+헤링본 벽돌|건축·바닥|herrbrick|#a3492f|#cfc6b8|0|.9|0|0|0|0|0|herringbone brick 헤링본 보도 벽돌|{"n":3,"hex3":"#5a2a22"}
+맨홀 뚜껑|건축·바닥|manhole|#6f7072|#2a2624|.85|.55|0|0|0|0|0|manhole cover 맨홀 주철 뚜껑|{"n":3}
+사슬 갑옷|금속|mail|#aeb3b8|#08090a|1|.3|0|0|0|0|0|chainmail 체인 갑옷 고리|{"n":8}
+긁힌 강철|금속|scratch|#a7abae||1|.32|0|0|0|0|.3|scratched steel 스크래치 철판|{}
+와이어 로프|금속|rope|#a9adb0|#26282a|1|.35|0|0|0|0|0|wire rope 강철 케이블 밧줄|{"n":5}
+슬롯 타공판|금속|slots|#c6cacd|#060708|1|.32|0|0|0|0|.2|slot perforated 장공 타공 철판|{"n":10}
+물결 스테인리스|금속|ripple|#d3d7da||1|.05|0|0|0|0|0|water ripple stainless 워터리플 천장|{"a":2.6}
+맥주 거품|액체·얼음|foam|#efe2c6|#b8965c|0|.35|.3|0|0|0|0|beer foam 비누 거품 카푸치노|{"n":9,"hex3":"#ffffff"}
+탄산 기포|액체·얼음|foam|#9fd8ea|#4fa6c4|0|.03|1|.75|0|0|0|soda fizz 탄산수 기포 사이다|{"n":6,"a":7,"hex3":"#ffffff","thickness":0.6}
+깨진 얼음|액체·얼음|shatter|#d8eff8|#ffffff|0|.08|1|.5|0|0|0|cracked ice 깨진 얼음 크랙|{"n":6,"hex3":"#ffffff","thickness":1}
+커피 크레마|액체·얼음|foam|#b9793a|#5f3110|0|.2|.6|0|0|0|0|crema espresso 에스프레소 크레마|{"n":18,"a":2,"st":1.8,"hex3":"#e9bd84"}
+물결 유리|수지와 유리|ripple|#e6f4f2||0|.03|1|.9|0|0|0|water glass 워터글라스 물결 유리|{"k":2,"a":1.1,"thickness":0.7}
+다이아 컷 유리|수지와 유리|lattice|#eef6fb||0|.03|1|.88|.15|0|0|cut crystal glass 크리스털 컷글라스 잔|{"n":7,"a":10,"thickness":1}
+깨진 강화유리|수지와 유리|shatter|#cfe9e4|#f7ffff|0|.1|1|.6|0|0|0|tempered glass shatter 강화유리 파편|{"n":15,"hex3":"#ffffff","thickness":0.5}`
+// 목록 끝에서부터 '신규'로 보여 줄 개수
+const PBR_FRESH=120
+if(typeof module!=='undefined')module.exports={PBR_LEGACY,PBR_FIX,PBR_NEW,PBR_FRESH}

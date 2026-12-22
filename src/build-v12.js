@@ -20,6 +20,14 @@ once(":'같은 조명에서 금속의 색과 결을 비교하세요. 회전으�
 once("oc(i,i.mat),q2(i,s)}nn()}function ps()","oc(i,i.mat),q2(i,s)}window.__relief?.open(Ql(),Ti,s,t[1],{Geo:M0,F32:Je,draw:nn,parts:Ql});window.__fur?.(Ql(),s,{Mesh:Qe,Mat:V0,Tex:S0,rep:bt,Color:_e});nn()}function ps()","v19 털 · v20 돌출 레이어")
 once("function fr(s){tc=s,","function fr(s){window.__relief?.plain(s);tc=s,","v20 원본 비교")
 // v22 적은 메뉴 채우기: 스타일 도감 · SNS 템플릿 · 유리 버튼 (그림은 v22-more.js, 목록은 v22-list.js)
+const ICONS23 = JSON.parse(fs.readFileSync(__dirname + '/v23-icons.json', 'utf8'))
+const FRESH = { pbr: require('./pbr-list.js').PBR_FRESH, icon: ICONS23.rows.split('\n').length + ICONS23.korea.length }
+once("filtered=all.filter(o=>!group||(", "filtered=all.filter(o=>!group||(group==='신규'&&(tab==='icon'||tab==='pbr')?!!o.fresh:tab==='icon'&&(group==='선'||group==='채움')?(o.set==='F')===(group==='채움'):", 'v23 새 항목·채움 필터')
+once("$('heading').textContent=query?'검색 결과 '", "if(tab==='icon'&&query&&window.__iconSort)filtered=__iconSort(filtered,query);$('heading').textContent=query?'검색 결과 '", 'v23 아이콘 검색 순서')
+once("{go(k);if(k==='actor'){group='신규';grid()}}", "{go(k);if(k==='pbr'||k==='icon'){group='신규';grid()}}", 'v23 신규 바로가기')
+once("return '<!--\\n'+lic+'\\n-->\\n'+icons[s.id].replace(", "return '<!--\\n'+(window.__iconLic?__iconLic(s):lic)+'\\n-->\\n'+icons[s.id].replace(/currentColor/g,s.color).replace(", 'v23 아이콘 라이선스·채움색')
+once("field(d,'선 굵기','stroke',[.5,4,.1]);$('explain').textContent='Lucide · SVG 벡터 경로와 라이선스가 함께 저장됩니다.'", "if(s.set!=='F')field(d,'선 굵기','stroke',[.5,4,.1]);$('explain').textContent=({T:'Tabler · ',F:'Tabler 채움 · ',K:'Form Atlas가 그린 아이콘 · '}[s.set]||'Lucide · ')+'SVG 벡터 경로와 라이선스가 함께 저장됩니다.'", 'v23 아이콘 설정')
+once("row('stroke','선 굵기 보정')", "if(s.set!=='F')row('stroke','선 굵기 보정')", 'v23 채움 굵기 숨김')
 const v22 = require('./v22-list.js'), n22 = v22.styles.split('\n').length
 once("layered paper cut art poster|페이퍼컷 포스터`)", "layered paper cut art poster|페이퍼컷 포스터\n" + v22.styles + "`)", 'v22 도감 목록')
 once("g.lineTo(735,490);g.fill()}break\n }", "g.lineTo(735,490);g.fill()}break\n default:__more22.poster(i,g)\n }", 'v22 도감 그림')
@@ -37,8 +45,8 @@ once("edit((i+1)%8,", "edit((i+1)%templates.length,", 'v22 다음 디자인')
 once("SNS 템플릿 · 8'", "SNS 템플릿 · " + (8 + v22.templates.length) + "'", 'v22 템플릿 제목')
 once("k==='posts'?8:", "k==='posts'?" + (8 + v22.templates.length) + ":", 'v22 템플릿 개수')
 once("'신규 컬렉션 · 44'", "'신규 컬렉션 · '+wave2.length", 'v22 신규 개수')
-once("신규 소스 27개를 아래에 모았어요. SNS 템플릿 8개와 모션·오버레이·도감 각 3개는 바로가기로 확인하세요.", "신규 소스를 아래에 모았어요. 템플릿·프레임·도감·리액트의 새 항목은 바로가기로 확인하세요.", 'v22 신규 안내')
-once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [['posts'," + v22.templates.length + "],['frame',16],['guide'," + n22 + "],['react',14]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
+once("신규 소스 27개를 아래에 모았어요. SNS 템플릿 8개와 모션·오버레이·도감 각 3개는 바로가기로 확인하세요.", "신규 소스를 아래에 모았어요. 3D 소재·아이콘을 비롯한 다른 메뉴의 새 항목은 바로가기로 확인하세요.", 'v22 신규 안내')
+once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [['pbr'," + FRESH.pbr + "],['icon'," + FRESH.icon + "],['posts'," + v22.templates.length + "],['frame',16],['guide'," + n22 + "],['react',14]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
 once("if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", "if(glass&&s.rim)skin+=';'+s.rim;if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", 'v22 유리 테두리')
 // v21 불러온 3D 파일: 무늬 맞춤 방식 고르기 (계산은 v21-fit.js)
 once('<select id=part></select>','<select id=part></select><select id=fitMode aria-label="무늬 맞춤 방식" title="불러온 모델에 무늬를 입히는 방식" hidden><option value=auto>무늬 자동 맞춤</option><option value=box>입체로 감싸기</option><option value=tube>원통으로 감싸기</option><option value=uv>파일의 UV 그대로</option></select>','v21 무늬 맞춤')
@@ -99,8 +107,10 @@ once('json=id=>JSON.parse($(id).textContent)',
      "json=id=>{let e=$(id),t=e.textContent,v=JSON.parse(t);if(t.length>2e5)e.textContent='';return v}", 'json 헬퍼')
 
 // 2-2 검색: 한글 별칭 부분 일치 + 빈 결과 안내
-once('let alias={', `function aliasHits(q){return alias[q]?[alias[q]]:Object.keys(alias).filter(k=>k.length>1&&q.includes(k)).map(k=>alias[k])}
-function aliasMatch(q,name){let h=aliasHits(q);return h.length>0&&h.every(a=>name.includes(a))}
+once('let alias={', `let aliasCache={}
+// 검색어에 든 한글 낱말을 영어 이름으로. 더 긴 낱말에 들어 있는 짧은 낱말은 뺌 (자동차 ⊃ 자동)
+function aliasHits(q){if(aliasCache.q===q)return aliasCache.h;let ks=alias[q]?[q]:Object.keys(alias).filter(k=>k.length>1&&q.includes(k));ks=ks.filter(k=>!ks.some(l=>l!==k&&l.includes(k)));aliasCache={q,h:ks.map(k=>alias[k].split('|').map(a=>new RegExp('(^|-)'+a+'s?(-|$)')))};return aliasCache.h}
+function aliasMatch(q,name){let h=aliasHits(q);return h.length>0&&h.every(a=>a.some(r=>r.test(name)))}
 function emptyState(p){
  let w=el(p,'div','emptyState'),raw=$('query').value.trim()
  el(w,'strong','',query?'“'+raw+'”에 맞는 소스가 없어요':tab==='fav'?'아직 저장한 소스가 없어요':tab==='recent'?'아직 열어 본 소스가 없어요':'조건에 맞는 소스가 없어요')
@@ -114,7 +124,7 @@ let alias={`, '별칭 함수')
 once('return {listCards}', 'return {listCards,edit,paint,moves,opts}', '모션랩 노출')
 once('const opts=moves.map(a=>({color:a[5],distance:334,actor:true,trail:true,flash:true,particles:true,shadow:true,', 'const opts=moves.map((a,i)=>({color:a[5],distance:334,actor:i<8,trail:true,flash:true,particles:true,shadow:i<8,', '스킬 캐릭터 숨김')
 once("dlg.onclose=()=>{start(false);if(tab==='actor')listCards()}", "dlg.onclose=()=>{start(false);if(window.__skillsRefresh)window.__skillsRefresh()}", '스킬 닫기')
-once("tags=[...extras,...tags];let p=$('filters')", "tags=[...new Set([...extras,...tags])];let p=$('filters')", '필터 중복 제거')
+once("tags=[...extras,...tags];let p=$('filters')", "tags=[...new Set([...(tab==='pbr'?['신규']:[]),...extras,...tags])];let p=$('filters')", '필터 중복 제거')
 once("all=all.filter(s=>[s.id,s.name,s.group,s.label,types[s.cat][0]]", "all=all.filter(s=>[s.id,s.name,s.group,s.label,s.theme,types[s.cat][0]]", '테마 검색')
 once("(s.cat==='icon'&&alias[query]&&s.name.includes(alias[query]))",
      "(s.cat==='icon'&&aliasMatch(query,s.name))", '아이콘 별칭 검색')
@@ -138,7 +148,7 @@ once('<title>Form Atlas · Optical Studio HD</title>', `<title>Form Atlas · Opt
 // 최근 본 소스 탭을 목록 로직에 연결
 once(":tab==='fav'?db.filter(fav):db.filter(o=>o.cat===tab)", ":tab==='fav'?db.filter(fav):tab==='recent'?recentList():db.filter(o=>o.cat===tab)", '최근 목록')
 once("if(tab!=='home'&&tab!=='fav')all=", "if(tab!=='home'&&tab!=='fav'&&tab!=='recent')all=", '최근 정렬 제외')
-once("let tags=tab==='home'||tab==='fav'||tab==='icon'?[]", "let tags=tab==='home'||tab==='fav'||tab==='recent'||tab==='icon'?[]", '최근 필터 제외')
+once("let tags=tab==='home'||tab==='fav'||tab==='icon'?[]", "let tags=tab==='icon'?window.__iconTags||[]:tab==='home'||tab==='fav'||tab==='recent'?[]", '최근 필터 제외')
 once("k==='fav'?db.filter(fav).length:", "k==='fav'?db.filter(fav).length:k==='recent'?recentList().length:", '최근 개수')
 
 // 다크 모드 깜빡임 방지: 렌더 전에 테마 적용
@@ -281,6 +291,8 @@ ${fs.readFileSync(__dirname + "/v19-pbr.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v21-fit.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v20-relief.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v22-more.js", "utf8")}
+const __icons23=${JSON.stringify(ICONS23)}
+${fs.readFileSync(__dirname + "/v23-icons.js", "utf8")}
 // 주소(#/탭/소스)로 현재 화면 기억 → 새로고침·뒤로 가기·링크 공유
 let routing=false,pushed=false,closingBack=false
 const here=()=>'#/'+tab+(active&&!$('lab').hidden?'/'+encodeURIComponent(active.key):'')

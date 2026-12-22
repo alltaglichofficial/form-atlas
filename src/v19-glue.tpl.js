@@ -23,6 +23,7 @@ const NEW=(PBR_V18+'\n'+PBR_NEW).trim().split('\n').map((line,k)=>{
  const s={id,name,group,pattern,hex,tone:hex,hex2:hex2||undefined,proc:true,studio:true,liquid:false,glass:false,label:name+' '+label,
   metal:+metal,rough:+rough,coat:+coat,trans:+trans,irid:+irid,sheen:+sheen,aniso:+aniso,normal:.8,ior:1.5,thickness:.8,viscosity:0,wave:0,rate:0,flow:0,screen:+trans>.6?1:0,tile:1,ratio:1,angle:0,tint:'#ffffff',author:'Form Atlas',url:'',i:mi+k,v18:1}
  use(s,q);mats.push(add('pbr',s));allSources.push(s);return s})
+NEW.slice(-PBR_FRESH).forEach(s=>s.fresh=true)
 // 3) 썸네일: 앱의 3D 뷰어로 미리 렌더한 구체. 없으면 색상 맵으로 대신함
 for(const s of mats){const oi=mats.indexOf(s),b=ORBS[s.id];if(b){orbs[oi]=b;if(s.i!=null&&s.proc)thumbs[s.i]=b;continue}
  if(s.v18){let c;const get=()=>c||(c=maps(s,128)[0]);Object.defineProperty(orbs,oi,{get,configurable:true});Object.defineProperty(thumbs,s.i,{get,configurable:true})}}

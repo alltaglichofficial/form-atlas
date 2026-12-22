@@ -28,11 +28,14 @@ node build.mjs
 | `src/v20-relief.js` | 소재 무늬만큼 3D 모형을 실제로 튀어나오게 하는 기능 |
 | `src/v21-fit.js` | 불러온 3D 파일(GLB·OBJ·STL)의 크기와 모양에 무늬를 맞추는 기능 |
 | `src/v22-more.js`, `src/v22-list.js` | 추가한 스타일 도감·SNS 템플릿·유리 버튼의 그림과 목록 |
+| `src/v23-icons.js`, `src/v23-icons.json` | 추가한 아이콘의 그림·분류와 한글 검색 낱말 |
 | `src/extra/` | 조명, 리액트 컴포넌트, 프레임, 유리, 캐릭터 모션 |
 | `src/baked/` | 미리 만든 썸네일 (`src/bake.js`로 생성) |
 
 ## 출처
 사진 소재 대부분은 [Poly Haven](https://polyhaven.com) (CC0)입니다. 소재별 출처는 앱에 표시됩니다.
+
+아이콘은 [Lucide](https://lucide.dev) (ISC)와 [Tabler Icons](https://tabler.io/icons) (MIT)이고, 한국 아이콘은 이 프로젝트에서 직접 그렸습니다. 저장한 SVG 안에 해당 라이선스가 함께 들어갑니다.
 
 ## 새 버전 내기
 `git tag v20 && git push origin v20` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.
