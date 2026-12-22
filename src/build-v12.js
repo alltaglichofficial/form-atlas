@@ -87,6 +87,10 @@ once("if(!filtered.length)el(p,'p','','조건에 맞는 소스가 없습니다.'
 once("star.innerHTML=icons.bookmark;star.title='즐겨찾기'",
      "star.innerHTML=icons.bookmark;star.title='즐겨찾기';star.setAttribute('aria-pressed',fav(s))", '즐겨찾기 상태')
 
+// 2-5 구체 썸네일: 정사각형으로 구워 오른쪽에서 잘린 그림자를 4:3 배경으로 이어 줌
+// (맞춘 타원은 baked/orbs-*.json 공통 그림자 기준. bake.js의 시점이나 조명을 바꾸면 다시 맞춰야 함)
+once("tile.style.background=s.screen?'#eeece7':'#e5e5e5'", "if(!s.screen&&window.__pbrOrbs?.[s.id])tile.classList.add('orb');else tile.style.background=s.screen?'#eeece7':'#e5e5e5'", '구체 그림자')
+
 // 2-4 파비콘·설명
 once('<title>Form Atlas · Optical Studio HD</title>', `<title>Form Atlas · Optical Studio HD</title>
 <meta name="description" content="버튼·모션·3D 소재·효과음·아이콘을 바로 눌러 보고 소스로 가져가는 오프라인 디자인 라이브러리">
@@ -169,6 +173,10 @@ button:focus-visible{outline:3px solid var(--accent-ring);outline-offset:2px}
 #extras kbd,#keys kbd{font:600 11px/1 var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 6px;margin-left:auto;color:var(--muted);background:transparent}
 #keys{width:min(460px,94vw)}#keys h2{font-size:19px}#keys table{width:100%;border-collapse:collapse;margin:14px 0 6px}#keys td{padding:9px 4px;border-top:1px solid var(--line);font-size:13px}#keys td:last-child{text-align:right;white-space:nowrap}#keys td kbd{margin-left:3px}
 .backupBar{display:flex;gap:6px;margin-left:auto}.backupBar button{font-size:13px;padding:7px 12px;border-radius:20px}
+.tile.orb{background:#e3e3e1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 384'%3E%3Cellipse cx='345.2' cy='323.2' rx='162.3' ry='54.8' transform='rotate(-3.78 345.2 323.2)' fill='%23a3a3a1'/%3E%3C/svg%3E") center/100% 100%}
+.emptyRef button{margin-top:20px}
+/* 좁은 화면·터치: 아이콘 이름을 버튼 위 한 줄로 */
+@media (max-width:760px),(pointer:coarse){.glyphs .meta{flex-wrap:wrap;gap:0}.glyphs .meta .entry{flex:0 0 100%;text-align:center;padding:4px 2px 0}.glyphs .meta>button.fav{flex:1;display:grid;place-items:center}}
 /* 다크 모드 */
 html.dark{color-scheme:dark;--canvas:#0e1014;--ink:#e7e9ee;--muted:#98a0ab;--line:#272b33;--border:#272b33;--accent:#7b93ff;--accent-soft:#1c2442;--accent-ring:#7b93ff73;--shadow-1:0 0 0 1px #262a32;--shadow-2:0 0 0 1px #3a404b,0 14px 28px -12px #000c}
 html.dark body{background:var(--canvas);color:var(--ink);--border:#272b33}

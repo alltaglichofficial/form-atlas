@@ -13,7 +13,7 @@ const byI=new Map(mats.filter(s=>s.proc&&!s.studio&&s.reliefID==null&&/^generate
 for(const l of PBR_LEGACY.split('\n')){const [i,pattern,hex2,o]=l.split('|'),s=byI.get(+i);if(!s){console.warn('v19 소재 없음',i);continue}
  const q=J(o);Object.assign(s,{studio:true,v18:1,pattern,hex:s.tone,hex2:hex2||undefined,label:s.name,liquid:false,glass:false,normal:.8,rough:.6,coat:0,trans:0,irid:0,sheen:0,aniso:0,ior:1.5,thickness:.6,viscosity:0,wave:0,rate:0,flow:0,screen:(q.trans||0)>.6?1:0,tile:1,ratio:1,angle:0,tint:'#ffffff'})
  use(s,q);delete s.files;changed.push(s)}
-// 2) v18·v19 소재 추가
+// 2) v18·v19 소재 추가 (allSources에도 넣어야 링크·새로고침·최근 본 소스·즐겨찾기 가져오기에서 찾을 수 있음)
 const FIX=Object.fromEntries(PBR_FIX.split('\n').map(l=>{const [n,p,a,b,o]=l.split('|');return [n,{p,a,b,o:J(o)}]}))
 const mi=thumbs.length
 const NEW=(PBR_V18+'\n'+PBR_NEW).trim().split('\n').map((line,k)=>{
@@ -22,7 +22,7 @@ const NEW=(PBR_V18+'\n'+PBR_NEW).trim().split('\n').map((line,k)=>{
  if(f){pattern=f.p;hex=f.a||hex;hex2=f.b||hex2;q={...q,...f.o}}
  const s={id,name,group,pattern,hex,tone:hex,hex2:hex2||undefined,proc:true,studio:true,liquid:false,glass:false,label:name+' '+label,
   metal:+metal,rough:+rough,coat:+coat,trans:+trans,irid:+irid,sheen:+sheen,aniso:+aniso,normal:.8,ior:1.5,thickness:.8,viscosity:0,wave:0,rate:0,flow:0,screen:+trans>.6?1:0,tile:1,ratio:1,angle:0,tint:'#ffffff',author:'Form Atlas',url:'',i:mi+k,v18:1}
- use(s,q);mats.push(add('pbr',s));return s})
+ use(s,q);mats.push(add('pbr',s));allSources.push(s);return s})
 // 3) 썸네일: 앱의 3D 뷰어로 미리 렌더한 구체. 없으면 색상 맵으로 대신함
 for(const s of mats){const oi=mats.indexOf(s),b=ORBS[s.id];if(b){orbs[oi]=b;if(s.i!=null&&s.proc)thumbs[s.i]=b;continue}
  if(s.v18){let c;const get=()=>c||(c=maps(s,128)[0]);Object.defineProperty(orbs,oi,{get,configurable:true});Object.defineProperty(thumbs,s.i,{get,configurable:true})}}

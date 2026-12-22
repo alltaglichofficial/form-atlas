@@ -11,6 +11,8 @@ for(const o of new Set([...allSources,...db])){
  const m=merges[o.cat];if(m&&m[o.group])o.group=m[o.group]}
 // 사이드 메뉴: '기존 대표 UI'와 '제작 도구'는 한 화면(위쪽 탭으로 전환)이라 하나로 합침
 types.reels[0]='릴스 UI·도구'
+// 화면 제목도 메뉴 이름과 같은 한글로 통일
+for(const k of ['optic','pbr','button','surface','glass','motion','fx','icon','fav'])types[k][2]=types[k][0]
 const baseNav=nav
 nav=function(){baseNav();const keys=Object.keys(types).filter(k=>k!=='audio'&&k!=='icon');keys.splice(keys.indexOf('pbr')+1,0,'audio','icon')
  const bs=[...document.getElementById('nav').children];const at=k=>bs[keys.indexOf(k)]

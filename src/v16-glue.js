@@ -4,7 +4,7 @@ const X=window.AtlasExtra
 if(!X||!X.counts.frame)return
 // 1. '이미지 오버레이' 바로 뒤에 '이미지 프레임' 메뉴 추가
 {const t={};for(const [k,v] of Object.entries(types)){t[k]=v
- if(k==='wrap')t.frame=['이미지 프레임',v[1],'Image Frames · '+X.counts.frame,'사진을 감싸는 우표·콜라주·인화 레이아웃이에요.']}
+ if(k==='wrap')t.frame=['이미지 프레임',v[1],'이미지 프레임 · '+X.counts.frame,'사진을 감싸는 우표·콜라주·인화 레이아웃이에요.']}
  for(const k of Object.keys(types))delete types[k];Object.assign(types,t)}
 const ctx=()=>({grid:$('grid'),filters:$('filters'),more:$('more'),heading:$('heading'),desc:$('desc'),types,query,say:m=>say(m),clearQuery:()=>{query=$('query').value=''}})
 const navPrev=nav

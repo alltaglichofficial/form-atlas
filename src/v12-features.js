@@ -10,7 +10,7 @@ function remember(o){
  try{localStorage.setItem(RK,JSON.stringify(recent))}catch{}
  nav()
 }
-{const f=types.fav;delete types.fav;types.recent=['최근 본 소스','history','Recently viewed','최근에 연 상세 화면 30개예요. 이 브라우저에만 저장돼요.'];types.fav=f}
+{const f=types.fav;delete types.fav;types.recent=['최근 본 소스','history','최근 본 소스','최근에 연 상세 화면 30개예요. 이 브라우저에만 저장돼요.'];types.fav=f}
 const openR=openItem;openItem=function(o){const r=openR.apply(this,arguments);remember(o);return r}
 
 // 즐겨찾기 내보내기 · 가져오기
