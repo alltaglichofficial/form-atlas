@@ -359,12 +359,13 @@ ${fs.readFileSync(__dirname + "/v22-more.js", "utf8")}
 const __icons23=${JSON.stringify(ICONS23)}
 ${fs.readFileSync(__dirname + "/v23-icons.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v26-studio.js", "utf8")}
+${fs.readFileSync(__dirname + "/v28-3d.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v27-menus.js", "utf8")}
 // 주소(#/탭/소스)로 현재 화면 기억 → 새로고침·뒤로 가기·링크 공유
 let routing=false,pushed=false,closingBack=false
 const here=()=>'#/'+tab+(active&&!$('lab').hidden?'/'+encodeURIComponent(active.key):'')
 function sync(push){if(routing)return;const h=here();if(location.hash===h)return;try{history[push?'pushState':'replaceState'](null,'',h)}catch{}}
-function parse(){const m=location.hash.match(/^#\\/([a-z]+)(?:\\/(.+))?$/);return m&&m[1] in types?{tab:m[1],key:m[2]&&decodeURIComponent(m[2])}:null}
+function parse(){const m=location.hash.match(/^#\\/([a-z0-9]+)(?:\\/(.+))?$/);return m&&m[1] in types?{tab:m[1],key:m[2]&&decodeURIComponent(m[2])}:null}
 function apply(r){routing=true;try{
  r=r||{tab:'home'}
  if(r.tab!==tab||newOnly)baseGo(r.tab)

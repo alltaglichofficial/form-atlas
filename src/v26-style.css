@@ -85,3 +85,24 @@ html.dark .xCombos button[aria-pressed=true],html.dark #grid .xCombos button[ari
 #nav .navG .navH:hover{color:var(--ink)}#nav .navG .navH svg{width:15px;height:15px;margin:0;transition:transform .15s}#nav .navG .navH[aria-expanded=false] svg{transform:rotate(-90deg)}
 @media(pointer:coarse){#nav .navG .navH{min-height:42px}}
 #nav .navG:first-child{margin-top:10px}#nav .navG button:not(.navH){padding-right:8px}
+
+/* v28 3D 무대 */
+.x3dCard .xThumb.ready{background:var(--surface,#eceae4)}
+.x3dMain{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0}
+.xStage.x3dStage{display:grid;place-items:center;margin-bottom:0;border-radius:12px;background:#dedbd3}html.dark .xStage.x3dStage{background:#1b1c1a}
+.xStage.x3dStage canvas{position:static;inset:auto;max-width:100%;max-height:100%}
+.x3dBar{display:flex;align-items:center;gap:12px;min-height:40px;margin:10px 18px 16px;font-size:13px;color:var(--muted)}.x3dBar [hidden]{display:none}
+.x3dBar input{flex:1;min-width:60px;accent-color:var(--accent)}.x3dBar output{min-width:46px;text-align:right;font-variant-numeric:tabular-nums}.x3dBar label{margin-left:auto;white-space:nowrap}
+.x3dBar button,.x3dBar select{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel,#fff);color:var(--ink);font:600 13px var(--sans)}
+.x3dTabs{display:flex;gap:18px;margin:4px 0 16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.x3d .x3dTabs button{flex:none;all:unset;padding:9px 0 10px;border-bottom:2px solid transparent;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}.x3d .x3dTabs button.on{color:var(--ink);border-bottom-color:var(--accent)}.x3d .x3dTabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.x3dSlots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.x3dSlots button{display:flex;align-items:center;gap:7px;min-height:34px;padding:0 11px 0 6px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:500 13px var(--sans);cursor:pointer}.x3dSlots button.on{border-color:var(--ink);font-weight:700}
+.x3dSlots i{width:22px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px #0002}
+.x3dBasic{margin:2px 0 16px}.x3dFind{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;margin-bottom:10px}.x3dFind input,.x3dFind select{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel,#fff);color:var(--ink);font:13px var(--sans);min-width:0}
+.x3dLib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.x3dLib button{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;padding:3px;border:1px solid transparent;border-radius:8px}.x3dLib button:hover{border-color:var(--line)}.x3dLib button.on{border-color:var(--ink)}.x3dLib button:focus-visible{outline:2px solid var(--accent)}
+.x3dLib img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px;background:#e3e3e1}.x3dLib span{display:block;padding:4px 2px 1px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.x3dLib .more{grid-column:1/-1;padding:10px;text-align:center;font-size:13px;border-color:var(--line)}
+.x3dOut{display:grid;gap:2px;width:100%;margin-bottom:8px;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);text-align:left;font-family:var(--sans);cursor:pointer}.x3dOut strong{font-size:14px}.x3dOut span{font-size:12.5px;color:var(--muted)}.x3dOut:hover{border-color:var(--ink)}.x3dOut.main{background:var(--ink);border-color:var(--ink);color:var(--canvas,#fff)}.x3dOut.main span{color:inherit;opacity:.72}.x3dOut:disabled{opacity:.6;cursor:progress}
+.x3d .xUpload{margin-bottom:12px}
+@media(max-width:900px){.x3d .xBody{grid-template-rows:minmax(300px,56vh) auto}.x3dBar{margin:8px 10px 12px;flex-wrap:wrap}}@media(pointer:coarse){.x3dSlots button,.x3dBar button,.x3dBar select{min-height:44px}.x3dLib{grid-template-columns:repeat(4,1fr)}}
+html.dark .x3d .x3dTabs button,html.dark .x3d .x3dTabs button.on{background:none!important;border-color:transparent}html.dark .x3d .x3dTabs button.on{color:#f1f0ea!important;border-bottom-color:var(--accent)!important}
