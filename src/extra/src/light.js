@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { GOBO_SRC, DESC30, COLOR30, PRODUCT30 } from './gobos30.js';
 import { createLighting, PRESETS, MOOD_NAMES, sweepAt } from './lighting34.js';
 
 const DESC = {
@@ -51,8 +52,9 @@ const DESC = {
   streetlamp: '주황빛 가로등 하나가 동그랗게 떨어지는 밤거리.',
   sweep: '긴 빛이 제품 윤곽을 따라 지나가요. 티저 영상용 움직임이에요.',
 };
-const COLOR = new Set(['water', 'streetlamp', 'golden', 'bluehour', 'dayfornight', 'moonlight', 'neon', 'tealorange', 'red', 'screen', 'firelight']);
-const PRODUCT = new Set(['highkey', 'soft', 'clamshell', 'ring', 'striplight', 'brightfield', 'sweep']);
+Object.assign(DESC, DESC30);
+const COLOR = new Set([...COLOR30, 'water', 'streetlamp', 'golden', 'bluehour', 'dayfornight', 'moonlight', 'neon', 'tealorange', 'red', 'screen', 'firelight']);
+const PRODUCT = new Set([...PRODUCT30, 'highkey', 'soft', 'clamshell', 'ring', 'striplight', 'brightfield', 'sweep']);
 const HOME = Math.atan2(15, 29);
 const deg = THREE.MathUtils.radToDeg, rad = THREE.MathUtils.degToRad;
 
@@ -146,6 +148,15 @@ function goboTexture(kind) {
   const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 `;
+const gobo30Code = k => `
+// 키 조명에 끼우는 패턴(고보)
+function goboTexture() {
+  const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
+  const g = canvas.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#fff';
+  ${GOBO_SRC[k]}
+  const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+`;
 const WATER = `
 // 물결 무늬: 시간을 넣어 매 프레임 다시 그립니다
 const wet = Object.assign(document.createElement('canvas'), { width: 128, height: 128 });
@@ -165,7 +176,7 @@ function drawWater(g, size, time) {
 const boxPos = b => { const a = rad(b.az), e = rad(b.el); return [Math.sin(a) * Math.cos(e) * 9, Math.sin(e) * 9, Math.cos(a) * Math.cos(e) * 9].map(r2); };
 export function threeCode(id) {
   const p = PRESETS[id], l = LIGHT_LIST.find(x => x.id === id), name = 'add' + camel(id) + 'Lighting';
-  const lines = [`// ${label(l)} · ${p.en} — three.js r179`, `// ${l.desc}`, `// 카메라가 +Z 방향에서 target을 바라본다고 가정한 배치입니다.`, `import * as THREE from 'three';`, p.key.gobo === 'water' ? WATER : p.key.gobo ? GOBO : '',
+  const lines = [`// ${label(l)} · ${p.en} — three.js r179`, `// ${l.desc}`, `// 카메라가 +Z 방향에서 target을 바라본다고 가정한 배치입니다.`, `import * as THREE from 'three';`, p.key.gobo === 'water' ? WATER : GOBO_SRC[p.key.gobo] ? gobo30Code(p.key.gobo) : p.key.gobo ? GOBO : '',
     `export function ${name}(scene, renderer, target = new THREE.Vector3()) {`,
     `  renderer.shadowMap.enabled = true;`, `  renderer.toneMapping = THREE.NeutralToneMapping;`, `  renderer.toneMappingExposure = ${p.exposure};`,
     p.grade ? `  renderer.domElement.style.filter = '${p.grade}';` : '',

@@ -26,6 +26,7 @@ const BASE = {
   rim: { c: 0xffffff, i: 0, az: 180, el: 40, dist: 34 },
   exposure: .97, shadow: .14, reflections: 1, ui: 'lamp',
 };
+import { PRESETS30, GOBO_NAMES, goboTexture30 } from './gobos30.js';
 export const PRESETS = {
   // The two original moods keep their exact lamp positions.
   lamp: { ko: '기본 조명', en: 'Studio lamp', key: { pos: [-9, 35.6, 14] }, fill: { i: .6, pos: [22, 19.6, -12] } },
@@ -83,6 +84,7 @@ export const PRESETS = {
 };
 // 빛 훑기의 순간 각도(도)와 세기: 5초마다 한 번 지나감
 export function sweepAt(time, still) { const u = still ? .3 : (time % 5) / 3.6; return { az: -112 + 224 * Math.min(u, 1), k: u >= 1 ? 0 : Math.sin(Math.PI * u) ** .5 }; }
+Object.assign(PRESETS, PRESETS30);
 for (const [id, p] of Object.entries(PRESETS)) {
   PRESETS[id] = { ...BASE, ...p, id, key: { ...BASE.key, ...p.key }, fill: { ...BASE.fill, ...p.fill }, rim: { ...BASE.rim, ...p.rim } };
 }
@@ -202,6 +204,7 @@ export function createLighting(scene, renderer, { coarse = false } = {}) {
       scene.background.set(m.background);
       room.color.set(m.room[0]); room.groundColor.set(m.room[1]); room.intensity = m.room[2];
       key.color.set(m.key.c); key.intensity = m.key.i; key.angle = m.key.ang; key.penumbra = m.key.pen;
+      if (GOBO_NAMES.includes(m.key.gobo)) gobos[m.key.gobo] ||= goboTexture30(m.key.gobo);
       key.map = gobos[m.key.gobo] || gobos.plain;
       fill.color.set(m.fill.c); fill.intensity = m.fill.i;
       rim.color.set(m.rim.c); rim.intensity = m.rim.i;

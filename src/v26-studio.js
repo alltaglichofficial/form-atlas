@@ -16,7 +16,7 @@ stl.onclick=()=>{window.__relief?.plain(false);X.root.updateMatrixWorld(true);le
 const AX=window.AtlasExtra;let dockEl,cur='',raf=0,maps={}
 const hx=n=>'#'+n.toString(16).padStart(6,'0')
 function goboTex(kind){if(maps[kind])return maps[kind];const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=kind==='dapple'?'#161616':'#000';g.fillRect(0,0,256,256);g.fillStyle='#fff'
- if(kind==='water')AX.drawWater(g,256,1);else if(kind==='lattice')AX.drawLattice(g,256)
+ if(AX.drawGobo30(kind,g));else if(kind==='water')AX.drawWater(g,256,1);else if(kind==='lattice')AX.drawLattice(g,256)
  else if(kind==='blinds'){g.translate(128,128);g.rotate(-.12);g.translate(-128,-128);g.filter='blur(1.2px)';for(let y=-20;y<276;y+=26)g.fillRect(-40,y,336,13)}
  else if(kind==='dapple'){let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;g.filter='blur(4px)';for(let i=0;i<70;i++){g.beginPath();g.ellipse(r()*256,r()*256,8+r()*18,5+r()*12,r()*3.14,0,6.3);g.fill()}}
  else{g.translate(128,128);g.rotate(.5);g.filter='blur(7px)';g.fillRect(-34,-256,68,512)}

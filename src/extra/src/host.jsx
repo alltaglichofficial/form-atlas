@@ -133,4 +133,5 @@ export const samples25 = { ready: () => shotsReady() && sampleReady(), load: () 
 export { loadShots, shotsReady };
 export const names25 = { fabric: PATTERNS, mockup: MOCKS, textfx: TEXTFX, gradient: GRADS, sticker: STICKERS };
 export { LIGHT_LIST, thumb as lightThumb } from './light.js';
+export { drawGobo30 } from './gobos30.js';
 export { PRESETS, drawWater, drawLattice, sweepAt } from './lighting34.js';
