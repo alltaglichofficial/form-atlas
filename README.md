@@ -42,6 +42,7 @@ node build.mjs
 | `src/extra/` | 조명, 리액트 컴포넌트, 프레임, 유리, 캐릭터 모션, 원단·패턴(`patterns.js`, `weave.js`, `fabric.js`), 목업(`mock.js`, `mockup.js`), 글자 효과(`textfx.js`), 그라디언트(`grads.js`), 스티커(`stickers.js`), 카드 색 조합(`combos.js`) |
 | `src/extra/src/stage3d.js` | 3D 메뉴가 함께 쓰는 무대와 편집 화면, 저장(PNG·영상·GLB·STL·HDR) |
 | `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 53종과 형태 도구 |
+| `src/extra/src/real3d.js`, `surface.js`, `mp4.js` | 사물을 실제처럼 보이게 하는 그림자·빛 계산, 표면의 결, 프레임이 정확한 MP4 저장 |
 | `src/extra/src/scenes3d.js`, `text3d.js`, `hdri.js`, `camera3d.js` | 장면 세트, 3D 글자, HDRI 환경, 카메라 움직임 각 16종 |
 | `src/baked/` | 미리 만든 썸네일 (`src/bake.js`로 생성) |
 
@@ -53,7 +54,7 @@ node build.mjs
 예시 사진과 목업 장면은 Blender로 직접 만들고 렌더했습니다. 장면의 나무·벽·천 표면에는 Poly Haven(CC0) 소재를 썼고, 예시에 나오는 상표와 문구는 지어낸 것입니다. 글꼴은 모두 SIL Open Font License이며 출처는 `src/fonts25/LICENSES.md`에 있습니다.
 
 ## 새 버전 내기
-`git tag v26 && git push origin v26` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.
+`git tag v27 && git push origin v27` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.
 
 ## 웹 버전
 `main`에 올리면 `web.js`가 이미지·영상·소리를 별도 파일로 뺀 웹용 버전을 만들어 GitHub Pages에 배포합니다. 로컬에서는 `node build.js && node web.js` 후 http://localhost:5174/web/ 에서 볼 수 있습니다.

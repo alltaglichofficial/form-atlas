@@ -57,6 +57,23 @@ export function sheet(nu, nv, fn, { closeU = false, su = 1, sv = 1, flip = false
   if (closeU) { const n = g.attributes.normal; for (let j = 0; j <= nv; j++) { const a = j * (nu + 1), b = a + nu, x = n.getX(a) + n.getX(b), y = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b), l = hypot(x, y, z) || 1; n.setXYZ(a, x / l, y / l, z / l); n.setXYZ(b, x / l, y / l, z / l); } }
   return g;
 }
+// 부드러운 잡음 −1~1 (손으로 만든 듯한 미세한 흔들림과 주름)
+export function wob(x, y, s = 1) { const h = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); }, i = Math.floor(x), j = Math.floor(y); let a = x - i, b = y - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); return ((h(i, j) * (1 - a) + h(i + 1, j) * a) * (1 - b) + (h(i, j + 1) * (1 - a) + h(i + 1, j + 1) * a) * b) * 2 - 1; }
+// 뚜껑 둘레의 세로 홈
+export function ribs(r, y0, y1, n, d, { sharp = 1 } = {}) { const h = y1 - y0, e = min(.25, d / h * 2); return sheet(min(1440, n * 10), 8, (u, v) => { const t = v < .5 ? [0, .4 * e, e, e * 1.02 + .01][round(v * 8)] ?? .5 : v === .5 ? .5 : 1 - ([0, .4 * e, e, e * 1.02 + .01][round((1 - v) * 8)] ?? .5), k = min(1, min(t, 1 - t) / e), a = u * TAU, w = pow01(.5 + .5 * cos(a * n), sharp), R = r + d * w * sqrt(1 - (1 - k) * (1 - k)); return [sin(a) * R, y0 + t * h, cos(a) * R]; }, { closeU: true, su: max(1, round(TAU * r / TILE)), sv: h / TILE }); }
+const pow01 = (v, k) => Math.pow(max(0, min(1, v)), k);
+// 굵기가 변하는 막대: size(t) → [폭, 두께]. 결이 길이 방향으로 흐름
+export function sweep(points, size, { n = 60, seg = 24, up = [0, 0, 1], pow = 2 } = {}) {
+  const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, 'centripetal'), P = c.getSpacedPoints(n), U = new THREE.Vector3(...up), len = c.getLength(), T = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), q = P.map((p, i) => { T.subVectors(P[min(n, i + 1)], P[max(0, i - 1)]).normalize(); A.copy(U).addScaledVector(T, -U.dot(T)).normalize(); B.crossVectors(T, A); return [p, A.clone(), B.clone()]; }), e = 2 / pow, sg = Math.sign;
+  const body = sheet(seg, n, (u, v) => { const [p, a, b] = q[round(v * n)], [w, h] = size(v), t = -u * TAU, x = sg(cos(t)) * abs(cos(t)) ** e * w, y = sg(sin(t)) * abs(sin(t)) ** e * h; return [p.x + a.x * x + b.x * y, p.y + a.y * x + b.y * y, p.z + a.z * x + b.z * y]; }, { closeU: true, su: max(.25, TAU * size(.5)[0] / TILE), sv: len / TILE }); return body;
+}
+// 꼬인 끈: 가는 가닥 여러 개를 감아 만듦
+export function twist(points, r, { strands = 3, turns, n = 240 } = {}) {
+  const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, 'centripetal'), F = c.computeFrenetFrames(n), len = c.getLength(), k = turns ?? len / (r * 9), out = [];
+  for (let s = 0; s < strands; s++) { const pts = []; for (let i = 0; i <= n; i++) { const t = i / n, a = t * k * TAU + s * TAU / strands; pts.push(c.getPointAt(t).addScaledVector(F.normals[i], cos(a) * r * .52).addScaledVector(F.binormals[i], sin(a) * r * .52)); } out.push(boxUV(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, r * .56, 8))); } return out;
+}
+// 물방울: 표면(점, 바깥 방향) 위에 납작하게 맺힘
+export function drops(list) { const b = new THREE.SphereGeometry(1, 14, 10), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Z = new THREE.Vector3(0, 0, 1), pos = [], nor = [], uv = [], idx = []; for (const [p, d, r, st = 1] of list) { Q.setFromUnitVectors(Z, new THREE.Vector3(...d).normalize()); M.compose(new THREE.Vector3(...p), Q, new THREE.Vector3(r, r * st, r * .62)); const g = b.clone().applyMatrix4(M), o = pos.length / 3; pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); uv.push(...g.attributes.uv.array); for (const i of g.index.array) idx.push(i + o); } return make(pos, nor, uv, idx); }
 // 라벨: 원통을 감싸는 조각 / 평평한 조각
 export function wrapLabel(r, y, h, arc = 2) { r += .02 + r * .003; const g = sheet(48, 1, (u, v) => { const a = (u - .5) * arc; return [sin(a) * r, y + v * h, cos(a) * r]; }); g.userData.aspect = arc * r / h; return g; }
 export function flatLabel(w, h, y, z) { const g = new THREE.PlaneGeometry(w, h); g.translate(0, y + h / 2, z + .02); g.userData.aspect = w / h; return g; }
@@ -108,8 +125,10 @@ export function inflate(A, W, H, { map, unit, puff = 1, level = .5, flatBack = f
   // 테두리에 남는 격자 자국을 펴 줌
   { const n3 = pos.length / 3, sum = new Float32Array(n3 * 3), cnt = new Uint16Array(n3); for (let it = 0; it < 5; it++) { sum.fill(0); cnt.fill(0); for (let i = 0; i < idx.length; i += 3) for (let e = 0; e < 3; e++) { const p = idx[i + e], q = idx[i + (e + 1) % 3]; for (let c = 0; c < 3; c++) { sum[p * 3 + c] += pos[q * 3 + c]; sum[q * 3 + c] += pos[p * 3 + c]; } cnt[p]++; cnt[q]++; } const w2 = it % 2 ? -.34 : .5; for (let i = 0; i < n3; i++) for (let c = 0; c < 3; c++) pos[i * 3 + c] += (sum[i * 3 + c] / cnt[i] - pos[i * 3 + c]) * w2; } }
   const uv = new Float32Array(pos.length / 3 * 2); for (let i = 0; i < uv.length / 2; i++) { uv[i * 2] = pos[i * 3] / TILE; uv[i * 2 + 1] = pos[i * 3 + 1] / TILE; }
-  const g = make(pos, null, uv, idx); g.computeVertexNormals(); return g;
+  const g = make(pos, null, uv, idx); g.computeVertexNormals(); evenNormals(g, 7); return g;
 }
+// 격자에서 생긴 잔물결이 빛에 드러나지 않게 이웃 법선과 고르게 섞음
+function evenNormals(g, times) { const N = g.attributes.normal.array, I = g.index.array, S = new Float32Array(N.length); for (let t = 0; t < times; t++) { S.set(N); for (let i = 0; i < I.length; i += 3) for (let e = 0; e < 3; e++) { const p = I[i + e] * 3, q = I[i + (e + 1) % 3] * 3; for (let c = 0; c < 3; c++) { S[p + c] += N[q + c] * .5; S[q + c] += N[p + c] * .5; } } for (let i = 0; i < S.length; i += 3) { const l = hypot(S[i], S[i + 1], S[i + 2]) || 1; N[i] = S[i] / l; N[i + 1] = S[i + 1] / l; N[i + 2] = S[i + 2] / l; } } }
 // 두께 있는 글자: 외곽선까지의 거리로 모서리를 깎음. 획이 얇거나 좁은 틈이 있어도 면이 꼬이지 않음
 export function slab(A, W, H, { map, unit, depth, bevel, round = true, level = .5 }) {
   const n = W * H, b = bevel / unit, r = Math.ceil(b) + 1, D = new Float32Array(n).fill(b), hz = depth / 2 - bevel;
