@@ -112,7 +112,8 @@ function openReact(item, items, ctx) {
   function fit() { const h = stage.firstChild; if (h?.offsetWidth) h.style.transform = `translate(-50%,-50%) scale(${Math.min(1.15, (stage.clientWidth - 24) / h.offsetWidth, (stage.clientHeight - 24) / h.offsetHeight)})`; }
   const ro = new ResizeObserver(() => { fit(); for (const n of stage.children) ro.observe(n); }); ro.observe(stage);
   function close() { ro.disconnect(); root?.unmount(); dlg.remove(); document.documentElement.classList.remove('xOpen'); removeEventListener('keydown', key, true); }
-  function key(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (!/INPUT|TEXTAREA/.test(e.target.tagName) && !e.target.closest('.xStageReact') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.stopPropagation(); e.preventDefault(); idx = (idx + (e.key === 'ArrowLeft' ? -1 : 1) + items.length) % items.length; show(); } }
+  function key(e) { if (e.key === 'Escape' && e.composedPath().some(n => n.getRootNode && n.getRootNode() !== document && n.getAttribute?.('role') === 'dialog')) return; // 미리보기 안에서 열린 창이 먼저 닫히게
+    if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (!/INPUT|TEXTAREA/.test(e.target.tagName) && !e.target.closest('.xStageReact') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.stopPropagation(); e.preventDefault(); idx = (idx + (e.key === 'ArrowLeft' ? -1 : 1) + items.length) % items.length; show(); } }
   addEventListener('keydown', key, true);
   $('.xBack').onclick = close; $('.xPrev').onclick = () => { idx = (idx - 1 + items.length) % items.length; show(); }; $('.xNext').onclick = () => { idx = (idx + 1) % items.length; show(); };
   $('.xBg').onclick = () => { bg = bg === 'light' ? 'dark' : 'light'; stage.dataset.bg = bg; $('.xBg').textContent = '배경: ' + (bg === 'light' ? '밝게' : '어둡게'); };
