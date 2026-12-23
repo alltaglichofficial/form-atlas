@@ -1,5 +1,6 @@
 // 원단 무늬: 이음매 없이 반복되는 한 칸(타일)을 색 배열로 그린다. 좌표는 0~1, 가장자리를 넘는 그림은 반대편에도 그린다.
 import { rng, canvas } from './photos.js';
+import { more } from './patterns2.js';
 const TAU = Math.PI * 2, { sin, cos, PI, floor, abs, hypot, min, max } = Math;
 const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -182,6 +183,7 @@ cloth('terry', '테리 타월', 'Terry Cloth', ['#f0f2ef', '#dfe5e0'], '고리�
 cloth('felt', '펠트', 'Felt', ['#d56a4a', '#c05b3d'], '실을 짜지 않고 섬유를 눌러 만든 천.', heather(87, 90, .4), 'felt');
 cloth('leather', '소가죽', 'Leather', ['#7a4a2e', '#643a22'], '잔주름이 불규칙한 천연 가죽.', heather(88, 10, .32), 'leather');
 
+more(add, { rng, mix, rgb, lum, bg, R, O, poly, line, path, put, toss, pnoise, pix, ss, m3, petal, ring, leaf, F, sprig, tartan, sym });
 export const PATTERNS = P;
 export const PATTERN_GROUPS = ['원단', '체크', '스트라이프', '꽃·식물', '전통', '동물', '모던', '수공예'];
 // 무늬 한 칸을 S 픽셀로 그림
