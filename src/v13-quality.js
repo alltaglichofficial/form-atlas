@@ -6,7 +6,7 @@ const merges={
  pbr:{'자연':'자연·식물','식물':'자연·식물','사포':'표면 가공','입체 패턴':'표면 가공','복합 표면':'표면 가공','액체':'액체·얼음','얼음과 눈':'액체·얼음'},
  audio:{'폴리·합성':'합성음','합성 모티프':'합성음'}}
 for(const o of new Set([...allSources,...db])){
- if(o.key&&o.key.startsWith('cell-')&&/^릴스 · /.test(o.group||'')){o.group='릴스 전체';continue}
+ if(o.key&&o.key.startsWith('cell-')&&/^릴스 · /.test(o.group||'')){o.group='릴스 장면';continue}
  if(o.cat==='fx'&&/^테마 · /.test(o.group||'')){o.theme=o.group.slice(5);o.group='테마 세트';continue}
  const m=merges[o.cat];if(m&&m[o.group])o.group=m[o.group]}
 // 사이드 메뉴: '기존 대표 UI'와 '제작 도구'는 한 화면(위쪽 탭으로 전환)이라 하나로 합침

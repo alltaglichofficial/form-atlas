@@ -45,8 +45,8 @@ once("edit((i+1)%8,", "edit((i+1)%templates.length,", 'v22 다음 디자인')
 once("SNS 템플릿 · 8'", "SNS 템플릿 · " + (8 + v22.templates.length) + "'", 'v22 템플릿 제목')
 once("k==='posts'?8:", "k==='posts'?" + (8 + v22.templates.length) + ":", 'v22 템플릿 개수')
 once("'신규 컬렉션 · 44'", "'신규 컬렉션 · '+wave2.length", 'v22 신규 개수')
-once("신규 소스 27개를 아래에 모았어요. SNS 템플릿 8개와 모션·오버레이·도감 각 3개는 바로가기로 확인하세요.", "신규 소스를 아래에 모았어요. 원단·목업·글자 효과를 비롯한 다른 메뉴의 새 항목은 바로가기로 확인하세요.", 'v22 신규 안내')
-once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [...(window.AtlasExtra?.counts.fabric?['fabric','mockup','textfx','gradient','sticker'].map(k=>[k,AtlasExtra.counts[k]]):[]),['pbr'," + FRESH.pbr + "],['icon'," + FRESH.icon + "],['posts'," + v22.templates.length + "],['frame',16],['guide'," + n22 + "],['react',14]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
+once("신규 소스 27개를 아래에 모았어요. SNS 템플릿 8개와 모션·오버레이·도감 각 3개는 바로가기로 확인하세요.", "신규 소스를 아래에 모았어요. 원단·글자 효과·그라디언트를 비롯한 다른 메뉴의 새 항목은 바로가기로 확인하세요.", 'v22 신규 안내')
+once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [...(window.AtlasExtra?.counts.fabric?['fabric','textfx','gradient','sticker'].map(k=>[k,AtlasExtra.counts[k]]):[]),['pbr'," + FRESH.pbr + "],['icon'," + FRESH.icon + "],['posts'," + v22.templates.length + "],['frame',16],['guide'," + n22 + "],['react',14]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
 once("if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", "if(glass&&s.rim)skin+=';'+s.rim;if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", 'v22 유리 테두리')
 // v21 불러온 3D 파일: 무늬 맞춤 방식 고르기 (계산은 v21-fit.js)
 once('<select id=part></select>','<select id=part></select><select id=fitMode aria-label="무늬 맞춤 방식" title="불러온 모델에 무늬를 입히는 방식" hidden><option value=auto>무늬 자동 맞춤</option><option value=box>입체로 감싸기</option><option value=tube>원통으로 감싸기</option><option value=uv>파일의 UV 그대로</option></select>','v21 무늬 맞춤')
@@ -297,11 +297,22 @@ const design = require('./v26-design.js'), {recolor} = design
 design(html, once, v => v === undefined ? html : (html = v))
 {const h = html.indexOf('<script id="license"'); html = recolor(html.slice(0, h)) + html.slice(h)}
 
+// v27 메뉴 합치기 (v27-menus.js)
+once("tab==='recent'?recentList():db.filter(o=>o.cat===tab)", "tab==='recent'?recentList():window.__menuPool?.(tab)||db.filter(o=>o.cat===tab)", 'v27 합친 목록')
+once("tab==='recent'?[]:[...new Set(all.map(s=>s.group))]", "tab==='recent'||tab==='buttons'||tab==='motions'?[]:[...new Set(all.map(s=>s.group))]", 'v27 합친 필터')
+once("if(tab!=='home'&&tab!=='fav'&&tab!=='recent')all=", "if(tab!=='home'&&tab!=='fav'&&tab!=='recent'&&tab!=='buttons')all=", 'v27 섞은 순서 유지')
+once("for(let x of ['reels','craft'])btn(row,types[x][0],()=>go(x),x===k?'on':'')", "", 'v27 종류 단추')
+once("'릴스 전체 · '+matches", "'릴스 장면 · '+matches", 'v27 장면 제목')
+once("group==='릴스 전체'?o.key", "group==='릴스 장면'?o.key", 'v27 장면 필터')
+once("extras.push('릴스 전체')", "extras.push('릴스 장면')", 'v27 장면 필터 이름')
+
 /* ───────── 런타임 보강 (파일 맨 끝) ───────── */
 // v25: 목업 장면·예시 사진·글꼴. 파일 하나에 모두 담고, 웹 버전에서는 web.js 가 따로 떼어 냄
 const file64 = (f, m) => `data:${m};base64,` + fs.readFileSync(f).toString('base64')
 const dir25 = __dirname + '/assets25', mockRange = JSON.parse(fs.readFileSync(dir25 + '/mock/range.json', 'utf8')), mock25 = {}, shot25 = {}, font25 = {}
-for (const k in mockRange) mock25[k] = { range: mockRange[k], w: file64(`${dir25}/mock/${k}_w.webp`, 'image/webp'), k: file64(`${dir25}/mock/${k}_k.webp`, 'image/webp'), uv: file64(`${dir25}/mock/${k}_uv.webp`, 'image/webp') }
+// 목업 메뉴는 v22에서 뺐음. 원단을 입혀 보는 장면만 담는다
+const CLOTH = ['swatch', 'cushion', 'drape', 'curtain', 'fold', 'tee', 'tote']
+for (const k in mockRange) if (CLOTH.includes(k)) mock25[k] = { range: mockRange[k], w: file64(`${dir25}/mock/${k}_w.webp`, 'image/webp'), k: file64(`${dir25}/mock/${k}_k.webp`, 'image/webp'), uv: file64(`${dir25}/mock/${k}_uv.webp`, 'image/webp') }
 for (const f of fs.readdirSync(dir25 + '/shots')) if (f !== 'chrome.webp') shot25[f.slice(0, -5)] = file64(`${dir25}/shots/${f}`, 'image/webp')
 for (const f of fs.readdirSync(__dirname + '/fonts25')) if (f.endsWith('.woff2')) font25[f.slice(0, -6)] = file64(`${__dirname}/fonts25/${f}`, 'font/woff2')
 const data25 = [['mockData', mock25], ['shotData', shot25], ['fontData', font25]].map(([id, d]) => `<script type="application/json" id="${id}">${JSON.stringify(d)}</script>`).join('')
@@ -336,6 +347,7 @@ ${fs.readFileSync(__dirname + "/v22-more.js", "utf8")}
 const __icons23=${JSON.stringify(ICONS23)}
 ${fs.readFileSync(__dirname + "/v23-icons.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v26-studio.js", "utf8")}
+${fs.readFileSync(__dirname + "/v27-menus.js", "utf8")}
 // 주소(#/탭/소스)로 현재 화면 기억 → 새로고침·뒤로 가기·링크 공유
 let routing=false,pushed=false,closingBack=false
 const here=()=>'#/'+tab+(active&&!$('lab').hidden?'/'+encodeURIComponent(active.key):'')

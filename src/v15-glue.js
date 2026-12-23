@@ -52,8 +52,8 @@ const navPrev=nav
 nav=function(){navPrev.apply(this,arguments)
  const bs=[...$('nav').children]
  const home=bs.find(b=>b.textContent.trim().startsWith(types.home[0]));if(home)home.remove()
- const act=bs.find(b=>b.textContent.trim().startsWith(types.actor[0]));if(act){const n=act.querySelector('small');if(n)n.textContent=X.counts.actor}
- const fx=bs.find(b=>b.textContent.trim().startsWith(types.fx[0]));if(fx&&skills.length){const n=fx.querySelector('small');if(n&&/^\d+$/.test(n.textContent))n.textContent=db.filter(o=>o.cat==='fx').length+skills.length}
+ const act=bs.find(b=>b.textContent.trim().startsWith(types.actor?.[0]));if(act){const n=act.querySelector('small');if(n)n.textContent=X.counts.actor}
+ const fx=bs.find(b=>b.textContent.trim().startsWith(types.fx?.[0]));if(fx&&skills.length){const n=fx.querySelector('small');if(n&&/^\d+$/.test(n.textContent))n.textContent=db.filter(o=>o.cat==='fx').length+skills.length}
  sidebar()}
 
 const gridPrev=grid
