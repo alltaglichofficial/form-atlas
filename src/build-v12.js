@@ -361,6 +361,7 @@ ${fs.readFileSync(__dirname + "/v20-relief.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v24-maps.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v25-view.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v22-more.js", "utf8")}
+${fs.readFileSync(__dirname + "/v30-buttons.js", "utf8")}
 const __icons23=${JSON.stringify(ICONS23)}
 ${fs.readFileSync(__dirname + "/v23-icons.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v26-studio.js", "utf8")}
