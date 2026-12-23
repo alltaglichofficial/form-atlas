@@ -34,7 +34,7 @@ node build.mjs
 | `src/v25-view.js`, `src/v25-view.css` | 3D 소재 상세의 좌우·위아래·전체화면 보기 |
 | `src/v27-menus.js` | 메뉴 정리. UI·버튼·웹 모션을 한 메뉴로 합치고 목업·게임 이펙트·캐릭터 모션을 메뉴에서 뺌 |
 | `src/v25-tabs.js` | 원단·패턴, 목업, 글자 효과, 그라디언트, 스티커 메뉴를 앱에 붙이는 부분 |
-| `src/v26-studio.js` | 3D 소재 화면의 조명 셋업 36종과 STL 저장 |
+| `src/v26-studio.js` | 3D 소재 화면의 조명 셋업 44종과 STL 저장 |
 | `src/v26-design.js`, `src/v26-style.css` | 앱과 샘플의 색·표시 정리, SNS 템플릿 8종 그림, 견본 물건 교체 (`src/baked/objects-20.json`) |
 | `src/assets25/` | 직접 렌더한 예시 사진 12장(`shots/`)과 목업 장면(`mock/`). 장면마다 흰 디자인을 씌운 장, 검은 디자인을 씌운 장, 좌표 장이 하나씩 있음 |
 | `src/fonts25/` | 글자 효과·목업·스티커용 글꼴과 라이선스 |
@@ -49,7 +49,7 @@ node build.mjs
 예시 사진과 목업 장면은 Blender로 직접 만들고 렌더했습니다. 장면의 나무·벽·천 표면에는 Poly Haven(CC0) 소재를 썼고, 예시에 나오는 상표와 문구는 지어낸 것입니다. 글꼴은 모두 SIL Open Font License이며 출처는 `src/fonts25/LICENSES.md`에 있습니다.
 
 ## 새 버전 내기
-`git tag v23 && git push origin v23` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.
+`git tag v24 && git push origin v24` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.
 
 ## 웹 버전
 `main`에 올리면 `web.js`가 이미지·영상·소리를 별도 파일로 뺀 웹용 버전을 만들어 GitHub Pages에 배포합니다. 로컬에서는 `node build.js && node web.js` 후 http://localhost:5174/web/ 에서 볼 수 있습니다.

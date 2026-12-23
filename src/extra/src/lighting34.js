@@ -65,7 +65,24 @@ export const PRESETS = {
   passing: { no: 32, ko: '패싱 라이트', en: 'Passing Light', ui: 'dark', background: 0x060a14, room: [0x4a64a0, 0x060a14, .25], key: { c: 0xfff0d0, i: 4.5, az: -75, el: 22, ang: .42, pen: .3, gobo: 'bar' }, exposure: .95, shadow: .45, reflections: .25, fx: 'pass' },
   strobe: { no: 33, ko: '스트로브 라이트', en: 'Strobe', ui: 'dark', background: 0x050506, room: [0x8088a0, 0x08080a, .05], key: { c: 0xeaf2ff, i: 6, az: 0, el: 12, ang: .42, pen: .25 }, exposure: 1.15, shadow: .7, reflections: .2 },
   theatrical: { no: 34, ko: '시어트리컬 라이트', en: 'Theatrical Spotlight', ui: 'dark', background: 0x030303, room: [0x70747e, 0x060606, .03], key: { c: 0xffffff, i: 4.4, az: 0, el: 60, ang: .26, pen: .03 }, exposure: .95, shadow: .6, reflections: .15 },
+
+  // ── Form Atlas 추가 8종 ── boxes: 물체에 비치는 조명판 { form, az, el, w, h, i, p(3D 소재 화면의 세기) }, prop: 그릇 대신 유리병
+  clamshell: { no: 35, ko: '클램셸', en: 'Clamshell', background: 0xf1ebe3, room: [0xfffaf4, 0xd8cdc0, .95], key: { c: 0xfffaf2, i: 1.7, az: 0, el: 52, ang: .7, pen: 1 }, fill: { c: 0xfff4ea, i: 1.05, az: 0, el: -24 }, exposure: 1, shadow: .07, reflections: 1.5, envBase: 0x8d8780, prop: 'gloss',
+    boxes: [{ form: 'rect', az: 0, el: 50, w: 9, h: 5, i: 7, p: 9 }, { form: 'rect', az: 0, el: -28, w: 9, h: 4, i: 4, p: 5 }] },
+  ring: { no: 36, ko: '링 라이트', en: 'Ring Light', background: 0xd9d3c8, room: [0xf6f2ea, 0x9a948a, .55], key: { c: 0xfffdf8, i: 2.3, az: 0, el: 20, ang: .5, pen: 1 }, exposure: 1, shadow: .2, reflections: 2.2, envBase: 0x2c2b29, prop: 'gloss',
+    boxes: [{ form: 'ring', az: 0, el: 20, w: 10, h: 1.7, i: 14, p: 3 }] },
+  striplight: { no: 37, ko: '스트립 라이트', en: 'Strip Light', ui: 'dark', background: 0x141516, room: [0xaab0b4, 0x121314, .1], key: { c: 0xffffff, i: 1.5, az: -78, el: 24, ang: .5, pen: 1 }, fill: { c: 0xffffff, i: .7, az: 82, el: 22 }, exposure: .98, shadow: .45, reflections: 2.6, envBase: 0x060607, prop: 'bottle',
+    boxes: [{ form: 'rect', az: -72, el: 14, w: 1.5, h: 15, i: 22, p: 16 }, { form: 'rect', az: 76, el: 14, w: .8, h: 15, i: 16, p: 9 }] },
+  brightfield: { no: 38, ko: '밝은 배경 역광', en: 'Bright Field', background: 0xfbfaf6, room: [0xffffff, 0xf0ece4, 1.05], key: { c: 0xffffff, i: .5, az: 178, el: 48, ang: .8, pen: 1 }, rim: { c: 0xffffff, i: 1.6, az: 180, el: 24 }, exposure: 1, shadow: .1, reflections: 2, envBase: 0x25241f, prop: 'bottle',
+    boxes: [{ form: 'rect', az: 180, el: 12, w: 17, h: 12, i: 6, p: 11 }] },
+  lattice: { no: 39, ko: '창살 그림자', en: 'Lattice Window', background: 0xd8cbb4, room: [0xf1e6d2, 0x8f8069, .5], key: { c: 0xffdca4, i: 4.2, az: -52, el: 38, ang: .36, pen: .1, gobo: 'lattice' }, exposure: .97, shadow: .24, reflections: .6 },
+  water: { no: 40, ko: '물결 반사', en: 'Water Caustics', background: 0xbfdcd8, room: [0xe2f5f1, 0x8fbab5, .95], key: { c: 0xf6fff6, i: 6.4, az: -28, el: 56, ang: .4, pen: .5, gobo: 'water' }, exposure: .97, shadow: .16, reflections: .8, fx: 'water' },
+  streetlamp: { no: 41, ko: '가로등', en: 'Street Lamp', ui: 'dark', background: 0x0d131b, room: [0x4d6480, 0x0c1016, .34], key: { c: 0xffa040, i: 4.6, az: -24, el: 74, ang: .2, pen: .45 }, rim: { c: 0x6f93b8, i: .35, az: 160, el: 20 }, exposure: .95, shadow: .55, reflections: .3, fx: 'cone' },
+  sweep: { no: 42, ko: '빛 훑기', en: 'Light Sweep', ui: 'dark', background: 0x08090a, room: [0x7e858c, 0x08090a, .05], key: { c: 0xfff6e8, i: 1.6, az: 0, el: 22, ang: .4, pen: 1 }, exposure: .98, shadow: .5, reflections: 2.8, envBase: 0x030303, prop: 'bottle', fx: 'sweep',
+    boxes: [{ form: 'rect', az: 0, el: 16, w: 1.6, h: 16, i: 30, p: 18 }] },
 };
+// 빛 훑기의 순간 각도(도)와 세기: 5초마다 한 번 지나감
+export function sweepAt(time, still) { const u = still ? .3 : (time % 5) / 3.6; return { az: -112 + 224 * Math.min(u, 1), k: u >= 1 ? 0 : Math.sin(Math.PI * u) ** .5 }; }
 for (const [id, p] of Object.entries(PRESETS)) {
   PRESETS[id] = { ...BASE, ...p, id, key: { ...BASE.key, ...p.key }, fill: { ...BASE.fill, ...p.fill }, rim: { ...BASE.rim, ...p.rim } };
 }
@@ -74,11 +91,29 @@ export const MOOD_NAMES = Object.keys(PRESETS);
 export const LIGHTS = MOOD_NAMES.map(id => { const { no, ko, en, ui } = PRESETS[id]; return { id, no, ko, en, ui }; });
 
 // Patterns the key lamp projects, like a cut-out held in front of it.
+// 물 위에서 튄 빛이 벽에 만드는 그물무늬. 작은 화면(128px)에 그려서 매 프레임 바꿔도 가벼움
+let wet; export function drawWater(g, size, time) {
+  const n = 128, T = Math.PI * 2; wet ||= Object.assign(document.createElement('canvas'), { width: n, height: n }); const w = wet.getContext('2d'), I = w.createImageData(n, n), d = I.data, t0 = time * .55 + 23;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const px = x / n * T * 2 - 250, py = y / n * T * 2 - 250; let ix = px, iy = py, c = 1;
+    for (let k = 0; k < 3; k++) { const t = t0 * (1 - 3.5 / (k + 1)), a = px + Math.cos(t - ix) + Math.sin(t + iy), b = py + Math.sin(t - iy) + Math.cos(t + ix); ix = a; iy = b; c += 1 / Math.hypot(px / (Math.sin(ix + t) / .005), py / (Math.cos(iy + t) / .005)); }
+    const v = Math.min(1, .16 + Math.abs(1.17 - (c / 3) ** 1.4) ** 6 * 1.3) * 255, q = (y * n + x) * 4; d[q] = d[q + 1] = d[q + 2] = v; d[q + 3] = 255;
+  }
+  w.putImageData(I, 0, 0); g.imageSmoothingQuality = 'high'; g.drawImage(wet, 0, 0, size, size);
+}
+// 문살: 넓은 창 칸과 가는 살
+export function drawLattice(g, size) {
+  g.fillStyle = '#000'; g.fillRect(0, 0, size, size); g.save(); g.scale(size / 256, size / 256); g.translate(128, 128); g.rotate(-.1); g.fillStyle = '#fff'; g.filter = 'blur(1.1px)';
+  for (const x0 of [-112, 6]) for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) g.fillRect(x0 + i * 26.5, -118 + j * 34, 21.5, 29);
+  g.restore();
+}
 function gobo(kind) {
   const size = 256, canvas = document.createElement('canvas'); canvas.width = canvas.height = size;
   const g = canvas.getContext('2d');
   g.fillStyle = kind === 'plain' ? '#fff' : '#000'; g.fillRect(0, 0, size, size);
-  if (kind === 'blinds') {
+  if (kind === 'lattice') drawLattice(g, size);
+  else if (kind === 'water') drawWater(g, size, 1);
+  else if (kind === 'blinds') {
     g.translate(size / 2, size / 2); g.rotate(-.12); g.translate(-size / 2, -size / 2);
     g.fillStyle = '#fff'; g.filter = 'blur(1.2px)';
     for (let y = -20; y < size + 20; y += 22) g.fillRect(-40, y, size + 80, 11);
@@ -106,7 +141,7 @@ export function createLighting(scene, renderer, { coarse = false } = {}) {
   key.shadow.normalBias = .035; key.shadow.bias = -.00012; key.shadow.radius = 5;
   // The key always carries a projected pattern (plain white by default) so
   // presets with blinds or leaf shadows only swap a texture.
-  const gobos = { plain: gobo('plain'), blinds: gobo('blinds'), dapple: gobo('dapple'), bar: gobo('bar') };
+  const gobos = { plain: gobo('plain'), blinds: gobo('blinds'), dapple: gobo('dapple'), bar: gobo('bar'), lattice: gobo('lattice'), water: gobo('water') };
   key.map = gobos.plain;
   scene.add(key, key.target);
   // Fill lamp from the other side and a back lamp for edges; no shadows.
@@ -136,6 +171,14 @@ export function createLighting(scene, renderer, { coarse = false } = {}) {
     }
   }
 
+  // 가로등 아래로 퍼지는 빛기둥
+  const cone = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), (() => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256); g.filter = 'blur(7px)';
+    const v = g.createLinearGradient(0, 0, 0, 256); v.addColorStop(0, '#fff'); v.addColorStop(.7, '#777'); v.addColorStop(.97, '#000'); g.fillStyle = v; g.beginPath(); g.moveTo(126, 0); g.lineTo(130, 0); g.lineTo(232, 256); g.lineTo(24, 256); g.fill();
+    return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), color: 0xffa24a, transparent: true, opacity: .26, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide, toneMapped: false });
+  })()); cone.visible = false; cone.renderOrder = 5; scene.add(cone);
+  let wetTime = -1;
+
   const centre = new THREE.Vector3(0, -1.6, 4);
   let home = Math.atan2(15, 29);   // camera's home azimuth; lamp directions are relative to it
   let mood = 'lamp', preset = PRESETS.lamp;
@@ -164,7 +207,7 @@ export function createLighting(scene, renderer, { coarse = false } = {}) {
       rim.color.set(m.rim.c); rim.intensity = m.rim.i;
       renderer.toneMappingExposure = m.exposure; floor.material.opacity = m.shadow;
       scene.fog.density = m.fx === 'haze' ? .011 : 0; scene.fog.color.set(m.background);
-      shafts.visible = m.fx === 'haze';
+      shafts.visible = m.fx === 'haze'; cone.visible = m.fx === 'cone'; scene.environmentRotation.y = 0; wetTime = -1;
       renderer.domElement.style.filter = m.grade || '';
       arrange();
       worlds.forEach(world => world.setMood?.(m.world || m.ui, m));
@@ -191,6 +234,14 @@ export function createLighting(scene, renderer, { coarse = false } = {}) {
         key.intensity = t > 1 ? 0 : m.key.i * Math.sin(Math.PI * t) ** .5;
         const sweep = (Math.min(t, 1) - .5) * 26;
         key.target.position.set(centre.x + Math.cos(home) * sweep, centre.y, centre.z - Math.sin(home) * sweep);
+      } else if (m.fx === 'water') {
+        const t = reducedMotion ? 1 : time; if (Math.abs(t - wetTime) > .04) { wetTime = t; drawWater(gobos.water.image.getContext('2d'), 256, t); gobos.water.needsUpdate = true; }
+      } else if (m.fx === 'sweep') {
+        const s = sweepAt(time, reducedMotion); scene.environmentRotation.y = THREE.MathUtils.degToRad(s.az); scene.environmentIntensity = .35 * m.reflections * s.k; key.intensity = m.key.i * s.k; place(key, { ...m.key, az: m.key.az + s.az });
+      } else if (m.fx === 'cone' && camera) {
+        axis.copy(key.position).sub(centre); const far = axis.length(); axis.normalize();
+        face.copy(camera.position).sub(centre); face.addScaledVector(axis, -face.dot(axis)).normalize(); side.crossVectors(axis, face).normalize(); basis.makeBasis(side, axis, face); cone.quaternion.setFromRotationMatrix(basis);
+        const h = 13.5; cone.position.copy(centre).addScaledVector(axis, h / 2 - .4); cone.scale.set(far * Math.tan(m.key.ang) * 2 * 1.2, h, 1);
       } else if (m.fx === 'haze' && camera) {
         // lay the beams along the key lamp's direction, turned to face the camera
         axis.copy(key.position).sub(centre).normalize();

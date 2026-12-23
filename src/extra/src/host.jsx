@@ -62,12 +62,12 @@ export function list(tabKey, ctx) {
   const g = ctx.grid; g.replaceChildren(); g.className = 'gList xList'; ctx.more.hidden = true;
   ctx.heading.textContent = ctx.types[tabKey][2]; ctx.desc.textContent = ctx.types[tabKey][3];
   if (tabKey === 'light') {
-    chips(ctx, 'light', ['밝은 톤', '어두운 톤', '컬러', '패턴·효과', '3D 웹 기본']);
+    chips(ctx, 'light', ['밝은 톤', '어두운 톤', '제품 촬영', '컬러', '패턴·효과', '3D 웹 기본']);
     const items = lightItems(ctx);
     for (const l of items) {
       const card = el(g, 'button', 'gCard xCard xLight'); card.setAttribute('aria-label', label(l) + ' 조명 열기');
       const tile = el(card, 'div', 'xThumb'); const c = el(tile, 'canvas'); c.width = 640; c.height = 400;
-      if (l.fx) el(tile, 'em', 'xBadge', { fire: '깜빡임', pass: '움직임', haze: '빛줄기' }[l.fx]);
+      if (l.fx) el(tile, 'em', 'xBadge', { fire: '깜빡임', pass: '움직임', haze: '빛줄기', water: '움직임', sweep: '움직임', cone: '빛기둥' }[l.fx]);
       el(card, 'strong', '', label(l)); el(card, 'small', '', l.en + ' · ' + l.tags[0]);
       card.onclick = () => openLight(l.id, { list: () => items, say: ctx.say, dirty: id => refresh(id), closed: () => {} });
       card.dataset.id = l.id; thumbQueue.push({ id: l.id, canvas: c });
@@ -131,4 +131,4 @@ export const samples25 = { ready: () => shotsReady() && sampleReady(), load: () 
 export { loadShots, shotsReady };
 export const names25 = { fabric: PATTERNS, mockup: MOCKS, textfx: TEXTFX, gradient: GRADS, sticker: STICKERS };
 export { LIGHT_LIST, thumb as lightThumb } from './light.js';
-export { PRESETS } from './lighting34.js';
+export { PRESETS, drawWater, drawLattice, sweepAt } from './lighting34.js';

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { createLighting, PRESETS, MOOD_NAMES } from './lighting34.js';
+import { createLighting, PRESETS, MOOD_NAMES, sweepAt } from './lighting34.js';
 
 const DESC = {
   lamp: '3D 웹의 기본 조명. 왼쪽 위 따뜻한 키 조명과 반대편의 차가운 보조광.',
@@ -42,8 +42,17 @@ const DESC = {
   passing: '지나가는 차 헤드라이트처럼 빛이 훑고 지나가요. 애니메이션 포함.',
   strobe: '아주 강한 순간광. 하얗게 얼어붙은 듯한 느낌.',
   theatrical: '무대 핀 조명. 가장자리가 또렷한 원형 빛.',
+  clamshell: '위와 아래에서 마주 비춰 그림자를 지워요. 화장품과 뷰티 컷의 기본.',
+  ring: '렌즈를 둘러싼 둥근 조명. 매끈한 면에 동그란 반사가 맺혀요.',
+  striplight: '양옆의 길고 좁은 조명. 병과 금속 옆면에 긴 반사선을 그어요.',
+  brightfield: '밝은 배경이 뒤에서 비쳐 유리와 음료가 맑게 보여요.',
+  lattice: '격자창과 한옥 문살 사이로 드는 따뜻한 햇빛.',
+  water: '수영장 물빛이 일렁이는 그물무늬. 움직이는 빛이에요.',
+  streetlamp: '주황빛 가로등 하나가 동그랗게 떨어지는 밤거리.',
+  sweep: '긴 빛이 제품 윤곽을 따라 지나가요. 티저 영상용 움직임이에요.',
 };
-const COLOR = new Set(['golden', 'bluehour', 'dayfornight', 'moonlight', 'neon', 'tealorange', 'red', 'screen', 'firelight']);
+const COLOR = new Set(['water', 'streetlamp', 'golden', 'bluehour', 'dayfornight', 'moonlight', 'neon', 'tealorange', 'red', 'screen', 'firelight']);
+const PRODUCT = new Set(['highkey', 'soft', 'clamshell', 'ring', 'striplight', 'brightfield', 'sweep']);
 const HOME = Math.atan2(15, 29);
 const deg = THREE.MathUtils.radToDeg, rad = THREE.MathUtils.degToRad;
 
@@ -57,7 +66,7 @@ const ORIGINAL = structuredClone(PRESETS);
 export const LIGHT_LIST = MOOD_NAMES.map(id => {
   const p = PRESETS[id];
   return { id, no: p.no || 0, ko: p.ko, en: p.en, ui: p.ui, desc: DESC[id] || '', fx: p.fx, gobo: p.key.gobo,
-    tags: [p.ui === 'dark' ? '어두운 톤' : '밝은 톤', COLOR.has(id) ? '컬러' : null, (p.fx || p.key.gobo) ? '패턴·효과' : null, p.no ? null : '3D 웹 기본'].filter(Boolean) };
+    tags: [p.ui === 'dark' ? '어두운 톤' : '밝은 톤', PRODUCT.has(id) ? '제품 촬영' : null, COLOR.has(id) ? '컬러' : null, (p.fx || p.key.gobo) ? '패턴·효과' : null, p.no ? null : '3D 웹 기본'].filter(Boolean) };
 });
 export const label = l => (l.no ? String(l.no).padStart(2, '0') : '00') + ' ' + l.ko;
 
@@ -80,21 +89,32 @@ function makeStudio() {
   const add = (geo, mat, x, y, z, r = [0, 0, 0]) => { const m = new THREE.Mesh(geo, mat); m.position.set(c.x + x, y, c.z + z); m.rotation.set(...r); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
   const clay = new THREE.MeshStandardMaterial({ color: 0xe9e3d8, roughness: .78 });
   add(new THREE.CylinderGeometry(9.5, 9.8, .7, 128), new THREE.MeshStandardMaterial({ color: 0xdcd6cc, roughness: .9 }), 0, -1.64 + .35, 0);
-  add(new THREE.SphereGeometry(2.3, 96, 64), clay, -3.6, top + 2.3, .8);
+  const glaze = new THREE.MeshPhysicalMaterial({ color: 0x1d4a47, roughness: .22, clearcoat: 1, clearcoatRoughness: .02 }), ball = add(new THREE.SphereGeometry(2.3, 96, 64), clay, -3.6, top + 2.3, .8);
   const bowl = new THREE.LatheGeometry([[0, 0], [.72, 0], [.76, .22], [1.3, .6], [1.85, 1.35], [2.05, 2.1], [1.96, 2.16], [1.72, 1.45], [1.1, .72], [0, .5]].map(([x, y]) => new THREE.Vector2(x, y)), 96);
-  add(bowl, new THREE.MeshPhysicalMaterial({ color: 0xa8401f, roughness: .3, clearcoat: .8, clearcoatRoughness: .15, side: THREE.DoubleSide }), 1.2, top, 3.6);
+  const dish = add(bowl, new THREE.MeshPhysicalMaterial({ color: 0xa8401f, roughness: .3, clearcoat: .8, clearcoatRoughness: .15, side: THREE.DoubleSide }), 1.2, top, 3.6);
   const vase = new THREE.LatheGeometry(Array.from({ length: 24 }, (_, i) => { const t = i / 23; return new THREE.Vector2(.25 + 1.55 * Math.sin(Math.PI * (.12 + .78 * t)) ** 1.4 + (t > .86 ? .35 * (t - .86) / .14 : 0), t * 6.4); }), 128);
   add(vase, new THREE.MeshPhysicalMaterial({ color: 0xf4efe6, roughness: .32, clearcoat: .6 }), 3.6, top, -1.6);
   add(new RoundedBoxGeometry(2.3, 2.3, 2.3, 6, .28), new THREE.MeshStandardMaterial({ color: 0xd8b26a, metalness: 1, roughness: .28 }), -.6, top + 1.15, -2.6, [0, .6, 0]);
+  // 유리병: 옆면 반사와 비침이 중요한 조명에서만 그릇 대신 세움
+  const glass = new THREE.LatheGeometry([[0, .04], [1.25, .04], [1.42, .2], [1.45, .5], [1.45, 3.5], [1.38, 4], [1, 4.5], [.58, 4.85], [.5, 5.2], [.5, 6.1], [.6, 6.15], [.6, 6.4], [.42, 6.4]].map(([x, y]) => new THREE.Vector2(x, y)), 96);
+  const bottle = add(glass, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .03, transmission: 1, thickness: 2.2, ior: 1.42, attenuationColor: 0xd9822b, attenuationDistance: 2.6, side: THREE.DoubleSide, specularIntensity: 1 }), 1.2, top, 3.4); bottle.visible = false;
+  const plain = scene.environment, envs = new Map();
+  function envFor(id) {
+    const p = PRESETS[id]; if (!p.boxes) return plain; if (envs.has(id)) return envs.get(id);
+    const w = new THREE.Scene(); w.background = new THREE.Color(p.envBase);
+    for (const b of p.boxes) { const m = new THREE.Mesh(b.form === 'ring' ? new THREE.RingGeometry(b.w / 2 - b.h, b.w / 2, 64) : new THREE.PlaneGeometry(b.w, b.h), new THREE.MeshBasicMaterial({ color: new THREE.Color(b.c ?? 0xffffff).multiplyScalar(b.i), side: THREE.DoubleSide, toneMapped: false })); const a = HOME + rad(b.az), e = rad(b.el); m.position.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(9); m.lookAt(0, 0, 0); w.add(m); }
+    const t = pmrem.fromScene(w, .006).texture; envs.set(id, t); w.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); return t;
+  }
+  const props = id => { bottle.visible = PRESETS[id].prop === 'bottle'; dish.visible = !bottle.visible; ball.material = PRESETS[id].prop === 'gloss' ? glaze : clay; };
   const controls = new OrbitControls(camera, canvas); controls.target.copy(look); controls.enableDamping = true; controls.enablePan = false;
   controls.minDistance = 22; controls.maxDistance = 80; controls.maxPolarAngle = rad(84); controls.update();
   const home = camera.position.clone();
-  return { canvas, renderer, scene, camera, controls, lighting, home, look };
+  return { canvas, renderer, scene, camera, controls, lighting, home, look, envFor, props };
 }
 const get = () => studio || (studio = makeStudio());
 
 function apply(id, time = 1) {
-  const s = get(); s.lighting.setMood(id); s.scene.environmentIntensity = .35 * (PRESETS[id].reflections ?? 1); s.lighting.update(time, false, s.camera);
+  const s = get(), env = s.envFor(id); s.lighting.setMood(id); s.props(id); if (s.scene.environment !== env) s.scene.environment = env; s.scene.environmentIntensity = .35 * (PRESETS[id].reflections ?? 1); s.lighting.update(time, false, s.camera);
 }
 // 카드 썸네일: 하나의 WebGL 화면으로 차례대로 그려 2D 캔버스에 복사(동시 WebGL 1개만 사용)
 const thumbs = new Map();
@@ -122,12 +142,30 @@ function goboTexture(kind) {
   if (kind === 'blinds') { g.translate(128, 128); g.rotate(-.12); g.translate(-128, -128); g.filter = 'blur(1.2px)'; for (let y = -20; y < size + 20; y += 22) g.fillRect(-40, y, size + 80, 11); }
   else if (kind === 'dapple') { g.fillStyle = '#161616'; g.fillRect(0, 0, size, size); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; g.filter = 'blur(5px)'; g.fillStyle = '#fff'; for (let i = 0; i < 70; i++) { g.beginPath(); g.ellipse(rnd() * size, rnd() * size, 8 + rnd() * 18, 5 + rnd() * 12, rnd() * Math.PI, 0, Math.PI * 2); g.fill(); } }
   else if (kind === 'bar') { g.translate(128, 128); g.rotate(.5); g.filter = 'blur(7px)'; g.fillRect(-34, -size, 68, size * 2); }
+  else if (kind === 'lattice') { g.translate(128, 128); g.rotate(-.1); g.filter = 'blur(1.1px)'; for (const x of [-112, 6]) for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) g.fillRect(x + i * 26.5, -118 + j * 34, 21.5, 29); }
   const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 `;
+const WATER = `
+// 물결 무늬: 시간을 넣어 매 프레임 다시 그립니다
+const wet = Object.assign(document.createElement('canvas'), { width: 128, height: 128 });
+function drawWater(g, size, time) {
+  const n = 128, T = Math.PI * 2, w = wet.getContext('2d'), I = w.createImageData(n, n), d = I.data, t0 = time * .55 + 23;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const px = x / n * T * 2 - 250, py = y / n * T * 2 - 250; let ix = px, iy = py, c = 1;
+    for (let k = 0; k < 3; k++) {
+      const t = t0 * (1 - 3.5 / (k + 1)), a = px + Math.cos(t - ix) + Math.sin(t + iy), b = py + Math.sin(t - iy) + Math.cos(t + ix); ix = a; iy = b;
+      c += 1 / Math.hypot(px / (Math.sin(ix + t) / .005), py / (Math.cos(iy + t) / .005));
+    }
+    const v = Math.min(1, .16 + Math.abs(1.17 - (c / 3) ** 1.4) ** 6 * 1.3) * 255, q = (y * n + x) * 4; d[q] = d[q + 1] = d[q + 2] = v; d[q + 3] = 255;
+  }
+  w.putImageData(I, 0, 0); g.drawImage(wet, 0, 0, size, size);
+}
+`;
+const boxPos = b => { const a = rad(b.az), e = rad(b.el); return [Math.sin(a) * Math.cos(e) * 9, Math.sin(e) * 9, Math.cos(a) * Math.cos(e) * 9].map(r2); };
 export function threeCode(id) {
   const p = PRESETS[id], l = LIGHT_LIST.find(x => x.id === id), name = 'add' + camel(id) + 'Lighting';
-  const lines = [`// ${label(l)} · ${p.en} — three.js r179`, `// ${l.desc}`, `// 카메라가 +Z 방향에서 target을 바라본다고 가정한 배치입니다.`, `import * as THREE from 'three';`, p.key.gobo ? GOBO : '',
+  const lines = [`// ${label(l)} · ${p.en} — three.js r179`, `// ${l.desc}`, `// 카메라가 +Z 방향에서 target을 바라본다고 가정한 배치입니다.`, `import * as THREE from 'three';`, p.key.gobo === 'water' ? WATER : p.key.gobo ? GOBO : '',
     `export function ${name}(scene, renderer, target = new THREE.Vector3()) {`,
     `  renderer.shadowMap.enabled = true;`, `  renderer.toneMapping = THREE.NeutralToneMapping;`, `  renderer.toneMappingExposure = ${p.exposure};`,
     p.grade ? `  renderer.domElement.style.filter = '${p.grade}';` : '',
@@ -136,13 +174,20 @@ export function threeCode(id) {
     `  const key = new THREE.SpotLight(${hex(p.key.c)}, ${r2(p.key.i)}, 0, ${p.key.ang}, ${p.key.pen}, 0);`,
     `  key.position.copy(target).add(new THREE.Vector3(${pos(p.key).join(', ')}));`,
     `  key.target.position.copy(target);`, `  key.castShadow = true;`, `  key.shadow.mapSize.set(2048, 2048);`, `  key.shadow.bias = -0.00012; key.shadow.normalBias = 0.035; key.shadow.radius = 5;`,
-    p.key.gobo ? `  key.map = goboTexture('${p.key.gobo}');` : '',
+    p.key.gobo === 'water' ? `  const wave = document.createElement('canvas'); wave.width = wave.height = 256;\n  key.map = new THREE.CanvasTexture(wave); key.map.colorSpace = THREE.SRGBColorSpace;` : p.key.gobo ? `  key.map = goboTexture('${p.key.gobo}');` : '',
     `  scene.add(room, key, key.target);`];
   for (const k of ['fill', 'rim']) if (p[k].i > 0) lines.push(`  const ${k} = new THREE.SpotLight(${hex(p[k].c)}, ${r2(p[k].i)}, 0, .75, 1, 0);`, `  ${k}.position.copy(target).add(new THREE.Vector3(${pos(p[k]).join(', ')}));`, `  ${k}.target.position.copy(target);`, `  scene.add(${k}, ${k}.target);`);
   lines.push(`  // 바닥 그림자 (투명 바닥에 그림자만)`, `  const floor = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.ShadowMaterial({ opacity: ${p.shadow} }));`, `  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);`);
+  if (p.boxes) {
+    lines.push(`  // 물체에 비치는 조명판 (반사용 환경맵)`, `  const studio = new THREE.Scene(); studio.background = new THREE.Color(${hex(p.envBase)});`, `  const panel = (geometry, power, x, y, z) => { const m = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffffff).multiplyScalar(power), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m); };`);
+    for (const b of p.boxes) lines.push(`  panel(${b.form === 'ring' ? `new THREE.RingGeometry(${r2(b.w / 2 - b.h)}, ${b.w / 2}, 64)` : `new THREE.PlaneGeometry(${b.w}, ${b.h})`}, ${b.i}, ${boxPos(b).join(', ')});`);
+    lines.push(`  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(studio, 0.006).texture;`, `  scene.environmentIntensity = ${r2(.35 * p.reflections)};`);
+  }
   if (p.fx === 'haze') lines.push(`  scene.fog = new THREE.FogExp2(${hex(p.background)}, 0.011);`);
   if (p.fx === 'fire') lines.push(`  // 매 프레임 update(초)를 부르면 불꽃처럼 일렁입니다`, `  const update = t => { key.intensity = ${r2(p.key.i)} * (.8 + .12 * Math.sin(t * 11.3) + .08 * Math.sin(t * 23.7 + 1.3) + .05 * Math.sin(t * 5.1 + .4)); };`);
   else if (p.fx === 'pass') lines.push(`  // 매 프레임 update(초)를 부르면 4초마다 빛이 훑고 지나갑니다`, `  const update = t => { const u = (t % 4) / 2.4; key.intensity = u > 1 ? 0 : ${r2(p.key.i)} * Math.sin(Math.PI * u) ** .5; key.target.position.copy(target).add(new THREE.Vector3((Math.min(u, 1) - .5) * 26, 0, 0)); };`);
+  else if (p.fx === 'water') lines.push(`  // 매 프레임 update(초)를 부르면 물결이 일렁입니다`, `  const update = t => { drawWater(wave.getContext('2d'), 256, t); key.map.needsUpdate = true; }; update(0);`);
+  else if (p.fx === 'sweep') lines.push(`  // 매 프레임 update(초)를 부르면 5초마다 빛이 윤곽을 따라 지나갑니다`, `  const from = key.position.clone().sub(target), up = new THREE.Vector3(0, 1, 0);`, `  const update = t => { const u = (t % 5) / 3.6, a = THREE.MathUtils.degToRad(-112 + 224 * Math.min(u, 1)), k = u >= 1 ? 0 : Math.sqrt(Math.sin(Math.PI * u)); scene.environmentRotation.y = a; scene.environmentIntensity = ${r2(.35 * p.reflections)} * k; key.intensity = ${r2(p.key.i)} * k; key.position.copy(from).applyAxisAngle(up, a).add(target); };`);
   else lines.push(`  const update = () => {};`);
   lines.push(`  return { room, key, update };`, `}`);
   return lines.filter(x => x !== '').join('\n') + '\n';
@@ -156,9 +201,15 @@ export function r3fCode(id) {
     `      <hemisphereLight args={['${css(p.room[0])}', '${css(p.room[1])}', ${p.room[2]}]} />`,
     spot('key', ` castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.00012} shadow-normalBias={0.035}`)];
   for (const k of ['fill', 'rim']) if (p[k].i > 0) out.push(spot(k));
+  if (p.boxes) {
+    out[2] += `\n// 조명판 반사는 @react-three/drei의 Environment, Lightformer를 씁니다.\nimport { Environment, Lightformer } from '@react-three/drei';\n`;
+    out.push(`      <Environment resolution={256} environmentIntensity={${r2(.35 * p.reflections)}}>`, `        <color attach="background" args={['${css(p.envBase)}']} />`);
+    for (const b of p.boxes) out.push(`        <Lightformer form="${b.form}" intensity={${b.i}} position={[${boxPos(b).join(', ')}]} scale={[${b.w}, ${b.form === 'ring' ? b.w : b.h}, 1]} target={[0, 0, 0]} />`);
+    out.push(`      </Environment>`);
+  }
   if (p.fx === 'haze') out.push(`      <fogExp2 attach="fog" args={['${css(p.background)}', 0.011]} />`);
   out.push(`      <mesh rotation-x={-Math.PI / 2} receiveShadow>`, `        <planeGeometry args={[300, 300]} />`, `        <shadowMaterial opacity={${p.shadow}} />`, `      </mesh>`, `    </>`, `  );`, `}`);
-  if (p.key.gobo || p.fx === 'fire' || p.fx === 'pass') out.push(`// 참고: 패턴(고보)·움직이는 빛은 three.js 코드의 goboTexture / update를 useFrame에서 함께 쓰세요.`);
+  if (p.key.gobo || ['fire', 'pass', 'sweep'].includes(p.fx)) out.push(`// 참고: 패턴(고보)·움직이는 빛은 three.js 코드의 goboTexture / update를 useFrame에서 함께 쓰세요.`);
   return out.join('\n') + '\n';
 }
 
@@ -176,11 +227,11 @@ export function openLight(id, ui) {
   live = true; stage.append(s.canvas); s.camera.position.copy(s.home); s.controls.target.copy(s.look); s.controls.update();
   function size() { const r = stage.getBoundingClientRect(), w = Math.max(200, r.width), h = Math.max(160, r.height); s.renderer.setPixelRatio(Math.min(2, devicePixelRatio)); s.renderer.setSize(w, h, false); s.camera.aspect = w / h; s.camera.updateProjectionMatrix(); }
   const ro = new ResizeObserver(size); ro.observe(stage);
-  const fields = [['키 밝기', 'key', 'i', 0, 8, .05], ['키 방향 (°)', 'key', 'az', -180, 180, 1], ['키 높이 (°)', 'key', 'el', 3, 89, 1], ['키 퍼짐', 'key', 'ang', .1, 1.1, .01], ['가장자리 부드러움', 'key', 'pen', 0, 1, .01], ['보조광', 'fill', 'i', 0, 4, .05], ['뒤쪽 빛', 'rim', 'i', 0, 4, .05], ['공간광', 'room', 2, 0, 3, .01], ['노출', null, 'exposure', .4, 1.6, .01], ['그림자 농도', null, 'shadow', 0, .8, .01]];
+  const fields = [['키 밝기', 'key', 'i', 0, 8, .05], ['키 방향 (°)', 'key', 'az', -180, 180, 1], ['키 높이 (°)', 'key', 'el', 3, 89, 1], ['키 퍼짐', 'key', 'ang', .1, 1.1, .01], ['가장자리 부드러움', 'key', 'pen', 0, 1, .01], ['보조광', 'fill', 'i', 0, 4, .05], ['뒤쪽 빛', 'rim', 'i', 0, 4, .05], ['공간광', 'room', 2, 0, 3, .01], ['노출', null, 'exposure', .4, 1.6, .01], ['그림자 농도', null, 'shadow', 0, .8, .01], ['반사', null, 'reflections', 0, 4, .05]];
   function show() {
     const l = list[idx], p = PRESETS[l.id];
     $('h2').textContent = label(l); $('.xEn').textContent = l.en; $('.xDesc').textContent = l.desc; $('.xPos').textContent = (idx + 1) + ' / ' + list.length;
-    $('.xTags').replaceChildren(...l.tags.concat(l.fx ? [{ fire: '깜빡임', pass: '움직이는 빛', haze: '안개 빛줄기' }[l.fx]] : []).map(t => Object.assign(document.createElement('span'), { textContent: t })));
+    $('.xTags').replaceChildren(...l.tags.concat(l.fx ? [{ fire: '깜빡임', pass: '움직이는 빛', haze: '안개 빛줄기', water: '움직이는 물결', sweep: '지나가는 빛', cone: '빛기둥' }[l.fx]] : []).map(t => Object.assign(document.createElement('span'), { textContent: t })));
     const box = $('.xCtl'); box.replaceChildren();
     for (const [name, grp, k, min, max, step] of fields) {
       const obj = grp ? p[grp] : p, row = document.createElement('label'); row.innerHTML = `<span>${name}</span><input type="range" min="${min}" max="${max}" step="${step}"><output></output>`;
