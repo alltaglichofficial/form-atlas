@@ -81,7 +81,7 @@ const before24=${JSON.stringify(OV24.before)},S25=()=>window.AtlasExtra?.samples
 function sampleFor(i){const n=list24[i]?.[4];if(S25()?.has(n)&&S25().ready())return S25().get(n);const k=before24[i]??5;return sampleCache[k]??=typeof k==='number'?poster(k):['film','dusk','pool','dune','citrus'].includes(k)?__ov24.photo(k,1500,1000,AtlasExtra):AtlasExtra.photo(k,1500,1000)}
 // 새 그림 엔진(WebGL2)을 쓸 수 있을 때만 기본값·합성 방식·조절 항목을 바꿈. 아니면 예전 방식 그대로
 let up24=()=>{up24=()=>{};if(!__ov24.ready())return;for(const i in list24){const [mode,alpha,v,extra]=list24[i];fx[i][5]=mode;fx[i][6]=alpha;if(text24[i])fx[i][2]=text24[i];v.forEach((x,j)=>specs[i][j][3]=x);specs[i].push(...extra)}}
-const NAME25={perfume:'향수',citrus:'감귤',tulip:'튤립',wall:'거실 벽',coffee:'커피',shapes:'아치 조형',chrome:'크롬 고리',pool:'수영장',dune:'모래 언덕',coast:'노을 바다',dusk:'산 능선',night:'밤거리',blue:'파란 포스터',exhibit:'전시 포스터',type:'글자 포스터',gold:'금색 로고',invite:'초대장',sunday:'그림 포스터'},picked25=new Map(),SHOW25=['perfume','citrus','tulip','wall','coffee','shapes','chrome','pool','dune','coast','dusk','night','exhibit','blue','sunday','type','gold','invite']
+const NAME25={perfume:'향수',citrus:'감귤',tulip:'튤립',wall:'거실 벽',coffee:'커피',shapes:'아치 조형',pool:'수영장',dune:'모래 언덕',coast:'노을 바다',dusk:'산 능선',night:'밤거리',blue:'파란 포스터',exhibit:'전시 포스터',type:'글자 포스터',gold:'금색 로고',invite:'초대장',sunday:'그림 포스터'},picked25=new Map(),SHOW25=['perfume','citrus','tulip','wall','coffee','shapes','pool','dune','coast','dusk','night','exhibit','blue','sunday','type','gold','invite']
 const photoOn=i=>fx[i][5]==='source-over'||i===1
 let sample,source,activeStyle=1`,"v24 오버레이 기본값·예시")
 once("function texture(i,w,h,angle,opt=defaults(i),base=null){","function texture(i,w,h,angle,opt=defaults(i),base=null){up24();\n if(__ov24.has(i)){const c=__ov24.render(i,w,h,angle,opt,photoOn(i)&&(opt.mode===fx[i][5]||opt.mode===undefined)?base:null,plastic);if(c)return c}","v24 오버레이 그림")
@@ -302,7 +302,7 @@ design(html, once, v => v === undefined ? html : (html = v))
 const file64 = (f, m) => `data:${m};base64,` + fs.readFileSync(f).toString('base64')
 const dir25 = __dirname + '/assets25', mockRange = JSON.parse(fs.readFileSync(dir25 + '/mock/range.json', 'utf8')), mock25 = {}, shot25 = {}, font25 = {}
 for (const k in mockRange) mock25[k] = { range: mockRange[k], w: file64(`${dir25}/mock/${k}_w.webp`, 'image/webp'), k: file64(`${dir25}/mock/${k}_k.webp`, 'image/webp'), uv: file64(`${dir25}/mock/${k}_uv.webp`, 'image/webp') }
-for (const f of fs.readdirSync(dir25 + '/shots')) shot25[f.slice(0, -5)] = file64(`${dir25}/shots/${f}`, 'image/webp')
+for (const f of fs.readdirSync(dir25 + '/shots')) if (f !== 'chrome.webp') shot25[f.slice(0, -5)] = file64(`${dir25}/shots/${f}`, 'image/webp')
 for (const f of fs.readdirSync(__dirname + '/fonts25')) if (f.endsWith('.woff2')) font25[f.slice(0, -6)] = file64(`${__dirname}/fonts25/${f}`, 'font/woff2')
 const data25 = [['mockData', mock25], ['shotData', shot25], ['fontData', font25]].map(([id, d]) => `<script type="application/json" id="${id}">${JSON.stringify(d)}</script>`).join('')
 const extra = data25 + '<style id="v13-extra">' + recolor(fs.readFileSync(__dirname + "/v25-view.css", "utf8") + fs.readFileSync(__dirname + "/extra/extra.css", "utf8")) + fs.readFileSync(__dirname + "/v26-style.css", "utf8") + '</style><script id="atlas-extra">' + fs.readFileSync(__dirname + "/extra/dist/extra.js", "utf8") + '</script>'

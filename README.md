@@ -48,7 +48,7 @@ node build.mjs
 예시 사진과 목업 장면은 Blender로 직접 만들고 렌더했습니다. 장면의 나무·벽·천 표면에는 Poly Haven(CC0) 소재를 썼고, 예시에 나오는 상표와 문구는 지어낸 것입니다. 글꼴은 모두 SIL Open Font License이며 출처는 `src/fonts25/LICENSES.md`에 있습니다.
 
 ## 새 버전 내기
-`git tag v20 && git push origin v20` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.
+`git tag v21 && git push origin v21` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.
 
 ## 웹 버전
 `main`에 올리면 `web.js`가 이미지·영상·소리를 별도 파일로 뺀 웹용 버전을 만들어 GitHub Pages에 배포합니다. 로컬에서는 `node build.js && node web.js` 후 http://localhost:5174/web/ 에서 볼 수 있습니다.
