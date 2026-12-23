@@ -44,6 +44,7 @@ once("v=fields[key]=field(p,name,o[key],type,60)", "v=fields[key]=field(p,name,o
 once("edit((i+1)%8,", "edit((i+1)%templates.length,", 'v22 다음 디자인')
 once("SNS 템플릿 · 8'", "SNS 템플릿 · " + (8 + v22.templates.length) + "'", 'v22 템플릿 제목')
 once("k==='posts'?8:", "k==='posts'?" + (8 + v22.templates.length) + ":", 'v22 템플릿 개수')
+once("wave2.slice().sort((a,b)=>{","wave2.slice().sort((a,b)=>{const nw=s=>+!/(vitre|texture)-/.test(s.id+' '+s.key);if(nw(a)!==nw(b))return nw(a)-nw(b);",'v30 새 버튼 먼저')
 once("'신규 컬렉션 · 44'", "'신규 컬렉션 · '+wave2.length", 'v22 신규 개수')
 once("신규 소스 27개를 아래에 모았어요. SNS 템플릿 8개와 모션·오버레이·도감 각 3개는 바로가기로 확인하세요.", "신규 소스를 아래에 모았어요. 버튼 말고 다른 메뉴에 새로 들어간 소스는 아래 바로가기에서 볼 수 있어요.", 'v22 신규 안내')
 once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [['object',127],['scene',31],['text3d',34],['hdri',32],['camera',30],['light',20],['posts',32],['wrap',23],['fabric',37],['sticker',50],['gradient',25],['textfx',21],['frame',16],['react',16]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
