@@ -16,7 +16,24 @@ exports.styles = `글래스모피즘|Glassmorphism|흐린 배경 위에 반투�
 로우 폴리|Low Poly|각진 삼각형 면을 이어 풍경이나 물체를 단순하게 표현|low poly landscape triangle mesh|로우 폴리 배경
 더블 익스포저|Double Exposure|사람의 옆모습 안에 다른 풍경을 겹쳐 보이는 이중 노출|double exposure portrait silhouette nature|이중 노출 사진 합성
 한글 타이포그래피|Hangul Typography|자음과 모음을 도형처럼 크게 풀어 배치하는 한글 구성|hangul typography korean lettering poster|한글 타이포그래피 포스터
-단청 문양|Dancheong Pattern|초록·파랑·빨강과 흰 테두리 꽃무늬를 반복하는 전통 건축 채색|dancheong korean traditional pattern|단청 전통 문양`;
+단청 문양|Dancheong Pattern|초록·파랑·빨강과 흰 테두리 꽃무늬를 반복하는 전통 건축 채색|dancheong korean traditional pattern|단청 전통 문양
+우키요에|Ukiyo-e|굵은 윤곽선과 평평한 색 면으로 파도와 산을 새긴 일본 목판화|ukiyo-e japanese woodblock wave print|우키요에 목판화 파도
+책가도|Chaekgado|책과 도자기, 꽃과 문방구를 칸마다 채운 조선 후기 그림|chaekgado korean bookshelf folding screen|책가도 책거리 민화
+수묵화|Ink Wash Painting|먹의 짙고 옅음과 여백만으로 산과 안개를 그리는 방식|ink wash landscape painting sumi mountain|수묵 산수화 배경
+빅토리안 활판|Victorian Letterpress|크기와 서체가 다른 글자를 줄마다 꽉 채운 19세기 전단|victorian letterpress circus broadside poster|빅토리안 빈티지 포스터
+입체주의|Cubism|한 물건을 여러 각도에서 본 조각으로 쪼개 다시 맞춘 그림|cubism still life guitar collage|입체주의 큐비즘 정물
+점묘화|Pointillism|순색의 작은 점을 찍어 멀리서 보면 섞여 보이게 하는 그림|pointillism dot painting landscape|점묘화 풍경
+보태니컬 일러스트|Botanical Illustration|식물의 잎과 꽃, 씨앗을 도감처럼 나눠 그린 세밀화|vintage botanical illustration plate|보태니컬 식물 세밀화
+노르딕 포크|Nordic Folk Art|새와 꽃, 하트를 좌우 대칭으로 놓는 북유럽 민속 무늬|scandinavian folk art symmetrical bird|북유럽 포크 아트 패턴
+스테인드글라스|Stained Glass|납선으로 나눈 색유리에 빛이 통과하는 성당 창|stained glass rose window pattern|스테인드글라스 창문
+플랫 일러스트|Flat Illustration|윤곽선 없이 단순한 도형과 몇 가지 색으로 그린 장면|flat illustration landscape scene character|플랫 일러스트 풍경
+클레이모피즘|Claymorphism|통통하게 부푼 점토 같은 버튼과 카드로 꾸민 화면|claymorphism ui 3d soft clay|클레이모피즘 UI
+리퀴드 글래스|Liquid Glass|가장자리가 렌즈처럼 휘어 뒤 화면을 굴절시키는 유리 화면|liquid glass ui refraction interface|리퀴드 글래스 UI
+복사기 진|Photocopy Zine|복사기로 뽑은 거친 흑백 사진과 오려 붙인 글자의 독립 책자|photocopy zine punk xerox layout|독립출판 진 복사 그래픽
+뉴트로|Korean Newtro|1970~80년대 다방과 성냥갑 그림을 지금 감각으로 되살린 한국풍|korean newtro retro cafe signage|뉴트로 레트로 간판 디자인
+제너러티브 아트|Generative Art|규칙과 난수로 수천 개의 선을 그려 만드는 코드 그림|generative art flow field lines|제너러티브 아트 플로 필드
+그레인 셰이딩|Grain Shading|점을 흩뿌려 그늘을 넣은 도형 일러스트|grain shading texture vector illustration|그레인 질감 일러스트
+모노라인|Monoline Badge|굵기가 같은 선 하나로 그린 배지와 로고|monoline badge logo outdoor cabin|모노라인 로고 배지`;
 exports.templates = [
   ['인용구 카드', '천천히, 그러나 멈추지 않고', '오늘의 문장 / 2026년 9월', '#f0e7d8', '#5b2a1f'],
   ['전후 비교', '사진 보정, 이만큼 달라요', '보정 전 / 보정 후', '#17181c', '#ffffff'],

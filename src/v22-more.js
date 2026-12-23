@@ -86,6 +86,7 @@ function poster(i,g){
   for(let j=-1;j<6;j++)for(let q=0;q<4;q++){const x=j*144+(q%2?72:0)+72,y=60+q*120;for(const [s,k] of [[82,c.k],[79,c.r],[70,c.w],[66,c.g]]){g.beginPath();for(let a=0;a<4;a++)g.lineTo(x+Math.cos(a*Math.PI/2)*s,y+Math.sin(a*Math.PI/2)*s);g.closePath();g.fillStyle=k;g.fill()}fl(x,y,50)}
   for(const y of [0,440]){R(0,y,W,40,c.k);[c.b,c.w,c.r,c.y,c.g].forEach((k,j)=>{for(let x=-20;x<W;x+=100){g.beginPath();g.arc(x+j*20+10,y?480:0,36-j%2*3,y?Math.PI:0,y?TAU:Math.PI);g.fillStyle=k;g.fill()}});R(0,y?437:37,W,5,c.y)}
   break}
+ default:__styles30(i,{g,r,R,O,T,P,RR,L,photo,cvs,cover,SANS,SERIF,MONO,TAU})
  }
 }
 
