@@ -27,7 +27,7 @@ const ctx=()=>({grid:$('grid'),filters:$('filters'),more:$('more'),heading:$('he
 const navPrev=nav
 nav=function(){navPrev.apply(this,arguments);for(const b of $('nav').children){const n=b.querySelector('small');if(!n)continue;for(const k in NEW)if(b.textContent.trim().startsWith(NEW[k][0]))n.textContent=C[k]}}
 // 렌더한 예시 사진은 처음 필요할 때 한 번만 읽고, 다 읽히면 목록을 다시 그림
-const photoTabs=['wrap','frame'];let asked=false
+const photoTabs=['wrap','frame','posts','guide','cells','reels'];let asked=false
 const gridPrev=grid
 grid=function(){if(photoTabs.includes(tab)&&!asked&&!X.shotsReady()){asked=true;X.loadShots().then(()=>{if(photoTabs.includes(tab)&&!document.querySelector('.xDlg'))grid()})}
  if(NEW[tab]){X.cleanup();X.list(tab,ctx());nav();return}

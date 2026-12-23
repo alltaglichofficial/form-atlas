@@ -11,8 +11,8 @@ const WHITE=['57c','57h','57i','57j','58a','59i','60d','59j','59k']
 // 원본에서 카드 없이 배경 위에 바로 놓인 밝은 장면
 const BARE=['58b','58c','58d','58e','58f','58g','59a','59b','59e','60f']
 // v19: 같은 도시 그림이 반복되던 샘플을 장면·변형마다 다른 사진으로 교체
-const ART=['coast','field','sea','wall','night','leaves'],art=new Map()
-function artFor(k,j){const n=ART[(j+k.charCodeAt(0)+k.charCodeAt(1)*2+k.charCodeAt(2))%ART.length];if(!art.has(n))art.set(n,AtlasExtra.photo(n,840,630).toDataURL('image/webp',.86));return art.get(n)}
+const ART=['@coast','@dune','@pool','@wall','@night','@tulip'],art=new Map()
+function artFor(k,j){const n=ART[(j+k.charCodeAt(0)+k.charCodeAt(1)*2+k.charCodeAt(2))%ART.length];if(art.has(n))return art.get(n);const u=AtlasExtra.photo(n,840,630).toDataURL('image/webp',.86);if(AtlasExtra.shotsReady())art.set(n,u);return u}
 const sheets=new Map()
 function sheetFor(k,j,name,big){
   const id=k+'|'+j+'|'+(big?1:0)
@@ -30,7 +30,7 @@ function sheetFor(k,j,name,big){
     css+='main>section{z-index:1;transform:translateY(-6%) scale(1.17)}'
     css+='main::after{content:"'+label+'";position:absolute;left:'+(pan?11:6)+'%;bottom:'+(pan?11.5:6)+'%;font:700 3.4cqw/1 Arial,sans-serif;letter-spacing:.005em;color:var(--ink);opacity:.66;z-index:2;pointer-events:none;white-space:nowrap}'
   }else css+='main>section{z-index:1}'
-  const s=new CSSStyleSheet();s.replaceSync(css);sheets.set(id,s);return s
+  const s=new CSSStyleSheet();s.replaceSync(css);if(typeof AtlasExtra==='undefined'||AtlasExtra.shotsReady())sheets.set(id,s);return s
 }
 const base=live
 live=function(root,o){
