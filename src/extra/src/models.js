@@ -4,6 +4,8 @@ import { CLIMB, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP } from './climb3d.js';
 import './climb3d2.js';
 import { TILES, TILE_GROUP } from './tile3d.js';
 import { SWIM, SWIM_GROUP } from './swim3d.js';
+import { FOOD, FOOD_GROUP } from './food3d.js';
+import { DESK, DESK_GROUP, ROOM, ROOM_GROUP } from './room3d.js';
 import { wob, ribs, sweep, twist, drops, soft, curve, lathe, rbox, cyl, ball, tube, sheet, wrapLabel, flatLabel, extrude, poly, rrect, shapeOf, inflate, coverage, boxUV, TILE } from './geo3d.js';
 const { sin, cos, PI, max, min, abs, hypot, pow, sign } = Math, TAU = PI * 2;
 // 부품: [소재 칸, 형상, 위치, 회전]
@@ -185,8 +187,8 @@ obj('magnifier', '돋보기', 'Magnifier', I, '검색을 나타내는 돋보기.
   return [['a', ring, c], ['c', lathe(soft([[0, -.42], [1.8, -.3, .6], [3.16, -.08], [3.16, .08], [1.8, .3, .6], [0, .42]].map(S)), { seg: 128 }).rotateX(PI / 2), c], ['a', lathe(soft([[0, -.1], [.5, -.1], [.5, .5, .1], [.78, .7, .1], [.78, 1.1, .06], [.7, 1.14], [.7, 1.24], [.78, 1.28, .06], [.78, 1.6, .08], [0, 1.6]].map(S)), { seg: 72 }), at, rot], ['b', sweep(S([0, 1.55, 0]).length ? [S([0, 1.55, 0]), S([0, 3, 0]), S([0, 5, 0]), S([0, 6.9, 0])] : [], t => { const q = (.66 + .3 * sin(pow(t, .8) * PI * .86)) * k; return [q, q]; }, { n: 50, seg: 40 }), at, rot], ['a', lathe(soft([[0, 6.8], [.86, 6.8, .08], [.84, 7.1, .1], [.5, 7.35, .2], [0, 7.4]].map(S)), { seg: 72 }), at, rot]]; });
 
 O.push(...CLIMB.map(m => ({ ...m, cam: m.cam || (m.id === 'climbwall' ? { az: -30, el: 10 } : { az: -34, el: 20 }) })));
-O.push(...TILES, ...SWIM);
+O.push(...TILES, ...SWIM, ...FOOD, ...DESK, ...ROOM);
 export const MODELS = O;
-export const MODEL_GROUPS = [G, S, L, TILE_GROUP, SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
+export const MODEL_GROUPS = [G, S, L, FOOD_GROUP, DESK_GROUP, ROOM_GROUP, TILE_GROUP, SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
 export const model = id => O.find(m => m.id === id);
 export const defaults = m => Object.fromEntries(Object.entries(m.params).map(([k, v]) => [k, v[3]]));
