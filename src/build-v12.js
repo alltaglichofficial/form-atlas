@@ -78,6 +78,7 @@ once("function ic(s){let e=new G0;","function __uvFix(g,k){let a=g.attributes.uv
 const OV24=require('./v24-list.js')
 // v30: 오버레이 16종을 목록 끝(36번부터)에 더함 (v30-overlay.js)
 const OV30=require('./v30-overlay.js');Object.assign(OV24.list,OV30.list);Object.assign(OV24.quick,OV30.quick)
+{const n=36+Object.keys(OV30.list).length;once("k==='wrap'?36:","k==='wrap'?"+n+":",'v30 오버레이 개수');once('이미지 오버레이 · 36','이미지 오버레이 · '+n,'v30 오버레이 제목')}
 once('classic plastic wrap texture|기존 비닐|screen|88`)','classic plastic wrap texture|기존 비닐|screen|88\n'+OV30.names+'`)','v30 오버레이 이름')
 once("let sample,source,activeStyle=1",`const list24=${JSON.stringify(OV24.list)},text24=${JSON.stringify(OV24.text)},sampleCache={}
 const before24=${JSON.stringify(OV24.before)},S25=()=>window.AtlasExtra?.samples25
