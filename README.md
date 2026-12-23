@@ -40,7 +40,7 @@ node build.mjs
 | `src/v26-design.js`, `src/v26-style.css` | 앱과 샘플의 색·표시 정리, SNS 템플릿 8종 그림, 견본 물건 교체 (`src/baked/objects-20.json`) |
 | `src/assets25/` | 직접 렌더한 예시 사진 12장(`shots/`)과 목업 장면(`mock/`). 장면마다 흰 디자인을 씌운 장, 검은 디자인을 씌운 장, 좌표 장이 하나씩 있음 |
 | `src/fonts25/` | 글자 효과·목업·스티커용 글꼴과 라이선스 |
-| `src/extra/` | 조명, 리액트 컴포넌트, 프레임, 유리, 캐릭터 모션, 원단·패턴(`patterns.js`, `weave.js`, `fabric.js`), 목업(`mock.js`, `mockup.js`), 글자 효과(`textfx.js`), 그라디언트(`grads.js`), 스티커(`stickers.js`), 카드 색 조합(`combos.js`) |
+| `src/extra/` | 조명, 리액트 컴포넌트, 프레임, 유리, 캐릭터 모션, 원단·패턴(`patterns.js`, `weave.js`, `fabric.js`), 목업(`mock.js`, `mockup.js`), 글자 효과(`textfx.js`, 추가분 `textfx2.js`·`textfx3.js`), 그라디언트(`grads.js`, 추가분 `grads2.js`·`grads3.js`), 스티커(`stickers.js`), 카드 색 조합(`combos.js`) |
 | `src/extra/src/stage3d.js` | 3D 메뉴가 함께 쓰는 무대와 편집 화면, 저장(PNG·영상·GLB·STL·HDR) |
 | `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 293종의 목록과 형태 도구 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
