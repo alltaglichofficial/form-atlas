@@ -122,6 +122,7 @@ function openReact(item, items, ctx) {
 export function reset() { filterState.light = ''; filterState.react = ''; fightState.group = ''; resetFabric(); resetMockup(); resetText(); resetGrad(); resetSticker(); }
 export const counts = { fabric: fabricCount, get mockup() { return mockCount(); }, textfx: textCount, gradient: gradCount, sticker: stickerCount, light: LIGHT_LIST.length, react: REACT_ITEMS.length, actor: fightCount + v16Counts.pixel, frame: v16Counts.frame, glass: v16Counts.glass };
 export { glassCards };
+export { TONES, toned, comboRow } from './combos.js';
 export { photo, mono, grain } from './photos.js';
 export { FIGHT_GROUPS };
 // v25: 렌더한 예시 사진과 인쇄물 (이미지 오버레이에서 사용)

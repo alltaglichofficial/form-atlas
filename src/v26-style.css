@@ -64,3 +64,16 @@ html.dark .view25{--chip25:#20211d}html.dark #lab .view25 button[aria-pressed=tr
 @media(pointer:coarse){#kinds button{min-height:44px}}
 html.dark #kinds button,html.dark #kinds button.on{background:none!important;color:#a9a89f}html.dark #kinds button.on{color:#f1f0ea!important}
 #grid.mixed .card .tile{aspect-ratio:1.6}#grid.mixed .card{align-self:stretch}
+
+/* v28 카드 색 조합 */
+.xOpenCard{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer}.xOpenCard:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+.xCombos{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 12px 12px}.xOpenCard+.xCombos{margin-top:-4px}
+#grid .xCombos button,.xCombos button{all:unset;box-sizing:border-box;cursor:pointer;display:block;min-width:0;padding:2px;border:1px solid transparent;border-radius:6px}
+.xCombos i{position:relative;display:flex;height:24px;border-radius:3px;overflow:hidden}.xCombos i:after{content:'';position:absolute;inset:0;border-radius:3px;box-shadow:inset 0 0 0 1px #0003}.xCombos u{flex:1;text-decoration:none}
+#grid .xCombos button:hover,.xCombos button:hover{border-color:var(--line)}#grid .xCombos button[aria-pressed=true],.xCombos button[aria-pressed=true]{border-color:var(--ink)}
+.xCombos button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.xCombos.named{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));padding:0 0 6px;gap:8px}.xCombos.named button{text-align:center}.xCombos.named i{height:24px}.xCombos.named span{display:block;padding-top:3px;font-size:11px;color:var(--muted);white-space:nowrap}
+.ovTone{display:block;margin:12px 0 6px;font-size:13px}
+html.dark .xCombos button[aria-pressed=true],html.dark #grid .xCombos button[aria-pressed=true]{border-color:#ecebe5}
+@media(pointer:coarse){.xCombos i{height:30px}}
+.xPhotoRow button.on{background:transparent!important;color:var(--ink)!important}

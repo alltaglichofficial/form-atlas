@@ -297,6 +297,18 @@ const design = require('./v26-design.js'), {recolor} = design
 design(html, once, v => v === undefined ? html : (html = v))
 {const h = html.indexOf('<script id="license"'); html = recolor(html.slice(0, h)) + html.slice(h)}
 
+// v28 이미지 오버레이 색 조합: 사진 톤을 바꾼 뒤 질감을 얹음 (src/extra/src/combos.js)
+once("let card=btn(p,'',()=>detail(isStyle,i),'gCard')", "let box=isStyle?p:el(p,'div','gCard xCard'),card=btn(box,'',()=>detail(isStyle,i),isStyle?'gCard':'xOpenCard')", 'v28 오버레이 카드')
+once(" el(card,'strong','',a[0]);el(card,'small','',a[1])\n })\n if(!p.children.length)", ` el(card,'strong','',a[0]);el(card,'small','',a[1]);if(!isStyle)toneRow(box,i,card.querySelector('img'))\n })\n if(!p.children.length)`, 'v28 카드 색 조합')
+once("let dlg=el(document.body,'dialog','graphicDialog')", `const tone28=new Map(),toneOf=(i,im)=>window.AtlasExtra?.toned?AtlasExtra.toned(im,tone28.get(i)):im
+function toneRow(box,i,img){const X=window.AtlasExtra;if(!X?.comboRow)return;const first=img.src;let n=0
+ const paint=async k=>{const my=++n;if(!k){img.src=first;return}try{const u=await graphicBook.bake19(i,.86,k);if(my===n&&img.isConnected)img.src=u}catch(e){console.warn(e)}}
+ const row=X.comboRow(box,X.TONES,tone28.get(i),k=>{tone28.set(i,k);paint(k)}),mark=()=>{if(img.src===first)row.original(img)};img.complete&&img.naturalWidth?mark():img.addEventListener('load',mark,{once:true});if(tone28.get(i))paint(tone28.get(i))}
+let dlg=el(document.body,'dialog','graphicDialog')`, 'v28 색 조합')
+once("async bake19(i,q=.86){await loaded;up24();const im=sampleFor(i),", "async bake19(i,q=.86,tone=0){await loaded;up24();const im=tone?AtlasExtra.toned(sampleFor(i),tone):sampleFor(i),", 'v28 카드 굽기')
+once("b.setAttribute('aria-pressed',!source&&im===now)}}pics25()", "b.setAttribute('aria-pressed',!source&&im===now)}}pics25();if(window.AtlasExtra?.comboRow){el(p,'b','ovTone','색 조합');AtlasExtra.comboRow(p,AtlasExtra.TONES,tone28.get(i),k=>{tone28.set(i,k);change()},{names:true}).original(source||sample)}", 'v28 편집 색 조합')
+{ const a = html.indexOf("let dlg=el(document.body,'dialog','graphicDialog')"), b = html.indexOf('async bake19(', a); let n = 0; const mid = html.slice(a, b).replace(/let img=source\|\|sample|,img=source\|\|sample/g, m => (n++, m.replace('source||sample', 'toneOf(i,source||sample)'))); if (n < 3) throw new Error('v28 사진 ' + n); html = html.slice(0, a) + mid + html.slice(b) }
+
 // v27 메뉴 합치기 (v27-menus.js)
 once("tab==='recent'?recentList():db.filter(o=>o.cat===tab)", "tab==='recent'?recentList():window.__menuPool?.(tab)||db.filter(o=>o.cat===tab)", 'v27 합친 목록')
 once("tab==='recent'?[]:[...new Set(all.map(s=>s.group))]", "tab==='recent'||tab==='buttons'||tab==='motions'?[]:[...new Set(all.map(s=>s.group))]", 'v27 합친 필터')

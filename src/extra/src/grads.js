@@ -3,6 +3,7 @@ import { canvas, rng } from './photos.js';
 import { mix, rgb, pnoise, lum } from './patterns.js';
 import { openStudio, cardList, savePng } from './studio.js';
 import { download } from './light.js';
+import { gradCombos } from './combos.js';
 const TAU = Math.PI * 2, { sin, cos, PI, floor, abs, max, min, sqrt, hypot, pow, exp } = Math;
 const match = (q, text) => !q || q.trim().split(/\s+/).every(w => text.toLowerCase().includes(w.toLowerCase()));
 const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -45,7 +46,6 @@ add('topo', '등고선', 'Contour Lines', '기하', '지도 등고선처럼 겹�
 { const first = ['riso', 'moss', 'layers', 'topo', 'sphere', 'silk', 'grainy', 'halftone', 'fluted', 'stripes', 'liquid', 'mesh'], at = e => { const i = first.indexOf(e.id); return i < 0 ? 99 : i; }; E.sort((a, b) => at(a) - at(b)); }
 export const GRADS = E; export const GRAD_GROUPS = ['메시', '흐름', '빛', '금속·유리', '입자·인쇄', '기하'];
 const SIZE = { wide: ['가로 16:9', 1600, 900], std: ['가로 4:3', 1400, 1050], sq: ['정사각', 1200, 1200], feed: ['세로 4:5', 1000, 1250], story: ['스토리 9:16', 810, 1440] };
-export const PAL = [['새벽', ['#0d1a22', '#2f6078', '#8fb5b5', '#f3c9a2', '#fff0d9']], ['살구', ['#fff4ea', '#ffb58f', '#e87a55', '#b5533a', '#ffe2a8']], ['이끼', ['#17261b', '#4f6b33', '#a3b763', '#e3dfaa', '#2c4a3a']], ['석류', ['#1c0c09', '#7d1c17', '#cb3b2a', '#54301c', '#f2a475']], ['바다', ['#04263b', '#0b6a8f', '#3cc4c0', '#c9f2df', '#ffd6a0']], ['크롬', ['#0e1016', '#6a7488', '#cfd7e3', '#ffffff', '#a9bdbb']], ['시트러스', ['#fff8dc', '#ffd23f', '#ff8c2b', '#f0503a', '#8ccf4d']], ['모노', ['#111214', '#4c4f56', '#9a9da5', '#e2e3e6', '#ffffff']]];
 const init = e => ({ pal: [...e.pal], seed: 1, scale: 100, soft: 100, grain: e.grain, size: 'wide' });
 export function drawGrad(c, e, st) {
   const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; e.draw(c, st.pal.map(lin), st);
@@ -53,11 +53,12 @@ export function drawGrad(c, e, st) {
 }
 const MOD = {
   eyebrow: 'GRADIENT', title: '그라디언트 배경', size: (e, st) => SIZE[st?.size || 'wide'].slice(1), init,
-  controls: e => [{ key: 'size', label: '비율', type: 'chips', options: Object.entries(SIZE).map(([k, v]) => [k, v[0]]) }, { key: 'pal', label: '색', type: 'colors', presets: [['원래 색', e.pal], ...PAL] }, { key: 'seed', label: '모양 바꾸기', min: 1, max: 60 }, ...(['mesh', 'peach', 'grainy', 'aurora'].includes(e.id) && e.id !== 'aurora' ? [] : [{ key: 'scale', label: '무늬 크기', min: 40, max: 250, step: 5, unit: '%' }]), ...(['메시'].includes(e.group) || ['grainy', 'fluted', 'frost', 'stripes'].includes(e.id) ? [{ key: 'soft', label: '번짐', min: 50, max: 160, step: 5, unit: '%' }] : []), { key: 'grain', label: '입자', min: 0, max: 100, unit: '%' }],
+  controls: e => [{ key: 'size', label: '비율', type: 'chips', options: Object.entries(SIZE).map(([k, v]) => [k, v[0]]) }, { key: 'pal', label: '색', type: 'colors', presets: gradCombos(e, E.indexOf(e)) }, { key: 'seed', label: '모양 바꾸기', min: 1, max: 60 }, ...(['mesh', 'peach', 'grainy', 'aurora'].includes(e.id) && e.id !== 'aurora' ? [] : [{ key: 'scale', label: '무늬 크기', min: 40, max: 250, step: 5, unit: '%' }]), ...(['메시'].includes(e.group) || ['grainy', 'fluted', 'frost', 'stripes'].includes(e.id) ? [{ key: 'soft', label: '번짐', min: 50, max: 160, step: 5, unit: '%' }] : []), { key: 'grain', label: '입자', min: 0, max: 100, unit: '%' }],
+  picks: new Map(), combos: e => gradCombos(e, E.indexOf(e)), pick(e, st, k) { st.pal = [...gradCombos(e, E.indexOf(e))[k][1]]; },
   draw(c, e, st) { drawGrad(c, e, st); },
   exports: (e, _, ctx) => [['PNG 저장', async s => { const [, w, h] = SIZE[s.size], k = 3840 / max(w, h), c = canvas(Math.round(w * k), Math.round(h * k)); drawGrad(c, e, s); await savePng(c, 'gradient-' + e.id); ctx.say?.(`${c.width}×${c.height} PNG로 저장했어요`); }], ['색 CSS 복사', async s => { const css = `:root {\n${s.pal.map((c, i) => `  --grad-${i + 1}: ${c};`).join('\n')}\n}\n.gradient {\n  background: linear-gradient(135deg, ${s.pal.map((_, i) => `var(--grad-${i + 1})`).join(', ')});\n}\n`; try { await navigator.clipboard.writeText(css); ctx.say?.('색 변수와 간단한 CSS를 복사했어요'); } catch { ctx.say?.('복사하지 못했어요. 브라우저 권한을 확인해 주세요'); } }]],
   note: '긴 쪽이 3840px(4K)인 PNG로 저장돼요. CSS는 같은 색으로 만든 단순한 직선 그라디언트예요.',
 };
 const state = { group: '' };
-export function listGrad(ctx) { state.relist = () => listGrad(ctx); const items = E.filter(e => (!state.group || e.group === state.group) && match(ctx.query, [e.ko, e.en, e.desc, e.group, '그라디언트 배경 gradient background'].join(' '))); cardList(ctx, { heading: ctx.types.gradient[2], desc: ctx.types.gradient[3], groups: GRAD_GROUPS, state, items, thumbSize: () => [560, 350], paintThumb: (c, e) => drawGrad(c, e, init(e)), open: i => openStudio(MOD, i, items, ctx), sub: e => e.en + ' · ' + e.group }); }
+export function listGrad(ctx) { state.relist = () => listGrad(ctx); const items = E.filter(e => (!state.group || e.group === state.group) && match(ctx.query, [e.ko, e.en, e.desc, e.group, '그라디언트 배경 gradient background'].join(' '))); cardList(ctx, { heading: ctx.types.gradient[2], desc: ctx.types.gradient[3], groups: GRAD_GROUPS, state, items, thumbSize: () => [560, 350], mod: MOD, paintThumb: (c, e, k) => { const st = init(e); if (k) MOD.pick(e, st, k); drawGrad(c, e, st); }, open: i => openStudio(MOD, i, items, ctx), sub: e => e.en + ' · ' + e.group }); }
 export const gradCount = E.length; export const resetGrad = () => { state.group = ''; }; export { init as initGrad, lum };

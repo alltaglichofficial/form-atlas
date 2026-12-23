@@ -2,6 +2,7 @@
 import { photo, PHOTO_KINDS, kindOf } from './photos.js';
 import { SHOTS, shot } from './assets25.js';
 import { download } from './light.js';
+import { comboRow } from './combos.js';
 
 const PHOTO_KO = { sea: '윤슬 바다', coast: '해안 요트', crowd: '군중', leaves: '잎 그림자', blinds: '창 그림자', field: '산과 들판', night: '밤거리', wall: '거실 벽' };
 export function el(p, tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; p && p.append(e); return e; }
@@ -36,6 +37,7 @@ export function openStudio(mod, start, items, ctx) {
     const box = $('.xCtl'); box.replaceChildren(); const item = items[idx];
     for (const c of mod.controls(item, st)) {
       if (c.type === 'chips') { const row = el(box, 'div', 'xChipRow'); el(row, 'span', '', c.label); const wrap = el(row, 'div', 'xChips'); for (const [v, t] of c.options) { const b = el(wrap, 'button', st[c.key] === v ? 'on' : '', t); b.onclick = () => { st[c.key] = v; dirty = true; controls(); c.change?.(st); }; } continue; }
+      if (c.type === 'combos') { el(box, 'h3', 'xHead', c.label); comboRow(box, c.options, st.combo, k => { mod.pick(item, st, k); dirty = true; controls(); }, { names: true, max: 20 }).original(mod.source?.(item, st) || cv); continue; }
       if (c.type === 'head') { el(box, 'h3', 'xHead', c.label); continue; }
       if (c.type === 'colors') { // 색 여러 개 + 추천 배색
         const row = el(box, 'div', 'xColors'); el(row, 'span', '', c.label || '색'); const wrap = el(row, 'div', 'xSwatches');
@@ -57,15 +59,15 @@ export function openStudio(mod, start, items, ctx) {
     const box = $('.xPhotos'); box.hidden = !mod.photos; if (!mod.photos) return; const row = $('.xPhotoRow'); row.replaceChildren(); const n = mod.slots(items[idx]);
     $('.xHint').textContent = n > 1 ? `이 프레임은 사진 ${n}장을 써요. 여러 장을 고르면 순서대로 채워요.` : '';
     const real = SHOTS.filter(([k]) => shot(k)), names = real.length ? Object.fromEntries(real) : PHOTO_KO;
-    for (const k of real.length ? real.map(x => x[0]) : PHOTO_KINDS) { const b = el(row, 'button', !st.custom && kindOf(st.imgs[0]) === k ? 'on' : ''); const t = photo(k, 160, 120); b.append(t); el(b, 'span', '', names[k]); b.onclick = () => { st.imgs = [k, ...st.imgs.slice(1)].map((x, i) => i ? x : k); st.custom = null; dirty = true; photos(); }; }
+    for (const k of real.length ? real.map(x => x[0]) : PHOTO_KINDS) { const key = real.length ? '@' + k : k; const b = el(row, 'button', !st.custom && kindOf(st.imgs[0]) === k ? 'on' : ''); const t = photo(key, 160, 120); b.append(t); el(b, 'span', '', names[k]); b.onclick = () => { st.imgs = [key, ...st.imgs.slice(1)]; st.custom = null; dirty = true; photos(); if (mod.source) controls(); }; }
     if (st.custom) { const b = el(row, 'button', 'on'); const im = st.custom[0]; const t = document.createElement('canvas'); t.width = 160; t.height = 120; const g = t.getContext('2d'), s = Math.max(160 / im.width, 120 / im.height); g.drawImage(im, (160 - im.width * s) / 2, (120 - im.height * s) / 2, im.width * s, im.height * s); b.append(t); el(b, 'span', '', '내 사진'); }
   }
   $('.xUpload input').onchange = async e => {
     const files = [...e.target.files].slice(0, 6); if (!files.length) return;
     const ims = await Promise.all(files.map(f => createImageBitmap(f).catch(() => null))); st.custom = ims.filter(Boolean); e.target.value = ''; dirty = true; photos(); ctx.say?.('사진을 넣었어요');
   };
-  function show() {
-    const item = items[idx]; st = mod.init(item); st.redraw = redraw; st.say = m => ctx.say?.(m); dirty = true;
+  function show(plain) {
+    const item = items[idx]; st = mod.init(item); st.combo = 0; const chosen = !plain && mod.picks?.get(item.id); if (chosen) mod.pick(item, st, chosen); st.redraw = redraw; st.say = m => ctx.say?.(m); dirty = true;
     $('.xEyebrow').textContent = mod.eyebrow; $('h2').textContent = item.ko; $('.xEn').textContent = item.en; $('.xDesc').textContent = item.desc; $('.xPos').textContent = (idx + 1) + ' / ' + items.length;
     $('.xNote').textContent = mod.note || ''; controls(); photos();
     const row = $('.xRow'); row.replaceChildren(); mod.exports(item, st, ctx).forEach(([t, fn], i) => { const b = el(row, 'button', i ? '' : 'xPrimary', t); b.onclick = async () => { if (b.disabled) return; b.disabled = true; b.textContent = '만드는 중…'; await new Promise(r => setTimeout(r, 30)); try { await fn(st); } catch (e) { console.warn(e); ctx.say?.('만들지 못했어요. 크기를 줄여 다시 시도해 주세요.'); } b.disabled = false; b.textContent = t; }; });
@@ -78,26 +80,27 @@ export function openStudio(mod, start, items, ctx) {
   const big = v => { dlg.classList.toggle('xFull', v); const b = $('.xBig'); b.setAttribute('aria-pressed', dlg.classList.contains('xFull')); b.textContent = dlg.classList.contains('xFull') ? '설정 보기' : '크게 보기'; fit(); };
   $('.xBig').onclick = () => big(!dlg.classList.contains('xFull'));
   $('.xBack').onclick = close; $('.xPrev').onclick = () => step(-1); $('.xNext').onclick = () => step(1);
-  $('.xReset').onclick = () => show();
+  $('.xReset').onclick = () => show(true);
   show(); if (mod.animate) raf = requestAnimationFrame(loop); else { const tick = () => { if (!dlg.isConnected) return; render(); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
   $('.xBack').focus();
 }
 
 // 카드 목록 공용 (썸네일은 보이는 순서대로 천천히 그림)
 let io = null;
-export function cardList(ctx, { heading, desc, groups, state, items, thumbSize, paintThumb, open, badge, sub, cls = 'xStudioCard', hover }) {
+export function cardList(ctx, { heading, desc, groups, state, items, thumbSize, paintThumb, open, badge, sub, cls = 'xStudioCard', hover, mod }) {
   io?.disconnect(); const g = ctx.grid; g.replaceChildren(); g.className = 'gList xList'; ctx.more.hidden = true; ctx.heading.textContent = heading; ctx.desc.textContent = desc;
   const p = ctx.filters; p.replaceChildren();
   if (groups) for (const t of ['', ...groups]) { const b = el(p, 'button', state.group === t ? 'on' : '', t || '전체'); b.onclick = () => { state.group = t; state.relist(); }; }
   const queue = []; let busy = false;
-  const pump = () => { if (busy) return; busy = true; const step = () => { const j = queue.shift(); if (j && j.c.isConnected) { try { paintThumb(j.c, j.it); j.c.parentElement.classList.add('ready'); } catch (e) { if (e.message !== 'later') console.warn(e); } } if (queue.length) setTimeout(step, 0); else busy = false; }; setTimeout(step, 16); };
+  const pump = () => { if (busy) return; busy = true; const step = () => { const j = queue.shift(); if (j && j.c.isConnected) { try { paintThumb(j.c, j.it, mod?.picks.get(j.it.id) || 0); j.row?.original(j.c); j.c.parentElement.classList.add('ready'); } catch (e) { if (e.message !== 'later') console.warn(e); } } if (queue.length) setTimeout(step, 0); else busy = false; }; setTimeout(step, 16); };
   io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target._job); pump(); } }, { rootMargin: '300px' });
   items.forEach((it, i) => {
-    const card = el(g, 'button', 'gCard xCard ' + cls); card.setAttribute('aria-label', it.ko + ' 열기');
+    const box = mod ? el(g, 'div', 'gCard xCard ' + cls) : g, card = el(box, 'button', mod ? 'xOpenCard' : 'gCard xCard ' + cls); card.setAttribute('aria-label', it.ko + ' 열기');
     const tile = el(card, 'div', 'xThumb'); const [w, h] = thumbSize(it); const c = el(tile, 'canvas'); c.width = w; c.height = h; tile.style.aspectRatio = w + '/' + h;
     if (badge) el(tile, 'em', 'xBadge', badge(it));
     el(card, 'strong', '', it.ko); el(card, 'small', '', sub ? sub(it) : it.en);
-    card.onclick = () => open(i); tile._job = { c, it }; io.observe(tile);
+    const job = { c, it }; card.onclick = () => open(i); tile._job = job; io.observe(tile);
+    if (mod) { job.row = comboRow(box, mod.combos(it), mod.picks.get(it.id), k => { mod.picks.set(it.id, k); queue.push({ c, it }); pump(); }); }
     if (hover) { let id = 0; card.onpointerenter = () => { const my = ++id, t0 = performance.now(); const f = now => { if (my !== id || !card.isConnected) return; hover(c, it, now - t0); requestAnimationFrame(f); }; requestAnimationFrame(f); }; card.onpointerleave = () => { id++; paintThumb(c, it); }; }
   });
   if (!items.length) { const e = el(g, 'div', 'emptyState'); el(e, 'b', '', '조건에 맞는 항목이 없어요'); }

@@ -98,7 +98,11 @@ function apply(id, time = 1) {
 }
 // 카드 썸네일: 하나의 WebGL 화면으로 차례대로 그려 2D 캔버스에 복사(동시 WebGL 1개만 사용)
 const thumbs = new Map();
+// 편집 화면이 열려 있는 동안 썸네일을 그리면 같은 3D 화면의 크기·시점이 바뀌어 모형이 늘어나므로, 닫은 뒤로 미룸
+let live = false; const later = new Map();
+function flush() { if (live) return; const n = later.entries().next().value; if (!n) return; later.delete(n[0]); if (n[0].isConnected) thumb(n[1], n[0]); setTimeout(flush, 0); }
 export function thumb(id, target) {
+  if (live) { later.set(target, id); return; }
   const s = get(); s.renderer.setSize(640, 400, false); s.camera.aspect = 1.6; s.camera.position.copy(s.look).lerp(s.home, .74); s.controls.target.copy(s.look); s.camera.lookAt(s.look); s.camera.updateProjectionMatrix();
   apply(id); s.renderer.render(s.scene, s.camera);
   const g = target.getContext('2d'); g.filter = PRESETS[id].grade || 'none'; g.drawImage(s.canvas, 0, 0, target.width, target.height); g.filter = 'none';
@@ -169,7 +173,7 @@ export function openLight(id, ui) {
   <div class="xRow"><button class="xCopy xPrimary">코드 복사</button><button class="xSave">파일 저장</button></div></aside></div>`;
   document.body.append(dlg); document.documentElement.classList.add('xOpen');
   const $ = q => dlg.querySelector(q), stage = $('.xStage');
-  stage.append(s.canvas); s.camera.position.copy(s.home); s.controls.target.copy(s.look); s.controls.update();
+  live = true; stage.append(s.canvas); s.camera.position.copy(s.home); s.controls.target.copy(s.look); s.controls.update();
   function size() { const r = stage.getBoundingClientRect(), w = Math.max(200, r.width), h = Math.max(160, r.height); s.renderer.setPixelRatio(Math.min(2, devicePixelRatio)); s.renderer.setSize(w, h, false); s.camera.aspect = w / h; s.camera.updateProjectionMatrix(); }
   const ro = new ResizeObserver(size); ro.observe(stage);
   const fields = [['키 밝기', 'key', 'i', 0, 8, .05], ['키 방향 (°)', 'key', 'az', -180, 180, 1], ['키 높이 (°)', 'key', 'el', 3, 89, 1], ['키 퍼짐', 'key', 'ang', .1, 1.1, .01], ['가장자리 부드러움', 'key', 'pen', 0, 1, .01], ['보조광', 'fill', 'i', 0, 4, .05], ['뒤쪽 빛', 'rim', 'i', 0, 4, .05], ['공간광', 'room', 2, 0, 3, .01], ['노출', null, 'exposure', .4, 1.6, .01], ['그림자 농도', null, 'shadow', 0, .8, .01]];
@@ -189,7 +193,7 @@ export function openLight(id, ui) {
   function code() { $('.xCode').textContent = (codeKind === 'three' ? threeCode : r3fCode)(list[idx].id); }
   function loop(t) { raf = requestAnimationFrame(loop); s.controls.update(); const l = list[idx]; if (PRESETS[l.id].fx) s.lighting.update((t - start) / 1000, matchMedia('(prefers-reduced-motion: reduce)').matches, s.camera); s.renderer.render(s.scene, s.camera); }
   function step(d) { idx = (idx + d + list.length) % list.length; show(); }
-  function close() { cancelAnimationFrame(raf); ro.disconnect(); s.canvas.style.filter = ''; s.canvas.remove(); dlg.remove(); document.documentElement.classList.remove('xOpen'); removeEventListener('keydown', key, true); ui.closed(); }
+  function close() { live = false; setTimeout(flush, 30); cancelAnimationFrame(raf); ro.disconnect(); s.canvas.style.filter = ''; s.canvas.remove(); dlg.remove(); document.documentElement.classList.remove('xOpen'); removeEventListener('keydown', key, true); ui.closed(); }
   function key(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (e.target.tagName !== 'INPUT' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.stopPropagation(); e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } }
   addEventListener('keydown', key, true);
   $('.xBack').onclick = close; $('.xPrev').onclick = () => step(-1); $('.xNext').onclick = () => step(1);

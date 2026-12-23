@@ -5,6 +5,7 @@ import { shadeTile, weftTile } from './weave.js';
 import { openStudio, cardList, savePng } from './studio.js';
 import { loadFont, fontReady, family, FONTS, fontData } from './assets25.js';
 import { PALETTES } from './fabric.js';
+import { textCombos } from './combos.js';
 const TAU = Math.PI * 2, { sin, cos, PI, floor, abs, max, min, sqrt, hypot, pow } = Math;
 const match = (q, text) => !q || q.trim().split(/\s+/).every(w => text.toLowerCase().includes(w.toLowerCase()));
 const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -79,7 +80,8 @@ function draw(c, e, st, o = {}) {
 }
 const MOD = {
   eyebrow: 'TEXT EFFECT', title: '글자 효과', size: () => [1400, 1050], init,
-  controls: (e, st) => [{ key: 'text', label: '글자 (줄 바꿈 가능)', type: 'text', lines: 2, max: 60 }, { key: 'font', label: '글꼴', type: 'select', options: FONTS.filter(([k]) => fontData()[k]) }, { key: 'size', label: '글자 크기', min: 30, max: 130, unit: '%' }, { key: 'pal', label: '색 (첫 번째가 바탕)', type: 'colors', presets: [['원래 색', e.pal]] }, ...(e.opaque ? [] : [{ key: 'clear', label: '배경 투명하게', min: 0, max: 1 }])],
+  controls: (e, st) => [{ key: 'text', label: '글자 (줄 바꿈 가능)', type: 'text', lines: 2, max: 60 }, { key: 'font', label: '글꼴', type: 'select', options: FONTS.filter(([k]) => fontData()[k]) }, { key: 'size', label: '글자 크기', min: 30, max: 130, unit: '%' }, { key: 'pal', label: '색 (첫 번째가 바탕)', type: 'colors', presets: textCombos(e) }, ...(e.opaque ? [] : [{ key: 'clear', label: '배경 투명하게', min: 0, max: 1 }])],
+  picks: new Map(), combos: textCombos, pick(e, st, k) { st.pal = [...textCombos(e)[k][1]]; },
   draw(c, e, st) { draw(c, e, st); },
   exports: (e, _, ctx) => [['PNG 저장 (2800px)', async s => { await Promise.all([loadFont(s.font), loadFont('BlackHanSans')]); const c = canvas(2800, 2100); draw(c, e, s, { checker: false }); await savePng(c, 'text-' + e.id); ctx.say?.(s.clear && !e.opaque ? '배경 없는 PNG로 저장했어요' : 'PNG로 저장했어요'); }]],
   note: '글꼴은 모두 상업용으로 쓸 수 있는 오픈 라이선스(OFL)예요. 한글은 검은고딕·주아·도현·송명에 들어 있고, 다른 글꼴을 고르면 한글 부분만 검은고딕으로 보여요.',
@@ -87,6 +89,6 @@ const MOD = {
 const state = { group: '' };
 export function listText(ctx) {
   state.relist = () => listText(ctx); const items = E.filter(e => (!state.group || e.group === state.group) && match(ctx.query, [e.ko, e.en, e.desc, e.group, '글자 효과 텍스트 text effect 타이포'].join(' ')));
-  cardList(ctx, { heading: ctx.types.textfx[2], desc: ctx.types.textfx[3], groups: TEXT_GROUPS, state, items, thumbSize: () => [560, 420], paintThumb: (c, e) => { const st = init(e); st.redraw = () => { if (c.isConnected) { draw(c, e, st); c.parentElement.classList.add('ready'); } }; if (!draw(c, e, st)) throw new Error('later'); }, open: i => openStudio(MOD, i, items, ctx), sub: e => e.en + ' · ' + e.group });
+  cardList(ctx, { heading: ctx.types.textfx[2], desc: ctx.types.textfx[3], groups: TEXT_GROUPS, state, items, thumbSize: () => [560, 420], mod: MOD, paintThumb: (c, e, k) => { const st = init(e); if (k) MOD.pick(e, st, k); st.redraw = () => { if (c.isConnected) { draw(c, e, st); c.parentElement.classList.add('ready'); } }; if (!draw(c, e, st)) throw new Error('later'); }, open: i => openStudio(MOD, i, items, ctx), sub: e => e.en + ' · ' + e.group });
 }
 export const textCount = E.length; export const resetText = () => { state.group = ''; }; export { draw as drawText, init as initText, PALETTES };

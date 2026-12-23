@@ -6,9 +6,10 @@ import { HEROES, ACTIONS, FPS, stage, sheet, frameCount } from './pixel-core.js'
 import PIXEL_SRC from './pixel-core.js?raw';
 import { openStudio, cardList, savePng, el } from './studio.js';
 import { download } from './light.js';
+import { TONES, toned, frameCombos, comboRow } from './combos.js';
 
 const match = (q, text) => !q || q.trim().split(/\s+/).every(w => text.toLowerCase().includes(w.toLowerCase()));
-const imgsFor = (st, kinds) => st && st.custom ? kinds.map((_, i) => st.custom[i % st.custom.length]) : kinds.map((k, i) => photo(i === 0 && st ? st.imgs[0] : k, 1200, 900));
+const imgsFor = (st, kinds) => (st && st.custom ? kinds.map((_, i) => st.custom[i % st.custom.length]) : kinds.map((k, i) => photo(i === 0 && st?.imgs ? st.imgs[0] : k, 1200, 900))).map(im => toned(im, st?.tone));
 
 // ───── 이미지 프레임 ─────
 const frameState = { group: '' };
@@ -18,7 +19,8 @@ const FRAME_MOD = {
   eyebrow: 'IMAGE FRAME', title: '이미지 프레임', photos: true,
   size: f => frameSize(f, true), slots: f => f.photos.length,
   init: f => ({ ...f.def, imgs: [...f.photos], custom: null, dark: f.colors?.dark, light: f.colors?.light }),
-  controls: f => [...Object.keys(f.def).map(k => ({ key: k, label: FRAME_CONTROLS[k][0], min: FRAME_CONTROLS[k][1], max: FRAME_CONTROLS[k][2], unit: FRAME_CONTROLS[k][3] })), ...(f.colors ? [{ key: 'dark', label: '어두운 색', type: 'color' }, { key: 'light', label: '밝은 색', type: 'color' }] : [])],
+  picks: new Map(), source: (f, st) => imgsFor({ ...st, tone: 0 }, f.photos)[0], combos: frameCombos, pick(f, st, k) { st.combo = k; if (f.colors) [st.dark, st.light] = frameCombos(f)[k][1]; else st.tone = k; },
+  controls: f => [{ key: 'combo', label: '색 조합', type: 'combos', options: frameCombos(f) }, ...Object.keys(f.def).map(k => ({ key: k, label: FRAME_CONTROLS[k][0], min: FRAME_CONTROLS[k][1], max: FRAME_CONTROLS[k][2], unit: FRAME_CONTROLS[k][3] })), ...(f.colors ? [{ key: 'dark', label: '어두운 색', type: 'color' }, { key: 'light', label: '밝은 색', type: 'color' }] : [])],
   draw(c, f, st) { const [w, h] = frameSize(f, true); const out = renderFrame(f, imgsFor(st, f.photos), st, w, h, { colors: f.colors ? { dark: st.dark, light: st.light } : undefined }); c.getContext('2d').drawImage(out, 0, 0); },
   exports: (f, st, ctx) => [['PNG 저장 · 1440px', s => { const [w, h] = frameSize(f, true); savePng(renderFrame(f, imgsFor(s, f.photos), s, w, h, { colors: f.colors ? { dark: s.dark, light: s.light } : undefined }), 'frame-' + f.id); ctx.say?.('PNG로 저장했어요'); }],
     ['2160px로 저장', s => { const w = 2160, h = Math.round(w * f.ratio[1] / f.ratio[0]); savePng(renderFrame(f, imgsFor(s, f.photos), s, w, h, { colors: f.colors ? { dark: s.dark, light: s.light } : undefined }), 'frame-' + f.id + '-2160'); }]],
@@ -28,7 +30,7 @@ export function listFrames(ctx) {
   const relist = () => listFrames(ctx); frameState.relist = relist;
   const items = FRAMES.filter(f => (!frameState.group || FRAME_GROUPS[f.id] === frameState.group) && match(ctx.query, [f.ko, f.en, f.desc, FRAME_GROUPS[f.id]].join(' ')));
   cardList(ctx, { heading: '이미지 프레임 · ' + FRAMES.length, desc: '사진을 감싸는 우표·콜라주·인화 레이아웃이에요. 열어서 내 사진을 넣고 크기와 모양을 바꾼 뒤 PNG로 저장하세요.', groups: [...new Set(Object.values(FRAME_GROUPS))], state: frameState, items,
-    thumbSize: f => frameSize(f, false), paintThumb: (c, f) => { const [w, h] = frameSize(f, false); c.getContext('2d').drawImage(renderFrame(f, imgsFor(null, f.photos), {}, w, h), 0, 0); },
+    mod: FRAME_MOD, thumbSize: f => frameSize(f, false), paintThumb: (c, f, k) => { const [w, h] = frameSize(f, false), st = {}; if (k) FRAME_MOD.pick(f, st, k); c.getContext('2d').drawImage(renderFrame(f, imgsFor(st, f.photos), {}, w, h, { colors: st.dark ? { dark: st.dark, light: st.light } : undefined }), 0, 0); },
     badge: f => FRAME_GROUPS[f.id], open: i => openStudio(FRAME_MOD, i, items, ctx), cls: 'xStudioCard xFrameCard' });
 }
 
@@ -37,7 +39,8 @@ const GLASS_MOD = {
   eyebrow: 'GLASS & FOIL OVERLAY', title: '이미지 오버레이 · 유리 질감', photos: true,
   size: () => [900, 1125], slots: () => 1,
   init: gI => ({ ...gI.def, imgs: [gI.photo], custom: null }),
-  controls: gI => Object.keys(gI.def).map(k => ({ key: k, label: GLASS_CONTROLS[k][0], min: GLASS_CONTROLS[k][1], max: GLASS_CONTROLS[k][2], unit: GLASS_CONTROLS[k][3] })),
+  picks: new Map(), source: (gI, st) => st.custom?.[0] || photo(st.imgs?.[0] || gI.photo, 1200, 900), combos: () => TONES, pick(gI, st, k) { st.combo = st.tone = k; },
+  controls: gI => [{ key: 'combo', label: '색 조합', type: 'combos', options: TONES }, ...Object.keys(gI.def).map(k => ({ key: k, label: GLASS_CONTROLS[k][0], min: GLASS_CONTROLS[k][1], max: GLASS_CONTROLS[k][2], unit: GLASS_CONTROLS[k][3] }))],
   draw(c, gI, st) { const out = renderGlass(gI, imgsFor(st, [gI.photo])[0], st, 900, 1125); c.getContext('2d').drawImage(out, 0, 0); },
   exports: (gI, st, ctx) => [['적용 이미지 PNG', s => { savePng(renderGlass(gI, imgsFor(s, [gI.photo])[0], s, 2880, 3600), 'glass-' + gI.id); ctx.say?.('PNG로 저장했어요'); }],
     ['질감만 PNG', s => savePng(glassTexture(gI, s, 2880, 3600), 'glass-texture-' + gI.id)]],
@@ -50,10 +53,11 @@ export function glassCards(ctx) {
   const head = el(null, 'div', 'xSectionHead'); el(head, 'b', '', '유리 · 호일 질감 ' + items.length); el(head, 'span', '', '사진을 유리 너머로 굴절시키거나 금속 호일로 덮어요');
   const wrap = el(null, 'div', 'xGlassGrid'); g.prepend(head, wrap);
   for (const [i, it] of items.entries()) {
-    const card = el(wrap, 'button', 'gCard xCard xStudioCard xGlassCard'); card.setAttribute('aria-label', it.ko + ' 열기');
+    const box = el(wrap, 'div', 'gCard xCard xStudioCard xGlassCard'), card = el(box, 'button', 'xOpenCard'); card.setAttribute('aria-label', it.ko + ' 열기');
     const tile = el(card, 'div', 'xThumb'); tile.style.aspectRatio = '4/5'; const c = el(tile, 'canvas'); c.width = 560; c.height = 700;
     el(card, 'strong', '', it.ko); el(card, 'small', '', it.en); card.onclick = () => openStudio(GLASS_MOD, i, items, ctx);
-    setTimeout(() => { if (c.isConnected) { c.getContext('2d').drawImage(renderGlass(it, photo(it.photo, 1200, 900), {}, 1120, 1400), 0, 0, c.width, c.height); tile.classList.add('ready'); } }, 40 + i * 30);
+    const paint = () => { if (c.isConnected) { c.getContext('2d').drawImage(renderGlass(it, toned(photo(it.photo, 1200, 900), GLASS_MOD.picks.get(it.id)), {}, 1120, 1400), 0, 0, c.width, c.height); tile.classList.add('ready'); } };
+    const row = comboRow(box, TONES, GLASS_MOD.picks.get(it.id), k => { GLASS_MOD.picks.set(it.id, k); paint(); }); row.original(photo(it.photo, 1200, 900)); setTimeout(paint, 40 + i * 30);
   }
 }
 

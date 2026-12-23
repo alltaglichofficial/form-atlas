@@ -99,10 +99,12 @@ function TAU() { return Math.PI * 2; }
 // 렌더한 사진이 준비되면 예전 그림 대신 사용
 let SHOT = null; const SWAP = { sea: 'coast', coast: 'pool', crowd: 'shapes', leaves: 'tulip', blinds: 'wall', field: 'dune', night: 'night', wall: 'perfume' };
 export const useShots = get => { SHOT = get; };
-export const kindOf = k => SHOT && SHOT(SWAP[k] || k) ? SWAP[k] || k : k;
+// '@이름'은 렌더한 사진을 그대로 가리킴 (예전 그림 이름과 겹치는 wall·coast 구분용)
+const real = k => k[0] === '@' ? k.slice(1) : SWAP[k] || k;
+export const kindOf = k => SHOT && SHOT(real(k)) ? real(k) : k;
 export const PHOTO_KINDS = Object.keys(MAKERS);
 export function photo(kind, W = 1200, H = 900) {
-  const im = SHOT && SHOT(SWAP[kind] || kind); if (im) { const k = 'shot-' + (SWAP[kind] || kind) + W + 'x' + H; if (!cache.has(k)) { const c = canvas(W, H), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; cover(g, im, 0, 0, W, H); cache.set(k, c); } return cache.get(k); }
+  const im = SHOT && SHOT(real(kind)); if (im) { const k = 'shot-' + real(kind) + W + 'x' + H; if (!cache.has(k)) { const c = canvas(W, H), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; cover(g, im, 0, 0, W, H); cache.set(k, c); } return cache.get(k); }
   if (!MAKERS[kind]) kind = 'wall';
   const k = kind + W + 'x' + H; if (!cache.has(k)) cache.set(k, MAKERS[kind](W, H)); return cache.get(k);
 }
