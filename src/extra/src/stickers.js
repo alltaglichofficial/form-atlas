@@ -3,6 +3,7 @@ import { canvas, rng } from './photos.js';
 import { mix, lum } from './patterns.js';
 import { openStudio, cardList, savePng } from './studio.js';
 import { download } from './light.js';
+import { more } from './stickers2.js';
 import { loadFont, loadFonts, fontReady, fontCss, family, FONTS, fontData } from './assets25.js';
 const TAU = Math.PI * 2, { sin, cos, PI, abs, max, min, hypot, floor, sqrt, pow } = Math, n1 = v => Math.round(v * 10) / 10;
 const match = (q, text) => !q || q.trim().split(/\s+/).every(w => text.toLowerCase().includes(w.toLowerCase()));
@@ -120,11 +121,13 @@ add('norigae', '노리개', 'Norigae', '꾸미기', ['#b3342b', '#e0ab45', '#2e6
 add('cat', '고양이 얼굴', 'Cat Face', '꾸미기', ['#e9a254', '#2c2622', '#fff3df', '#d9654a'], '줄무늬 치즈 고양이.', c => { const o = 'M-82-92L-34-66Q0-76 34-66L82-92Q94-40 88 4Q78 82 0 82Q-78 82-88 4Q-94-40-82-92Z'; return { s: f(o, c[0]) + f('M-74-74L-46-58L-70-36ZM74-74L46-58L70-36Z', c[3]) + ell(0, 40, 44, 34, c[2]) + st('M0-66V-40M-18-62L-15-42M18-62L15-42M-86 4L-66 6M-82 24L-64 22M86 4L66 6M82 24L64 22', dk(c[0], .35), 7) + ell(-36, 2, 9, 12, c[1]) + ell(36, 2, 9, 12, c[1]) + f(circ(-33, -3, 3.4) + circ(39, -3, 3.4), '#ffffff') + f('M-9 26H9L0 36Z', c[3]) + st('M0 36V44M0 44Q-10 58-22 50M0 44Q10 58 22 50', c[1], 4), o }; });
 add('toast', '식빵', 'Toast', '꾸미기', ['#c9853f', '#f8e3b8', '#f6c945', '#2c2622'], '버터를 올린 웃는 식빵.', c => { const o = 'M-70 92Q-82 92-82 78V-8C-104-24-98-84-46-86H46C98-84 104-24 82-8V78Q82 92 70 92Z'; return { s: f(o, c[0]) + f(o, c[1], ' transform="translate(0 1) scale(.87)"') + g(rect(-24, -20, 48, 34, 7, c[2]) + st('M-15-11H6', '#ffffff', 5, ' opacity=".8"'), 'translate(6 -34) rotate(-9)') + face(c[3], 34, .85), o }; });
 add('clip', '클립', 'Paper Clip', '꾸미기', ['#3f7f86'], '종이에 끼우는 둥근 클립.', c => ({ s: g(st('M26-40V44A26 26 0 0 1-26 44V-58A36 36 0 0 1 46-58V52A46 46 0 0 1-46 52V-34', c[0], 10), 'rotate(24)'), o: 'M-10-98C40-104 84-70 66-14L36 62C16 104-60 100-70 50L-36-44Z' }), { clear: 1 });
-E.forEach((e, i) => { if (i >= V23) e.nu = 1; });
+const V30 = E.length;
+more(add, { f, st, g, T, arc, circ, round, polar, smooth, star, scallop, flower, sparkle, P, rect, ell, box, dk, lt, mix, n1, rng });
+E.forEach((e, i) => { if (i >= V30) e.nu = 2; else if (i >= V23) e.nu = 1; });
 
-export const STICKER_GROUPS = ['도형', 'Y2K', '레트로', '배지·라벨', '말풍선·화살표', '꾸미기'];
+export const STICKER_GROUPS = ['음식', '동물·식물', '한국', '도형', 'Y2K', '레트로', '배지·라벨', '말풍선·화살표', '꾸미기'];
 // 전체 보기에서 종류가 고루 섞이도록 갈래를 번갈아 놓음
-export const STICKERS = (() => { const q = ['배지·라벨', 'Y2K', '꾸미기', '레트로', '도형', '말풍선·화살표'].map(n => E.filter(e => e.group === n).sort((a, b) => (b.nu || 0) - (a.nu || 0))), out = []; while (q.some(x => x.length)) for (const x of q) if (x.length) out.push(x.shift()); return out.length === E.length ? out : E; })();
+export const STICKERS = (() => { const q = ['음식', '배지·라벨', '동물·식물', 'Y2K', '한국', '꾸미기', '레트로', '도형', '말풍선·화살표'].map(n => E.filter(e => e.group === n).sort((a, b) => (b.nu || 0) - (a.nu || 0))), out = []; while (q.some(x => x.length)) for (const x of q) if (x.length) out.push(x.shift()); return out.length === E.length ? out : E; })();
 const init = e => ({ pal: [...e.pal], text: e.text, font: e.font, style: 'flat', edge: 9, rot: 0, bg: '#e9e6df' });
 // 최종 SVG. css = 글꼴을 담은 @font-face
 export function svgOf(e, s, o = {}) {
