@@ -13,7 +13,7 @@ const menuOf=k=>MENUS[k]?k:Object.keys(MENUS).find(m=>MENUS[m].kinds.includes(k)
  types.button[0]=types.button[2]='기본 버튼'
  types.ui=['UI','layout-grid','UI','바로 눌러 보는 화면 요소와 릴스 장면, 제작 도구를 한곳에 모았어요. 이름을 누르면 설정과 코드가 열려요.']
  types.buttons=['버튼','mouse-pointer-click','버튼','기본·유리·표면 효과·광학 버튼을 한곳에 모았어요. 직접 눌러 보고, 이름을 누르면 코드와 설정이 열려요.']
- types.motions=['웹 모션 · 컴포넌트','move','웹 모션 · 컴포넌트','움직임 소스와 리액트 컴포넌트를 함께 모았어요. 카드에서 바로 써 보고, 이름을 눌러 코드를 가져가세요.']
+ types.motions=['웹 모션·컴포넌트','move','웹 모션 · 컴포넌트','움직임 소스와 리액트 컴포넌트를 함께 모았어요. 카드에서 바로 써 보고, 이름을 눌러 코드를 가져가세요.']
  const first=['ui','buttons','motions'],t={}
  for(const k of ['home',...first,...Object.keys(types)])t[k]??=types[k]
  for(const k of Object.keys(types))delete types[k];Object.assign(types,t)
@@ -28,13 +28,28 @@ const menuOf=k=>MENUS[k]?k:Object.keys(MENUS).find(m=>MENUS[m].kinds.includes(k)
   for(let i=0;rows.some(r=>i<r.length);i++)for(const r of rows)if(r[i])out.push(r[i])
   return out}
 
+ // 왼쪽 메뉴 묶음. 제목을 누르면 접히고, 접어도 지금 보는 메뉴는 남겨 둔다
+ const BUNDLES=[['3D',['pbr','light']],['웹',['ui','buttons','motions','icon']],['디자인',['posts','board','wrap','frame','textfx','gradient','sticker','guide','fabric']],['',['audio','recent','fav']]]
+ let folded=[];try{folded=JSON.parse(localStorage.getItem('atlas-folded'))||[]}catch{}
+ function bundle(p,by,now){
+  const rest=new Set(p.children)
+  for(const [name,keys] of BUNDLES){
+   const items=keys.map(k=>types[k]&&by[types[k][0]]).filter(b=>b&&rest.has(b));if(!items.length)continue
+   const g=el(p,'div','navG');items.forEach(b=>rest.delete(b))
+   if(name){g.setAttribute('role','group');g.setAttribute('aria-label',name)
+    const h=btn(g,name,()=>{folded=folded.includes(name)?folded.filter(x=>x!==name):[...folded,name];try{localStorage.setItem('atlas-folded',JSON.stringify(folded))}catch{}paint()},'navH');h.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>')
+    const paint=()=>{const shut=folded.includes(name);h.setAttribute('aria-expanded',!shut);items.forEach(b=>b.hidden=shut&&!b.classList.contains('sel'))};paint()}
+   g.append(...items)}
+  if(rest.size)p.lastElementChild.prepend(...rest)}
+
  const nav26=nav
  nav=function(){nav26.apply(this,arguments)
   const p=$('nav'),by={};for(const b of p.children){const n=b.querySelector('small')?.textContent||'';by[b.textContent.slice(0,b.textContent.length-n.length).trim()]=b}
   const cur=menuOf(tab)
   for(const k in types){const b=by[types[k][0]];if(!b)continue
    if(menuOf(k)&&!MENUS[k]){b.remove();continue}
-   if(MENUS[k]){b.querySelector('small').textContent=count(k);b.classList.toggle('sel',cur===k)}}}
+   if(MENUS[k]){b.querySelector('small').textContent=count(k);b.classList.toggle('sel',cur===k)}}
+  bundle(p,by,cur||tab)}
 
  // 종류 고르기 줄
  const bar=document.createElement('div');bar.id='kinds';bar.setAttribute('role','group');bar.setAttribute('aria-label','종류');$('filters').before(bar)

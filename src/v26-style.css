@@ -77,3 +77,11 @@ html.dark #kinds button,html.dark #kinds button.on{background:none!important;col
 html.dark .xCombos button[aria-pressed=true],html.dark #grid .xCombos button[aria-pressed=true]{border-color:#ecebe5}
 @media(pointer:coarse){.xCombos i{height:30px}}
 .xPhotoRow button.on{background:transparent!important;color:var(--ink)!important}
+
+/* v28 왼쪽 메뉴 묶음 */
+.navG+.navG{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#nav .navG button{width:100%}#nav .navG button[hidden]{display:none}
+#nav .navG .navH{display:flex;align-items:center;justify-content:space-between;min-height:30px;padding:4px 12px;margin-bottom:2px;font-size:13px;font-weight:700;color:var(--muted);background:none}
+#nav .navG .navH:hover{color:var(--ink)}#nav .navG .navH svg{width:15px;height:15px;margin:0;transition:transform .15s}#nav .navG .navH[aria-expanded=false] svg{transform:rotate(-90deg)}
+@media(pointer:coarse){#nav .navG .navH{min-height:42px}}
+#nav .navG:first-child{margin-top:10px}#nav .navG button:not(.navH){padding-right:8px}
