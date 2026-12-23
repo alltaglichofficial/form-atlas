@@ -1,5 +1,8 @@
 // 도시·자연 모델 모음. 사물과 같은 방식으로 소재·조명·카메라·저장을 씀
 import { SEOUL } from './seoul3d.js';
+import { SEOUL2 } from './seoul3d2.js';
+import { KOREA } from './korea3d.js';
+import { PARK2, CITY2 } from './urban3d.js';
 import { PLANTS, PARK } from './nature3d.js';
 import { PEOPLE } from './people3d.js';
 import { CITY, WATER, VIEWS } from './city3d.js';
@@ -8,6 +11,9 @@ for (const m of PLANTS) m.cam = { el: 8, ...m.cam };
 for (const m of PEOPLE) m.cam = { az: -32, el: 7, ...m.cam };
 // 1단위가 1m인 작은 모형은 표면의 결을 더 촘촘하게
 const finer = (list, k) => { for (const m of list) { const b = m.raw = m.build; m.build = p => { const o = b(p); for (const g of new Set(o.filter(q => m.slots[q[0]]?.[1] !== 'wood').map(q => q[1]))) { const u = g.attributes.uv.array; for (let i = 0; i < u.length; i++) u[i] *= k; } return o; }; } };
-finer(PARK, 4); finer(CITY, 1.6); finer(WATER, 1.5);
-export const PLACES = [...VIEWS, ...SEOUL, ...PLANTS, ...PARK, ...CITY, ...ROADS, ...PEOPLE, ...WATER];
-export const PLACE_GROUPS = ['풍경 모형', '서울 랜드마크', '나무·식물', '공원 요소', '건물·거리', '도로 지형', '사람', '물·지형'];
+finer([...PARK, ...PARK2, ...CITY2], 4); finer(CITY, 1.6); finer(WATER, 1.5);
+export const PLACES = [...VIEWS, ...SEOUL, ...SEOUL2, ...KOREA, ...PLANTS, ...PARK, ...PARK2, ...CITY, ...CITY2, ...ROADS, ...PEOPLE, ...WATER];
+export const PLACE_GROUPS = ['풍경 모형', '서울 랜드마크', '전국 랜드마크', '나무·식물', '공원 요소', '건물·거리', '도로 지형', '사람', '물·지형'];
+// 유리 외벽이 안쪽을 보고 있던 건물: 바깥을 보게 뒤집음
+const outward = g => { const s = g.index ? g.toNonIndexed() : g, P = s.attributes.position.array, N = s.attributes.normal.array; let cx = 0, cz = 0, o = 0, n = 0; for (let i = 0; i < P.length; i += 3) { cx += P[i]; cz += P[i + 2]; } cx /= P.length / 3; cz /= P.length / 3; for (let i = 0; i < P.length; i += 9) { const ux = P[i + 3] - P[i], uy = P[i + 4] - P[i + 1], uz = P[i + 5] - P[i + 2], vx = P[i + 6] - P[i], vy = P[i + 7] - P[i + 1], vz = P[i + 8] - P[i + 2], d = (uy * vz - uz * vy) * (P[i] - cx) + (ux * vy - uy * vx) * (P[i + 2] - cz); d > 0 ? o += d : n -= d; } if (o > n * .1) return g; for (const a of Object.values(s.attributes)) { const k = a.itemSize, v = a.array; for (let i = 0; i < v.length; i += k * 3) for (let j = 0; j < k; j++) { const t = v[i + k + j]; v[i + k + j] = v[i + k * 2 + j]; v[i + k * 2 + j] = t; } } for (let i = 0; i < N.length; i++) N[i] = -N[i]; return s; };
+for (const [id, ks] of Object.entries({ office: ['glass', 'lobby'], lottetower: ['glass', 'bglass', 'spine'], b63: ['glass', 'bglass'] })) { const m = PLACES.find(q => q.id === id), b = m.build; m.build = p => b(p).map(([k, g]) => [k, ks.includes(k) ? outward(g) : g]); }

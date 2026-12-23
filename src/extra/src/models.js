@@ -1,6 +1,9 @@
 // 사물 모델. 모두 코드로 만든 형상이라 치수를 바꿀 수 있고 저작권 제한이 없다. 단위 cm, 바닥 y=0
 import * as THREE from 'three';
-import { CLIMB, CLIMB_GROUP } from './climb3d.js';
+import { CLIMB, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP } from './climb3d.js';
+import './climb3d2.js';
+import { TILES, TILE_GROUP } from './tile3d.js';
+import { SWIM, SWIM_GROUP } from './swim3d.js';
 import { wob, ribs, sweep, twist, drops, soft, curve, lathe, rbox, cyl, ball, tube, sheet, wrapLabel, flatLabel, extrude, poly, rrect, shapeOf, inflate, coverage, boxUV, TILE } from './geo3d.js';
 const { sin, cos, PI, max, min, abs, hypot, pow, sign } = Math, TAU = PI * 2;
 // 부품: [소재 칸, 형상, 위치, 회전]
@@ -181,8 +184,9 @@ obj('lock', '자물쇠', 'Padlock', I, '보안과 비공개를 나타내는 자�
 obj('magnifier', '돋보기', 'Magnifier', I, '검색을 나타내는 돋보기.', { a: ['테', 'metal', '#c2a262'], b: ['손잡이', 'wood', '#7d4526'], c: ['렌즈', 'clear', '#f3faf8'] }, { s: ['크기', 6, 20, 13] }, p => { const k = p.s / 13, c = [-1.6 * k, 8.4 * k, 0], S = v => v.map(n => n * k), dir = -2.3, at = [(-1.6 + 3.4 * sin(PI - .69)) * k, (8.4 - 3.4 * cos(.69)) * k, 0], rot = [0, 0, .69 + PI], ring = lathe(soft([[3.2, -.42], [3.75, -.42, .12], [3.82, -.2, .08], [3.82, .2, .08], [3.75, .42, .12], [3.2, .42, .1], [3.12, .2], [3.12, -.2], [3.2, -.42]].map(S), 6), { seg: 144 }).rotateX(PI / 2);
   return [['a', ring, c], ['c', lathe(soft([[0, -.42], [1.8, -.3, .6], [3.16, -.08], [3.16, .08], [1.8, .3, .6], [0, .42]].map(S)), { seg: 128 }).rotateX(PI / 2), c], ['a', lathe(soft([[0, -.1], [.5, -.1], [.5, .5, .1], [.78, .7, .1], [.78, 1.1, .06], [.7, 1.14], [.7, 1.24], [.78, 1.28, .06], [.78, 1.6, .08], [0, 1.6]].map(S)), { seg: 72 }), at, rot], ['b', sweep(S([0, 1.55, 0]).length ? [S([0, 1.55, 0]), S([0, 3, 0]), S([0, 5, 0]), S([0, 6.9, 0])] : [], t => { const q = (.66 + .3 * sin(pow(t, .8) * PI * .86)) * k; return [q, q]; }, { n: 50, seg: 40 }), at, rot], ['a', lathe(soft([[0, 6.8], [.86, 6.8, .08], [.84, 7.1, .1], [.5, 7.35, .2], [0, 7.4]].map(S)), { seg: 72 }), at, rot]]; });
 
-O.push(...CLIMB.map(m => ({ cam: m.id === 'climbwall' ? { az: -30, el: 10 } : { az: -34, el: 20 }, ...m })));
+O.push(...CLIMB.map(m => ({ ...m, cam: m.cam || (m.id === 'climbwall' ? { az: -30, el: 10 } : { az: -34, el: 20 }) })));
+O.push(...TILES, ...SWIM);
 export const MODELS = O;
-export const MODEL_GROUPS = [G, S, L, CLIMB_GROUP, I];
+export const MODEL_GROUPS = [G, S, L, TILE_GROUP, SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
 export const model = id => O.find(m => m.id === id);
 export const defaults = m => Object.fromEntries(Object.entries(m.params).map(([k, v]) => [k, v[3]]));

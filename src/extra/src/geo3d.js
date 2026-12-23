@@ -64,8 +64,11 @@ export function ribs(r, y0, y1, n, d, { sharp = 1 } = {}) { const h = y1 - y0, e
 const pow01 = (v, k) => Math.pow(max(0, min(1, v)), k);
 // 굵기가 변하는 막대: size(t) → [폭, 두께]. 결이 길이 방향으로 흐름
 export function sweep(points, size, { n = 60, seg = 24, up = [0, 0, 1], pow = 2 } = {}) {
-  const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, 'centripetal'), P = c.getSpacedPoints(n), U = new THREE.Vector3(...up), len = c.getLength(), T = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), q = P.map((p, i) => { T.subVectors(P[min(n, i + 1)], P[max(0, i - 1)]).normalize(); A.copy(U).addScaledVector(T, -U.dot(T)).normalize(); B.crossVectors(T, A); return [p, A.clone(), B.clone()]; }), e = 2 / pow, sg = Math.sign;
-  const body = sheet(seg, n, (u, v) => { const [p, a, b] = q[round(v * n)], [w, h] = size(v), t = -u * TAU, x = sg(cos(t)) * abs(cos(t)) ** e * w, y = sg(sin(t)) * abs(sin(t)) ** e * h; return [p.x + a.x * x + b.x * y, p.y + a.y * x + b.y * y, p.z + a.z * x + b.z * y]; }, { closeU: true, su: max(.25, TAU * size(.5)[0] / TILE), sv: len / TILE }); return body;
+  const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, 'centripetal'), P = c.getSpacedPoints(n), U = new THREE.Vector3(...up), len = c.getLength(), T = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), q = P.map((p, i) => { T.subVectors(P[min(n, i + 1)], P[max(0, i - 1)]).normalize(); A.copy(U).addScaledVector(T, -U.dot(T)).normalize(); B.crossVectors(T, A); return [p, A.clone(), B.clone()]; }), e = 2 / pow, sg = Math.sign, P0 = i => P[i];
+  const body = sheet(seg, n, (u, v) => { const [p, a, b] = q[round(v * n)], [w, h] = size(v), t = -u * TAU, x = sg(cos(t)) * abs(cos(t)) ** e * w, y = sg(sin(t)) * abs(sin(t)) ** e * h; return [p.x + a.x * x + b.x * y, p.y + a.y * x + b.y * y, p.z + a.z * x + b.z * y]; }, { closeU: true, flip: true, su: max(.25, TAU * size(.5)[0] / TILE), sv: len / TILE });
+  // 양 끝을 막음
+  { const a = body.attributes, P = [...a.position.array], N = [...a.normal.array], T = [...a.uv.array], I = [...body.index.array]; for (const e of [0, n]) { const [p] = q[e], t = new THREE.Vector3().subVectors(P0(e ? n : 1), P0(e ? n - 1 : 0)).normalize().multiplyScalar(e ? 1 : -1), b = P.length / 3; P.push(p.x, p.y, p.z); N.push(t.x, t.y, t.z); T.push(0, 0); for (let j = 0; j <= seg; j++) { const i = (e * (seg + 1) + j) * 3; P.push(P[i], P[i + 1], P[i + 2]); N.push(t.x, t.y, t.z); T.push((P[i] - p.x) / TILE, (P[i + 1] - p.y + P[i + 2] - p.z) / TILE); if (j) e ? I.push(b, b + j + 1, b + j) : I.push(b, b + j, b + j + 1); } }
+  return make(P, N, T, I); }
 }
 // 꼬인 끈: 가는 가닥 여러 개를 감아 만듦
 export function twist(points, r, { strands = 3, turns, n = 240 } = {}) {

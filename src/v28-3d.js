@@ -3,8 +3,8 @@
 ;(()=>{
 const X=window.AtlasExtra;if(!X||!X.list3d)return
 const C=X.counts3d,pick=(...a)=>a.find(n=>icons[n])||types.pbr[1],NEW={
- object:['사물',pick('shapes','package','box'),'사물 · '+C.object,'병과 상자, 받침, 소품, 클라이밍 홀드, 입체 아이콘을 치수까지 바꿀 수 있는 3D 모델로 모았어요. 소재와 조명을 골라 이미지나 GLB로 저장하세요.'],
- place:['도시·자연',pick('trees','building-2','landmark','building'),'도시·자연 · '+C.place,'서울 랜드마크와 건물, 나무와 공원, 이어 붙이는 도로, 사람, 물과 지형을 3D 모델로 모았어요. 크기와 모양을 바꿔 이미지나 실제 크기의 GLB로 저장하세요.'],
+ object:['사물',pick('shapes','package','box'),'사물 · '+C.object,'병과 상자, 소품, 타일, 수영 용품, 클라이밍 홀드와 볼륨, 입체 아이콘을 치수까지 바꿀 수 있는 3D 모델로 모았어요. 소재와 조명을 골라 이미지나 GLB로 저장하세요.'],
+ place:['도시·자연',pick('trees','building-2','landmark','building'),'도시·자연 · '+C.place,'서울과 전국 랜드마크, 건물, 나무와 공원, 이어 붙이는 도로, 사람, 물과 지형을 3D 모델로 모았어요. 크기와 모양을 바꿔 이미지나 실제 크기의 GLB로 저장하세요.'],
  scene:['장면 세트',pick('clapperboard','image','layout-template'),'장면 세트 · '+C.scene,'배경과 받침, 소품, 조명, 카메라 각도를 맞춰 둔 무대예요. 사물만 바꿔 끼우면 제품 컷이 돼요.'],
  text3d:['3D 글자',pick('type','case-sensitive'),'3D 글자 · '+C.text3d,'한글과 영어를 써넣으면 입체로 바뀌어요. 두께와 모서리를 고르고 나무, 돌, 금속 같은 소재를 입히세요.'],
  hdri:['HDRI 환경',pick('globe','sun','cloud-sun'),'HDRI 환경 · '+C.hdri,'물체를 감싸고 비치는 360° 빛이에요. 4K .hdr 파일로 저장해 블렌더와 V-Ray, 웹에서 쓸 수 있어요.'],
