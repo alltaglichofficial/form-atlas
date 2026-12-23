@@ -362,6 +362,7 @@ F[106]=GL+GLASSY+`vec4 fx(vec2 P){float s=47.*v[0]/100.;vec2 d=normalize(vec2(1.
  float rd=exp(-sq((1.-f)*s*.25/.55)),vl=exp(-sq(f*s*.25/.6));float sp=rd*.95+.17*sat(a)*(.6+.5*f)+.10*sat(a)*gn(vec2(y/170.,id),3.)+.35*exp(-sq((f-.80)/.05))*sat(a);
  vec3 rb=spec(sat((f-.1)/.62))*v[5]/100.*.30*step(sd,0.)*ss(0.,.15,f)*ss(.95,.7,f)*(.55+.6*vn(vec2(y/90.,id),5.));float S=.24*sat(-a)+.06+.34*vl;vec4 o=glass(P,g*(1.+.35*(1.-f)),s*.72,S,vec3(1.)*sp);return has()?vec4(1.-(1.-o.rgb)*(1.-rb),1):lay(vec3(0),S,vec3(sp)*v[2]/100.+rb);}`
 
+/*V30*/
 const MAIN=`void main(){aa=1./uK;vec2 px=uOff+vec2(gl_FragCoord.x,uTile-gl_FragCoord.y);vec2 c=(px-uRes*.5)/uK;c.x*=uFlip;O=fx(rot(-uRot)*c+uWH*.5);}`
 let cv,gl,buf,dead=false,picTex,maxT
 const progs=new Map()

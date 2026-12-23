@@ -76,6 +76,9 @@ once("new ks(.63,.21,240,36)","__uvFix(new ks(.63,.21,240,36),8)","v19 매듭 UV
 once("function ic(s){let e=new G0;","function __uvFix(g,k){let a=g.attributes.uv;for(let i=0;i<a.count;i++)a.setX(i,a.getX(i)*k);return g}function ic(s){let e=new G0;","v19 UV 보정 함수")
 // 오버레이: 모든 효과가 같은 그라디언트 위에 얹혀 잘 안 보이던 것을 효과별 어울리는 예시로 교체
 const OV24=require('./v24-list.js')
+// v30: 오버레이 16종을 목록 끝(36번부터)에 더함 (v30-overlay.js)
+const OV30=require('./v30-overlay.js');Object.assign(OV24.list,OV30.list);Object.assign(OV24.quick,OV30.quick)
+once('classic plastic wrap texture|기존 비닐|screen|88`)','classic plastic wrap texture|기존 비닐|screen|88\n'+OV30.names+'`)','v30 오버레이 이름')
 once("let sample,source,activeStyle=1",`const list24=${JSON.stringify(OV24.list)},text24=${JSON.stringify(OV24.text)},sampleCache={}
 const before24=${JSON.stringify(OV24.before)},S25=()=>window.AtlasExtra?.samples25
 function sampleFor(i){const n=list24[i]?.[4];if(S25()?.has(n)&&S25().ready())return S25().get(n);const k=before24[i]??5;return sampleCache[k]??=typeof k==='number'?poster(k):['film','dusk','pool','dune','citrus'].includes(k)?__ov24.photo(k,1500,1000,AtlasExtra):AtlasExtra.photo(k,1500,1000)}
@@ -83,12 +86,13 @@ function sampleFor(i){const n=list24[i]?.[4];if(S25()?.has(n)&&S25().ready())ret
 let up24=()=>{up24=()=>{};if(!__ov24.ready())return;for(const i in list24){const [mode,alpha,v,extra]=list24[i];fx[i][5]=mode;fx[i][6]=alpha;if(text24[i])fx[i][2]=text24[i];v.forEach((x,j)=>specs[i][j][3]=x);specs[i].push(...extra)}}
 const NAME25={perfume:'향수',citrus:'감귤',tulip:'튤립',wall:'거실 벽',coffee:'커피',shapes:'아치 조형',pool:'수영장',dune:'모래 언덕',coast:'노을 바다',dusk:'산 능선',night:'밤거리',blue:'파란 포스터',exhibit:'전시 포스터',type:'글자 포스터',gold:'금색 로고',invite:'초대장',sunday:'그림 포스터'},picked25=new Map(),SHOW25=['perfume','citrus','tulip','wall','coffee','shapes','pool','dune','coast','dusk','night','exhibit','blue','sunday','type','gold','invite']
 const photoOn=i=>fx[i][5]==='source-over'||i===1
+specs.push(...${JSON.stringify(OV30.specs)})
 let sample,source,activeStyle=1`,"v24 오버레이 기본값·예시")
 once("function texture(i,w,h,angle,opt=defaults(i),base=null){","function texture(i,w,h,angle,opt=defaults(i),base=null){up24();\n if(__ov24.has(i)){const c=__ov24.render(i,w,h,angle,opt,photoOn(i)&&(opt.mode===fx[i][5]||opt.mode===undefined)?base:null,plastic);if(c)return c}","v24 오버레이 그림")
 once("if(k!==prev||[5,8,14,23,24,34].includes(o.second))","if(k!==prev||photoOn(o.second))","v24 두 번째 질감")
 once("let token=++ticket,isStyle=k==='guide'","up24();let token=++ticket,isStyle=k==='guide'","v24 목록 준비")
 once(":i>=23&&i<35)?'NEW · ':''",":false)?'NEW · ':''","v24 오래된 신규 표시")
-once("let order=Array.from(arr.keys());if(!isStyle){let first=[4,8,0,23,24,14,33,34,25,29,26,27,28,30,31,32]","let order=Array.from(arr.keys());if(!isStyle){let first=[0,24,26,4,8,7,28,29,14,23,25,6,20,33,34,9,3,5,10,27]","v24 순서")
+once("let order=Array.from(arr.keys());if(!isStyle){let first=[4,8,0,23,24,14,33,34,25,29,26,27,28,30,31,32]","let order=Array.from(arr.keys());if(!isStyle){let first=[42,0,38,24,39,26,41,4,47,8,50,7,36,28,45,29,14,23,25,6,20,33,34,9,3,5,10,27]","v24 순서")
 once("if([0,33,35].includes(i)){","if(quick24[i]){const row=el(p,'div','gLine');for(const [name,part] of quick24[i])btn(row,name,()=>{o.v=specs[i].map((a,j)=>part[j]??a[3]);sync();change()})}\n if([0,33,35].includes(i)){","v24 빠른 설정")
 once("const photoOn=i=>",`const quick24=${JSON.stringify(OV24.quick)}\nconst photoOn=i=>`,"v24 빠른 설정 값")
 // v25 예시 사진 고르기: 불러오기 단추 아래에 사진과 인쇄물을 보여 줌
@@ -348,7 +352,7 @@ ${fs.readFileSync(__dirname + "/v15-scenes.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v16-glue.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v25-tabs.js", "utf8")}
 window.__pbrOrbs=${bakedOrbs()};
-${fs.readFileSync(__dirname + "/v24-overlay.js", "utf8")}
+${fs.readFileSync(__dirname + "/v24-overlay.js", "utf8").replace("/*V30*/", () => Object.entries(OV30.shaders).map(([k, [pre, code]]) => `F[${k}]=${pre ? pre + "+" : ""}` + "`" + code + "`").join("\n"))}
 window.__still19=${fs.existsSync(__dirname+'/baked/stills.json')?fs.readFileSync(__dirname+'/baked/stills.json','utf8'):'[]'};
 ${fs.readFileSync(__dirname + "/v19-pbr.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v21-fit.js", "utf8")}
