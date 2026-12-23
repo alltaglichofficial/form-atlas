@@ -3,16 +3,16 @@ import * as THREE from 'three';
 import { rbox, cyl, ball, extrude, rrect, sheet, lathe, soft, tube, boxUV, TILE } from './geo3d.js';
 import { model, defaults } from './models.js';
 const { sin, cos, PI, max, abs, pow } = Math;
-const plane = (w, d) => { const g = new THREE.PlaneGeometry(w, d); g.rotateX(-PI / 2); return boxUV(g); };
-const wall = (w, h, z) => { const g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, z); return boxUV(g); };
+export const plane = (w, d) => { const g = new THREE.PlaneGeometry(w, d); g.rotateX(-PI / 2); return boxUV(g); };
+export const wall = (w, h, z) => { const g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, z); return boxUV(g); };
 // 바닥에서 벽으로 둥글게 이어지는 배경지
-const sweep = (w = 160, d = 70, h = 90, r = 26, z = -28) => sheet(1, 60, (u, v) => { const L = [d, r * PI / 2, h], t = v * (L[0] + L[1] + L[2]), x = (u - .5) * w; if (t < L[0]) return [x, 0, z + r + L[0] - t]; if (t < L[0] + L[1]) { const a = (t - L[0]) / r; return [x, r - cos(a) * r, z + r - sin(a) * r]; } return [x, r + t - L[0] - L[1], z]; }, { su: w / TILE, sv: (d + h + r * 1.57) / TILE });
-const curtain = (w, h, z, n = 9, amp = 1.7) => sheet(260, 30, (u, v) => { const x = (u - .5) * w, a = u * n * PI * 2 + sin(u * 17) * .8; return [x + sin(a * 2) * .5, v * h, z + (sin(a) + .3 * sin(a * 2.3 + 1)) * amp * (1.1 - .35 * v)]; }, { su: w / TILE * 1.3, sv: h / TILE });
-const put = (id, slotMap, at, rot = 0, p = {}) => { const m = model(id); return m.build({ ...defaults(m), ...p }).filter(q => slotMap[q[0]]).map(([s, g, o = [0, 0, 0], r]) => [slotMap[s], g, o, r, at, rot]); };
-const leafy = (x, z, h, n, seed = 3) => Array.from({ length: n }, (_, i) => { const a = i * 2.4 + seed, r = h * (.28 + .12 * sin(i * 3.1)), y = h * (.72 + .28 * sin(i * 1.7)), b = [x + sin(a) * r, y, z + cos(a) * r]; return [tube([[x, 0, z], [x + sin(a) * r * .3, y * .7, z + cos(a) * r * .3], b], .12, { n: 24, seg: 8 }), sheet(10, 24, (u, v) => { const w = sin(PI * pow(v, .8)) * h * .085, q = (u - .5) * 2, L = h * .42, d = v * L; return [b[0] + sin(a) * d * .8 + cos(a) * q * w, b[1] + d * .55 - v * v * L * .75 + abs(q) * w * .35, b[2] + cos(a) * d * .8 - sin(a) * q * w]; })]; });
+export const sweep = (w = 160, d = 70, h = 90, r = 26, z = -28) => sheet(1, 60, (u, v) => { const L = [d, r * PI / 2, h], t = v * (L[0] + L[1] + L[2]), x = (u - .5) * w; if (t < L[0]) return [x, 0, z + r + L[0] - t]; if (t < L[0] + L[1]) { const a = (t - L[0]) / r; return [x, r - cos(a) * r, z + r - sin(a) * r]; } return [x, r + t - L[0] - L[1], z]; }, { su: w / TILE, sv: (d + h + r * 1.57) / TILE });
+export const curtain = (w, h, z, n = 9, amp = 1.7) => sheet(260, 30, (u, v) => { const x = (u - .5) * w, a = u * n * PI * 2 + sin(u * 17) * .8; return [x + sin(a * 2) * .5, v * h, z + (sin(a) + .3 * sin(a * 2.3 + 1)) * amp * (1.1 - .35 * v)]; }, { su: w / TILE * 1.3, sv: h / TILE });
+export const put = (id, slotMap, at, rot = 0, p = {}) => { const m = model(id); return m.build({ ...defaults(m), ...p }).filter(q => slotMap[q[0]]).map(([s, g, o = [0, 0, 0], r]) => [slotMap[s], g, o, r, at, rot]); };
+export const leafy = (x, z, h, n, seed = 3) => Array.from({ length: n }, (_, i) => { const a = i * 2.4 + seed, r = h * (.28 + .12 * sin(i * 3.1)), y = h * (.72 + .28 * sin(i * 1.7)), b = [x + sin(a) * r, y, z + cos(a) * r]; return [tube([[x, 0, z], [x + sin(a) * r * .3, y * .7, z + cos(a) * r * .3], b], .12, { n: 24, seg: 8 }), sheet(10, 24, (u, v) => { const w = sin(PI * pow(v, .8)) * h * .085, q = (u - .5) * 2, L = h * .42, d = v * L; return [b[0] + sin(a) * d * .8 + cos(a) * q * w, b[1] + d * .55 - v * v * L * .75 + abs(q) * w * .35, b[2] + cos(a) * d * .8 - sin(a) * q * w]; })]; });
 const S = [];
 // parts(): [소재 칸, 형상, 위치, 회전, 묶음 위치, 묶음 회전]
-const add = (id, ko, en, group, desc, o) => S.push({ id, ko, en, group, desc, at: [0, 0, 0], fit: [16, 17], obj: 'dropper', cam: { az: 0, el: 9, d: 62, y: 9, fov: 30 }, ...o });
+export const add = (id, ko, en, group, desc, o) => S.push({ id, ko, en, group, desc, at: [0, 0, 0], fit: [16, 17], obj: 'dropper', cam: { az: 0, el: 9, d: 62, y: 9, fov: 30 }, ...o });
 const A = '제품 촬영', B = '공간 연출', C = '계절·행사', D = '전시·한국';
 add('seamless', '기본 배경지', 'Seamless paper', A, '바닥과 벽이 이어진 종이 배경. 어떤 제품에나 어울려요.', { slots: { bg: ['배경지', 'paper', '#e4d9c6'] }, light: 'soft', parts: () => [['bg', sweep()]] });
 add('podium', '원형 단상', 'Podium', A, '큰 단과 작은 단을 겹친 대표적인 제품 무대.', { slots: { bg: ['배경지', 'paper', '#c96f4d'], a: ['큰 단', 'matte', '#d98a68'], b: ['작은 단', 'matte', '#efd9c4'] }, light: 'loop', at: [0, 5, 0], obj: 'jar', parts: () => [['bg', sweep()], ['a', cyl(15, 2.6, .3, 160)], ['b', cyl(9.5, 2.4, .3, 160), [0, 2.6, 0]], ['b', cyl(5, 13, .3, 120), [-19, 0, -9]], ['a', ball(3.4), [17.5, 0, 4]]] });

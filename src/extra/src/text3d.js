@@ -28,7 +28,7 @@ export function textParts(p) {
 export const TEXT_FONTS = FONTS;
 export const textReady = p => fontReady(p.font), textLoad = p => loadFont(p.font);
 const T = [];
-const add = (id, ko, en, group, desc, text, font, a, b, o) => T.push({ id, ko, en, group, desc, slots: { a: ['글자', ...a], b: ['번갈아 쓰는 색', ...(b || a)] }, start: { text, font, size: 10, depth: 28, bevel: 6, round: 1, puff: 1, space: 2, line: 104, mode: 'solid', wave: 0, alt: 0, ...o.p }, light: o.light, scene: o.scene, hdri: o.hdri, bg: o.bg, cam: o.cam });
+export const add = (id, ko, en, group, desc, text, font, a, b, o) => T.push({ id, ko, en, group, desc, slots: { a: ['글자', ...a], b: ['번갈아 쓰는 색', ...(b || a)] }, start: { text, font, size: 10, depth: 28, bevel: 6, round: 1, puff: 1, space: 2, line: 104, mode: 'solid', wave: 0, alt: 0, ...o.p }, light: o.light, scene: o.scene, hdri: o.hdri, bg: o.bg, cam: o.cam });
 const S = '덩어리', P = '부푼 글자', K = '재료';
 add('block', '두툼한 글자', 'Chunky block', S, '깊이감이 큰 기본 입체 글자.', '오늘만', 'BlackHanSans', ['satin', '#b43d22'], null, { p: { depth: 26, bevel: 3, space: 4 }, light: 'loop', bg: '#e9e0cf' });
 add('chrome', '크롬', 'Chrome', K, '주변이 비치는 거울 금속.', 'FORM', 'Syne', ['chrome', '#e8eaea'], null, { p: { depth: 22, bevel: 9, space: 4 }, hdri: 'noon', bg: '#c9cfd0' });

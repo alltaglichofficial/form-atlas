@@ -1,6 +1,6 @@
 // HDRI 환경: 360° 풍경을 식으로 그려 실제 밝기(1을 넘는 값)까지 담는다. 어떤 크기로도 만들 수 있고 .hdr로 저장된다
 import * as THREE from 'three';
-const COMMON = `
+export const COMMON = `
 precision highp float; varying vec2 vUv; const float PI=3.14159265;
 float h1(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -17,7 +17,7 @@ vec3 room(vec3 d,vec3 half_,out vec3 p,out vec3 n){vec3 t=half_/max(abs(d),1e-4)
 `;
 // sun: 그림자를 만드는 주광 방향 [방위, 높이], 색, 세기 / 나머지는 주변광
 const H = [];
-const add = (id, ko, en, group, desc, sun, glsl, o = {}) => H.push({ id, ko, en, group, desc, sun, glsl, exposure: 1, ...o });
+export const add = (id, ko, en, group, desc, sun, glsl, o = {}) => H.push({ id, ko, en, group, desc, sun, glsl, exposure: 1, ...o });
 const ST = '스튜디오', OUT = '야외', IN = '실내·공간', NI = '밤';
 add('softbox', '소프트박스 두 개', 'Twin softboxes', ST, '제품 촬영의 기본. 양옆 큰 조명판이 매끈한 면에 네모난 반사를 남겨요.', [-52, 42, '#fff4e4', 1.5], `vec3 c=studio(d,vec3(.16,.155,.15),vec3(.3));c+=vec3(1.,.95,.88)*9.*panel(d,-58.,28.,vec2(.5,.72),.02);c+=vec3(.9,.95,1.)*4.*panel(d,66.,22.,vec2(.4,.62),.03);c+=1.2*panel(d,178.,40.,vec2(1.,.3),.1);return c;`);
 add('strips', '검은 스튜디오 스트립', 'Black strip studio', ST, '어두운 방에 긴 조명 세 줄. 병과 금속의 윤곽을 그어요.', [70, 38, '#ffffff', 1.1], `vec3 c=vec3(.012)+.02*smoothstep(-1.,1.,d.y);c+=vec3(1.,.98,.95)*16.*panel(d,-72.,12.,vec2(.09,1.15),.008);c+=vec3(.95,.98,1.)*16.*panel(d,72.,12.,vec2(.09,1.15),.008);c+=7.*panel(d,180.,62.,vec2(1.1,.1),.02);return c;`, { dark: 1 });

@@ -1,0 +1,21 @@
+// 3D 글자 추가분 (v30)
+import { add } from './text3d.js';
+const S = '덩어리', P = '부푼 글자', K = '재료';
+add('slab', '얇은 간판', 'Thin plate', S, '벽에서 살짝 띄운 얇은 금속판 글자.', '입구', 'DoHyeon', ['metal', '#e6dcc4'], null, { p: { depth: 7, bevel: 1, size: 11 }, hdri: 'softbox', bg: '#33443f' });
+add('tower', '길게 뽑은 글자', 'Long extrusion', S, '뒤로 깊게 뽑아 건물처럼 보이는 글자.', 'CITY', 'Anton', ['matte', '#d8743c'], null, { p: { depth: 60, bevel: 1, round: 0, space: 5 }, light: 'golden', bg: '#efe3cc', cam: [-34, 20] });
+add('stack', '세 줄 쌓기', 'Stacked lines', S, '짧은 단어를 세 줄로 쌓은 덩어리 제목.', '봄\n여름\n가을', 'BlackHanSans', ['satin', '#2f5d57'], ['satin', '#e3b04a'], { p: { depth: 22, bevel: 3, line: 98 }, light: 'loop', bg: '#efe6d5' });
+add('script', '손글씨 리본', 'Script ribbon', S, '이어 쓴 필기체를 도톰하게 세웠어요.', 'Hello', 'Pacifico', ['gloss', '#b8432a'], null, { p: { depth: 14, bevel: 8, space: -4 }, light: 'clamshell', bg: '#f1e6d3' });
+add('serif', '명조 새김', 'Serif monument', S, '획 끝이 살아 있는 명조를 돌기둥처럼 세웠어요.', 'Roma', 'Playfair', ['@generated-84', '#ffffff'], null, { p: { depth: 20, bevel: 2, space: 3 }, light: 'golden', bg: '#d9cbb0' });
+add('bubble', '비눗방울', 'Bubble', P, '투명하고 동글동글한 유리 방울 글자.', 'POP', 'TitanOne', ['clear', '#f0f6f4'], null, { p: { mode: 'puff', puff: 1.3, space: 2 }, hdri: 'ring', bg: '#d98f66' });
+add('dough', '밀가루 반죽', 'Dough', P, '오븐에 들어가기 전 부푼 반죽 같은 글자.', '빵집', 'Jua', ['wax', '#ecd9b4'], null, { p: { mode: 'puff', puff: 1.05, wave: 14 }, light: 'window', bg: '#b9855a' });
+add('leatherpuff', '가죽 쿠션', 'Leather cushion', P, '속을 채운 가죽 소파 같은 글자.', '라운지', 'Jua', ['@generated-141', '#ffffff'], null, { p: { mode: 'puff', puff: 1.1, space: 3 }, light: 'loop', bg: '#d8ccb4' });
+add('knit', '뜨개 글자', 'Knitted', P, '굵은 실로 짠 니트를 씌운 겨울 글자.', '겨울', 'Jua', ['@v18-knit-68', '#ffffff', { t: .8 }], null, { p: { mode: 'puff', puff: 1.1 }, light: 'window', bg: '#e9dfcb' });
+add('padding', '퀼팅 패딩', 'Quilted puffer', P, '누빔 선이 있는 패딩 점퍼 같은 글자.', 'WARM', 'Rubik', ['@v18-quilt-65', '#ffffff', { t: .7 }], null, { p: { mode: 'puff', puff: 1.15, space: 4 }, light: 'clamshell', bg: '#d7a24a' });
+add('butter', '녹는 버터', 'Butter', P, '모서리가 무른 노란 버터 글자.', '버터', 'BlackHanSans', ['wax', '#efc75a'], null, { p: { depth: 30, bevel: 9, space: 3 }, light: 'golden', bg: '#c96f45' });
+add('chocolate', '초콜릿', 'Chocolate', K, '윤기 도는 초콜릿을 틀에서 꺼낸 글자.', '달콤', 'DoHyeon', ['gloss', '#4a2413'], ['gloss', '#e9d7b8'], { p: { depth: 22, bevel: 7, alt: 1 }, light: 'clamshell', bg: '#d9a27c' });
+add('terracotta', '테라코타', 'Terracotta', K, '초벌로 구운 붉은 흙 글자.', '흙', 'SongMyung', ['@generated-184', '#ffffff'], null, { p: { depth: 22, bevel: 5, size: 13 }, light: 'golden', bg: '#e8dcc4' });
+add('celadon', '청자', 'Celadon', K, '잔금이 간 비취색 유약을 입힌 글자.', '고려', 'SongMyung', ['@v18-crazing-112', '#ffffff'], null, { p: { depth: 20, bevel: 8 }, hdri: 'hanok', bg: '#d9cdb4' });
+add('lacquer', '자개 글자', 'Mother-of-pearl', K, '검은 옻칠에 자개를 박은 글자.', '명품', 'BlackHanSans', ['@v18-najeon-116', '#ffffff'], null, { p: { depth: 20, bevel: 3 }, hdri: 'gallery', bg: '#8c2f22' });
+add('rust', '녹슨 철', 'Rusted steel', K, '오래 비를 맞은 산화 철판 글자.', '공장', 'DoHyeon', ['@rust_coarse_01', '#ffffff'], null, { p: { depth: 24, bevel: 1, round: 0, space: 5 }, light: 'hard', bg: '#a9b2ac' });
+add('icecube', '얼음 글자', 'Ice', K, '속이 뿌연 얼음을 깎은 여름 글자.', '빙수', 'DoHyeon', ['frost', '#dcebec'], null, { p: { depth: 28, bevel: 7, space: 4 }, hdri: 'softbox', bg: '#2f6470' });
+add('moss', '잔디 글자', 'Grass', K, '이끼가 덮인 듯한 초록 글자.', '숲', 'BlackHanSans', ['grass', '#6d9440'], null, { p: { depth: 26, bevel: 5, size: 13 }, light: 'dappled', bg: '#dfe3d2' });

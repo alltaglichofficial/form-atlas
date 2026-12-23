@@ -4,7 +4,7 @@ const { sin, cos, PI, max, min, tan, pow } = Math, T = PI * 2;
 const io = t => t * t * t * (t * (6 * t - 15) + 10), out = t => 1 - pow(1 - t, 3), pp = t => .5 - .5 * cos(T * t);
 const M = [];
 // 식을 글자로 적어 두면 화면에서 쓰는 움직임과 복사용 코드가 항상 같다
-const add = (id, ko, en, group, desc, sec, src, loop) => M.push({ id, ko, en, group, desc, sec, src, loop: !!loop, f: new Function('sin', 'cos', 'PI', 'tan', 'min', 'max', 'pow', 'T', 'io', 'out', 'pp', 'return ' + src)(sin, cos, PI, tan, min, max, pow, T, io, out, pp) });
+export const add = (id, ko, en, group, desc, sec, src, loop) => M.push({ id, ko, en, group, desc, sec, src, loop: !!loop, f: new Function('sin', 'cos', 'PI', 'tan', 'min', 'max', 'pow', 'T', 'io', 'out', 'pp', 'return ' + src)(sin, cos, PI, tan, min, max, pow, T, io, out, pp) });
 const A = '돌아보기', B = '다가가기', C = '훑기', D = '분위기';
 add('orbit', '한 바퀴 돌기', '360 orbit', A, '물체 둘레를 한 바퀴 도는 기본 움직임. 끝과 처음이 이어져요.', 8, `(u) => ({ az: 360 * u })`, true);
 add('turntable', '턴테이블', 'Turntable', A, '카메라와 빛은 그대로 두고 물체만 돌려요. 쇼핑몰 360° 영상에 좋아요.', 8, `(u) => ({ spin: 360 * u })`, true);
