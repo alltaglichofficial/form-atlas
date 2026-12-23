@@ -20,6 +20,7 @@ import './camera3d3.js';
 import './scenes3d2.js';
 import './scenes3d3.js';
 import './text3d2.js';
+import './text3d3.js';
 import { mp4 } from './mp4.js';
 import { surface } from './surface.js';
 import { realStage, shade, floorShade, U, SOLID, GLASS, FLOOR_L } from './real3d.js';

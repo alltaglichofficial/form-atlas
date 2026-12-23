@@ -28,27 +28,29 @@ node build.mjs
 | `src/v20-relief.js` | 소재 무늬만큼 3D 모형을 실제로 튀어나오게 하는 기능 |
 | `src/v21-fit.js` | 불러온 3D 파일(GLB·OBJ·STL)의 크기와 모양에 무늬를 맞추는 기능 |
 | `src/v22-more.js`, `src/v22-list.js` | 추가한 스타일 도감·SNS 템플릿·유리 버튼의 그림과 목록 |
+| `src/v30-buttons.js` | 유리 버튼 18종과 표면 효과 21종. 나무·돌·천 같은 질감을 작은 SVG로 그림 |
 | `src/v23-icons.js`, `src/v23-icons.json` | 추가한 아이콘의 그림·분류와 한글 검색 낱말 |
-| `src/v24-overlay.js`, `src/v24-list.js` | 이미지 오버레이 43종의 그림(WebGL2)과 기본값·설명·빠른 설정. WebGL2가 없으면 예전 방식으로 그림 |
+| `src/v24-overlay.js`, `src/v24-list.js`, `src/v30-overlay.js` | 이미지 오버레이 59종의 그림(WebGL2)과 기본값·설명·빠른 설정. WebGL2가 없으면 예전 방식으로 그림 |
 | `src/v24-maps.js` | 3D 소재의 색 바꾸기, 색상·노멀·거칠기·높이 이미지 내려받기와 다시 올리기 |
 | `src/v25-view.js`, `src/v25-view.css` | 3D 소재 상세의 좌우·위아래·전체화면 보기 |
 | `src/v27-menus.js` | 메뉴 정리. 왼쪽 메뉴를 3D·웹·디자인으로 묶고, UI·버튼·웹 모션을 한 메뉴로 합치고 목업·게임 이펙트·캐릭터 모션을 메뉴에서 뺌 |
 | `src/v28-3d.js` | 사물·도시·자연·장면 세트·3D 글자·HDRI 환경·카메라 움직임 메뉴를 앱에 붙이고 3D 소재와 연결하는 부분 |
 | `src/v25-tabs.js` | 원단·패턴, 목업, 글자 효과, 그라디언트, 스티커 메뉴를 앱에 붙이는 부분 |
-| `src/v26-studio.js` | 3D 소재 화면의 조명 셋업 44종과 STL 저장 |
+| `src/v26-studio.js` | 3D 소재 화면의 조명 셋업 64종과 STL 저장. 추가한 그림자 무늬와 설정은 `src/extra/src/gobos30.js` |
 | `src/v26-design.js`, `src/v26-style.css` | 앱과 샘플의 색·표시 정리, SNS 템플릿 8종 그림, 견본 물건 교체 (`src/baked/objects-20.json`) |
 | `src/assets25/` | 직접 렌더한 예시 사진 12장(`shots/`)과 목업 장면(`mock/`). 장면마다 흰 디자인을 씌운 장, 검은 디자인을 씌운 장, 좌표 장이 하나씩 있음 |
 | `src/fonts25/` | 글자 효과·목업·스티커용 글꼴과 라이선스 |
 | `src/extra/` | 조명, 리액트 컴포넌트, 프레임, 유리, 캐릭터 모션, 원단·패턴(`patterns.js`, `weave.js`, `fabric.js`), 목업(`mock.js`, `mockup.js`), 글자 효과(`textfx.js`), 그라디언트(`grads.js`), 스티커(`stickers.js`), 카드 색 조합(`combos.js`) |
 | `src/extra/src/stage3d.js` | 3D 메뉴가 함께 쓰는 무대와 편집 화면, 저장(PNG·영상·GLB·STL·HDR) |
-| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 53종과 형태 도구 |
+| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 293종의 목록과 형태 도구 |
+| `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
 | `src/extra/src/places3d.js` | 도시·자연 131종 목록. `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/climb3d.js`, `climb3d2.js` | 클라이밍 홀드 29종, 발홀드 9종, 볼륨·벽 19종 |
 | `src/extra/src/tile3d.js` | 타일 24종. 조각마다 두께와 둥근 모서리, 줄눈이 있음 |
 | `src/extra/src/swim3d.js` | 수영 용품 32종 |
 | `src/extra/src/kit3d.js` | 기와지붕, 나뭇가지, 풀, 매끈한 몸 같은 공통 형태 도구 |
 | `src/extra/src/real3d.js`, `surface.js`, `mp4.js` | 사물을 실제처럼 보이게 하는 그림자·빛 계산, 표면의 결, 프레임이 정확한 MP4 저장 |
-| `src/extra/src/scenes3d.js`, `text3d.js`, `hdri.js`, `camera3d.js` | 장면 세트 34종, 3D 글자 34종, HDRI 환경 32종, 카메라 움직임 32종. 추가분은 이름 끝에 `2`가 붙은 파일에 있음 |
+| `src/extra/src/scenes3d.js`, `text3d.js`, `hdri.js`, `camera3d.js` | 장면 세트 47종, 3D 글자 50종, HDRI 환경 48종, 카메라 움직임 46종. 추가분은 이름 끝에 `2`, `3`이 붙은 파일에 있음 |
 | `src/baked/` | 미리 만든 썸네일 (`src/bake.js`로 생성) |
 
 ## 출처
@@ -59,7 +61,7 @@ node build.mjs
 예시 사진과 목업 장면은 Blender로 직접 만들고 렌더했습니다. 장면의 나무·벽·천 표면에는 Poly Haven(CC0) 소재를 썼고, 예시에 나오는 상표와 문구는 지어낸 것입니다. 글꼴은 모두 SIL Open Font License이며 출처는 `src/fonts25/LICENSES.md`에 있습니다.
 
 ## 새 버전 내기
-`git tag v29 && git push origin v29` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.
+`git tag v30 && git push origin v30` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.
 
 ## 웹 버전
 `main`에 올리면 `web.js`가 이미지·영상·소리를 별도 파일로 뺀 웹용 버전을 만들어 GitHub Pages에 배포합니다. 로컬에서는 `node build.js && node web.js` 후 http://localhost:5174/web/ 에서 볼 수 있습니다.
