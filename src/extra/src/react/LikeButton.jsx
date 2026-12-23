@@ -13,7 +13,7 @@ const css = `
 @keyframes lk-fly{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-28px) scale(.4)}}
 @media (prefers-reduced-motion:reduce){.lk svg,.lk-dot{animation:none!important}}
 `;
-const colors = ['#ff3b6b', '#ffb020', '#2449e8', '#21c48d', '#a35cff', '#ff7a3d'];
+const colors = ['#ff3b6b', '#ffb020', '#2b6662', '#21c48d', '#b07824', '#ff7a3d'];
 
 export default function LikeButton({ initial = 128 }) {
   const [liked, setLiked] = useState(false);

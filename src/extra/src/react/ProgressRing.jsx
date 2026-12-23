@@ -8,7 +8,7 @@ const css = `
 .pr svg{transform:rotate(-90deg)}
 .pr circle{fill:none;stroke-width:12}
 .pr .bg{stroke:#eceef2}
-.pr .fg{stroke:url(#pr-g);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.3,.8,.3,1)}
+.pr .fg{stroke:#2f6660;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.3,.8,.3,1)}
 .pr b{position:absolute;inset:0;display:grid;place-items:center;font:700 32px system-ui,sans-serif;color:#111;font-variant-numeric:tabular-nums}
 .pr-row{display:flex;gap:6px}
 .pr-row button{border:1px solid #dfe2e8;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
@@ -28,7 +28,6 @@ export default function ProgressRing({ value: start = 72 }) {
       <style>{css}</style>
       <div className="pr-box" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
         <svg width="150" height="150" viewBox="0 0 150 150">
-          <defs><linearGradient id="pr-g" x1="0" x2="1"><stop offset="0" stopColor="#2449e8" /><stop offset="1" stopColor="#7d5cff" /></linearGradient></defs>
           <circle className="bg" cx="75" cy="75" r={r} />
           <circle className="fg" cx="75" cy="75" r={r} strokeDasharray={c} strokeDashoffset={c * (1 - value / 100)} />
         </svg>

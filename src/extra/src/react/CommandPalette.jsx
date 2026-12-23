@@ -7,9 +7,9 @@ const css = `
 .cmd input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #eef0f4;padding:15px 16px;font:15px system-ui,sans-serif;outline:0;background:transparent;color:inherit}
 .cmd ul{list-style:none;margin:0;padding:6px;max-height:190px;overflow:auto}
 .cmd li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer}
-.cmd li[aria-selected=true]{background:#eef2ff;color:#2449e8}
+.cmd li[aria-selected=true]{background:#f5f2ec;color:#2b6662}
 .cmd li kbd{margin-left:auto;font:11px ui-monospace,monospace;color:#8b90a0;border:1px solid #e3e5ea;border-radius:5px;padding:2px 5px}
-.cmd mark{background:none;color:#2449e8;font-weight:700}
+.cmd mark{background:none;color:#2b6662;font-weight:700}
 .cmd p{margin:0;padding:18px;color:#8b90a0;text-align:center}
 .cmd small{display:block;padding:8px 14px;border-top:1px solid #eef0f4;color:#8b90a0}
 `;

@@ -9,9 +9,9 @@ const css = `
 .gt-knob{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:99px;background:linear-gradient(#fff,#f1f3f7);box-shadow:0 3px 8px #0003,inset 0 1px 0 #fff;
   transition:left .45s cubic-bezier(.3,1.6,.4,1),width .2s}
 .gt:active .gt-knob{width:38px}
-.gt input:checked+.gt-track{background:linear-gradient(#3a63ff,#2449e8);box-shadow:inset 0 2px 6px #0004,0 0 18px #2449e855}
+.gt input:checked+.gt-track{background:linear-gradient(#337e79,#2b6662);box-shadow:inset 0 2px 5px #0004}
 .gt input:checked+.gt-track .gt-knob{left:calc(100% - 33px)}
-.gt input:focus-visible+.gt-track{outline:3px solid #9db0ff;outline-offset:3px}
+.gt input:focus-visible+.gt-track{outline:3px solid #6ac2bc;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.gt-knob,.gt-track{transition:none}}
 `;
 

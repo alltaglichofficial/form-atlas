@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 export const meta = { ko: '복사 버튼', en: 'Copy Button', group: '버튼', desc: '복사 아이콘이 체크로 바뀌었다가 2초 뒤 돌아와요.' };
 
 const css = `
-.cp{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:12px;background:#11141b;color:#d8dcea;font:14px ui-monospace,Consolas,monospace}
-.cp button{position:relative;width:38px;height:38px;border:0;border-radius:9px;background:#232837;color:#fff;cursor:pointer}
+.cp{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:12px;background:#151412;color:#dedcd8;font:14px ui-monospace,Consolas,monospace}
+.cp button{position:relative;width:38px;height:38px;border:0;border-radius:9px;background:#2a2824;color:#fff;cursor:pointer}
 .cp button:hover{background:#2f3547}
 .cp svg{position:absolute;inset:9px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.4,1)}
 .cp .ok{opacity:0;transform:scale(.4);color:#47e3a1}

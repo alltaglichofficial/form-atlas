@@ -67,6 +67,9 @@ once("color: settings.tint, map, normalMap, roughnessMap, side: THREE.DoubleSide
 once("else if(s.proc)ensureMaps(s);pbr.open(resolveState(s))","else if(s.proc)ensureMaps(s);__maps24.ready(o,s);pbr.open(resolveState(s))","v24 올린 이미지 다시 입히기")
 once("s.files=surfaceMaps(s,1024);let img=d.querySelector('.maps img');if(img)img.src=s.files[0];","__maps24.base(o,s,surfaceMaps(s,1024));","v24 원색 바꾸기")
 once("let r=el(d,'div','maps');s.files.forEach((x,i)=>{let b=btn(r,['색상','노멀 GL','거칠기'][i],()=>dl(decode(s.files[i]),mapNames[i]));let im=new Image;im.src=x;b.prepend(im)})\nel(d,'small','','맵을 눌러 개별 저장 · 1024 × 1024')","__maps24.panel(o,s,d)","v24 소재 이미지 칸")
+// v26 3D 소재 조명 셋업 (화면은 v26-studio.js)
+once("window.pbr={open(s)","window.__pbrX={get sel(){return Ql()},get all(){return Ti},get root(){return Bt},get mine(){return !!xa},get type(){return o0('modelType').value},get lamps(){return Kl},F32:Je,Tex:S0,draw:nn,shadow(){b0&&(b0.shadowMap.needsUpdate=true)},config(){return v0},light(o){let q=v0.q;Object.assign(v0,o);v0.q=q;ds=0;Qn();ps()},studio(){let q=v0.q;v0=sc(0);v0.q=q;v0.ex=.87;v0.bg='#e2e3e0';ds=0;Qn();ps()}};window.pbr={open(s)","v26 뷰어 접근")
+once("t.penumbra=e.soft)}ya()}function L8(s){","t.penumbra=e.soft)}window.__lamps?.(v0,Kl);ya()}function L8(s){","v26 조명 훅")
 // 구체·매듭 모형: 무늬가 가로로 늘어나지 않게 UV 비율 보정
 once("new zs(1,96,64)","__uvFix(new zs(1,96,64),2)","v19 구체 UV")
 once("new ks(.63,.21,240,36)","__uvFix(new ks(.63,.21,240,36),8)","v19 매듭 UV")
@@ -162,8 +165,8 @@ once("a.style.cssText='height:100%;width:100%;object-fit:contain;display:block';
 // 2-4 파비콘·설명
 once('<title>Form Atlas · Optical Studio HD</title>', `<title>Form Atlas · Optical Studio HD</title>
 <meta name="description" content="버튼·모션·3D 소재·효과음·아이콘을 바로 눌러 보고 소스로 가져가는 오프라인 디자인 라이브러리">
-<meta name="theme-color" content="#2449e8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232449e8'/%3E%3Cpath d='M16 6 6 11l10 5 10-5-10-5Zm-10 10 10 5 10-5M6 21l10 5 10-5' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">`, '메타')
+<meta name="theme-color" content="#f3f2ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324261f'/%3E%3Cpath d='M16 6 6 11l10 5 10-5-10-5Zm-10 10 10 5 10-5M6 21l10 5 10-5' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">`, '메타')
 
 /* ───────── 4. 새 기능: 최근 본 소스 · 다크 모드 · 단축키 · 즐겨찾기 백업 ───────── */
 
@@ -174,7 +177,7 @@ once("let tags=tab==='home'||tab==='fav'||tab==='icon'?[]", "let tags=tab==='ico
 once("k==='fav'?db.filter(fav).length:", "k==='fav'?db.filter(fav).length:k==='recent'?recentList().length:", '최근 개수')
 
 // 다크 모드 깜빡임 방지: 렌더 전에 테마 적용
-once('<meta name="theme-color" content="#2449e8">', `<meta name="theme-color" content="#2449e8">
+once('<meta name="theme-color" content="#f3f2ee">', `<meta name="theme-color" content="#f3f2ee">
 <script>try{if(localStorage.getItem('atlas-theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>`, '테마 초기화')
 
 // 상단 바 테마 버튼, 사이드바 도구
@@ -289,6 +292,11 @@ html.dark .emptyRef{background:#16191f;border-color:#34405e}html.dark .emptyRef 
 head = head.replace('</head><body>', tokens + '</head><body><div id=boot role=status aria-live=polite><div class=mark></div><b>Form Atlas 여는 중</b><small>고해상도 소스를 불러오고 있어요</small><i></i></div>')
 html = head + html.slice(headEnd)
 
+// v26 디자인 정리
+const design = require('./v26-design.js'), {recolor} = design
+design(html, once, v => v === undefined ? html : (html = v))
+{const h = html.indexOf('<script id="license"'); html = recolor(html.slice(0, h)) + html.slice(h)}
+
 /* ───────── 런타임 보강 (파일 맨 끝) ───────── */
 // v25: 목업 장면·예시 사진·글꼴. 파일 하나에 모두 담고, 웹 버전에서는 web.js 가 따로 떼어 냄
 const file64 = (f, m) => `data:${m};base64,` + fs.readFileSync(f).toString('base64')
@@ -297,7 +305,7 @@ for (const k in mockRange) mock25[k] = { range: mockRange[k], w: file64(`${dir25
 for (const f of fs.readdirSync(dir25 + '/shots')) shot25[f.slice(0, -5)] = file64(`${dir25}/shots/${f}`, 'image/webp')
 for (const f of fs.readdirSync(__dirname + '/fonts25')) if (f.endsWith('.woff2')) font25[f.slice(0, -6)] = file64(`${__dirname}/fonts25/${f}`, 'font/woff2')
 const data25 = [['mockData', mock25], ['shotData', shot25], ['fontData', font25]].map(([id, d]) => `<script type="application/json" id="${id}">${JSON.stringify(d)}</script>`).join('')
-const extra = data25 + '<style id="v13-extra">' + fs.readFileSync(__dirname + "/v25-view.css", "utf8") + fs.readFileSync(__dirname + "/extra/extra.css", "utf8") + '</style><script id="atlas-extra">' + fs.readFileSync(__dirname + "/extra/dist/extra.js", "utf8") + '</script>'
+const extra = data25 + '<style id="v13-extra">' + recolor(fs.readFileSync(__dirname + "/v25-view.css", "utf8") + fs.readFileSync(__dirname + "/extra/extra.css", "utf8")) + fs.readFileSync(__dirname + "/v26-style.css", "utf8") + '</style><script id="atlas-extra">' + fs.readFileSync(__dirname + "/extra/dist/extra.js", "utf8") + '</script>'
 const runtime = extra + `<script id="v12-runtime">
 (()=>{
 const $=id=>document.getElementById(id)
@@ -307,10 +315,11 @@ for(const o of new Set([...allSources,...db]))if(o.cat==='pbr'){if(o.group==='�
 // 아이콘 한글 검색어 확장
 Object.assign(alias,{'오른쪽':'right','왼쪽':'left','위쪽':'up','아래쪽':'down','더하기':'plus','빼기':'minus','시계':'clock','시간':'clock','달력':'calendar','차트':'chart','그래프':'chart','사람':'user','유저':'user','휴지통':'trash','편집':'pen','연필':'pencil','복사':'copy','링크':'link','지도':'map','전화':'phone','메시지':'message','채팅':'message','장바구니':'cart','카드':'card','선물':'gift','태양':'sun','구름':'cloud','번개':'zap','불꽃':'flame','눈송이':'snowflake','잠금해제':'lock-open','보기':'eye','숨기기':'eye-off','새로고침':'refresh','업로드':'upload','필터':'filter','목록':'list','격자':'grid','이미지':'image','동영상':'video','비디오':'video','마이크':'mic','소리':'volume','볼륨':'volume','와이파이':'wifi','배터리':'battery','책':'book','태그':'tag','깃발':'flag','지구':'globe','언어':'languages','코드':'code','터미널':'terminal','데이터':'database','서버':'server','도움말':'help','정보':'info','경고':'alert','오류':'x','추가':'plus','좋아요':'heart','엄지':'thumbs','스마일':'smile','웃음':'smile','로켓':'rocket','전구':'lightbulb','아이디어':'lightbulb','다이아':'gem','왕관':'crown','트로피':'trophy','음표':'music','헤드폰':'headphones','프린터':'printer','모니터':'monitor','노트북':'laptop','휴대폰':'smartphone','키보드':'keyboard','마우스':'mouse','손':'hand','발자국':'footprints','나뭇잎':'leaf','꽃':'flower','나무':'tree','물방울':'droplet','바람':'wind','온도':'thermometer'})
 
+${design.runtime}
 ${fs.readFileSync(__dirname + "/v12-features.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v13-quality.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v13-extra-glue.js", "utf8")}
-${fs.readFileSync(__dirname + "/v14-reels.js", "utf8")}
+${recolor(fs.readFileSync(__dirname + "/v14-reels.js", "utf8"))}
 ${fs.readFileSync(__dirname + "/v15-glue.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v15-scenes.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v16-glue.js", "utf8")}
@@ -326,6 +335,7 @@ ${fs.readFileSync(__dirname + "/v25-view.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v22-more.js", "utf8")}
 const __icons23=${JSON.stringify(ICONS23)}
 ${fs.readFileSync(__dirname + "/v23-icons.js", "utf8")}
+${fs.readFileSync(__dirname + "/v26-studio.js", "utf8")}
 // 주소(#/탭/소스)로 현재 화면 기억 → 새로고침·뒤로 가기·링크 공유
 let routing=false,pushed=false,closingBack=false
 const here=()=>'#/'+tab+(active&&!$('lab').hidden?'/'+encodeURIComponent(active.key):'')

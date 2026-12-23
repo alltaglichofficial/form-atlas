@@ -80,7 +80,7 @@ export function list(tabKey, ctx) {
         for (const it of items) {
       const card = el(g, 'div', 'gCard xCard xReact');
       const stage = el(card, 'div', 'xStageMini'); mount(stage, it.Comp);
-      const b = el(card, 'button', 'xMeta'); el(b, 'strong', '', it.ko + ' ↗'); el(b, 'small', '', it.en + ' · ' + it.group);
+      const b = el(card, 'button', 'xMeta'); el(b, 'strong', '', it.ko); el(b, 'small', '', it.en + ' · ' + it.group);
       b.onclick = () => openReact(it, items, ctx);
     }
   }
@@ -129,3 +129,5 @@ const PRINTS = ['sleeve', 'cover', 'summer', 'exhibit', 'blue', 'sunday', 'type'
 export const samples25 = { ready: () => shotsReady() && sampleReady(), load: () => Promise.all([loadShots(), loadSampleFonts()]), has: k => hasShot(k) || PRINTS.includes(k), get: k => hasShot(k) ? shot(k) : samplePrint(k) };
 export { loadShots, shotsReady };
 export const names25 = { fabric: PATTERNS, mockup: MOCKS, textfx: TEXTFX, gradient: GRADS, sticker: STICKERS };
+export { LIGHT_LIST, thumb as lightThumb } from './light.js';
+export { PRESETS } from './lighting34.js';

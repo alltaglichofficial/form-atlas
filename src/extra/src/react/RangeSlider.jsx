@@ -6,11 +6,11 @@ const css = `
 .rs{width:min(320px,100%);padding:34px 6px 6px;font:600 13px system-ui,sans-serif}
 .rs-box{position:relative}
 .rs input{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;margin:0;cursor:pointer;
-  background:linear-gradient(90deg,#2449e8 var(--p),#e3e5ea var(--p))}
-.rs input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0004,0 0 0 6px #2449e81f;transition:transform .2s}
+  background:linear-gradient(90deg,#2b6662 var(--p),#e3e5ea var(--p))}
+.rs input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0004,0 0 0 6px #2b66621f;transition:transform .2s}
 .rs input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0004}
 .rs input:active::-webkit-slider-thumb{transform:scale(1.15)}
-.rs input:focus-visible{outline:2px solid #2449e8;outline-offset:6px}
+.rs input:focus-visible{outline:2px solid #2b6662;outline-offset:6px}
 .rs output{position:absolute;bottom:22px;left:calc(var(--p) + (12px - var(--p) * .24));translate:-50% 0;padding:5px 9px;border-radius:8px;background:#141821;color:#fff;white-space:nowrap}
 .rs output::after{content:'';position:absolute;left:calc(50% - 4px);bottom:-4px;width:8px;height:8px;background:inherit;transform:rotate(45deg)}
 .rs-scale{display:flex;justify-content:space-between;margin-top:10px;color:#8b90a0;font-weight:500}

@@ -13,7 +13,7 @@ const css = `
 @keyframes ts-in{from{transform:translateY(40px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ts li{transition:none;animation:none}}
 `;
-const kinds = [['저장했어요', '#21c48d'], ['장바구니에 담았어요', '#2449e8'], ['링크를 복사했어요', '#a35cff'], ['연결이 잠시 끊겼어요', '#ff7a3d']];
+const kinds = [['저장했어요', '#5f7a4c'], ['장바구니에 담았어요', '#2b6662'], ['링크를 복사했어요', '#b07824'], ['연결이 잠시 끊겼어요', '#b5532f']];
 let n = 0;
 
 export default function ToastStack() {

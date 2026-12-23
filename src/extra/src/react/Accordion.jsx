@@ -6,7 +6,7 @@ const css = `
 .acc{width:min(420px,100%);border-radius:16px;background:#fff;border:1px solid #e6e8ee;overflow:hidden;font:15px system-ui,sans-serif;color:#1b1e27;text-align:left}
 .acc-item+.acc-item{border-top:1px solid #eef0f4}
 .acc button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;font-weight:600;cursor:pointer}
-.acc button:focus-visible{outline:2px solid #2449e8;outline-offset:-2px}
+.acc button:focus-visible{outline:2px solid #2b6662;outline-offset:-2px}
 .acc i{width:10px;height:10px;border-right:2px solid #8b90a0;border-bottom:2px solid #8b90a0;transform:rotate(45deg);transition:transform .3s}
 .acc [aria-expanded=true] i{transform:rotate(225deg)}
 .acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}

@@ -81,7 +81,8 @@ function makeStudio() {
   const clay = new THREE.MeshStandardMaterial({ color: 0xe9e3d8, roughness: .78 });
   add(new THREE.CylinderGeometry(9.5, 9.8, .7, 128), new THREE.MeshStandardMaterial({ color: 0xdcd6cc, roughness: .9 }), 0, -1.64 + .35, 0);
   add(new THREE.SphereGeometry(2.3, 96, 64), clay, -3.6, top + 2.3, .8);
-  add(new THREE.TorusKnotGeometry(1.35, .46, 240, 40), new THREE.MeshPhysicalMaterial({ color: 0x2449e8, roughness: .22, clearcoat: 1, clearcoatRoughness: .08 }), 1.2, top + 2.05, 3.6, [.3, .5, 0]);
+  const bowl = new THREE.LatheGeometry([[0, 0], [.72, 0], [.76, .22], [1.3, .6], [1.85, 1.35], [2.05, 2.1], [1.96, 2.16], [1.72, 1.45], [1.1, .72], [0, .5]].map(([x, y]) => new THREE.Vector2(x, y)), 96);
+  add(bowl, new THREE.MeshPhysicalMaterial({ color: 0xa8401f, roughness: .3, clearcoat: .8, clearcoatRoughness: .15, side: THREE.DoubleSide }), 1.2, top, 3.6);
   const vase = new THREE.LatheGeometry(Array.from({ length: 24 }, (_, i) => { const t = i / 23; return new THREE.Vector2(.25 + 1.55 * Math.sin(Math.PI * (.12 + .78 * t)) ** 1.4 + (t > .86 ? .35 * (t - .86) / .14 : 0), t * 6.4); }), 128);
   add(vase, new THREE.MeshPhysicalMaterial({ color: 0xf4efe6, roughness: .32, clearcoat: .6 }), 3.6, top, -1.6);
   add(new RoundedBoxGeometry(2.3, 2.3, 2.3, 6, .28), new THREE.MeshStandardMaterial({ color: 0xd8b26a, metalness: 1, roughness: .28 }), -.6, top + 1.15, -2.6, [0, .6, 0]);

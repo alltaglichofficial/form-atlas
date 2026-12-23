@@ -1,0 +1,56 @@
+
+/* v26 조명 셋업 */
+#lightToggle{display:inline-flex;align-items:center;gap:6px}#lightToggle svg{width:16px;height:16px}
+#lightDock{border:1px solid var(--border);border-radius:12px;background:var(--panel,#fff);padding:10px 12px 8px;flex:none;min-width:0}
+.ldHead{display:flex;align-items:center;gap:8px;margin-bottom:8px}.ldHead b{font-size:14px;font-weight:600}.ldHead span{margin-right:auto;color:#6b7075;font-size:13px}
+#stagePane .ldHead button{padding:5px 10px;font-size:12px}
+.ldList{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+#stagePane .ldList button{flex:none;width:112px;padding:0;border:0;background:none;text-align:left;font-size:12px;font-weight:500;color:inherit}
+.ldList canvas{display:block;width:112px;height:70px;border-radius:8px;background:#d9dbda;margin-bottom:4px}
+.ldList button.on canvas{outline:2px solid var(--accent);outline-offset:1px}.ldList button.on span{font-weight:700}
+
+/* v26 화면: 소재 견본실 톤. 회색 바탕, 먹색 버튼, 인주색은 선택 표시에만 */
+:root{--accent:#a8401f;--accent-soft:#f3e9e3;--accent-ring:#a8401f59;--ink:#22241f;--muted:#66685f;--line:#dddcd5;--canvas:#f3f2ee;--border:#dddcd5;--r-m:8px;--r-l:8px;--shadow-1:0 0 0 1px #22241f17;--shadow-2:0 0 0 1px #22241f66}
+html.dark{--accent:#e08660;--accent-soft:#35251d;--accent-ring:#e0866066;--ink:#ecebe5;--muted:#a3a398;--line:#33342f;--border:#33342f;--canvas:#161714;--shadow-1:0 0 0 1px #ffffff17;--shadow-2:0 0 0 1px #ffffff5c}
+body{--border:var(--line);color:var(--ink);background:var(--canvas);letter-spacing:0;word-break:keep-all}
+h1{font-size:clamp(26px,2.2vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.3}h2,.xSide h2{letter-spacing:-.01em;font-weight:700}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.01em;gap:8px}.mark,#boot .mark{background:none;color:var(--ink);width:24px;height:24px;border-radius:0}.mark svg{width:22px;height:22px}
+#side .brand{margin:0 8px 24px}#side{background:#f9f8f5;padding:24px 12px}
+.cap,.xEyebrow{font:500 12px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
+#nav button,#extras button{border-radius:6px;font-weight:500}#nav button small{font-variant-numeric:tabular-nums}
+#nav button.sel,#fresh.on{background:#e9e7e0;color:var(--ink);font-weight:700;box-shadow:inset 2px 0 var(--accent)}#nav button.sel small{color:var(--muted)}
+#fresh{background:none;color:var(--ink);text-align:left;border-radius:6px;font-weight:500;margin-bottom:4px}
+#top{justify-content:flex-start}#themeTop{margin-left:auto}
+#search{border-radius:8px}#search:focus-within{box-shadow:0 0 0 3px var(--accent-ring)}
+button,input,select{border-radius:8px}button.on:where(:not(.xFit *,.xMountBig *)),.primary{background:#2a2c27;border-color:#2a2c27}
+.primary:hover{background:#44473f;border-color:#44473f}button:hover{border-color:#8d8d82}
+#filters button{border-radius:6px;font-weight:500;padding:6px 12px}#filters button.on{background:#2a2c27;border-color:#2a2c27;font-weight:700}
+.tile:hover img{transform:none}.xCard:hover{transform:none;box-shadow:var(--shadow-2)}.gCard:hover{transform:none}
+.studioNew .tile:after,.xBadge{display:none}
+.meta small[data-code]::before{content:attr(data-code);margin-right:8px;font:500 12px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+#grid.glyphs .meta small[data-code]::before,#grid.dense .meta small[data-code]::before{margin-right:0}#grid.glyphs .meta small[data-code],#grid.dense .meta small[data-code]{font-size:0}
+.tile.sphere img.inset{width:100%;height:100%;right:0;bottom:0;border:0;border-radius:0;box-shadow:none;opacity:0;transition:opacity .16s}.tile.sphere:hover img.inset{opacity:1}
+input[type=range],input[type=checkbox],.xCtl input{accent-color:#3a3d36}html.dark :is(input[type=range],input[type=checkbox],.xCtl input){accent-color:#cfcec4}
+#layerBox{background:none;border:1px solid var(--line);border-radius:8px}.rfBox,#lightDock{border-radius:8px}
+#status,.xNote,.xTags span{background:#eceae3;color:#4c4e46}.xTags span{border-radius:6px;font-weight:500}
+.xRow .xPrimary,.gSettings .gPrimary{background:#2a2c27;border-color:#2a2c27;color:#fff}
+.xStageMini,.xStageReact{background:#eeece6;border-color:var(--line)}.xReact .xMeta strong{padding-top:12px}
+html.dark #side,html.dark #lab header,html.dark #sidebar{background:#1b1c19}html.dark :is(#nav button.sel,#fresh.on){background:#2b2c27;color:var(--ink)}html.dark #fresh{background:none;color:#c2c1b7}html.dark :is(#nav,#extras) button:hover{background:#262722}
+html.dark :is(.card,.gCard,.cCard,.emptyState,.xCard){background:#1e1f1b;border-color:var(--line)}
+html.dark :is(button,input,select,textarea){background:#232420;border-color:#3b3c36}html.dark :is(.primary,button.on:where(:not(.xFit *,.xMountBig *)),#filters button.on,.xRow .xPrimary,.gSettings .gPrimary,#sidebar .rfSeg button.on){background:#ecebe5;border-color:#ecebe5;color:#1b1c19}
+html.dark .meta button,html.dark .cCard button{background:none}html.dark :is(#nav,#extras) button:not(.sel){background:none}
+html.dark :is(#lightDock,.rfBox){background:#1b1c19}html.dark :is(.ldHead span,.rfMsg,.rfTop small){color:var(--muted)}html.dark .ldList button{background:none}html.dark #sidebar .rfTop input{background:#4a4b44}html.dark #sidebar .rfTop input:checked{background:#d98a68}
+html.dark :is(#status,.xNote,.xTags span){background:#2b2c27;color:#cfcec4}html.dark #layerBox{background:none}
+@media(max-width:940px){.brand{font-size:17px}#lightDock{padding:8px}.ldList button,.ldList canvas{width:88px}.ldList canvas{height:56px}}
+#nav button:hover,#extras button:hover,#fresh:hover{background:#efede7}
+.topicSelect,.nextC,.compareC,.cHead button,.backupBar button{border-radius:6px!important}
+.cCard,.cCard small,.gCard small,.card small,.xCard small{color:var(--muted)}.cCard strong,.gCard strong,.cName{color:var(--ink)}
+#lab{background:var(--canvas)}#lab header{background:#f9f8f5}#layerBox{--accent:#2a2c27}html.dark #layerBox{--accent:#d98a68}
+
+/* 소재 이미지 칸 · 배치 단추도 같은 회색으로 */
+#sidebar .maps24{background:#f1efe9;border-radius:8px}#sidebar .maps24 .mTile{border-radius:8px}
+#sidebar .maps24 :is(.mRow button,.mFoot button,.mFlip,.mTone .mCap button){background:#e9e7e0}#sidebar .maps24 button:hover{background:#dedbd2}
+.view25{--chip25:#e9e7e0;border-radius:8px}#lab .view25 button{border-radius:6px}
+html.dark #sidebar .maps24{background:#20211d}html.dark #sidebar .maps24 .mTile{background:#1b1c19}html.dark #sidebar .maps24 :is(.mRow button,.mFoot button,.mFlip,.mTone .mCap button){background:#2f302b}
+html.dark .view25{--chip25:#20211d}html.dark #lab .view25 button[aria-pressed=true]{background:#ecebe5;color:#1b1c19}
+.ldHead b,.ldHead span,.ldHead button{white-space:nowrap}.ldHead span{overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:520px){.ldHead b{display:none}}

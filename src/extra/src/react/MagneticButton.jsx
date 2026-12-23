@@ -6,8 +6,8 @@ const css = `
 .mg-btn{--x:0px;--y:0px;position:relative;border:0;border-radius:999px;padding:18px 34px;font:600 16px/1 system-ui,sans-serif;color:#fff;background:#141821;cursor:pointer;
   transform:translate(var(--x),var(--y));transition:transform .35s cubic-bezier(.2,.9,.3,1.4),box-shadow .3s;box-shadow:0 10px 30px -12px #141821aa}
 .mg-btn span{display:inline-block;transform:translate(calc(var(--x)*.45),calc(var(--y)*.45));transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
-.mg-btn:hover{box-shadow:0 18px 40px -14px #2449e8cc;background:#2449e8}
-.mg-btn:focus-visible{outline:3px solid #9db0ff;outline-offset:3px}
+.mg-btn:hover{box-shadow:0 18px 40px -14px #2b6662cc;background:#2b6662}
+.mg-btn:focus-visible{outline:3px solid #6ac2bc;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.mg-btn,.mg-btn span{transition:none}}
 `;
 

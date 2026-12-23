@@ -6,7 +6,7 @@ const css = `
 .seg{position:relative;display:inline-flex;padding:4px;border-radius:14px;background:#eceef2;font:600 14px system-ui,sans-serif}
 .seg button{position:relative;z-index:1;border:0;background:none;padding:10px 18px;border-radius:10px;color:#5d6373;cursor:pointer;transition:color .25s}
 .seg button[aria-selected=true]{color:#111}
-.seg button:focus-visible{outline:2px solid #2449e8}
+.seg button:focus-visible{outline:2px solid #2b6662}
 .seg-pill{position:absolute;top:4px;bottom:4px;border-radius:10px;background:#fff;box-shadow:0 2px 8px #0002;transition:left .35s cubic-bezier(.3,1.3,.4,1),width .35s cubic-bezier(.3,1.3,.4,1)}
 @media (prefers-reduced-motion:reduce){.seg-pill{transition:none}}
 `;

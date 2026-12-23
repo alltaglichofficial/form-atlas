@@ -12,7 +12,7 @@ const css = `
 .av .more{background:#eceef2;color:#5d6373;font-size:13px}
 @media (prefers-reduced-motion:reduce){.av li{transition:none}}
 `;
-const people = [['지', '#2449e8'], ['민', '#ff7a3d'], ['서', '#21c48d'], ['하', '#a35cff'], ['도', '#ff3b6b'], ['윤', '#141821'], ['준', '#ffb020']];
+const people = [['지', '#2b6662'], ['민', '#b5532f'], ['서', '#5f7a4c'], ['하', '#b07824'], ['도', '#8a3b3b'], ['윤', '#2a2b27'], ['준', '#c69a4a']];
 
 export default function AvatarStack({ users = people, max = 4 }) {
   const shown = users.slice(0, max), rest = users.length - shown.length;

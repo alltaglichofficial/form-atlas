@@ -9,7 +9,7 @@ const css = `
 .sr button:hover{transform:scale(1.18)}
 .sr svg{width:34px;height:34px;fill:#e3e5ea;transition:fill .15s}
 .sr .on svg{fill:#ffb020}
-.sr button:focus-visible{outline:2px solid #2449e8;border-radius:6px}
+.sr button:focus-visible{outline:2px solid #2b6662;border-radius:6px}
 `;
 const words = ['', '별로예요', '그저 그래요', '괜찮아요', '좋아요', '최고예요'];
 

@@ -7,7 +7,7 @@ const css = `
 .otp-row{display:flex;gap:8px}
 .otp input{width:46px;height:56px;border:1.5px solid #dfe2e8;border-radius:12px;text-align:center;font:600 22px system-ui,sans-serif;color:#111;background:#fff;
   transition:border-color .2s,box-shadow .2s,transform .2s}
-.otp input:focus{outline:0;border-color:#2449e8;box-shadow:0 0 0 4px #2449e822;transform:translateY(-2px)}
+.otp input:focus{outline:0;border-color:#2b6662;box-shadow:0 0 0 4px #2b666222;transform:translateY(-2px)}
 .otp[data-ok=true] input{border-color:#21c48d;background:#f2fcf8}
 `;
 

@@ -4,18 +4,18 @@ export const meta = { ko: '틸트 카드', en: 'Tilt Card', group: '카드', des
 
 const css = `
 .tc-wrap{perspective:900px}
-.tc{--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;position:relative;width:240px;height:320px;border-radius:22px;overflow:hidden;transform:rotateX(var(--rx)) rotateY(var(--ry));
-  transition:transform .5s cubic-bezier(.2,.9,.3,1);transform-style:preserve-3d;box-shadow:0 30px 60px -25px #1a1f5a99;
-  background:radial-gradient(circle at 30% 20%,#7d8bff,transparent 55%),radial-gradient(circle at 80% 90%,#ff7ab6,transparent 55%),#2a2f6a;color:#fff;font:system-ui,sans-serif}
+.tc{--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;position:relative;width:240px;height:320px;border-radius:6px;overflow:hidden;transform:rotateX(var(--rx)) rotateY(var(--ry));
+  transition:transform .5s cubic-bezier(.2,.9,.3,1);transform-style:preserve-3d;box-shadow:0 18px 30px -18px #0006;background:#b5452a;color:#f7efe0;font:system-ui,sans-serif;word-break:keep-all}
+.tc svg{position:absolute;left:0;top:0;width:100%;height:100%}
 .tc:hover{transition:transform .08s}
-.tc::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--gx) var(--gy),#ffffff55,transparent 45%);mix-blend-mode:soft-light;pointer-events:none}
-.tc h3{position:absolute;left:22px;bottom:48px;margin:0;font:700 26px/1.1 system-ui,sans-serif;transform:translateZ(40px)}
-.tc p{position:absolute;left:22px;bottom:24px;margin:0;font:13px system-ui,sans-serif;opacity:.8;transform:translateZ(30px)}
-.tc span{position:absolute;top:20px;left:22px;font:600 11px system-ui,sans-serif;letter-spacing:.12em;opacity:.8}
+.tc::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--gx) var(--gy),#ffffff40,transparent 45%);mix-blend-mode:soft-light;pointer-events:none}
+.tc h3{position:absolute;left:20px;top:18px;margin:0;font:700 25px/1.25 "Nanum Myeongjo",Batang,serif;transform:translateZ(40px)}
+.tc p{position:absolute;left:20px;bottom:18px;margin:0;font:13px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#26231d;transform:translateZ(30px)}
+.tc span{position:absolute;right:20px;bottom:18px;font:13px/1.4 system-ui,sans-serif;color:#26231d}
 @media (prefers-reduced-motion:reduce){.tc{transform:none!important}}
 `;
 
-export default function TiltCard({ title = 'Aurora\nCollection', caption = '2026 Winter · 12 pieces', max = 14 }) {
+export default function TiltCard({ title = '흙이 마르는\n속도', caption = '12월 4일 – 1월 17일', max = 14 }) {
   const ref = useRef(null);
   const move = e => {
     const r = ref.current.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -28,7 +28,8 @@ export default function TiltCard({ title = 'Aurora\nCollection', caption = '2026
     <div className="tc-wrap">
       <style>{css}</style>
       <div className="tc" ref={ref} onPointerMove={move} onPointerLeave={leave}>
-        <span>NEW DROP</span>
+        <svg viewBox="0 0 240 320" aria-hidden="true"><path d="M0 268H240V320H0Z" fill="#efe5d0"/><path d="M92 128h56c0 20-7 25-7 34 22 12 36 34 36 58 0 21-10 38-24 48H87c-14-10-24-27-24-48 0-24 14-46 36-58 0-9-7-14-7-34Z" fill="#efe5d0"/><path d="M148 128c0 20-7 25-7 34 22 12 36 34 36 58 0 21-10 38-24 48h-27c18-12 28-29 28-50 0-26-18-42-32-56 4-10 6-20 6-34Z" fill="#d6c6a6"/><path d="M64 208c30 12 82 12 112 0l1 14c-32 12-82 12-114 0Z" fill="#3a4a42"/></svg>
+        <span>성인 1매</span>
         <h3>{title.split('\n').map((t, i) => <div key={i}>{t}</div>)}</h3>
         <p>{caption}</p>
       </div>
