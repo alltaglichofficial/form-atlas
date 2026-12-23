@@ -1,18 +1,19 @@
 // 실제 사진 같은 빛: 여러 방향에서 가려진 정도(그늘)를 재고, 넓은 조명처럼 자리를 조금씩 옮겨 찍은 장면을 겹쳐 평균 냄
 import * as THREE from 'three';
+import { live, lifeKey } from './life.js';
 const { max, min, PI, sqrt, sin, cos } = Math, UP = new THREE.Vector3(0, 1, 0), GOLD = PI * (3 - sqrt(5));
 export const U = { tAO: { value: null }, aoRes: { value: new THREE.Vector2(1, 1) }, aoOn: { value: 0 }, back: { value: new THREE.Color(.8, .78, .74) }, keyDir: { value: new THREE.Vector3(0, 1, 0) }, keyCol: { value: new THREE.Color(1, 1, 1) }, glowPos: { value: new THREE.Vector3() }, glowCol: { value: new THREE.Color(0, 0, 0) } };
 const PICK = 'float aoAt(float side){vec2 u=gl_FragCoord.xy/aoRes,q=1./vec2(textureSize(tAO,0));vec4 a=texture2D(tAO,u),b=texture2D(tAO,u+vec2(q.x,0.)),c=texture2D(tAO,u-vec2(q.x,0.)),d=texture2D(tAO,u+vec2(0.,q.y)),e=texture2D(tAO,u-vec2(0.,q.y));vec4 k=max(vec4(0.),1.-abs(vec4(b.g,c.g,d.g,e.g)-side)*2.);float m=4.*max(0.,1.-abs(a.g-side)*2.),w=m+k.x+k.y+k.z+k.w;return w>.01?mix(1.,(a.r*m+dot(vec4(b.r,c.r,d.r,e.r),k))/w,aoOn):1.;}\n';
 const HEAD = 'uniform sampler2D tAO;uniform vec2 aoRes;uniform float aoOn;uniform vec3 back;uniform vec3 keyDir;uniform vec3 keyCol;\n' + PICK;
 // 재질에 그늘을 넣음. extra(shader)로 유리·액체 같은 고유 계산을 더함
 export function shade(m, tag = '', extra) {
-  m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.fragmentShader = HEAD + s.fragmentShader.replace('#include <aomap_fragment>', `
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, U); live(s, lifeKey(m)); s.fragmentShader = HEAD + s.fragmentShader.replace('#include <aomap_fragment>', `
   { float ao = aoAt(0.); vec3 al = material.diffuseColor; vec3 mb = max(vec3(ao), ((ao * (2.0404 * al - .3324) + (-4.7951 * al + .6417)) * ao + (2.7552 * al + .6903)) * ao);
     reflectedLight.indirectDiffuse *= mb; reflectedLight.directDiffuse *= mix(vec3(1.), mb, .4); float so = clamp(pow(saturate(dot(geometryNormal, geometryViewDir)) + ao, exp2(-16. * material.roughness - 1.)) - 1. + ao, 0., 1.); reflectedLight.indirectSpecular *= mix(1., so, .85);
     #ifdef USE_CLEARCOAT
     clearcoatSpecularIndirect *= mix(1., so, .6);
     #endif
-  }`); extra?.(s); }; m.customProgramCacheKey = () => 'real' + tag; return m;
+  }`); extra?.(s); }; m.customProgramCacheKey = () => 'real' + tag + lifeKey(m); return m;
 }
 const quadScene = () => { const s = new THREE.Scene(), m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); m.frustumCulled = false; s.add(m); return [s, m]; };
 const VS = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
@@ -31,7 +32,7 @@ export function realStage(g) {
   vec4 q=M*vec4(p.xyz+n*bias*3.,1.);vec3 c=q.xyz*.5+.5;float s=0.;for(int i=0;i<4;i++){float a=6.2832*(h(gl_FragCoord.xy)+float(i)*.25),k=sqrt(h(gl_FragCoord.yx+float(i)*7.1));vec2 u=c.xy+vec2(cos(a),sin(a))*k*blur/${SZ}.;float z=texture2D(D,u).r;s+=(u.x<0.||u.y<0.||u.x>1.||u.y>1.||z>=1.||c.z-.0006<z)?1.:0.;}
   gl_FragColor=vec4(d*w*s*.25,d*w,0.,0.);}`, domeU, add);
   const endU = { A: { value: null }, P: domeU.P, N: domeU.N, y0: { value: 0 }, sz: { value: 1 }, plane: { value: 1 } };
-  const end = pass(`varying vec2 v;uniform sampler2D A,P,N;uniform float y0,sz,plane;void main(){vec2 a=texture2D(A,v).rg;vec4 p=texture2D(P,v);float o=1.,fl=plane;if(p.a>.5){fl=plane*step(p.y,y0+.0035)*step(.99,texture2D(N,v).y);float up=a.y>1e-4?a.x/a.y:1.,ny=texture2D(N,v).y;float low=.34+.5*smoothstep(0.,sz*.5,p.y-y0);o=mix(low*mix(1.,up,.5),up,.5+.5*ny);}gl_FragColor=vec4(o,fl,0.,1.);}`, endU);
+  const end = pass(`varying vec2 v;uniform sampler2D A,P,N;uniform float y0,sz,plane;void main(){vec2 a=texture2D(A,v).rg;vec4 p=texture2D(P,v);float o=1.,fl=plane;if(p.a>.5){fl=plane*step(p.y,y0+.0035)*step(.99,texture2D(N,v).y);if(fl>.5){vec2 t=1./vec2(textureSize(A,0));for(int i=0;i<16;i++){float k=float(i)*2.4,q=sqrt(float(i)+.7)*1.25;vec2 u=v+vec2(cos(k),sin(k))*q*t;vec4 z=texture2D(P,u);if(z.a>.5&&abs(z.y-p.y)<.004)a+=texture2D(A,u).rg;}}float up=a.y>1e-4?a.x/a.y:1.,ny=texture2D(N,v).y;float low=.34+.5*smoothstep(0.,sz*.5,p.y-y0);o=mix(low*mix(1.,up,.5),up,.5+.5*ny);}gl_FragColor=vec4(o,fl,0.,1.);}`, endU);
   const sumU = { T: { value: null }, w: { value: 1 } }, sum = pass('varying vec2 v;uniform sampler2D T;uniform float w;void main(){vec4 c=texture2D(T,v);gl_FragColor=vec4(c.rgb*c.rgb,c.a)*w;}', sumU, add);
   const outU = { T: { value: null }, k: { value: 1 } }, out = pass('varying vec2 v;uniform sampler2D T;uniform float k;void main(){vec4 c=texture2D(T,v)*k;float d=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;gl_FragColor=vec4(sqrt(max(c.rgb,0.))+(c.a>.99?d/255.:0.),c.a);}', outU, { blending: THREE.NoBlending });
   let gb, acc, ao, fin, shot, AW = 0, AH = 0, FW = 0, FH = 0, n = 0; const v2 = new THREE.Vector2(), c = new THREE.Vector3(), box = new THREE.Box3(), dir = new THREE.Vector3(), M = new THREE.Matrix4(), home = new THREE.Vector3(), t1 = new THREE.Vector3(), t2 = new THREE.Vector3();
