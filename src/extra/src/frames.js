@@ -2,6 +2,7 @@
 import { canvas, cover, duotone, mono, grain, rng } from './photos.js';
 import { MORE_FRAMES, MORE_CONTROLS, renderMore } from './frames-more.js';
 import { FRAMES3, CONTROLS3, render3 } from './frames3.js';
+import { FRAMES4, CONTROLS4, render4 } from './frames4.js';
 
 const PAPER = '#efe9dc';
 function paper(g, W, H, col = PAPER, seed = 3) {
@@ -44,18 +45,18 @@ export const FRAMES = [
   { id: 'contact', ko: '컨택트 시트', en: 'Contact Sheet', desc: '필름을 한 장에 밀착 인화한 시트. 고른 컷에 빨간 마커로 동그라미를 칩니다.', ratio: [4, 5], photos: ['night', 'coast', 'field', 'leaves', 'wall', 'blinds'], def: { cols: 3, pick: 5, mark: 1 } },
   { id: 'slices', ko: '슬라이스 시프트', en: 'Sliced Shift', desc: '사진을 세로 띠로 잘라 위아래로 엇갈려 밀어 둡니다.', ratio: [4, 5], photos: ['coast'], def: { count: 7, shift: 100, size: 100 } },
   { id: 'ring', ko: '원형 렌즈 · 링 문자', en: 'Round Lens with Ring Type', desc: '사진을 원으로 잘라 가운데 두고 둘레에 문장을 돌려 적어요.', ratio: [4, 5], photos: ['night'], def: { size: 100, ring: 100, text: 1 } },
-  ...MORE_FRAMES, ...FRAMES3,
+  ...MORE_FRAMES, ...FRAMES3, ...FRAMES4,
 ];
 export const FRAME_CONTROLS = {
   hole: ['톱니 크기', 40, 220, '%'], size: ['사진 크기', 50, 140, '%'], label: ['작은 글씨', 0, 1, ''], noise: ['흑백 거칠기', 0, 200, '%'], bump: ['물결 크기', 40, 220, '%'], split: ['종이 높이', 30, 70, '%'],
   gap: ['창 사이 간격', 0, 60, 'px'], y: ['창 높이', 25, 75, '%'], seam: ['경계 높이', 30, 70, '%'], text: ['글자', 0, 1, ''], spread: ['벌어짐', 0, 200, '%'], tilt: ['기울기', 0, 200, '%'],
-  warm: ['색 온도', 0, 100, '%'], round: ['둥글기', 0, 100, '%'], rough: ['찢긴 거칠기', 20, 220, '%'], cols: ['열 수', 2, 4, '개'], pick: ['표시한 컷', 1, 12, '번'], mark: ['마커', 0, 1, ''], count: ['띠 개수', 3, 14, '개'], shift: ['엇갈림', 0, 220, '%'], ring: ['링 굵기', 40, 200, '%'], ...MORE_CONTROLS, ...CONTROLS3,
+  warm: ['색 온도', 0, 100, '%'], round: ['둥글기', 0, 100, '%'], rough: ['찢긴 거칠기', 20, 220, '%'], cols: ['열 수', 2, 4, '개'], pick: ['표시한 컷', 1, 12, '번'], mark: ['마커', 0, 1, ''], count: ['띠 개수', 3, 14, '개'], shift: ['엇갈림', 0, 220, '%'], ring: ['링 굵기', 40, 200, '%'], ...MORE_CONTROLS, ...CONTROLS3, ...CONTROLS4,
 };
 
 export function renderFrame(f, imgs, p, W, H, extra = {}) {
   p = { ...f.def, ...p }; const c = canvas(W, H), g = c.getContext('2d'), u = W / 720, pic = i => imgs[i % imgs.length], k = p.size / 100;
   const col = { ...(f.colors || {}), ...extra.colors };
-  if (render3(f, pic, p, W, H, col, g)) return c;
+  if (render3(f, pic, p, W, H, col, g) || render4(f, pic, p, W, H, col, g)) return c;
   switch (f.id) {
     case 'stamp': case 'duo': {
       g.fillStyle = '#050505'; g.fillRect(0, 0, W, H);
