@@ -22,6 +22,8 @@ import { ZOO } from './zoo3d.js';
 import './zoo3d2.js';
 import './zoo3d3.js';
 import './zoo3d4.js';
+import { SEA_GROUP } from './sea3d.js';
+import { BIRD_GROUP } from './bird3d.js';
 import { WILD_GROUP, FARM_GROUP, SMALL_GROUP } from './wild3d.js';
 import { DOG_GROUP } from './dog3d.js';
 import { CAT_GROUP } from './catbreed3d.js';
@@ -213,7 +215,7 @@ obj('magnifier', '돋보기', 'Magnifier', I, '검색을 나타내는 돋보기.
 O.push(...icons({ puffy, fat, group: I }));
 O.push(...CLIMB.map(m => ({ ...m, cam: m.cam || (m.id === 'climbwall' ? { az: -30, el: 10 } : { az: -34, el: 20 }) })));
 // 동물을 종류별로 나눔
-const BIRD_GROUP = '새', SEA_GROUP = '바다·물 동물', KIN = { [DOG_GROUP]: 'shiba poodle', [CAT_GROUP]: 'cat', [BIRD_GROUP]: 'chick penguin owl budgie mallard flamingo magpie rooster', [FARM_GROUP]: 'sheep cow horse pig', [SMALL_GROUP]: 'rabbit hedgehog hamster squirrel', [WILD_GROUP]: 'panda elephant lion fox giraffe koala tiger', [SEA_GROUP]: 'octopus crab goldfish sealpup seaturtle clownfish', [REPTILE_GROUP]: 'tortoise frog chameleon', [BUG_GROUP]: 'ladybug butterfly bee snail' };
+const KIN = { [DOG_GROUP]: 'shiba poodle', [CAT_GROUP]: 'cat', [BIRD_GROUP]: 'chick penguin owl budgie mallard flamingo magpie rooster', [FARM_GROUP]: 'sheep cow horse pig', [SMALL_GROUP]: 'rabbit hedgehog hamster squirrel', [WILD_GROUP]: 'panda elephant lion fox giraffe koala tiger', [SEA_GROUP]: 'octopus crab goldfish sealpup seaturtle clownfish', [REPTILE_GROUP]: 'tortoise frog chameleon', [BUG_GROUP]: 'ladybug butterfly bee snail' };
 for (const [g, ids] of Object.entries(KIN)) for (const id of ids.split(' ')) { const m = ZOO.find(m => m.id === 'zoo_' + id); if (m) m.group = g; }
 const ANIMAL_GROUPS = [DOG_GROUP, CAT_GROUP, BIRD_GROUP, FARM_GROUP, SMALL_GROUP, WILD_GROUP, SEA_GROUP, REPTILE_GROUP, BUG_GROUP]; ZOO.sort((a, b) => ANIMAL_GROUPS.indexOf(a.group) - ANIMAL_GROUPS.indexOf(b.group));
 O.push(...ZOO, ...TILES, ...SWIM, ...FOOD, ...PRODUCE, ...FLOWERS, ...FINDS, ...COOK, ...TOOLS, ...SEASON, ...BATH, ...CAMP, ...YARD, ...CLOTHES, ...WEAR, ...RIDES, ...DESK, ...ROOM, ...GEAR, ...PLAY);
