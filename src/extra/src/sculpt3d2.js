@@ -27,6 +27,8 @@ const stages = (o, p) => {
 const assemble = (torso, legs, fine, o) => { const L = legs.map(q => legSdf(q, fine, o.J)), side = (i, k) => legSide(L, i, k); let f = join([torso], ...[0, 1, 2, 3].map(i => [side(i, 1), o.hip || 2.2])); if (o.muscle) f = o.muscle(f); return join([f], ...[0, 1, 2, 3].map(i => [side(i, 2), .9]), ...o.more); };
 const LIPS = (f, H, P, r) => [1, -1].map(s => pipe(curveOf(P.map(q => on(f, H.from([q[0] * s, q[1], q[2]]), 0)[0])), t => r * (1 - .5 * t), { n: 40, seg: 6 }));
 
+export { STAGE, frame, cloven, stages, assemble, LIPS };
+
 /* ───── 양: 머리 10칸, 어깨 높이 2.7 ───── */
 const SH = frame([0, 30.6, 13.2], .72), SF = [[2.7, 22, 6.2], [3.3, 17.2, 8.8], [3.2, 14.4, 6.8], [2.85, 7.3, 7.3], [2.8, 2.6, 7.2], [2.8, 1.2, 8.0]], SHI = [[2.9, 21.4, -7.6], [3.5, 15.2, -5.2], [2.95, 9.0, -10.2], [2.8, 2.7, -9.7], [2.8, 1.2, -8.9]], SRF = [[2.0, 2.0, .9], [2.0, 1.8, .9], [1.55, .90, .9], [.72, .68, .9], [.66, .74, .95]], SRH = [[3.4, 2.4, .65], [2.0, 1.02, .8], [.82, .70, .88], [.66, .74, .95]];
 const earS = mir(less(ell(4.15, 28.6, 13.0, 2.35, .52, 1.02, .55, -.24), ell(4.35, 28.75, 13.7, 1.9, .40, .72, .55, -.24), .18)), earSt = tag(near0(earS, [0, 28.6, 13], 7), [0, 28.6, 13], 7);
