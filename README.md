@@ -55,15 +55,15 @@ node build.mjs
 | `src/extra/src/bath3d.js` | 칫솔·드라이어·화장붓·디퓨저 등 욕실·미용 소품 9종 |
 | `src/extra/src/camp3d.js` | 덤벨·요가 매트·배낭·텐트·모닥불 등 운동·캠핑 용품 9종 |
 | `src/extra/src/yard3d.js` | 물뿌리개·장화·토분·선인장·허브 상자 등 정원·화분 9종 |
-| `src/extra/src/zoo3d.js`, `zoo3d2.js`, `zoo3d3.js`, `zoo3d4.js` | 토끼·판다·코끼리·말·사자·호랑이·꿀벌·금붕어 등 동물 39종과 털 심기 도구 |
+| `src/extra/src/zoo3d.js`, `zoo3d2.js`, `zoo3d3.js`, `zoo3d4.js` | 토끼·판다·코끼리·기린·꿀벌·금붕어 등 동물 32종과 털 심기 도구 |
 | `src/extra/src/breed3d.js`, `dog3d.js`, `catbreed3d.js` | 개·고양이 품종용 뼈대와 강아지 20종, 고양이 13종 |
 | `src/extra/src/reptile3d.js`, `insect3d.js` | 도마뱀·뱀·악어·도롱뇽 12종, 장수풍뎅이·사마귀·잠자리·거미 등 곤충·벌레 13종 |
-| `src/extra/src/wild3d.js` | 늑대·여우·라쿤·곰·알파카·기니피그 등 야생·농장·작은 동물 12종 |
+| `src/extra/src/wild3d.js` | 북극여우·라쿤·곰·알파카·기니피그 등 야생·농장·작은 동물 11종 |
 | `src/extra/src/sea3d.js` | 돌고래·백상아리·범고래·혹등고래·쥐가오리·해마·불가사리·해파리 8종 |
 | `src/extra/src/bird3d.js` | 흰머리수리·앵무새·참새·비둘기·백조·공작 등 깃털을 한 장씩 겹친 새 11종 |
 | `src/extra/src/herd3d.js` | 낙타·오소리·수달·스컹크 4종 |
 | `src/extra/src/produce3d2.js` | 오이·브로콜리·체리·서양배·파인애플·단감·양배추·래디시·라즈베리 9종 |
-| `src/extra/src/sculpt3d.js`·`sculpt3d2~5.js` | 비율표 → 블록 → 자세 → 점토 → 조각 → 털 순서로 만드는 단계별 조각 도구와 말·조랑말·당나귀·얼룩말·양·어린 양·염소·돼지·젖소·송아지·하이랜드 소·꽃사슴·순록·호랑이·표범·치타·사자 |
+| `src/extra/src/sculpt3d.js`·`sculpt3d2~5.js` | 비율표 → 블록 → 자세 → 점토 → 조각 → 털 순서로 만드는 단계별 조각 도구와 말·조랑말·당나귀·얼룩말·양·어린 양·염소·돼지·젖소·송아지·하이랜드 소·꽃사슴·순록·호랑이·표범·치타·사자·늑대·여우 |
 | `src/extra/src/fast.js` | 모양 계산용 빠른 거리 함수 |
 | `src/extra/src/shoe3d.js` | 운동화·워커·첼시부츠·로퍼·하이힐·플랫슈즈·슬리퍼 7종 |
 | `src/extra/src/bag3d.js` | 핸드백·보스턴백·벨트·진주 목걸이·벙거지 5종 |
