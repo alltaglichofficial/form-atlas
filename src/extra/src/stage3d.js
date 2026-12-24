@@ -41,6 +41,7 @@ export const BASIC = {
   crinkle: ['종이 완충재', { roughness: .95, side: THREE.DoubleSide }], leaf: ['잎', { roughness: .5, side: THREE.DoubleSide, sheen: .2 }], mirror: ['물', { roughness: .07, metalness: .35, clearcoat: 1, clearcoatRoughness: .02 }], glowpaper: ['창호지', { roughness: .95 }, 'paper'], orange: ['과일', { roughness: .48, clearcoat: .35, clearcoatRoughness: .4 }, 'leather'],
 };
 Object.assign(BASIC, {
+  fur: ['털', { roughness: .72, sheen: .25, sheenRoughness: .45, side: THREE.DoubleSide }], spine: ['가시', { roughness: .5 }], horn: ['등딱지·뿔', { roughness: .42, clearcoat: .25, clearcoatRoughness: .4 }], hide: ['거친 피부', { roughness: .74, sheen: .15 }], wetskin: ['젖은 피부', { roughness: .36, clearcoat: .55, clearcoatRoughness: .22 }], wingdust: ['날개 가루', { roughness: .62, sheen: .4, sheenRoughness: .4 }], nose: ['코', { roughness: .34, clearcoat: .5, clearcoatRoughness: .25 }, 'leather'], eye: ['눈', { roughness: .08, clearcoat: 1, clearcoatRoughness: .02 }],
   eggshell: ['달걀 껍데기', { roughness: .62, sheen: .2, sheenRoughness: .5 }], tuber: ['흙 묻은 껍질', { roughness: .88 }], shroom: ['버섯', { roughness: .74, sheen: .4, sheenRoughness: .5 }], garlic: ['마늘 껍질', { roughness: .5, sheen: .4, sheenRoughness: .4, clearcoat: .12, clearcoatRoughness: .5 }],
   walnut: ['호두 껍데기', { roughness: .8 }], scale: ['솔방울 비늘', { roughness: .86 }], sea: ['조개껍데기', { roughness: .42, clearcoat: .3, clearcoatRoughness: .35 }],
   brilliant: ['깎은 보석', { roughness: .03, clearcoat: 1, clearcoatRoughness: .01 }], looking: ['거울', { roughness: .04 }],
@@ -52,6 +53,8 @@ Object.assign(BASIC, {
 });
 const PICK = ['matte', 'satin', 'gloss', 'ceramic', 'porcelain', 'stone', 'travertine', 'concrete', 'terrazzo', 'resin', 'wood', 'ply', 'rubber', 'leather', 'paper', 'kraft', 'fabric', 'cloth', 'terry', 'baked', 'crumb', 'wax', 'metal', 'chrome', 'foil', 'clear', 'gemstone', 'frost', 'liquid', 'light'], PICK_PLACE = ['matte', 'satin', 'gloss', 'stone', 'ashlar', 'brick', 'concrete', 'tile', 'wood', 'bark', 'soil', 'asphalt', 'metal', 'panels', 'copper', 'pane', 'mirrorglass', 'water', 'foliage', 'grass', 'light'];
 // 잎: 앞뒤 구분 없이 덩어리 방향으로 빛을 받고, 해가 비치면 살짝 투과함
+// 털: 뒤집힌 면도 몸의 방향으로 빛을 받고, 가장자리로 빛이 살짝 번짐
+const FURRY = s => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('normal *= faceDirection;', '')).replace('#include <opaque_fragment>', '{ float e = 1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.); outgoingLight += diffuseColor.rgb * (.03 + .26 * e * e * e) * (.35 + .65 * keyCol / max(1., max(keyCol.r, keyCol.b))); }\n#include <opaque_fragment>'); };
 const LEAFY = s => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('normal *= faceDirection;', '')).replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * vec3(1.1, 1.05, .5) * (.05 + .2 * pow(max(0., dot(-normal, keyDir) * .5 + .5), 2.)) * keyCol / max(1., max(keyCol.r, keyCol.b));\n#include <opaque_fragment>'); };
 let LIB = null; export const useMaterials = lib => { LIB = lib; };
 const tex = new Map(); // 소재 id → { done, map, normal, rough, s }
@@ -120,8 +123,9 @@ function makeMaterial(v, S, aspect, inScene) {
   if (v.k === 'flame') { m.userData.noShadow = m.userData.decal = true; m.transparent = true; m.depthWrite = m.depthTest = false; m.color.set(0); return shade(m, 'flame', s => { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vU;void main() {vU=uv;'); s.fragmentShader = 'varying vec2 vU;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'float f = abs(dot(normal, normalize(vViewPosition))), y = vU.y; outgoingLight = mix(vec3(1.9, .62, .12), vec3(3.2, 2.3, 1.15), smoothstep(.1, .7, f)) * mix(.7, 1.15, smoothstep(.05, .45, y)); outgoingLight = mix(vec3(.12, .25, .75), outgoingLight, smoothstep(0., .13, y)); diffuseColor.a = smoothstep(.02, .5, f) * mix(.5, 1., smoothstep(.02, .16, y)); \n#include <opaque_fragment>'); }); }
   if (v.k === 'brilliant') return shade(m, 'gem', BRILLIANT); if (v.k === 'looking') return shade(m, 'looking', LOOKING);
   if (v.k === 'liquid') { m.userData.noShadow = true; m.userData.liquid = true; return shade(m, 'pour', POUR); }
+  if (v.k === 'fur') return shade(m, 'fur', FURRY);
   if (v.k === 'foliage') return shade(m, 'leaf', LEAFY); if (v.k === 'spray') { m.userData.noShadow = true; m.userData.decal = true; m.depthWrite = false; return shade(m); }
-  if (v.k === 'wax' || v.k === 'juice' || v.k === 'skin') return shade(m, 'skin', SOFTSKIN);
+  if (v.k === 'wax' || v.k === 'juice' || v.k === 'skin' || v.k === 'wetskin') return shade(m, 'skin', SOFTSKIN);
   if (v.k === 'clear' || v.k === 'frost') { m.attenuationColor = color; m.attenuationDistance = v.k === 'clear' ? 14 : 5; }
   if (m.transmission) { m.userData.noShadow = true; m.userData.glass = true; return shade(m, 'glass', RIM); }
   return shade(m);
@@ -202,7 +206,7 @@ const grade = S => S.hdri ? '' : PRESETS[S.light].grade || '';
 
 // ───── 처음 상태 ─────
 const slotsTo = s => Object.fromEntries(Object.entries(s).map(([k, [, kind, c, o]]) => [k, { k: kind, c, ...o }]));
-const PALE = { '제품 용기': '#e6ddcd', '받침·무대': '#d5d9d0', '생활 소품': '#e9e1d2', '입체 아이콘': '#e2ddd3', '자연물': '#dedad0', '과일·채소': '#e6e0d0', '꽃': '#dcd8cc', '탈것': '#d9d6cc', '패션 소품': '#e3dccd', '주방 도구': '#dfd9ca', '공구': '#d9d3c5', '계절 소품': '#cdc3b2', '욕실·미용': '#ddd3c6', '운동·캠핑': '#cfc8b8', '정원·화분': '#d6d3c2', '음식': '#e8dcc6', '문구·책상': '#e4dccb', '가구·조명': '#e3dccd', '전자기기': '#dfd9cb', '악기·놀이': '#e7decc' };
+const PALE = { '제품 용기': '#e6ddcd', '받침·무대': '#d5d9d0', '생활 소품': '#e9e1d2', '입체 아이콘': '#e2ddd3', '자연물': '#dedad0', '과일·채소': '#e6e0d0', '꽃': '#dcd8cc', '탈것': '#d9d6cc', '패션 소품': '#e3dccd', '주방 도구': '#dfd9ca', '공구': '#d9d3c5', '계절 소품': '#cdc3b2', '욕실·미용': '#ddd3c6', '운동·캠핑': '#cfc8b8', '정원·화분': '#d6d3c2', '동물': '#d3cfc4', '음식': '#e8dcc6', '문구·책상': '#e4dccb', '가구·조명': '#e3dccd', '전자기기': '#dfd9cb', '악기·놀이': '#e7decc' };
 function base(o) { return { obj: null, params: {}, mats: {}, scene: null, sceneMats: {}, light: 'loop', hdri: null, sky: 1, blur: 9, turn: 0, envI: 1, exp: 100, bg: null, clearBg: false, size: 100, spin: 0, move: null, sec: 6, k: 1, label: { text: '', auto: '', img: null }, cam: { az: 0, el: 9, z: 1, x: 0, y: 0, fov: 30 }, ...o }; }
 function setObject(S, id) { const m = model(id); S.obj = id; S.custom = null; S.text = null; S.params = defaults(m); S.mats = slotsTo(m.slots); if (!S.label.img && S.label.text === S.label.auto) S.label.text = S.label.auto = labelOf(id); }
 function setScene(S, id) { const s = scene3d(id); S.scene = id || null; if (!s) { S.sceneMats = {}; return; } S.sceneMats = slotsTo(s.slots); S.light = s.light || 'soft'; S.hdri = s.hdri || null; S.sky = 0; S.bg = null; S.exp = s.exp || 100; S.cam = { az: s.cam.az, el: s.cam.el, z: 1, x: 0, y: 0, fov: s.cam.fov }; }
