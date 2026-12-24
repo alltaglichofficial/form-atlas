@@ -18,3 +18,15 @@ t('postertext', '찢긴 포스터', 'Torn posters', K, '겹겹이 붙었다 찢�
 t('druzytext', '자수정 결정', 'Amethyst druse', K, '보랏빛 수정이 빽빽하게 돋은 글자.', '별', 'DoHyeon', 'druse-349', { depth: 26, bevel: 7, size: 16 }, { hdri: 'softbox', bg: '#e9e3ee' });
 t('nerotext', '금맥 흑대리석', 'Portoro marble', K, '검은 대리석에 금빛 결이 지나가는 글자.', 'NOIR', 'Playfair', 'marble-294', { depth: 24, bevel: 4, space: 4 }, { hdri: 'gallery', bg: '#d8cbb4' });
 t('quilttext', '조각 이불', 'Patchwork', P, '천 조각을 이어 솜을 넣은 이불 글자.', '낮잠', 'Jua', 'patch-377', { mode: 'puff', puff: 1.25, space: 3 }, { light: 'window', bg: '#a9bcb4' });
+t('cobalttext', '청화백자', 'Cobalt porcelain', K, '푸른 꽃무늬를 그려 구운 백자 글자.', '찻잔', 'BlackHanSans', 'floral-239', { depth: 24, bevel: 6, space: 5 }, { hdri: 'softbox', bg: '#b8653f' });
+t('onggitext', '옹기', 'Onggi earthenware', K, '흘러내린 유약이 그대로 굳은 옹기 글자.', '장맛', 'BlackHanSans', 'onggi-115', { depth: 28, bevel: 7, space: 4 }, { hdri: 'cove', bg: '#dccfb4' });
+t('honeytext', '벌집', 'Honeycomb', K, '꿀이 찬 육각 벌집으로 만든 글자.', '꿀', 'DoHyeon', 'hex-103', { depth: 26, bevel: 5, size: 16 }, { hdri: 'softbox', bg: '#3e5648' });
+t('newstext', '신문지', 'Newsprint', K, '신문지를 겹겹이 붙인 종이 글자.', 'NEWS', 'Anton', 'newsprint-190', { depth: 24, bevel: 1, round: 0, space: 5, size: 13 }, { light: 'window', bg: '#b5523c' });
+t('hazardtext', '위험 사선', 'Hazard stripes', K, '검정과 노랑 사선을 칠한 공사장 글자.', '주의', 'BlackHanSans', 'hazard-184', { depth: 30, bevel: 2, space: 5 }, { light: 'hard', bg: '#8b949a' });
+t('holotext', '홀로그램', 'Hologram film', P, '보는 각도마다 색이 흐르는 필름 풍선 글자.', 'HOLO', 'TitanOne', 'holo-167', { mode: 'puff', puff: 1.2, space: 3 }, { hdri: 'softbox', bg: '#23262d' });
+t('steeltext', '물결 강철', 'Damascus steel', K, '접쇠로 두드려 물결무늬가 뜬 강철 글자.', '강철', 'BlackHanSans', 'damascus-310', { depth: 26, bevel: 5, space: 5 }, { hdri: 'softbox', bg: '#c9b795' });
+t('ebrutext', '에브루 마블링', 'Ebru marbling', P, '물 위에 띄운 물감을 떠낸 듯한 통통한 글자.', '축제', 'Jua', 'ebru-185', { mode: 'puff', puff: 1.15, space: 3 }, { light: 'window', bg: '#e9dcc3' });
+t('velvettext', '크러시 벨벳', 'Crushed velvet', P, '눌린 결이 번들거리는 벨벳 쿠션 글자.', '무대', 'Jua', 'crush-79', { mode: 'puff', puff: 1.3, space: 4 }, { light: 'window', bg: '#d6c6a8' });
+t('galaxytext', '은하수', 'Galaxy', P, '별과 성운이 담긴 매끈한 글자.', '우주', 'Jua', 'nebula-202', { mode: 'puff', puff: 1.1, space: 3 }, { hdri: 'softbox', bg: '#d5cfc4' });
+t('ambertext', '호박', 'Amber', P, '속이 비치는 꿀빛 호박 보석 글자.', '빛', 'SongMyung', 'ice-207', { mode: 'puff', puff: 1, size: 16 }, { hdri: 'softbox', bg: '#3c2f28' });
+t('bismuthtext', '비스무트', 'Bismuth crystal', K, '계단처럼 자란 무지갯빛 금속 결정 글자.', 'ROCK', 'Rubik', 'hopper-198', { depth: 30, bevel: 3, space: 5 }, { hdri: 'softbox', bg: '#d9d2c6' });

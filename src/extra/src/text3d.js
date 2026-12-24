@@ -38,9 +38,9 @@ add('gold', '금 글자', 'Gold letters', K, '간판과 트로피에 쓰는 광�
 add('wood', '원목 글자', 'Wooden letters', K, '실제 나무 사진을 입힌 책상 위 글자.', 'HOME', 'BowlbyOne', ['@red_oak_veneer', '#fff1dc'], null, { p: { depth: 28, bevel: 2, space: 4 }, light: 'window' });
 add('stone', '대리석', 'Marble', K, '결이 살아 있는 돌을 깎은 글자.', '조각', 'BlackHanSans', ['@v18-marble-33', '#ffffff'], null, { p: { depth: 26, bevel: 3, space: 5 }, hdri: 'gallery' });
 add('concrete', '콘크리트', 'Concrete', K, '거푸집에서 막 꺼낸 듯한 노출 콘크리트.', '공사중', 'DoHyeon', ['@concrete_wall_004', '#ffffff'], null, { p: { depth: 28, bevel: 1.5, round: 0, space: 5 }, light: 'hard' });
-add('glass', '유리', 'Glass', K, '뒤가 비쳐 보이는 두꺼운 유리.', 'ICE', 'Rubik', ['clear', '#e4f1ef'], null, { p: { depth: 26, bevel: 9, space: 4 }, hdri: 'softbox', bg: '#8fb3ae' });
+add('glass', '유리', 'Glass', K, '뒤가 비쳐 보이는 두꺼운 유리.', 'ICE', 'Rubik', ['clear', '#e4f1ef'], null, { p: { depth: 26, bevel: 9, space: 4 }, hdri: 'softbox', bg: '#2f5553' });
 add('candy', '젤리', 'Jelly', P, '빛이 스며드는 반투명 젤리.', '젤리', 'Jua', ['liquid', '#e0562c'], ['liquid', '#e9a92a'], { p: { mode: 'puff', puff: .95, alt: 1, space: 3 }, hdri: 'softbox', bg: '#f0e6d4' });
-add('cookie', '비스킷', 'Biscuit', K, '모래처럼 바삭한 결의 과자 글자.', '간식', 'Jua', ['@coast_sand_01', '#ffe3b4'], null, { p: { depth: 22, bevel: 9 }, light: 'soft', bg: '#efe2cd' });
+add('cookie', '비스킷', 'Biscuit', K, '모래처럼 바삭한 결의 과자 글자.', '간식', 'Jua', ['@generated-182', '#ffffff'], null, { p: { depth: 22, bevel: 9 }, light: 'soft', bg: '#efe2cd' });
 add('fur', '부클 인형', 'Boucle plush', P, '몽글몽글한 부클 천으로 감싼 글자.', '포근', 'Jua', ['@wool_boucle', '#f1e3cc', { n: 1, t: .7 }], null, { p: { mode: 'puff', puff: 1.15 }, light: 'window' });
 add('brick', '벽돌 글자', 'Brick', K, '벽돌로 쌓은 건물 같은 글자.', '동네', 'BlackHanSans', ['@brick_wall_001', '#ffffff'], null, { p: { depth: 34, bevel: 0, round: 0, space: 5 }, light: 'golden' });
 add('sign', '빛나는 간판', 'Glowing sign', S, '속에서 불이 켜진 간판 글자.', '영업중', 'DoHyeon', ['light', '#ffb45c'], null, { p: { depth: 20, bevel: 3 }, light: 'streetlamp' });
