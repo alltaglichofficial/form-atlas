@@ -130,6 +130,7 @@ export const counts = { fabric: fabricCount, get mockup() { return mockCount(); 
 export { glassCards };
 export { TONES, toned, comboRow } from './combos.js';
 export { photo, mono, grain } from './photos.js';
+export { loadFonts } from './assets25.js';
 export { FIGHT_GROUPS };
 // v25: 렌더한 예시 사진과 인쇄물 (이미지 오버레이에서 사용)
 const PRINTS = ['sleeve', 'cover', 'summer', 'exhibit', 'blue', 'sunday', 'type', 'dark', 'pop', 'raw', 'gold', 'invite'];

@@ -33,7 +33,25 @@ exports.styles = `글래스모피즘|Glassmorphism|흐린 배경 위에 반투�
 뉴트로|Korean Newtro|1970~80년대 다방과 성냥갑 그림을 지금 감각으로 되살린 한국풍|korean newtro retro cafe signage|뉴트로 레트로 간판 디자인
 제너러티브 아트|Generative Art|규칙과 난수로 수천 개의 선을 그려 만드는 코드 그림|generative art flow field lines|제너러티브 아트 플로 필드
 그레인 셰이딩|Grain Shading|점을 흩뿌려 그늘을 넣은 도형 일러스트|grain shading texture vector illustration|그레인 질감 일러스트
-모노라인|Monoline Badge|굵기가 같은 선 하나로 그린 배지와 로고|monoline badge logo outdoor cabin|모노라인 로고 배지`;
+모노라인|Monoline Badge|굵기가 같은 선 하나로 그린 배지와 로고|monoline badge logo outdoor cabin|모노라인 로고 배지
+민화|Minhwa Folk Painting|호랑이와 까치처럼 복을 비는 동물을 익살스럽게 그린 조선 민화|korean minhwa folk painting tiger magpie|민화 호작도 까치 호랑이
+나전칠기|Najeonchilgi|검은 옻칠 위에 오색으로 빛나는 자개를 오려 붙인 공예|mother of pearl inlay lacquerware korean|나전칠기 자개 문양
+조각보|Jogakbo Patchwork|남은 모시와 비단 조각을 이어 붙여 만든 색면 구성|jogakbo korean patchwork wrapping cloth|조각보 모시 색면
+동판화|Copperplate Engraving|가는 선의 굵기와 겹침만으로 명암을 낸 옛 도감 삽화|copperplate engraving crosshatch illustration|동판화 에칭 선 삽화
+시아노타입|Cyanotype|햇빛에 식물 그림자를 구워 파랗게 남기는 옛 사진 인화|cyanotype botanical blueprint print|시아노타입 청사진 인화
+수채화|Watercolor|물감이 번지고 겹치며 생긴 가장자리 자국이 남는 그림|watercolor botanical illustration wash|수채화 일러스트 물감 번짐
+모자이크|Mosaic|작은 유리와 돌 조각을 결대로 붙여 만든 벽화|byzantine mosaic tesserae gold|모자이크 타일 벽화
+자수|Embroidery|실의 방향과 광택으로 꽃잎의 결을 채운 바느질 그림|satin stitch embroidery flower linen|자수 새틴 스티치 꽃
+크레용 낙서|Crayon Doodle|왁스가 종이 결에 걸려 끊기는 어린이 그림|kids crayon drawing texture doodle|크레파스 낙서 그림
+여행 포스터|Vintage Travel Poster|몇 가지 색 면으로 풍경을 줄이고 지명을 크게 넣은 옛 관광 포스터|vintage national park travel poster|빈티지 여행 포스터 국립공원
+아트 앤 크래프트|Arts & Crafts|덩굴과 꽃을 빈틈없이 얽어 반복한 19세기 벽지 무늬|arts and crafts movement floral wallpaper|아트앤크래프트 벽지 패턴
+프루티거 에어로|Frutiger Aero|맑은 하늘과 풀밭, 반짝이는 유리 단추의 2000년대 화면|frutiger aero glossy nature ui 2000s|프루티거 에어로 윈도우 감성
+아이소타입|Isotype Infographic|같은 그림을 수량만큼 늘어놓아 숫자를 보여 주는 도표|isotype pictogram infographic poster|아이소타입 픽토그램 인포그래픽
+스텐실|Street Stencil|오려 낸 판에 스프레이를 뿌려 두세 가지 색으로 찍은 벽 그림|street art stencil spray concrete|스텐실 그래피티 벽화
+다다|Dada Cut-up|신문에서 오린 글자와 사진을 뜻 없이 이어 붙인 화면|dada typography collage newspaper cut up|다다이즘 글자 콜라주
+캘리그램|Calligram|글자를 이어 그림의 윤곽과 결을 만든 시|calligram text shaped illustration|캘리그램 글자 그림
+블랙레터|Blackletter|날카로운 고딕 글자에 금속 광택과 가시 장식을 더한 구성|blackletter chrome gothic typography|블랙레터 고딕 크롬 타이포
+색종이 컷아웃|Paper Cut-outs|물감 칠한 종이를 가위로 오려 붙인 해초와 잎 모양|gouache paper cut outs organic shapes poster|색종이 컷아웃 추상 식물`;
 exports.templates = [
   ['인용구 카드', '천천히, 그러나 멈추지 않고', '오늘의 문장 / 2026년 9월', '#f0e7d8', '#5b2a1f'],
   ['전후 비교', '사진 보정, 이만큼 달라요', '보정 전 / 보정 후', '#17181c', '#ffffff'],

@@ -30,6 +30,7 @@ node build.mjs
 | `src/v22-more.js`, `src/v22-list.js` | 추가한 스타일 도감·SNS 템플릿·유리 버튼의 그림과 목록 |
 | `src/v30-buttons.js` | 유리 버튼 18종과 표면 효과 21종. 나무·돌·천 같은 질감을 작은 SVG로 그림 |
 | `src/v30-styles.js` | 스타일 도감 추가분 17종의 그림. 이름과 설명은 `src/v22-list.js` |
+| `src/v33-styles.js` | 스타일 도감 1~27번을 다시 그린 그림과 새 스타일 18종. 카드는 화면에 보일 때 그리고 PNG는 2160px로 저장 |
 | `src/v31-optics.js` | 광학 버튼 추가분 21종의 셰이더 |
 | `src/v23-icons.js`, `src/v23-icons.json` | 추가한 아이콘의 그림·분류와 한글 검색 낱말 |
 | `src/v24-overlay.js`, `src/v24-list.js`, `src/v30-overlay.js` | 이미지 오버레이 59종의 그림(WebGL2)과 기본값·설명·빠른 설정. WebGL2가 없으면 예전 방식으로 그림 |

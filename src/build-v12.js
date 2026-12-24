@@ -28,8 +28,18 @@ once("{go(k);if(k==='actor'){group='신규';grid()}}", "{go(k);if(k==='pbr'||k==
 once("return '<!--\\n'+lic+'\\n-->\\n'+icons[s.id].replace(", "return '<!--\\n'+(window.__iconLic?__iconLic(s):lic)+'\\n-->\\n'+icons[s.id].replace(/currentColor/g,s.color).replace(", 'v23 아이콘 라이선스·채움색')
 once("field(d,'선 굵기','stroke',[.5,4,.1]);$('explain').textContent='Lucide · SVG 벡터 경로와 라이선스가 함께 저장됩니다.'", "if(s.set!=='F')field(d,'선 굵기','stroke',[.5,4,.1]);$('explain').textContent=({T:'Tabler · ',F:'Tabler 채움 · ',K:'Form Atlas가 그린 아이콘 · '}[s.set]||'Lucide · ')+'SVG 벡터 경로와 라이선스가 함께 저장됩니다.'", 'v23 아이콘 설정')
 once("row('stroke','선 굵기 보정')", "if(s.set!=='F')row('stroke','선 굵기 보정')", 'v23 채움 굵기 숨김')
-const v22 = require('./v22-list.js'), n22 = v22.styles.split('\n').length, n30s = 17
+const v22 = require('./v22-list.js'), n22 = v22.styles.split('\n').length, n30s = 18
 once("layered paper cut art poster|페이퍼컷 포스터`)", "layered paper cut art poster|페이퍼컷 포스터\n" + v22.styles + "`)", 'v22 도감 목록')
+once("function poster(i){\n let c=canvas(),g=c.getContext('2d'),pi=Math.PI", `const posterFonts=()=>Promise.all([AtlasExtra.loadShots(),AtlasExtra.loadFonts(window.__styleFonts)])
+// 도감 카드: 화면에 가까워지면 한 장씩 그림
+let seen33,line33=[],busy33=false
+async function draw33(){if(busy33)return;busy33=true;await posterFonts();while(line33.length){const c=line33.shift();if(!c.isConnected)continue;try{c.getContext('2d').drawImage(poster(c._i),0,0)}catch(e){console.warn(e)}c.style.opacity=1;await new Promise(r=>setTimeout(r,8))}busy33=false}
+function lazyPoster(i){const c=canvas();c._i=i;c.style.cssText='opacity:0;transition:opacity .25s';seen33??=new IntersectionObserver(L=>{for(const e of L)if(e.isIntersecting){seen33.unobserve(e.target);line33.push(e.target)}draw33()},{rootMargin:'400px'});seen33.observe(c);return c}
+function poster(i,q=1){
+ let c=canvas(720*q,480*q),g=c.getContext('2d'),pi=Math.PI;if(q!==1)g.scale(q,q)`, 'v33 도감 크기·차례 그리기')
+once("if(isStyle)card.append(poster(i))", "if(isStyle)card.append(lazyPoster(i))", 'v33 도감 카드')
+once("if(isStyle){let art=poster(i);stage.append(art);btn(p,'도감 예시 PNG',()=>art.toBlob(b=>dl(b,item[1]+'.png')),'gAlt')", "if(isStyle){let art=canvas(1440,960);const put=()=>art.getContext('2d').drawImage(poster(i,2),0,0);posterFonts().then(put);stage.append(art);btn(p,'도감 예시 PNG · 2160px',()=>posterFonts().then(()=>poster(i,3).toBlob(b=>dl(b,item[1]+'.png'))),'gAlt')", 'v33 도감 크게 보기')
+once(" bg(paper)\n switch(i){", " bg(paper);if(window.__styles33?.(i,g))return c\n switch(i){", 'v33 도감 그림')
 once("g.lineTo(735,490);g.fill()}break\n }", "g.lineTo(735,490);g.fill()}break\n default:__more22.poster(i,g)\n }", 'v22 도감 그림')
 once("order.unshift(...order.splice(-3))", "order.unshift(...order.splice(-" + n22 + "));order.unshift(...order.splice(" + (n22 - n30s) + "," + n30s + "))", 'v22 도감 순서')
 once("(isStyle?i>=arr.length-3:", "(isStyle?i>=arr.length-" + n30s + ":", 'v22 도감 신규 표시')
@@ -47,7 +57,7 @@ once("k==='posts'?8:", "k==='posts'?" + (8 + v22.templates.length) + ":", 'v22 �
 once("wave2.slice().sort((a,b)=>{","wave2.slice().sort((a,b)=>{const nw=s=>+!/(vitre|texture)-/.test(s.id+' '+s.key);if(nw(a)!==nw(b))return nw(a)-nw(b);",'v30 새 버튼 먼저')
 once("'신규 컬렉션 · 44'", "'신규 컬렉션 · '+wave2.length", 'v22 신규 개수')
 once("신규 소스 27개를 아래에 모았어요. SNS 템플릿 8개와 모션·오버레이·도감 각 3개는 바로가기로 확인하세요.", "신규 소스를 아래에 모았어요. 버튼 말고 다른 메뉴에 새로 들어간 소스는 아래 바로가기에서 볼 수 있어요.", 'v22 신규 안내')
-once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [['pbr',"+FRESH.pbr+"],['game',56],['mini',28],['object',581],['scene',72],['text3d',62],['hdri',32],['camera',38],['place',14],['light',28],['posts',32],['wrap',16],['fabric',37],['sticker',50],['gradient',55],['textfx',35],['frame',31],['guide',17],['optic',21],['react',16]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
+once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [['pbr',"+FRESH.pbr+"],['game',56],['mini',28],['object',581],['scene',72],['text3d',62],['hdri',32],['camera',38],['place',14],['light',28],['posts',32],['wrap',16],['fabric',37],['sticker',50],['gradient',55],['textfx',35],['frame',31],['guide',18],['optic',21],['react',16]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
 once("if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", "if(glass&&s.rim)skin+=';'+s.rim;if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", 'v22 유리 테두리')
 // v21 불러온 3D 파일: 무늬 맞춤 방식 고르기 (계산은 v21-fit.js)
 once('<select id=part></select>','<select id=part></select><select id=fitMode aria-label="무늬 맞춤 방식" title="불러온 모델에 무늬를 입히는 방식" hidden><option value=auto>무늬 자동 맞춤</option><option value=box>입체로 감싸기</option><option value=tube>원통으로 감싸기</option><option value=uv>파일의 UV 그대로</option></select>','v21 무늬 맞춤')
@@ -384,6 +394,7 @@ ${fs.readFileSync(__dirname + "/v22-more.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v31-optics.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v30-buttons.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v30-styles.js", "utf8")}
+${fs.readFileSync(__dirname + "/v33-styles.js", "utf8")}
 const __icons23=${JSON.stringify(ICONS23)}
 ${fs.readFileSync(__dirname + "/v23-icons.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v26-studio.js", "utf8")}
