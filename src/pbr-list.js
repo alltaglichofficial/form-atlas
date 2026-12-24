@@ -494,7 +494,44 @@ LED 전광판|테크·SF|led|#111114||0|.4|.5|0|0|0|0|led panel 전광판 도트
 자수정 군집|보석·결정|druse|#b892e0|#43197a|0|.08|1|.1|0|0|0|amethyst geode cluster 자수정 정동|{"hex3":"#ffffff"}
 백수정 군집|보석·결정|druse|#eef3f6|#8496a4|0|.05|1|.15|0|0|0|clear quartz cluster 수정 결정 군집|{"hex3":"#ffffff","n":7}
 시트린 군집|보석·결정|druse|#e8ad3e|#8a4a0c|0|.07|1|.1|0|0|0|citrine cluster 황수정 군집|{"hex3":"#fff3cf","n":8}
-블루 레이스 마노|보석·결정|agate|#7d97c4|#eef2f8|0|.12|1|.1|0|0|0|blue lace agate 하늘색 줄마노|{"n":1,"k":20,"seed":4,"hex3":"#ffffff","c3":0.6}`
+블루 레이스 마노|보석·결정|agate|#7d97c4|#eef2f8|0|.12|1|.1|0|0|0|blue lace agate 하늘색 줄마노|{"n":1,"k":20,"seed":4,"hex3":"#ffffff","c3":0.6}
+무지개 유칼립투스 껍질|자연·식물|euca|#8a9a6a|#3a3024|0|.6|0|0|0|0|0|rainbow eucalyptus bark 무지개 나무껍질|{"pal":["#7d9a5a","#c9c08a","#a8623f","#7d4a52","#4f7a80","#cfa06a"],"hex3":"#e8dcc0"}
+플라타너스 껍질|자연·식물|euca|#a8a48c|#4a4536|0|.8|0|0|0|0|0|plane tree sycamore bark 버즘나무 얼룩 껍질|{"pal":["#b9b49a","#8f8f72","#d9d3b8","#6f6a52","#a39c7c"],"hex3":"#ece6d2"}
+지의류 바위|자연·식물|lichen|#8a8782||0|.92|0|0|0|0|0|lichen covered rock 이끼 바위옷 돌|{"pal":["#77746f","#b3b98a","#bf8a3c","#d0d3c6","#7f9a72"],"hex3":"#ffffff"}
+소금사막|자연·식물|salt|#f4f3f0|#c4bfb8|0|.72|.1|0|0|0|0|salt flat 우유니 소금 평원 결정|
+수영장 바닥|액체·얼음|pool|#4fb6c6|#d6eef0|0|.06|1|0|0|0|0|swimming pool caustics tile 수영장 물빛 타일|{"hex3":"#f4ffff"}
+온천 청록 바닥|액체·얼음|pool|#5fa89a|#cfe2d6|0|.06|1|0|0|0|0|jade pool mosaic 온천 모자이크 물결|{"hex3":"#f7fff4","n":22}
+푸어링 아트 블루|도장·코팅|pour|#ffffff||0|.08|1|0|0|0|0|acrylic pouring cells 아크릴 푸어링 셀 그림|{"pal":["#f2efe8","#123a4f","#2f8a92","#cfa95f","#0b1a26"]}
+푸어링 아트 로즈|도장·코팅|pour|#ffffff||0|.08|1|0|0|0|0|rose acrylic pour 분홍 푸어링 마블|{"pal":["#f6efe9","#c98a92","#6a2f42","#e6c9a5","#2a1a22"],"k":7}
+찢긴 포스터 벽|건축·바닥|posters|#b9b2a6|#1a1a1c|0|.85|0|0|0|0|0|torn poster wall decollage 겹겹이 찢어진 포스터|{"pal":["#a8a298","#b8483a","#e9e0cc","#d9b04e","#3f6480","#d3969a","#1f2a2f"],"hex3":"#f4efe6"}
+이끼 낀 벽돌|건축·바닥|mossbrick|#9a5a48|#b9b0a4|0|.92|0|0|0|0|0|mossy brick wall 이끼 벽돌담|{"pal":["#9a5a48","#3a5228","#667f38","#87964a"],"hex3":"#c9c0b2"}
+젤리지 별 타일 그린|건축·바닥|zstar|#ffffff|#c9bfae|0|.16|1|0|0|0|0|moroccan star zellige 모로코 별 타일 초록|{"pal":["#e9e2d0","#1f5a6b","#2f7a5a","#c0964a","#16324a"],"hex3":"#ffffff"}
+젤리지 별 타일 블루|건축·바닥|zstar|#ffffff|#d3cbbb|0|.16|1|0|0|0|0|moroccan star zellige blue 모로코 별 타일 파랑|{"pal":["#c96f4a","#2a5fa8","#efe9da","#e3c98a","#17386e"],"hex3":"#ffffff","n":3}
+아줄레주 타일|건축·바닥|azul|#f3f1ea|#1f3f8a|0|.1|1|0|0|0|0|azulejo portuguese tile 포르투갈 푸른 타일|
+브라운 아줄레주|건축·바닥|azul|#f1ead9|#6a3a1c|0|.14|1|0|0|0|0|brown painted tile 갈색 그림 타일 빈티지|{"n":3}
+돌망태|건축·바닥|gabion|#aaa296|#6a6358|.1|.85|0|0|0|0|0|gabion stone cage wall 개비온 돌담 철망|{"hex3":"#c9ccce"}
+목모보드|건축·바닥|woodwool|#dccaa2|#7d6846|0|.95|0|0|0|0|0|wood wool acoustic board 흡음 천장 목모 시멘트|{"hex3":"#d3d0ca"}
+물결 벽 패널|건축·바닥|wavepanel|#eceae4||0|.6|0|0|0|0|0|3d wave wall panel 입체 석고 패널|
+다이아 벽 패널|건축·바닥|wavepanel|#e3ded4||0|.62|0|0|0|0|0|3d diamond wall panel 피라미드 입체 패널|{"fold":1,"n":4}
+자개 모자이크 타일|건축·바닥|mop|#ffffff|#d9d4ca|0|.14|1|0|.35|0|0|mother of pearl tile 조개 타일 욕실|{"pal":["#e9e4dc","#c9dcd8","#e6cfd6","#d3d0e6","#f1ecd6"],"blend":1}
+사시코 칠보|원단 패턴|sashiko|#2a4166|#f1ede2|0|.88|0|0|0|.2|0|sashiko shippo stitch 사시코 자수 쪽빛|
+사시코 마름모|원단 패턴|sashiko|#6b2f35|#f1e6d6|0|.88|0|0|0|.2|0|sashiko diamond stitch 겹마름 자수 누빔|{"asa":1,"n":2}
+그래니 스퀘어|원단 패턴|granny|#ffffff|#3a2c24|0|.92|0|0|0|.2|0|granny square crochet 코바늘 모티브 담요|{"pal":["#f1e8d8","#b8574a","#d9a94e","#4f8a7a","#cf9aa2","#3f5a7a"]}
+꽈배기 니트|원단 패턴|cable|#e9e0cd|#a3957a|0|.92|0|0|0|.3|0|cable knit aran sweater 아란 스웨터 꽈배기|
+꽈배기 니트 그린|원단 패턴|cable|#4f6a52|#24352a|0|.92|0|0|0|.3|0|green cable knit 초록 꽈배기 스웨터|{"n":4}
+조각 이불|원단 패턴|patch|#ffffff||0|.88|0|0|0|.2|0|patchwork quilt 패치워크 퀼트|{"pal":["#e9dfcb","#b05546","#466480","#d3a856","#728a66","#d3a3a3"],"hex3":"#ffffff"}
+십자수|원단 패턴|xstitch|#f1ebdd|#8a7f6a|0|.88|0|0|0|.1|0|cross stitch embroidery 크로스 스티치 꽃|{"pal":["#f1ebdd","#b04038","#3f6f50","#d9aa4a","#3a567d","#f1ebdd"]}
+구슬 직조|원단 패턴|beadwork|#ffffff|#201a18|0|.12|1|0|0|0|0|seed bead weaving 비즈 직조 팔찌|{"pal":["#1f6470","#f1ede2","#b84a3a","#d9b04e"]}
+구슬 직조 모노|원단 패턴|beadwork|#ffffff|#0f0f10|0|.12|1|0|0|0|0|black white beadwork 흑백 비즈 직조|{"pal":["#1b1c1f","#f1ede2","#8f8f8c","#c9a25a"]}
+반도체 다이|테크·SF|die|#ffffff||.5|.22|1|0|.3|0|0|microchip die shot 칩 현미경 사진 회로|{"pal":["#6a4a7a","#c08a5f","#4f8a8a","#cfb26f","#8a5a4a","#5a6a9a"],"blend":1}
+반도체 다이 블루|테크·SF|die|#ffffff||.5|.22|1|0|.3|0|0|blue silicon die 파란 칩 회로 지형|{"pal":["#1f3a5f","#4f7fa8","#8fb3c9","#2f5a6a","#c9b88a","#16263f"],"blend":1}
+금박 옻칠|한국 전통|goldleaf|#d9b25c|#5a1512|.9|.3|.5|0|0|0|0|gold leaf on lacquer 금박 올린 주칠|
+은박 흑칠|한국 전통|goldleaf|#d3d5d6|#121214|.9|.28|.5|0|0|0|0|silver leaf on black lacquer 은박 흑칠|{"n":5}
+킨츠기 백자|한국 전통|breccia|#f1eee7|#c99a45|0|.14|1|0|0|0|0|kintsugi gold repair 금 이음 도자기|{"th":0.03,"n":3,"sp":0,"vr":0.03,"hex3":"#e6c173","gold":0.7}
+산딸기 알갱이|공예와 식품|berry|#bf2b48|#5a0a1c|0|.3|.8|0|0|0|0|raspberry drupelet 라즈베리 산딸기|{"hair":1,"hex3":"#f3c9cf"}
+연어알|공예와 식품|berry|#ee7d3c|#a83c10|0|.05|1|.15|0|0|0|salmon roe ikura 이쿠라 연어알|{"core":1,"n":8,"hex3":"#fff0dc"}
+캐비아|공예와 식품|berry|#2f3236|#0a0b0c|0|.08|1|0|0|0|0|black caviar 철갑상어 알|{"n":14,"hex3":"#c9d3da"}
+블루베리|공예와 식품|berry|#3a4a78|#141a30|0|.45|.3|0|0|0|0|blueberry bloom 블루베리 과분|{"n":5,"bloom":1,"hex3":"#a9b6d3"}`
 // 목록 끝에서부터 '신규'로 보여 줄 개수
-const PBR_FRESH=63
+const PBR_FRESH=100
 if(typeof module!=='undefined')module.exports={PBR_LEGACY,PBR_FIX,PBR_NEW,PBR_FRESH}
