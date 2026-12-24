@@ -200,7 +200,7 @@ const grade = S => S.hdri ? '' : PRESETS[S.light].grade || '';
 
 // ───── 처음 상태 ─────
 const slotsTo = s => Object.fromEntries(Object.entries(s).map(([k, [, kind, c, o]]) => [k, { k: kind, c, ...o }]));
-const PALE = { '제품 용기': '#e6ddcd', '받침·무대': '#d5d9d0', '생활 소품': '#e9e1d2', '입체 아이콘': '#e2ddd3', '자연물': '#dedad0', '과일·채소': '#e6e0d0', '꽃': '#dcd8cc', '탈것': '#d9d6cc', '음식': '#e8dcc6', '문구·책상': '#e4dccb', '가구·조명': '#e3dccd', '전자기기': '#dfd9cb', '악기·놀이': '#e7decc' };
+const PALE = { '제품 용기': '#e6ddcd', '받침·무대': '#d5d9d0', '생활 소품': '#e9e1d2', '입체 아이콘': '#e2ddd3', '자연물': '#dedad0', '과일·채소': '#e6e0d0', '꽃': '#dcd8cc', '탈것': '#d9d6cc', '패션 소품': '#e3dccd', '음식': '#e8dcc6', '문구·책상': '#e4dccb', '가구·조명': '#e3dccd', '전자기기': '#dfd9cb', '악기·놀이': '#e7decc' };
 function base(o) { return { obj: null, params: {}, mats: {}, scene: null, sceneMats: {}, light: 'loop', hdri: null, sky: 1, blur: 9, turn: 0, envI: 1, exp: 100, bg: null, clearBg: false, size: 100, spin: 0, move: null, sec: 6, k: 1, label: { text: '', auto: '', img: null }, cam: { az: 0, el: 9, z: 1, x: 0, y: 0, fov: 30 }, ...o }; }
 function setObject(S, id) { const m = model(id); S.obj = id; S.custom = null; S.text = null; S.params = defaults(m); S.mats = slotsTo(m.slots); if (!S.label.img && S.label.text === S.label.auto) S.label.text = S.label.auto = labelOf(id); }
 function setScene(S, id) { const s = scene3d(id); S.scene = id || null; if (!s) { S.sceneMats = {}; return; } S.sceneMats = slotsTo(s.slots); S.light = s.light || 'soft'; S.hdri = s.hdri || null; S.sky = 0; S.bg = null; S.exp = s.exp || 100; S.cam = { az: s.cam.az, el: s.cam.el, z: 1, x: 0, y: 0, fov: s.cam.fov }; }
