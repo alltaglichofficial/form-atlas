@@ -8,6 +8,7 @@ import { body, on, ss } from './zoo3d.js';
 import { trim, band, stitch } from './cloth3d.js';
 import { piece, big, line, sew, patch } from './clothes3d.js';
 import { table } from './sea3d.js';
+import { YARD, YARD_GROUP } from './yard3d.js';
 const { sin, cos, PI, hypot, max, min, abs, sqrt, atan2, exp, pow, sign, floor } = Math, TAU = PI * 2, bell = (x, w) => exp(-(x / w) * (x / w));
 export const SHOES = [], SHOE_GROUP = '신발';
 const add = (id, ko, en, desc, slots, params, build, cam) => SHOES.push({ id, ko, en, group: SHOE_GROUP, desc, slots, params: { n: ['짝', 1, 2, 2, 1], t: ['벌린 각도 (°)', 0, 60, 14], ...params }, build: p => ground(build(p)), cam: { az: -40, el: 20, ...cam } });
@@ -125,3 +126,15 @@ add('shoe_slide', '슬리퍼', 'Slide sandals', '발등 밴드에 굵은 띠가 
   const arc = (a, o, z) => { const w = F.w(z) + .42 + o, c = F.c(z), H = 5.3 + .28 * (5 - z) * .5 + o; return [c + sin(a) * w * (1 + .02 * cos(a)), S * .55 + pow(max(0, cos(a)), .72) * H * 1.02, z]; }, band2 = (u, v, o) => { const a = mix(-PI / 2, PI / 2, u), k = pow(abs(u - .5) * 2, 3), z0 = mix(-.4, -2.2, k), z1 = mix(8.2, 6.4, k) + .6 * (u - .5) * -1; return arc(a, o - .10 * pow(abs(v * 2 - 1), 6), mix(z0, z1, v)); }; L.push(['strap', sheet(110, 50, (u, v) => band2(u, v, .34 + .05 * bell(v - .06, .02) + .05 * bell(v - .94, .02)), { su: 1.4, sv: 1, flip: true })], ['strap', sheet(110, 50, (u, v) => band2(u, v, -.04), {})]); for (const e of [0, 1]) L.push(['strap', pipe(t => { const q = band2(t, e, .20); return q; }, () => .23, { n: 120, seg: 14 })]);
   for (const [c, w] of [[.5, .24], [.31, .03], [.69, .03]]) L.push(['line', sheet(110, 8, (u, v) => { const q = band2(u, c + (v - .5) * w, .385); return q; }, { flip: true })]); return pair(L, p, 6.4);
 }, { el: 24 });
+
+// 고무장화 (정원·화분 묶음)
+YARD.splice(1, 0, { id: 'yard_boots', ko: '고무장화', en: 'Rubber boots', group: YARD_GROUP, desc: '비 오는 날 신는 고무장화 한 켤레. 목 높이를 바꿀 수 있어요.', slots: { rub: ['고무', 'gloss', '#3f5a48'], sole: ['밑창', 'rubber', '#c9b48c'], inn: ['안감', 'fabric', '#d8c9a6'], band: ['띠', 'gloss', '#c9a24a'] }, params: { h: ['목 높이', 14, 34, 25, 1], n: ['짝', 1, 2, 2, 1], t: ['벌린 각도 (°)', 0, 60, 18] }, cam: { az: -46, el: 14 }, build: p => {
+  const S = 1.5, T = p.h + S, F = foot({ lift: z => S + SP(z) * .6 - .1, rt: 6.6, k: 1.06, tp: .5, top: [[15, 3.8], [12, 5.2], [9, 5.9], [6, 6.7], [3, 8.0], [0, 9.6], [-4, 10.4], [-13, 9]], shaft: [4.5, 5.4, -6.6, .015], crease: (x, y, z) => .025 * wob(x * .4, y * .4 + z * .3, 3) - .16 * bell(y - 9.6 - .35 * (z + 6) - .4 * sin(x * .7), .9) * ss(3, -1, z) - .13 * bell(y - 12.4 - .25 * (z + 6) + .4 * sin(x * .6), 1.0) - .12 * bell(z - 7.0 - .05 * x * x, .8) * ss(2, 4.5, y) - .09 * bell(z - 5.0, .7) * ss(3, 5.5, y) }), f = F.f, L = [], g = grainUV(body(f, max(18.5, T / 2 + 3), .36, T / 2 + .5, 1), F);
+  const K0 = (x, y, z) => y - T + .10 * (z + 6.6), r = big(piece(L, g, K0, 'rub', 'inn')); L.push(['band', band(r, .62, .46, { seg: 16 })]);
+  const at = (e, d) => ({ ...e, p: e.p.map((v, i) => v.map((c, k) => c + e.n[i][k] * d)) }), ring = (d, w) => { const K = (x, y, z) => abs(K0(x, y, z) + d) - w; patch(L, g, K, 'band', .10); }; ring(2.1, .55);
+  const m = (x, z) => x - F.c(z) * .6; patch(L, g, (x, y, z) => max(9.6 - .06 * m(x, z) ** 2 - z, S - .4 - y), 'rub', .16); patch(L, g, (x, y, z) => max(z + 7.6 + .42 * (y - S - 3) + .05 * (y - S - 3) ** 2, S - .4 - y, y - S - 7.4), 'rub', .20); patch(L, g, (x, y, z) => max(abs(x) - .75, z + 9, S + 7 - y, y - T + 2.8), 'rub', .16);
+  const lug = u => ss(-.3, .3, sin(u * TAU * 30)), arch = z => bell(z + 2.2, 2.4); L.push(['sole', F.wall(v => [.30 + .10 * bell(v - .5, .3) - .16 * pow(abs(v * 2 - 1), 8), mix(-.15, 1.15, v)], 24)], ['sole', F.wall((v, u, z) => [.56 - .12 * (1 - lug(u)) * ss(.7, .4, v) - .08 * pow(abs(v * 2 - 1), 8), mix(-S + .10 + .8 * arch(z), -.12, v)], 24)], ['sole', F.floorAt(.45, -.12, true)], ['sole', F.floorAt(.46, z => -S + .10 + .8 * arch(z), false)], ['inn', F.floorAt(-.45, .35, true)]);
+  // 양옆 손잡이 고리
+  for (const s of [1, -1]) { const zc = -6.7, Y = T - .05, [a] = on(f, [s * 9, T - 3.4, zc], .12), [b] = on(f, [s * 9, T - .6, zc], .32); L.push(['rub', sheet(16, 80, (u, v) => { const an = u * TAU, t = v * 2 - 1, zz = zc + 1.7 * t * (1 - .12 * t * t), P = curveOf([[a[0], a[1], 0], [b[0], b[1], 0], [b[0] + s * .15, Y + 1.0, 0], [b[0] + s * .05, Y + 2.1, 0]]), q = P(pow(1 - pow(abs(t), 3), .5) * .98); return [q[0] + s * (.15 + .17 * cos(an)), q[1], zz + .5 * sin(an) * pow(abs(t), 2)  + 0]; }, { closeU: true, flip: s < 0 })]); }
+  return ground(pair(L, p, 6.6));
+} });
