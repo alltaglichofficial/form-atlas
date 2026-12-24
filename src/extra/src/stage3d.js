@@ -17,6 +17,7 @@ import './hdri2.js';
 import './hdri3.js';
 import './camera3d2.js';
 import './camera3d3.js';
+import './camera3d4.js';
 import './scenes3d2.js';
 import './scenes3d3.js';
 import './scenes3d4.js';
