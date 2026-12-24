@@ -58,10 +58,12 @@ node build.mjs
 | `src/extra/src/zoo3d.js`, `zoo3d2.js`, `zoo3d3.js`, `zoo3d4.js` | 토끼·판다·코끼리·말·사자·호랑이·꿀벌·금붕어 등 동물 39종과 털 심기 도구 |
 | `src/extra/src/breed3d.js`, `dog3d.js`, `catbreed3d.js` | 개·고양이 품종용 뼈대와 강아지 20종, 고양이 13종 |
 | `src/extra/src/reptile3d.js`, `insect3d.js` | 도마뱀·뱀·악어·도롱뇽 12종, 장수풍뎅이·사마귀·잠자리·거미 등 곤충·벌레 13종 |
+| `src/extra/src/wild3d.js` | 늑대·곰·표범·사슴·얼룩말·염소·알파카·기니피그 등 야생·농장·작은 동물 18종 |
+| `src/extra/src/clothes3d.js` | 티셔츠·후드티·청바지·패딩·원피스 등 옷 10종 |
 | `src/extra/src/shape3d.js` | 3D 사물·동물의 너비·높이·깊이, 머리·다리·통통함, 휘기·비틀기·부풀리기 조절 |
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
-| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 500종의 목록과 형태 도구 |
+| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 528종의 목록과 형태 도구 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
 | `src/extra/src/places3d.js` | 도시·자연 131종 목록. `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/climb3d.js`, `climb3d2.js` | 클라이밍 홀드 29종, 발홀드 9종, 볼륨·벽 19종 |

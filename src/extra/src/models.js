@@ -11,6 +11,7 @@ import { PRODUCE, PRODUCE_GROUP } from './produce3d.js';
 import { FLOWERS, FLOWERS_GROUP } from './flower3d.js';
 import { RIDES, RIDES_GROUP } from './ride3d.js';
 import { WEAR, WEAR_GROUP } from './wear3d.js';
+import { CLOTHES, CLOTHES_GROUP } from './clothes3d.js';
 import { COOK, COOK_GROUP } from './cook3d.js';
 import { TOOLS, TOOL_GROUP } from './tool3d.js';
 import { SEASON, SEASON_GROUP } from './season3d.js';
@@ -21,6 +22,7 @@ import { ZOO } from './zoo3d.js';
 import './zoo3d2.js';
 import './zoo3d3.js';
 import './zoo3d4.js';
+import { WILD_GROUP, FARM_GROUP, SMALL_GROUP } from './wild3d.js';
 import { DOG_GROUP } from './dog3d.js';
 import { CAT_GROUP } from './catbreed3d.js';
 import { REPTILE_GROUP } from './reptile3d.js';
@@ -211,11 +213,11 @@ obj('magnifier', '돋보기', 'Magnifier', I, '검색을 나타내는 돋보기.
 O.push(...icons({ puffy, fat, group: I }));
 O.push(...CLIMB.map(m => ({ ...m, cam: m.cam || (m.id === 'climbwall' ? { az: -30, el: 10 } : { az: -34, el: 20 }) })));
 // 동물을 종류별로 나눔
-const BIRD_GROUP = '새', FARM_GROUP = '농장 동물', SMALL_GROUP = '작은 동물', WILD_GROUP = '야생 동물', SEA_GROUP = '바다·물 동물', KIN = { [DOG_GROUP]: 'shiba poodle', [CAT_GROUP]: 'cat', [BIRD_GROUP]: 'chick penguin owl budgie mallard flamingo magpie rooster', [FARM_GROUP]: 'sheep cow horse pig', [SMALL_GROUP]: 'rabbit hedgehog hamster squirrel', [WILD_GROUP]: 'panda elephant lion fox giraffe koala tiger', [SEA_GROUP]: 'octopus crab goldfish sealpup seaturtle clownfish', [REPTILE_GROUP]: 'tortoise frog chameleon', [BUG_GROUP]: 'ladybug butterfly bee snail' };
+const BIRD_GROUP = '새', SEA_GROUP = '바다·물 동물', KIN = { [DOG_GROUP]: 'shiba poodle', [CAT_GROUP]: 'cat', [BIRD_GROUP]: 'chick penguin owl budgie mallard flamingo magpie rooster', [FARM_GROUP]: 'sheep cow horse pig', [SMALL_GROUP]: 'rabbit hedgehog hamster squirrel', [WILD_GROUP]: 'panda elephant lion fox giraffe koala tiger', [SEA_GROUP]: 'octopus crab goldfish sealpup seaturtle clownfish', [REPTILE_GROUP]: 'tortoise frog chameleon', [BUG_GROUP]: 'ladybug butterfly bee snail' };
 for (const [g, ids] of Object.entries(KIN)) for (const id of ids.split(' ')) { const m = ZOO.find(m => m.id === 'zoo_' + id); if (m) m.group = g; }
 const ANIMAL_GROUPS = [DOG_GROUP, CAT_GROUP, BIRD_GROUP, FARM_GROUP, SMALL_GROUP, WILD_GROUP, SEA_GROUP, REPTILE_GROUP, BUG_GROUP]; ZOO.sort((a, b) => ANIMAL_GROUPS.indexOf(a.group) - ANIMAL_GROUPS.indexOf(b.group));
-O.push(...ZOO, ...TILES, ...SWIM, ...FOOD, ...PRODUCE, ...FLOWERS, ...FINDS, ...COOK, ...TOOLS, ...SEASON, ...BATH, ...CAMP, ...YARD, ...WEAR, ...RIDES, ...DESK, ...ROOM, ...GEAR, ...PLAY);
+O.push(...ZOO, ...TILES, ...SWIM, ...FOOD, ...PRODUCE, ...FLOWERS, ...FINDS, ...COOK, ...TOOLS, ...SEASON, ...BATH, ...CAMP, ...YARD, ...CLOTHES, ...WEAR, ...RIDES, ...DESK, ...ROOM, ...GEAR, ...PLAY);
 export const MODELS = O;
-export const MODEL_GROUPS = [G, S, L, ...ANIMAL_GROUPS, FOOD_GROUP, PRODUCE_GROUP, FLOWERS_GROUP, FINDS_GROUP, COOK_GROUP, TOOL_GROUP, SEASON_GROUP, BATH_GROUP, CAMP_GROUP, YARD_GROUP, WEAR_GROUP, RIDES_GROUP, DESK_GROUP, ROOM_GROUP, GEAR_GROUP, PLAY_GROUP, TILE_GROUP, SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
+export const MODEL_GROUPS = [G, S, L, ...ANIMAL_GROUPS, FOOD_GROUP, PRODUCE_GROUP, FLOWERS_GROUP, FINDS_GROUP, COOK_GROUP, TOOL_GROUP, SEASON_GROUP, BATH_GROUP, CAMP_GROUP, YARD_GROUP, CLOTHES_GROUP, WEAR_GROUP, RIDES_GROUP, DESK_GROUP, ROOM_GROUP, GEAR_GROUP, PLAY_GROUP, TILE_GROUP, SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
 export const model = id => O.find(m => m.id === id);
 export const defaults = m => Object.fromEntries(Object.entries(m.params).map(([k, v]) => [k, v[3]]));
