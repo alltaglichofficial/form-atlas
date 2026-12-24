@@ -43,7 +43,7 @@ node build.mjs
 | `src/assets25/` | 직접 렌더한 예시 사진 12장(`shots/`)과 목업 장면(`mock/`). 장면마다 흰 디자인을 씌운 장, 검은 디자인을 씌운 장, 좌표 장이 하나씩 있음 |
 | `src/fonts25/` | 글자 효과·목업·스티커용 글꼴과 라이선스 |
 | `src/extra/` | 조명, 리액트 컴포넌트, 프레임(`frames.js`, 추가분 `frames3.js`·`frames4.js`), 유리, 캐릭터 모션, 원단·패턴(`patterns.js`, `weave.js`, `fabric.js`), 목업(`mock.js`, `mockup.js`), 글자 효과(`textfx.js`, 추가분 `textfx2.js`·`textfx3.js`), 그라디언트(`grads.js`, 추가분 `grads2.js`·`grads3.js`), 스티커(`stickers.js`), 카드 색 조합(`combos.js`) |
-| `src/extra/src/stage3d.js` | 3D 메뉴가 함께 쓰는 무대와 편집 화면, 저장(PNG·영상·GLB·STL·HDR) |
+| `src/extra/src/stage3d.js` | 3D 메뉴가 함께 쓰는 무대와 편집 화면, 저장(PNG·영상·GLB·HDR·프린트용 STL·3MF) |
 | `src/extra/src/life.js` | 실물 같은 표면 계산. 색 얼룩, 광택 차이, 잔굴곡과 빵·천·과일 껍질·조개·물결·옷감·머리카락 같은 전용 재질 |
 | `src/extra/src/food3d2.js`, `produce3d.js`, `nature3d2.js` | 빵·부엌 재료 8종, 과일·채소 13종, 자연물 8종 |
 | `src/extra/src/flower3d.js` | 화병에 꽂은 꽃 10종 |
@@ -67,6 +67,10 @@ node build.mjs
 | `src/extra/src/shoe3d.js` | 운동화·워커·첼시부츠·로퍼·하이힐·플랫슈즈·슬리퍼 7종 |
 | `src/extra/src/bag3d.js` | 핸드백·보스턴백·벨트·진주 목걸이·벙거지 5종 |
 | `src/extra/src/clothes3d.js` | 티셔츠·후드티·청바지·패딩·원피스 등 옷 10종 |
+| `src/extra/src/mapmini.js` | 지도 미니어처 메뉴. 지역을 고르는 지도, 이름 찾기, 모형 미리보기와 저장. **이 메뉴만 지도를 받을 때 인터넷을 씀** (버튼을 누르기 전에는 요청 없음) |
+| `src/extra/src/mini3d.js`, `mapdata.js` | 실제 지형·건물·길·물을 닫힌 입체로 만드는 부분과 지도 자료(벡터 타일·고도 타일)를 읽는 부분 |
+| `src/extra/src/spots.js`, `gazetteer.json` | 추천 지역 28곳과 이름 찾기용 지명 7,500여 곳 |
+| `src/extra/src/print3d.js`, `view3d.js` | 3D 모델을 물 샐 틈 없는 한 덩어리로 다시 뜨기, STL·3MF 쓰기, 프린트 모양 미리보기 |
 | `src/extra/src/shape3d.js` | 3D 사물·동물의 너비·높이·깊이, 머리·다리·통통함, 휘기·비틀기·부풀리기 조절 |
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
@@ -87,6 +91,8 @@ node build.mjs
 아이콘은 [Lucide](https://lucide.dev) (ISC)와 [Tabler Icons](https://tabler.io/icons) (MIT)이고, 한국 아이콘은 이 프로젝트에서 직접 그렸습니다. 저장한 SVG 안에 해당 라이선스가 함께 들어갑니다.
 
 예시 사진과 목업 장면은 Blender로 직접 만들고 렌더했습니다. 장면의 나무·벽·천 표면에는 Poly Haven(CC0) 소재를 썼고, 예시에 나오는 상표와 문구는 지어낸 것입니다. 글꼴은 모두 SIL Open Font License이며 출처는 `src/fonts25/LICENSES.md`에 있습니다.
+
+지도 미니어처와 지명 목록은 [Overture Maps](https://overturemaps.org) 자료이고, 건물·길·물·지명의 원본은 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL)입니다. 지형은 AWS Open Data의 Terrain Tiles(Mapzen)입니다. 저장한 3MF 파일에도 출처가 들어갑니다. 만든 모형이나 사진을 공개할 때는 `© OpenStreetMap contributors`를 함께 적어 주세요.
 
 ## 새 버전 내기
 `git tag v30 && git push origin v30` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.

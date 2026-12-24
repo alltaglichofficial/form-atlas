@@ -14,7 +14,8 @@ import { listSticker, stickerCount, resetSticker, STICKERS } from './stickers.js
 import { loadShots, shotsReady, shot, hasShot } from './assets25.js';
 const LIST25 = { fabric: listFabric, mockup: listMockup, textfx: listText, gradient: listGrad, sticker: listSticker };
 import { list3d, counts3d, reset3d, useMaterials, openStage } from './stage3d.js';
-export { list3d, counts3d, reset3d, useMaterials, openStage };
+import { listMini, openMini, miniCount, resetMini, bakeMini, MINIS } from './mapmini.js';
+export { list3d, counts3d, reset3d, useMaterials, openStage, listMini, openMini, miniCount, resetMini, bakeMini, MINIS };
 const fightState = { group: '' };
 
 const el = (p, tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; p && p.append(e); return e; };

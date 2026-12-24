@@ -29,7 +29,7 @@ const menuOf=k=>MENUS[k]?k:Object.keys(MENUS).find(m=>MENUS[m].kinds.includes(k)
   return out}
 
  // 왼쪽 메뉴 묶음. 제목을 누르면 접히고, 접어도 지금 보는 메뉴는 남겨 둔다
- const BUNDLES=[['3D',['object','place','pbr','light','scene','hdri','text3d','camera']],['웹',['ui','buttons','motions','icon']],['디자인',['posts','board','wrap','frame','textfx','gradient','sticker','guide','fabric']],['',['audio','recent','fav']]]
+ const BUNDLES=[['3D',['object','place','mini','pbr','light','scene','hdri','text3d','camera']],['웹',['ui','buttons','motions','icon']],['디자인',['posts','board','wrap','frame','textfx','gradient','sticker','guide','fabric']],['',['audio','recent','fav']]]
  let folded=[];try{folded=JSON.parse(localStorage.getItem('atlas-folded'))||[]}catch{}
  function bundle(p,by,now){
   const rest=new Set(p.children)
