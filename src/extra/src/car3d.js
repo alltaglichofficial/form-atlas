@@ -4,10 +4,10 @@ import { soft, lathe, rbox, cyl, sheet, tube } from './geo3d.js';
 import { mix, clamp, ease, move, many, join, slabBox } from './kit3d.js';
 const { sin, cos, PI, max, min, abs, sqrt, exp, pow } = Math, TAU = PI * 2;
 // 점 사이를 부드럽게 잇는 표 (단조 3차)
-const curve = P => x => { let i = 0; const n = P.length - 1; if (x <= P[0][0]) return P[0][1]; if (x >= P[n][0]) return P[n][1]; while (x > P[i + 1][0]) i++; const d = k => (P[k + 1][1] - P[k][1]) / (P[k + 1][0] - P[k][0]), m = k => { if (k <= 0) return d(0); if (k >= n) return d(n - 1); const a = d(k - 1), b = d(k); return a * b <= 0 ? 0 : 2 * a * b / (a + b); }, h = P[i + 1][0] - P[i][0], t = (x - P[i][0]) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * P[i][1] + (t3 - 2 * t2 + t) * h * m(i) + (3 * t2 - 2 * t3) * P[i + 1][1] + (t3 - t2) * h * m(i + 1); };
+export const curve = P => x => { let i = 0; const n = P.length - 1; if (x <= P[0][0]) return P[0][1]; if (x >= P[n][0]) return P[n][1]; while (x > P[i + 1][0]) i++; const d = k => (P[k + 1][1] - P[k][1]) / (P[k + 1][0] - P[k][0]), m = k => { if (k <= 0) return d(0); if (k >= n) return d(n - 1); const a = d(k - 1), b = d(k); return a * b <= 0 ? 0 : 2 * a * b / (a + b); }, h = P[i + 1][0] - P[i][0], t = (x - P[i][0]) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * P[i][1] + (t3 - 2 * t2 + t) * h * m(i) + (3 * t2 - 2 * t3) * P[i + 1][1] + (t3 - t2) * h * m(i + 1); };
 const WX = [-1.36, 1.38], WY = .335, WR = .405;
 // 껍데기: s = 뒤(-1)~앞(1), y = 높이 → 점. n = 앞뒤 모서리의 각진 정도
-const shell = ({ front, rear, mid, top, wide, side, nf, nr, crown }) => {
+export const shell = ({ front, rear, mid, top, wide, side, nf, nr, crown }) => {
   const X = (s, y) => s > 0 ? mix(mid, front(y), s) : mix(mid, rear(y), -s), plan = s => { const n = s > 0 ? nf : nr; return pow(max(0, 1 - pow(abs(s), n)), 1 / n); };
   const at = (s, y) => { const x = X(s, y), yt = top(x), q = clamp((y - (yt - crown)) / crown), z = wide(x) * plan(s) * side(y, x) * pow(max(0, 1 - pow(q, 3)), 1 / 3); return [x, min(y, yt), z]; };
   const sOf = (x, y) => { let a = -1, b = 1; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; X(m, y) < x ? a = m : b = m; } return (a + b) / 2; };
@@ -18,7 +18,7 @@ const shell = ({ front, rear, mid, top, wide, side, nf, nr, crown }) => {
   const deck = (x, z) => { let a = top(x) - crown * 1.5, b = top(x); for (let i = 0; i < 26; i++) { const m = (a + b) / 2; at(sOf(x, m), m)[2] > abs(z) ? a = m : b = m; } return [x, a, z]; };
   return { X, at, top, face, onSide, deck, crown };
 };
-const lift = (g, d) => { const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * d, p.getY(i) + n.getY(i) * d, p.getZ(i) + n.getZ(i) * d); return g; };
+export const lift = (g, d) => { const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * d, p.getY(i) + n.getY(i) * d, p.getZ(i) + n.getZ(i) * d); return g; };
 const BODY = shell({
   mid: -.1, nf: 4.6, nr: 5.4, crown: .17,
   front: curve([[.16, 2.06], [.26, 2.2], [.42, 2.27], [.56, 2.26], [.7, 2.2], [.8, 2.1], [.9, 1.9]]),
