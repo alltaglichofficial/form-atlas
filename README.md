@@ -71,6 +71,10 @@ node build.mjs
 | `src/extra/src/mini3d.js`, `mapdata.js` | 실제 지형·건물·길·물을 닫힌 입체로 만드는 부분과 지도 자료(벡터 타일·고도 타일)를 읽는 부분 |
 | `src/extra/src/spots.js`, `gazetteer.json` | 추천 지역 28곳과 이름 찾기용 지명 7,500여 곳 |
 | `src/extra/src/print3d.js`, `view3d.js` | 3D 모델을 물 샐 틈 없는 한 덩어리로 다시 뜨기, STL·3MF 쓰기, 프린트 모양 미리보기 |
+| `src/extra/src/gplay.js` | 3D 편집 화면의 '게임' 탭. 물체의 모양과 소재를 읽어 로우 폴리·복셀·종이 접기 등으로 바꾸고 게임 엔진에 넘김 |
+| `src/extra/src/gengine.js`, `gpost.js`, `gpixel.js` | 게임 그래픽을 그리는 부분. 빛·그림자·외곽선, 수채화·코믹북·스케치 같은 마무리, 도트 찍기 |
+| `src/extra/src/gstyle.js` | 그림체 33가지, 분위기 10가지, 시점 8가지의 값 |
+| `src/extra/src/gkit.js`, `gprops.js`, `ghero.js`, `gworld.js`, `gconvert.js` | 게임 장면의 집·나무·풀·캐릭터와 배경 세계, 면 줄이기·블록 쌓기 도구 |
 | `src/extra/src/shape3d.js` | 3D 사물·동물의 너비·높이·깊이, 머리·다리·통통함, 휘기·비틀기·부풀리기 조절 |
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
