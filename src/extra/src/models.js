@@ -27,7 +27,6 @@ import './zoo3d4.js';
 import { SEA_GROUP } from './sea3d.js';
 import { BIRD_GROUP } from './bird3d.js';
 import { WILD_GROUP, FARM_GROUP, SMALL_GROUP } from './wild3d.js';
-import './herd3d.js';
 import './sculpt3d.js';
 import './sculpt3d2.js';
 import './sculpt3d3.js';
