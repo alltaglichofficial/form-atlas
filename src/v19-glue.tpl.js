@@ -6,7 +6,7 @@ function maps(s,n){const r=core.gen(s,n),c=document.createElement('canvas');c.wi
  return [r.color,r.normal,r.rough].map(d=>{g.putImageData(new ImageData(d,n,n),0,0);return c.toDataURL('image/webp',.95)})}
 const baseMaps=surfaceMaps
 surfaceMaps=function(s,n){return s.v18&&core.P[s.pattern]?maps(s,n):baseMaps(s,n)}
-const PROPS=['rough','metal','coat','trans','irid','sheen','aniso','tile','thickness','hex','hex3','fur','normal']
+const PROPS=['rough','metal','coat','trans','irid','sheen','aniso','tile','thickness','hex','hex3','fur','normal','rise']
 const use=(s,q)=>{for(const k of PROPS)if(q[k]!==undefined)s[k]=q[k];s.q=q}
 // 1) 예전 절차 생성 소재: 무늬가 늘어지고 하얗게 뜨던 맵을 새 생성기로 교체
 const byI=new Map(mats.filter(s=>s.proc&&!s.studio&&s.reliefID==null&&/^generated-/.test(s.id)).map(s=>[mats.indexOf(s),s])),changed=[]

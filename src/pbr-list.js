@@ -87,7 +87,7 @@ const PBR_LEGACY=`80|wood|#8a5526|{"n":6,"seed":3,"rough":0.55}
 167|strata|#3f3a37|{"n":13,"w":2.4,"a":0.7,"rough":0.65,"hex3":"#d6cdc4"}
 168|pores|#251c1a|{"g":12,"p":0.9,"dp":2.6,"rough":0.95}
 169|strata|#46423a|{"n":18,"w":1.1,"a":1.6,"rough":0.6}
-170|granite|#4e1f18|{"g":18,"dark":0.12,"light":0.25,"rough":0.5,"hex3":"#e2bdae"}
+170|granite|#4e1f18|{"g":34,"dark":0.12,"light":0.25,"rough":0.5,"hex3":"#e2bdae"}
 171|crack|#4a2f18|{"n":6,"rough":0.98}
 172|crack|#2b231d|{"n":9,"rough":0.32,"cup":1.6,"w":0.05}
 173|rock|#3f2c20|{"seed":9,"a":1.1,"rough":0.35}
@@ -193,7 +193,24 @@ const PBR_LEGACY=`80|wood|#8a5526|{"n":6,"seed":3,"rough":0.55}
 282|pearl|#b06a80|{"irid":0.6,"coat":1,"rough":0.16,"hex3":"#ffe6dc","c3":0.8}
 283|corrug||{"n":10,"a":4.5,"rough":0.36,"metal":0.9}`
 // v18 무늬 가운데 다시 그린 것 (이름|무늬|색1|색2|옵션)
-const PBR_FIX=`해머톤 구리|dimple|||{"n":11}
+const PBR_FIX=`에메랄드|crystal|||{"rise":14}
+루비|crystal|||{"rise":14}
+사파이어|crystal|||{"rise":14}
+시트린|crystal|||{"rise":14}
+래브라도라이트|crystal|||{"rise":14}
+다이아몬드|crystal|||{"rise":14}
+이슬 맺힌 잎|dew|||{"rise":35}
+젖소|cow|#f3efe8|#1b1715|{"n":5,"sheen":0.08}
+지브라|zebra|#f1ede5|#141414|{"sheen":0.08}
+공작석|agate|#22845a|#083a22|{"cell":3,"k":9,"hex3":"#7cc7a0","c3":0.55}
+마노|agate|#b9754f|#efe0cd|{"n":1,"k":15,"seed":3,"hex3":"#fbf6ee"}
+오닉스 밴드|agate|#141214|#e9e2d8|{"n":1,"k":11,"seed":11,"hex3":"#ffffff"}
+자수정 결정|druse|#a27ad0|#3a1568|{"n":10,"hex3":"#f6efff"}
+로즈쿼츠|druse|#f0c3ca|#b97682|{"n":8,"hex3":"#ffffff"}
+얼음 결정|druse|#e4f3fa|#7fa9c2|{"n":8,"hex3":"#ffffff"}
+호랑이|tiger|#cf8a45|#1a120c|{"hex3":"#f6ead6"}
+다마스커스 강|damascus|#bfc4c8|#3a3d42|{"k":17}
+해머톤 구리|dimple|||{"n":11}
 열변색 티타늄|heat|||{"blend":1,"pal":["#c9b27a","#c98a3a","#8f4a6a","#3f4fb0","#5fb0d0"]}
 현무암 주상절리|hex|#4a4a4e|#0d0d0f|{"n":6,"raise":1,"a":5,"f":1}
 헥사곤 타일|hex|||{"n":9,"f":0.02}
@@ -298,7 +315,7 @@ OSB 합판|건축·바닥|osb|#cda468|#7a5226|0|.75|0|0|0|0|0|osb strand board �
 호랑이|동물 무늬|tiger|#d9822b|#17100c|0|.85|0|0|0|.05|0|tiger 호피 줄무늬 타이거|{"hex3":"#f6ead6"}
 치타|동물 무늬|spots|#dcae6c|#1c1410|0|.85|0|0|0|.05|0|cheetah 점박이 치타|{"n":15,"r":0.3,"vr":0.35}
 달마시안|동물 무늬|spots|#f5f2ec|#161414|0|.85|0|0|0|.05|0|dalmatian 강아지 점박이|{"n":7,"r":0.38,"vr":0.7,"p":0.85,"wb":0.05,"j":1}
-무당벌레 등|동물 무늬|spots|#c41a14|#0d0b0b|0|.1|1|0|0|0|0|ladybug 무당벌레 딱지날개|{"n":4,"r":0.26,"vr":0.25,"wb":0.004,"j":0.35,"c":0.02,"f":0.02}
+무당벌레 등|동물 무늬|spots|#c41a14|#0d0b0b|0|.1|1|0|0|0|0|ladybug 무당벌레 딱지날개|{"n":4,"r":0.26,"vr":0.25,"wb":0.004,"j":0.35,"c":0.02,"f":0.02,"rd":1}
 공작 깃털|동물 무늬|peacock|#1f6b4a||.35|.45|.3|0|.6|.2|0|peacock feather 공작새 눈꼴|{"n":4,"pal":["#1f6b3f","#a87a2c","#12a3a8","#141a5e","#6f9a34"]}
 흰 깃털|동물 무늬|feather|#ddd8cc|#6f6a62|0|.85|0|0|0|.1|0|white feather 거위 백조 날개|{"n":5}
 모르포 나비|동물 무늬|wing|#1d6fe0|#0a0c14|.4|.35|.3|0|.7|0|0|morpho butterfly 나비 날개 시맥|{"hex3":"#7fe0ff"}
@@ -414,7 +431,70 @@ LED 전광판|테크·SF|led|#111114||0|.4|.5|0|0|0|0|led panel 전광판 도트
 커피 크레마|액체·얼음|foam|#b9793a|#5f3110|0|.2|.6|0|0|0|0|crema espresso 에스프레소 크레마|{"n":18,"a":2,"st":1.8,"hex3":"#e9bd84"}
 물결 유리|수지와 유리|ripple|#e6f4f2||0|.03|1|.9|0|0|0|water glass 워터글라스 물결 유리|{"k":2,"a":1.1,"thickness":0.7}
 다이아 컷 유리|수지와 유리|lattice|#eef6fb||0|.03|1|.88|.15|0|0|cut crystal glass 크리스털 컷글라스 잔|{"n":7,"a":10,"thickness":1}
-깨진 강화유리|수지와 유리|shatter|#cfe9e4|#f7ffff|0|.1|1|.6|0|0|0|tempered glass shatter 강화유리 파편|{"n":15,"hex3":"#ffffff","thickness":0.5}`
+깨진 강화유리|수지와 유리|shatter|#cfe9e4|#f7ffff|0|.1|1|.6|0|0|0|tempered glass shatter 강화유리 파편|{"n":15,"hex3":"#ffffff","thickness":0.5}
+칼라카타 골드 대리석|암석·광물|marble|#f3f0ea|#a89a88|0|.16|1|0|0|0|0|calacatta gold marble 금빛 결 흰 대리석|{"seed":31,"dir":[1,1],"th":0.07,"hex3":"#c39a55","gold":0.75}
+스타투아리오 대리석|암석·광물|marble|#f4f4f2|#6d7177|0|.14|1|0|0|0|0|statuario marble 회색 굵은 결 대리석|{"seed":44,"dir":[1,2],"th":0.09,"fine":0.6,"halo":1.4}
+비올라 대리석|암석·광물|breccia|#efe8e0|#4d2230|0|.16|1|0|0|0|0|calacatta viola marble 자줏빛 각력 대리석|{"th":0.055,"sp":0.15,"seed":3}
+엠페라도르 대리석|암석·광물|breccia|#5a3a28|#cdb597|0|.16|1|0|0|0|0|emperador brown marble 갈색 대리석 흰 실금|{"th":0.022,"n":5,"sp":0.6,"vr":0.5,"seed":8}
+포르토로 대리석|암석·광물|marble|#151416|#3a3329|0|.12|1|0|0|0|0|portoro black gold marble 검정 금맥 대리석|{"seed":57,"dir":[1,2],"th":0.08,"hex3":"#c99f52","gold":1,"cloud":0.2}
+아라베스카토 대리석|암석·광물|breccia|#f1efeb|#83868a|0|.16|1|0|0|0|0|arabescato marble 그물 회색 결|{"th":0.09,"sp":0.1,"n":4,"w":0.2,"seed":15}
+허니 오닉스|암석·광물|agate|#d9a04e|#f4dfb0|0|.1|1|.15|0|0|0|honey onyx stone 꿀빛 오닉스 석판|{"n":1,"k":12,"seed":4,"hex3":"#8a4a1c","c3":0.5}
+그린 오닉스|암석·광물|agate|#7fae86|#d9e8cf|0|.1|1|.15|0|0|0|green onyx stone 옥빛 오닉스 석판|{"n":1,"k":10,"seed":9,"hex3":"#3a6a4a","c3":0.45}
+소달라이트 블루|암석·광물|breccia|#1b2f62|#c9cfd9|0|.16|1|0|0|0|0|sodalite blue stone 남색 흰 결 석재|{"th":0.05,"sp":0.35,"n":5,"vr":0.6,"seed":21}
+포천석 화강암|암석·광물|granite|#d3c3b7|#8b857f|0|.35|.4|0|0|0|0|pocheon pink granite 포천석 한국 화강석|{"g":26,"dark":0.14,"light":0.2,"hex3":"#f0e4da","relief":0.05}
+블루펄 화강암|암석·광물|granite|#4b5866|#15181c|0|.18|1|0|.25|0|0|blue pearl granite 푸른 반짝임 화강암|{"g":30,"dark":0.3,"light":0.2,"hex3":"#7f9fbd","relief":0.05}
+버너구이 화강석|암석·광물|granite|#aeb0b0|#4d4f52|0|.92|0|0|0|0|0|flamed granite 버너마감 거친 석재 바닥|{"g":34,"dark":0.26,"light":0.18,"relief":5,"bump":1.4}
+눈꽃 흑요석|암석·광물|snowflake|#121315|#b4b6b4|0|.08|1|0|0|0|0|snowflake obsidian 눈송이 흑요석|
+오션 재스퍼|암석·광물|orbic|#6d7f6a|#c9b98f|0|.14|1|0|0|0|0|ocean jasper orbicular 동글 무늬 벽옥|{"pal":["#6d7f6a","#d9c9a5","#a8644c","#7f8f7c","#c9b48a","#8a7a5e"]}
+사괴석 포장|건축·바닥|setts|#97958f|#66645f|0|.85|0|0|0|0|0|granite setts paving 네모 돌 포장 유럽 골목|{"hex3":"#ffffff"}
+젖은 아스팔트|건축·바닥|puddle|#5b5c5f|#24262a|0|.85|.35|0|0|0|0|wet asphalt puddle 비 온 뒤 물웅덩이 도로|
+빗물 자국 콘크리트|건축·바닥|stain|#b1ada6|#5f5c55|0|.85|0|0|0|0|0|water stained concrete 빗물 얼룩 옹벽|{"hex3":"#dcd8d0"}
+코르텐 강판|금속|corten|#8a4a2a|#472317|.2|.85|0|0|0|0|0|corten weathering steel 내후성 강판 외장|{"hex3":"#b9713e"}
+용융 아연도금|금속|spangle|#c3c9cd|#8a9094|1|.34|0|0|0|0|0|galvanized spangle steel 아연 결정 무늬 강판|{"dim":0.9}
+모쿠메가네|금속|damascus|#b9795a|#8d8f94|1|.28|0|0|0|0|0|mokume gane 나뭇결 금속 구리 은|{"drop":3,"k":12}
+물방울 다마스커스|금속|damascus|#c6cace|#34373b|1|.24|0|0|0|0|0|raindrop damascus steel 빗방울 무늬 강철|{"drop":5,"k":13}
+월넛 벌|목재|burl|#8a5a38|#2a150b|0|.3|.7|0|0|0|0|walnut burl veneer 호두나무 혹 무늬목 대시보드|{"g":8,"hex3":"#d9a66c"}
+메이플 벌|목재|burl|#d6a468|#7d4a22|0|.32|.6|0|0|0|0|maple burl 단풍나무 혹 무늬목|{"g":10,"seed":7,"hex3":"#f6dcae","eye":0.7}
+버즈아이 메이플|목재|burl|#dcb581|#8f5f33|0|.35|.5|0|0|0|0|birdseye maple 새눈 무늬 단풍나무|{"g":13,"seed":17,"k":2,"eye":0.45,"hex3":"#f4e0bb"}
+타이거 메이플|목재|wood|#d8a765|#99632f|0|.28|.8|0|0|0|0|curly tiger maple 물결 무늬 기타 바디|{"n":11,"curl":1.1,"curls":22,"pore":0.05,"seed":4,"ring":0.3,"quarter":1}
+옹이 소나무|목재|wood|#dcb67d|#8f5a2b|0|.55|0|0|0|0|0|knotty pine board 옹이 있는 송판|{"n":9,"knot":4,"seed":26,"pore":0.08,"ring":0.75}
+느티나무|목재|wood|#bd8450|#6a3c1c|0|.42|.2|0|0|0|0|zelkova keyaki 느티 원목 상판|{"n":12,"seed":31,"ring":0.9,"pore":0.7}
+먹감나무|목재|inkwood|#cfa672|#97693c|0|.4|.3|0|0|0|0|black persimmon wood 먹감 사방탁자 전통 가구|{"n":11,"seed":6,"pore":0.2,"hex3":"#1c1512"}
+오동나무|목재|wood|#d3b795|#9c7a55|0|.72|0|0|0|0|0|paulownia wood 오동 서랍 가야금|{"n":13,"seed":37,"ring":0.6,"pore":0.5,"quarter":1}
+편백나무|목재|wood|#e6c79c|#b98a5a|0|.55|0|0|0|0|0|hinoki cypress 히노끼 욕조|{"n":14,"seed":43,"ring":0.5,"pore":0.03}
+제브라우드|목재|wood|#cda570|#46301d|0|.4|.3|0|0|0|0|zebrano zebrawood 얼룩 줄무늬 원목|{"n":14,"seed":49,"ring":1.2,"pore":0.5,"quarter":1}
+웬지|목재|wood|#4a3427|#150d09|0|.45|.2|0|0|0|0|wenge wood 진한 흑갈색 원목|{"n":18,"seed":55,"ring":1,"pore":0.7,"quarter":1}
+파덕|목재|wood|#9e3f24|#4f1a10|0|.42|.3|0|0|0|0|padauk red wood 붉은 원목|{"n":10,"seed":61,"ring":0.45,"pore":0.8}
+퍼플하트|목재|wood|#6b3a55|#3a1a30|0|.4|.3|0|0|0|0|purpleheart wood 보랏빛 원목|{"n":10,"seed":66,"ring":0.4,"pore":0.4,"quarter":1}
+올리브우드|목재|wood|#c79d5c|#5c3a1a|0|.36|.4|0|0|0|0|olive wood 올리브 도마 그릇|{"n":10,"seed":72,"ring":1,"pore":0.05,"warp":16}
+참나무 정목|목재|wood|#c6a06b|#80592f|0|.48|.1|0|0|0|0|quarter sawn oak ray fleck 호랑이 무늬 참나무 곧은결|{"n":12,"seed":12,"quarter":1,"ray":1.1,"ring":0.5}
+리버 테이블|목재|river|#b98450|#54321a|0|.4|.9|0|0|0|0|epoxy resin river table 레진 강 우드슬랩|{"n":10,"seed":6,"pal":["#0e4c5c","#b98450","#54321a"],"blend":1,"hex3":"#bfe6ea","pore":0.3}
+설표|동물 무늬|leopard|#c9c6be|#2b2a2b|0|.88|0|0|0|.1|0|snow leopard fur 눈표범 회백 털|{"n":5,"dot":0,"ins":0.12,"hex3":"#f6f4ef","seed":8}
+재규어|동물 무늬|leopard|#c8904a|#17100b|0|.85|0|0|0|.1|0|jaguar rosette fur 재규어 매화 무늬|{"n":5,"dot":1,"hex3":"#f3e0bf"}
+백호|동물 무늬|tiger|#ece8e0|#26221f|0|.85|0|0|0|.1|0|white tiger 흰 호랑이 줄무늬|{"seed":14,"hex3":"#ffffff"}
+고등어 태비|동물 무늬|tabby|#a2947f|#2c2722|0|.9|0|0|0|.1|0|mackerel tabby cat 고등어 고양이 털|{"hex3":"#e2d8c6"}
+치즈 태비|동물 무늬|tabby|#dab383|#a8733f|0|.9|0|0|0|.4|0|ginger tabby cat 치즈 고양이 털|{"hex3":"#f6e2c2","seed":12}
+삼색 고양이|동물 무늬|calico|#f4efe6||0|.9|0|0|0|.1|0|calico cat 삼색이 고양이 털|{"pal":["#f4efe6","#c4803f","#251e1b"]}
+만다린피시|동물 무늬|maze|#1c62b8|#d9803a|0|.3|.9|0|0|0|0|mandarinfish 만다린 물고기 미로 무늬|{"rx":5,"rim":0.85,"hex3":"#0b1c33","seed":4}
+청독화살개구리|동물 무늬|spots|#3f97e0|#0b1220|0|.16|1|0|0|0|0|blue poison dart frog 파란 개구리 점무늬|{"n":8,"r":0.42,"vr":0.75,"wb":0.05,"j":1,"f":0.1,"c":0.05}
+뇌산호|자연·식물|maze|#c99a72|#74402f|0|.8|0|0|0|0|0|brain coral 뇌산호 미로 골|{"rx":3,"a":9,"seed":8}
+진사 유약|한국 전통|furglaze|#5e1016|#a8242a|0|.1|1|0|0|0|0|copper red glaze jinsa 진사 붉은 도자기|{"hex3":"#e8b9a0"}
+천목 토끼털 유약|한국 전통|furglaze|#1b100b|#7d431e|0|.12|1|0|0|0|0|tenmoku hare fur glaze 흑유 찻사발|{"hex3":"#d6a45a"}
+철화 분청|한국 전통|brushfern|#ded6c6|#33241b|0|.3|.8|0|0|0|0|iron painted buncheong 철화 풀꽃 분청사기|{"hex3":"#f4efe4"}
+무명 누비|한국 전통|nubi|#e9e2d3|#a9a08c|0|.85|0|0|0|.3|0|korean nubi quilting 손누비 한복|{"hex3":"#ffffff"}
+쪽빛 누비|한국 전통|nubi|#2e4668|#16253c|0|.8|0|0|0|.4|0|indigo nubi quilting 쪽염색 누비 이불|{"hex3":"#c9d4e4","n":16}
+대나무 발|한국 전통|blind|#c6a767|#5c431f|0|.55|.1|0|0|0|0|bamboo blind 대발 햇빛 가리개|{"hex3":"#4c3220"}
+결정 유약 청록|공예와 식품|crysglaze|#4f8580|#dbe6d2|0|.12|1|0|0|0|0|crystalline glaze 결정유 도자기 청록|{"hex3":"#ffffff"}
+결정 유약 호박|공예와 식품|crysglaze|#a5702c|#f0dca6|0|.12|1|0|0|0|0|amber crystalline glaze 결정유 갈색|{"hex3":"#fffbe8","n":3}
+라쿠 유약|공예와 식품|raku|#ebe5da|#1c1917|0|.2|1|0|0|0|0|raku crackle glaze 라쿠 검은 빙렬|
+소고기 마블링|공예와 식품|marbling|#ad2b2c|#f0dacf|0|.38|.5|0|0|0|0|beef marbling wagyu 한우 꽃등심|{"hex3":"#ffffff"}
+연어 살결|공예와 식품|salmon|#ee7447|#fbd6c2|0|.3|.6|0|0|0|0|salmon fillet 연어 회|
+용과 단면|공예와 식품|seeds|#f4f1ee|#17151a|0|.35|.5|0|0|0|0|dragon fruit 용과 과육 씨|{"n":18}
+석류알|공예와 식품|arils|#a3122a|#4d0512|0|.08|1|.1|0|0|0|pomegranate arils 석류 알갱이|{"hex3":"#ffd9d9"}
+자수정 군집|보석·결정|druse|#b892e0|#43197a|0|.08|1|.1|0|0|0|amethyst geode cluster 자수정 정동|{"hex3":"#ffffff"}
+백수정 군집|보석·결정|druse|#eef3f6|#8496a4|0|.05|1|.15|0|0|0|clear quartz cluster 수정 결정 군집|{"hex3":"#ffffff","n":7}
+시트린 군집|보석·결정|druse|#e8ad3e|#8a4a0c|0|.07|1|.1|0|0|0|citrine cluster 황수정 군집|{"hex3":"#fff3cf","n":8}
+블루 레이스 마노|보석·결정|agate|#7d97c4|#eef2f8|0|.12|1|.1|0|0|0|blue lace agate 하늘색 줄마노|{"n":1,"k":20,"seed":4,"hex3":"#ffffff","c3":0.6}`
 // 목록 끝에서부터 '신규'로 보여 줄 개수
-const PBR_FRESH=120
+const PBR_FRESH=63
 if(typeof module!=='undefined')module.exports={PBR_LEGACY,PBR_FIX,PBR_NEW,PBR_FRESH}

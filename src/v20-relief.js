@@ -162,7 +162,7 @@ const api=window.__relief={
  async grid(s,normal){let h=mine.get(kid(s))||heights.get(kid(s));if(!h){const im=new Image;im.src=normal;await im.decode();h=remember(kid(s),im)}const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),d=g.createImageData(N,N),a=h.mips[0];for(let k=0;k<N*N;k++){d.data[k*4]=d.data[k*4+1]=d.data[k*4+2]=a[k]*255;d.data[k*4+3]=255}g.putImageData(d,0,0);return c},
  store,heights
 }
-for(const s of new Set([...allSources,...mats]))if(s.cat==='pbr'&&!s.liquid&&!s.fur)s.rise=100
+for(const s of new Set([...allSources,...mats]))if(s.cat==='pbr'&&!s.liquid&&!s.fur)s.rise??=100
 document.getElementById('fitMode')?.addEventListener('change',e=>{__fit.mode=e.target.value;build();K?.draw()})
 if(window.pbr){const r=pbr.restore,a=pbr.adjust;pbr.adjust=s=>{a.call(pbr,s);K&&api.adjust(K.parts(),s)};pbr.restore=()=>{r.call(pbr);K&&api.clear(K.parts())}}
 })();
