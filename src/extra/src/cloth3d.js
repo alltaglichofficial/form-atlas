@@ -37,9 +37,9 @@ export function band(r, w = .8, t = .22, { side = 0, seg = 14, th = .12, K } = {
   return sheet(n, seg, (u, v) => at(u, v), { closeU: r.closed, su: r.len / TILE, sv: w / TILE * 2 });
 }
 // 박음질: 가장자리에서 d만큼 안쪽을 따라 한 땀씩
-export function stitch(r, d, K, { len = .34, gap = .2, w = .07, lift = .03 } = {}) {
+export function stitch(r, d, K, { len = .34, gap = .2, w = .07, lift = .03, skip } = {}) {
   const F = frames(r), n = r.p.length; let c = 0; for (let i = 0; i < n; i += 5) { const p = r.p[i], b = F[i].B; c += K(p[0] + b[0] * .3, p[1] + b[1] * .3, p[2] + b[2] * .3) < K(p[0] - b[0] * .3, p[1] - b[1] * .3, p[2] - b[2] * .3) ? 1 : -1; } const s = c > 0 ? d : -d, M = max(4, round(r.len / (len + gap))), E = new THREE.Euler(), X = new THREE.Matrix4(), L = [];
-  for (let k = 0; k < M; k++) { const i = Math.floor(k / M * n), p = r.p[i], f = F[i], a = new THREE.Vector3(...f.T), b = new THREE.Vector3(...f.N), z = new THREE.Vector3().crossVectors(a, b).normalize(), y = new THREE.Vector3().crossVectors(z, a); E.setFromRotationMatrix(X.makeBasis(a, y, z), 'YXZ'); L.push([[0, 1, 2].map(m => p[m] + f.B[m] * s + f.N[m] * lift), [E.x, E.y, E.z], [len, w * .7, w]]); }
+  for (let k = 0; k < M; k++) { const i = Math.floor(k / M * n), p = r.p[i]; if (skip && skip(p)) continue; const f = F[i], a = new THREE.Vector3(...f.T), b = new THREE.Vector3(...f.N), z = new THREE.Vector3().crossVectors(a, b).normalize(), y = new THREE.Vector3().crossVectors(z, a); E.setFromRotationMatrix(X.makeBasis(a, y, z), 'YXZ'); L.push([[0, 1, 2].map(m => p[m] + f.B[m] * s + f.N[m] * lift), [E.x, E.y, E.z], [len, w * .7, w]]); }
   return many(slabBox(1, 1, 1), L);
 }
 // 사람 몸통 꼴의 닫힌 면. rows: [높이, 반폭, 앞 두께, 뒤 두께], 위아래는 둥글게 닫힘

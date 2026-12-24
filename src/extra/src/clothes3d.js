@@ -142,3 +142,4 @@ add('mitten', '벙어리장갑', 'Mittens', '손뜨개로 짠 벙어리장갑 �
   if (p.n === 1) return L; const B = L.map(([k, q]) => { const e = q.clone(); e.scale(-1, 1, 1); if (e.index) { const I = e.index.array; for (let i = 0; i < I.length; i += 3) [I[i], I[i + 1]] = [I[i + 1], I[i]]; } else for (const a of Object.values(e.attributes)) { const s = a.itemSize, A = a.array; for (let i = 0; i < A.length; i += 3 * s) for (let k = 0; k < s; k++) [A[i + k], A[i + s + k]] = [A[i + s + k], A[i + k]]; } const N = e.attributes.normal; return [k, e]; });
   return [...set(L, [8, 0, 0], [0, -.16, .05]), ...set(B, [-8, 0, 1.4], [0, .2, -.07]), ['cuff', pipe(curveOf([[7.4, .8, -2.4], [9, .4, -7], [2, .35, -9.5], [-4, .35, -7.4], [-7, .8, -1.6]]), () => .34, { n: 120, seg: 14 })]];
 }, { el: 9, az: 8 });
+export { weave, piece, big, line, sew, patch, hem };
