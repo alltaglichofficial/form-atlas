@@ -32,6 +32,7 @@ import './sculpt3d.js';
 import './sculpt3d2.js';
 import './sculpt3d3.js';
 import './sculpt3d4.js';
+import './sculpt3d5.js';
 import './produce3d2.js';
 import { DOG_GROUP } from './dog3d.js';
 import { CAT_GROUP } from './catbreed3d.js';

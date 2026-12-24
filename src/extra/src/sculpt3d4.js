@@ -13,9 +13,9 @@ import { FARM_GROUP, WILD_GROUP, horn } from './wild3d.js';
 import { limb, fcap, tag, ell, cap, mir, join, less, bell, strands } from './sculpt3d.js';
 import { STAGE, frame, cloven, stages, assemble, LIPS } from './sculpt3d2.js';
 const { sin, cos, abs, max, min, pow, sign, PI } = Math, TAU = PI * 2;
-const walk = (F, H, RF, RH) => g => [[1, limb(F, [0, -.04 * g, -.17 * g, 0, 0]), RF, 1], [-1, limb(F, [0, .05 * g, .17 * g, 0, -.1 * g]), RF, 1], [1, limb(H, [.11 * g, .06 * g, 0, -.09 * g]), RH, 0], [-1, limb(H, [-.14 * g, -.04 * g, 0, .08 * g]), RH, 0]];
+export const walk = (F, H, RF, RH) => g => [[1, limb(F, [0, -.04 * g, -.17 * g, 0, 0]), RF, 1], [-1, limb(F, [0, .05 * g, .17 * g, 0, -.1 * g]), RF, 1], [1, limb(H, [.11 * g, .06 * g, 0, -.09 * g]), RH, 0], [-1, limb(H, [-.14 * g, -.04 * g, 0, .08 * g]), RH, 0]];
 const nostril = (f, H, p, r, s, slot) => { const [c, n] = on(f, H.from([p[0] * s, p[1], p[2]]), -r[2] * .55); return [slot, new THREE.SphereGeometry(1, 20, 14).scale(...r).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...n))).translate(...c)]; };
-const under = (x, y, z) => { const k = .76 * (1 + .06 * wob(x * .6, y * .6 + z * .4, 4)); return [k, k * .975, k * .95]; };
+export const under = (x, y, z) => { const k = .76 * (1 + .06 * wob(x * .6, y * .6 + z * .4, 4)); return [k, k * .975, k * .95]; };
 
 /* ───── 젖소: 어깨 높이 30칸, 머리 11칸 ───── */
 const CO = frame([0, 32.6, 19.4], .74), CF = [[3.3, 21, 8.6], [3.8, 15.9, 11.0], [3.6, 12.4, 8.9], [3.2, 6.6, 9.4], [3.2, 2.7, 9.2], [3.2, 1.2, 10.0]], CHI = [[3.5, 23.5, -12.0], [4.4, 15.8, -8.8], [3.6, 10.0, -15.0], [3.3, 2.9, -14.2], [3.3, 1.2, -13.4]], CRF = [[2.6, 2.6, .75], [2.6, 2.1, .85], [1.95, 1.22, .92], [1.0, .92, .92], [.92, 1.08, 1]], CRH = [[4.4, 3.0, .60], [2.6, 1.3, .72], [1.12, .98, .84], [.94, 1.10, 1]];
