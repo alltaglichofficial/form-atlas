@@ -21,6 +21,7 @@ import './camera3d3.js';
 import './scenes3d2.js';
 import './scenes3d3.js';
 import './scenes3d4.js';
+import './scenes3d5.js';
 import './text3d2.js';
 import './text3d3.js';
 import { mp4 } from './mp4.js';
@@ -41,7 +42,7 @@ export const BASIC = {
   crinkle: ['종이 완충재', { roughness: .95, side: THREE.DoubleSide }], leaf: ['잎', { roughness: .5, side: THREE.DoubleSide, sheen: .2 }], mirror: ['물', { roughness: .07, metalness: .35, clearcoat: 1, clearcoatRoughness: .02 }], glowpaper: ['창호지', { roughness: .95 }, 'paper'], orange: ['과일', { roughness: .48, clearcoat: .35, clearcoatRoughness: .4 }, 'leather'],
 };
 Object.assign(BASIC, {
-  fur: ['털', { roughness: .72, sheen: .25, sheenRoughness: .45, side: THREE.DoubleSide }], spine: ['가시', { roughness: .5 }], horn: ['등딱지·뿔', { roughness: .42, clearcoat: .25, clearcoatRoughness: .4 }], hide: ['거친 피부', { roughness: .74, sheen: .15 }], wetskin: ['젖은 피부', { roughness: .36, clearcoat: .55, clearcoatRoughness: .22 }], wingdust: ['날개 가루', { roughness: .62, sheen: .4, sheenRoughness: .4 }], nose: ['코', { roughness: .34, clearcoat: .5, clearcoatRoughness: .25 }, 'leather'], eye: ['눈', { roughness: .08, clearcoat: 1, clearcoatRoughness: .02 }],
+  fur: ['털', { roughness: .72, sheen: .25, sheenRoughness: .45, side: THREE.DoubleSide }], spine: ['가시', { roughness: .5 }], shellcoat: ['갑각', { roughness: .4, clearcoat: .45, clearcoatRoughness: .28 }], cellwing: ['곤충 날개', { roughness: .16, transparent: true, opacity: .46, side: THREE.DoubleSide, iridescence: .7, iridescenceIOR: 1.4, clearcoat: .6, clearcoatRoughness: .12, depthWrite: false }], sheenfur: ['윤기 나는 깃', { roughness: .34, sheen: .5, sheenRoughness: .3, iridescence: .55, iridescenceIOR: 1.6, side: THREE.DoubleSide }], scalefish: ['물고기 비늘', { roughness: .26, clearcoat: .7, clearcoatRoughness: .15, iridescence: .3 }], finskin: ['지느러미', { roughness: .4, side: THREE.DoubleSide, clearcoat: .4 }], watertop: ['물 표면', { roughness: .04, transparent: true, opacity: .28, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }], horn: ['등딱지·뿔', { roughness: .42, clearcoat: .25, clearcoatRoughness: .4 }], hide: ['거친 피부', { roughness: .74, sheen: .15 }], wetskin: ['젖은 피부', { roughness: .36, clearcoat: .55, clearcoatRoughness: .22 }], wingdust: ['날개 가루', { roughness: .62, sheen: .4, sheenRoughness: .4 }], nose: ['코', { roughness: .34, clearcoat: .5, clearcoatRoughness: .25 }, 'leather'], eye: ['눈', { roughness: .08, clearcoat: 1, clearcoatRoughness: .02 }],
   eggshell: ['달걀 껍데기', { roughness: .62, sheen: .2, sheenRoughness: .5 }], tuber: ['흙 묻은 껍질', { roughness: .88 }], shroom: ['버섯', { roughness: .74, sheen: .4, sheenRoughness: .5 }], garlic: ['마늘 껍질', { roughness: .5, sheen: .4, sheenRoughness: .4, clearcoat: .12, clearcoatRoughness: .5 }],
   walnut: ['호두 껍데기', { roughness: .8 }], scale: ['솔방울 비늘', { roughness: .86 }], sea: ['조개껍데기', { roughness: .42, clearcoat: .3, clearcoatRoughness: .35 }],
   brilliant: ['깎은 보석', { roughness: .03, clearcoat: 1, clearcoatRoughness: .01 }], looking: ['거울', { roughness: .04 }],
@@ -123,8 +124,8 @@ function makeMaterial(v, S, aspect, inScene) {
   if (v.k === 'flame') { m.userData.noShadow = m.userData.decal = true; m.transparent = true; m.depthWrite = m.depthTest = false; m.color.set(0); return shade(m, 'flame', s => { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vU;void main() {vU=uv;'); s.fragmentShader = 'varying vec2 vU;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'float f = abs(dot(normal, normalize(vViewPosition))), y = vU.y; outgoingLight = mix(vec3(1.9, .62, .12), vec3(3.2, 2.3, 1.15), smoothstep(.1, .7, f)) * mix(.7, 1.15, smoothstep(.05, .45, y)); outgoingLight = mix(vec3(.12, .25, .75), outgoingLight, smoothstep(0., .13, y)); diffuseColor.a = smoothstep(.02, .5, f) * mix(.5, 1., smoothstep(.02, .16, y)); \n#include <opaque_fragment>'); }); }
   if (v.k === 'brilliant') return shade(m, 'gem', BRILLIANT); if (v.k === 'looking') return shade(m, 'looking', LOOKING);
   if (v.k === 'liquid') { m.userData.noShadow = true; m.userData.liquid = true; return shade(m, 'pour', POUR); }
-  if (v.k === 'fur') return shade(m, 'fur', FURRY);
-  if (v.k === 'foliage') return shade(m, 'leaf', LEAFY); if (v.k === 'spray') { m.userData.noShadow = true; m.userData.decal = true; m.depthWrite = false; return shade(m); }
+  if (v.k === 'fur' || v.k === 'sheenfur') return shade(m, 'fur', FURRY);
+  if (v.k === 'foliage' || v.k === 'finskin') return shade(m, 'leaf', LEAFY); if (v.k === 'spray') { m.userData.noShadow = true; m.userData.decal = true; m.depthWrite = false; return shade(m); }
   if (v.k === 'wax' || v.k === 'juice' || v.k === 'skin' || v.k === 'wetskin') return shade(m, 'skin', SOFTSKIN);
   if (v.k === 'clear' || v.k === 'frost') { m.attenuationColor = color; m.attenuationDistance = v.k === 'clear' ? 14 : 5; }
   if (m.transmission) { m.userData.noShadow = true; m.userData.glass = true; return shade(m, 'glass', RIM); }

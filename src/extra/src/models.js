@@ -18,6 +18,7 @@ import { BATH, BATH_GROUP } from './bath3d.js';
 import { CAMP, CAMP_GROUP } from './camp3d.js';
 import { YARD, YARD_GROUP } from './yard3d.js';
 import { ZOO, ZOO_GROUP } from './zoo3d.js';
+import './zoo3d2.js';
 import { DESK, DESK_GROUP, ROOM, ROOM_GROUP } from './room3d.js';
 import { icons } from './icon3d.js';
 import { GEAR, GEAR_GROUP, PLAY, PLAY_GROUP } from './gear3d.js';
