@@ -1,34 +1,9 @@
-// 야생·농장·작은 동물. 개·고양이용 뼈대를 늘려 다리·발굽·귀·뿔·무늬를 종마다 따로 정함
-import * as THREE from 'three';
-import { addZoo as add, ss, cell, on } from './zoo3d.js';
-import { beast, COAT } from './breed3d.js';
-import { wob } from './geo3d.js';
+// 동물 묶음 이름과 뿔 만들기. 동물은 sculpt3d*.js에서 만듦
 import { pipe } from './food3d.js';
 import { curveOf } from './tool3d.js';
-import { many, mix, rnd } from './kit3d.js';
-import { hypot } from './fast.js';
+import { many, mix } from './kit3d.js';
+import { wob } from './geo3d.js';
 const { sin, cos, abs, max, min, PI } = Math;
 export const WILD_GROUP = '야생 동물', FARM_GROUP = '농장 동물', SMALL_GROUP = '작은 동물';
-const F = (c, n = '털') => [n, 'fur', c], S = (a, x = {}, o = {}) => ({ a: F(a), ...x, ear: F(o.ear || '#bfa08c', '귀 안쪽'), eye: ['눈', 'eye', '#ffffff'], dark: ['눈매와 입', 'satin', o.dark || '#241814'], nose: ['코', 'nose', o.nose || '#241f1e'] }), WH = o => ({ w: ['수염', 'satin', o || '#f1ece2'] });
-const mk = group => (id, ko, en, desc, slots, o, cam) => add(id, ko, en, desc, slots, { ...(o.params || COAT()) }, p => beast({ ...o }, p), { az: 34, el: 7, ...cam }, group);
-const wild = mk(WILD_GROUP), farm = mk(FARM_GROUP), small = mk(SMALL_GROUP);
-const SHORT = { b: .8, c: .9, l: .45, t: .8, u: .9, h: .55, f: .28, e: .3, lift: .17, clump: .14, w: .13, dens: 1.15 };
-const HOOF = { hoof: 1, muzzle: .62, tuck: .28, lr: .84, eye: { at: [2.55, .75, 2.5], dir: [1, .12, .55], r: .92, iris: '#2b1a10', h: .7, l: .62 } };
-
-const crest = (s, n) => s.X < .8 && (s.k === 'body' || s.k === 'head') && s.y > s.K.yc + 5.2 && s.z > 5 && s.hz < 1.6 && s.hy > (s.hz > -3 ? 2.6 : -9) && !(n && n[2] > .55);
-const up = (s, n) => crest(s, n) ? [0, 1, -.35] : null;
-/* ───── 야생 동물 ───── */
-const BEAR = { L: 13, C: 8.2, W: 7.2, B: 14.5, tuck: -.1, lr: 1.62, neck: [1.6, 5.0, 6.6, 5.4], hs: 1.14, tail: 'stub', tr: 1.5, head: { sk: [4.9, 4.2, 4.7], mL: 4.4, m0: 2.4, m1: 1.65, my: -1.3 }, ear: ['round', 1.5, [3.4, 3.1, -.8], .3, .6], eye: { iris: '#2a180d', r: .68, at: [1.9, .7, 4.15] } };
-const BIG = { kind: 'cat', L: 14.5, C: 6.6, W: 5.0, B: 14.5, tuck: .3, lr: 1.22, neck: [2.2, 4.4, 5.2, 4.3], hs: 1.04, tail: 'low', tl: 1.55, tr: 1.35, tip: .85, ear: ['round', 1.6, [3.1, 3.0, -.9], .35, .5], head: { sk: [4.5, 3.9, 4.8], mL: 1.6, m0: 1.45, my: -1.5, ck: 1.05 }, eye: { iris: '#a89a4a', round: 1, pupil: .4, r: .84, at: [1.95, .35, 4.35] } };
-const spots = (s, k, r, off = 1) => { const c = cell(s.x * k + (s.x > 0 ? 7 : 1), s.y * k * 1.12 + off, s.z * k); return c; };
-
-// 뿔
 const horn = (slot, pts, r0, r1, rib = 0, n = 90) => [slot, pipe(curveOf(pts), t => mix(r0, r1, t) * (1 + rib * (sin(t * 120) > .1 ? 1 : 0) * (1 - t)), { n, seg: 18 })];
-
-/* ───── 농장 동물 ───── */
-/* ───── 작은 동물 ───── */
-small('guineapig', '기니피그', 'Guinea pig', '세 가지 색 털이 섞인 통통한 기니피그.', { ...S('#e9e0d0', { t: F('#94694a', '갈색 털'), d: F('#2f2622', '검은 털') }, { ear: '#b88d7c', nose: '#c89a8c' }), ...WH('#efe9dd') }, { cm: 11, L: 2.6, C: 6.6, W: 6.4, B: 9.6, tuck: -.3, lr: .78, neck: [-4.2, 4.2, 6.2, 5.4], hs: 1.16, tail: 'stub', tl: .2, tr: .5, whiskers: 1, nose: .55, head: { sk: [4.9, 4.8, 5.0], mL: -.5, m0: 3.6, m1: 3.0, my: -.8, md: .2, ck: 1.25, brow: .5 }, ear: ['drop', 2.3, 1.9, [4.9, 2.9, -1.2], .55, .42], eye: { at: [3.0, .95, 2.7], dir: [1, .1, .5], r: .86, iris: '#1a0f0a', h: .72, l: .66 }, fur: { b: 1.5, c: 1.4, l: .4, t: .6, u: 1.4, h: 1.0, f: .4, e: .2, clump: .4, lift: .22, seg: 2, dens: 1.15 }, slot: s => { if (s.k === 'leg') return 'a'; if (s.k === 'head' || s.k === 'ear') return s.hx < .8 + .3 * s.w ? 'a' : s.x > 0 ? 't' : 'd'; const z = s.z + 1.6 * s.w; return z > 3.5 ? (s.x > 0 ? 't' : 'd') : z > -4 ? 'a' : s.x > 1 ? 'd' : 't'; } }, { el: 12 });
-small('mouse', '생쥐', 'Mouse', '동그란 귀와 가는 꼬리의 회갈색 생쥐.', { ...S('#857463', { b: F('#e8dccb', '배 털'), pink: ['꼬리와 발', 'satin', '#cf9d90'] }, { ear: '#d3a297', nose: '#c98d82' }), ...WH() }, { cm: 6, L: 2.8, C: 5.6, W: 4.9, B: 8.4, tuck: -.3, lr: .66, neck: [-3.0, 4.2, 4.6, 3.9], hs: 1.08, tail: null, tailAt: b => [b, [1, 1.0, b[2] - 5], [5, .7, b[2] - 10], [11, .7, b[2] - 10.5], [16, .7, b[2] - 6], [18.5, .7, b[2] - .5]], tr: .62, tip: .3, whiskers: 1, nose: .62, head: { sk: [4.3, 4.0, 4.6], mL: 2.3, m0: 2.3, m1: 1.05, my: -.9, md: .5, ck: 1.0, brow: .5 }, ear: ['round', 2.9, [3.8, 4.0, -1.3], .5, .34], eye: { at: [2.5, .9, 3.0], dir: [1, .2, .7], r: .92, iris: '#140b08', h: .85, l: .8 }, fur: { b: 1.0, c: 1.0, l: .3, t: .12, u: .9, h: .7, f: .3, e: .16, clump: .25, lift: .24, dens: 1.15 }, slot: (s, n) => s.k === 'tail' || (s.k === 'leg' && s.y < 1.3) ? 'pink' : (s.k === 'head' ? s.hy < -1.5 : s.y < s.K.yc - 2.2 + .3 * s.w) ? 'b' : 'a', bare: s => s.k === 'tail' ? .4 : s.k === 'leg' && s.y < 1.3 ? .12 : 1 }, { el: 12 });
-small('chinchilla', '친칠라', 'Chinchilla', '구름처럼 촘촘한 회색 털의 친칠라.', { ...S('#8e8c8a', { b: F('#e9e6e1', '배 털') }, { ear: '#c3a49c', nose: '#8a706c' }), ...WH('#e8e4dc') }, { cm: 18, pose: 'sit', L: 4.6, C: 6.6, W: 6.2, B: 8.2, lr: .8, neck: [1.0, 2.4, 5.4, 4.6], hs: 1.06, tail: null, tailAt: b => [b, [1.4, 3.4, b[2] - 3.4], [3.8, 5.4, b[2] - 5.6], [6.2, 8, b[2] - 5.4]], tr: 1.3, tip: .9, whiskers: 1, nose: .55, head: { sk: [4.7, 4.3, 4.6], mL: 2.4, m0: 2.1, m1: 1.3, my: -1.0, ck: 1.05, brow: .6 }, ear: ['round', 2.6, [3.5, 3.7, -1.2], .5, .34], eye: { at: [2.7, .8, 3.0], dir: [1, .15, .65], r: 1.02, iris: '#160d0a', h: .8, l: .75 }, fur: { b: 2.0, c: 2.0, l: .5, t: 3.4, u: 1.9, h: 1.3, f: .5, e: .18, w: .12, clump: .2, lift: .5, seg: 2, dens: 1.35, mess: .3 }, slot: (s, n) => s.k === 'body' && n[2] > .15 && s.y < 13 + s.w && s.X < 5 || s.k === 'head' && s.hy < -2.2 ? 'b' : 'a' }, { el: 9 });
-small('chipmunk', '다람쥐', 'Chipmunk', '등에 다섯 줄 무늬가 있는 다람쥐.', { ...S('#9a704a', { d: F('#2e221b', '검은 줄'), b: F('#eaddc4', '흰 줄') }, { ear: '#c2977f', nose: '#3a2923' }), ...WH() }, { cm: 12, L: 5.2, C: 5.2, W: 4.4, B: 9.4, tuck: .0, lr: .74, neck: [1.4, 3.4, 4.6, 4.0], hs: 1.14, tail: 'up', tl: 1.15, tr: 1.0, tip: .9, whiskers: 1, nose: .55, head: { sk: [4.5, 4.1, 4.6], mL: 3.4, m0: 2.1, m1: 1.05, my: -1.0, ck: 1.2, brow: .6 }, ear: ['round', 1.55, [3.2, 3.4, -.9], .45, .4], eye: { at: [2.5, .9, 3.2], dir: [1, .15, .75], r: 1.0, iris: '#170d09', h: .8, l: .75 }, fur: { b: .95, c: 1.0, l: .35, t: 3.0, u: 1, h: .65, f: .3, e: .25, clump: .24, lift: .22, dens: 1.2, tlift: .6 }, blend: .15, slot: (s, n) => { if (s.k === 'tail') return n[0] * n[0] > .5 ? 'd' : 'a'; if (s.k === 'head') { const m = s.hy - .9 - (s.hx - 2.4) * .05; if (s.hz > .4 && s.hx > 1.2 && abs(m) < .42) return 'd'; if (s.hz > .4 && s.hx > 1.1 && abs(m) < 1.25) return 'b'; return s.hy < -1.5 ? 'b' : 'a'; } if (s.k === 'leg') return 'a'; if (s.k === 'body') { if (s.y < s.K.yc - 2 || n[1] < -.35) return 'b'; if (s.z < 8.5 && s.y > s.K.yc + .6) { const a = Math.atan2(s.X, s.y - s.K.yc); if (a < .13) return 'd'; if (a > .42 && a < .62) return 'd'; if (a >= .62 && a < .84) return 'b'; if (a >= .84 && a < 1.04) return 'd'; } } return 'a'; } }, { el: 11 });
-export { F, S, WH, SHORT, HOOF, horn, crest, wild, farm, small, mk };
+export { horn };
