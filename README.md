@@ -54,8 +54,9 @@ node build.mjs
 | `src/extra/src/season3d.js` | 트리·리스·스노우볼·복주머니 등 계절 소품 9종 |
 | `src/extra/src/bath3d.js` | 칫솔·드라이어·화장붓·디퓨저 등 욕실·미용 소품 9종 |
 | `src/extra/src/camp3d.js` | 덤벨·요가 매트·배낭·텐트·모닥불 등 운동·캠핑 용품 9종 |
+| `src/extra/src/yard3d.js` | 물뿌리개·장화·토분·선인장·허브 상자 등 정원·화분 9종 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
-| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 394종의 목록과 형태 도구 |
+| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 403종의 목록과 형태 도구 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
 | `src/extra/src/places3d.js` | 도시·자연 131종 목록. `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/climb3d.js`, `climb3d2.js` | 클라이밍 홀드 29종, 발홀드 9종, 볼륨·벽 19종 |
@@ -63,7 +64,7 @@ node build.mjs
 | `src/extra/src/swim3d.js` | 수영 용품 32종 |
 | `src/extra/src/kit3d.js` | 기와지붕, 나뭇가지, 풀, 매끈한 몸 같은 공통 형태 도구 |
 | `src/extra/src/real3d.js`, `surface.js`, `mp4.js` | 사물을 실제처럼 보이게 하는 그림자·빛 계산, 표면의 결, 프레임이 정확한 MP4 저장 |
-| `src/extra/src/scenes3d.js`, `text3d.js`, `hdri.js`, `camera3d.js` | 장면 세트 69종, 3D 글자 50종, HDRI 환경 48종, 카메라 움직임 46종. 추가분은 이름 끝에 `2`, `3`, `4`가 붙은 파일에 있음 |
+| `src/extra/src/scenes3d.js`, `text3d.js`, `hdri.js`, `camera3d.js` | 장면 세트 71종, 3D 글자 50종, HDRI 환경 48종, 카메라 움직임 46종. 추가분은 이름 끝에 `2`, `3`, `4`가 붙은 파일에 있음 |
 | `src/baked/` | 미리 만든 썸네일 (`src/bake.js`로 생성) |
 
 ## 출처
