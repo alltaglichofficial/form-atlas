@@ -45,8 +45,8 @@ node build.mjs
 | `src/extra/` | 조명, 리액트 컴포넌트, 프레임(`frames.js`, 추가분 `frames3.js`·`frames4.js`), 유리, 캐릭터 모션, 원단·패턴(`patterns.js`, `weave.js`, `fabric.js`), 목업(`mock.js`, `mockup.js`), 글자 효과(`textfx.js`, 추가분 `textfx2.js`·`textfx3.js`), 그라디언트(`grads.js`, 추가분 `grads2.js`·`grads3.js`), 스티커(`stickers.js`), 카드 색 조합(`combos.js`) |
 | `src/extra/src/stage3d.js` | 3D 메뉴가 함께 쓰는 무대와 편집 화면, 저장(PNG·영상·GLB·STL·HDR) |
 | `src/extra/src/life.js` | 실물 같은 표면 계산. 색 얼룩, 광택 차이, 잔굴곡과 빵·천·과일 껍질·조개·물결·옷감·머리카락 같은 전용 재질 |
-| `src/extra/src/food3d2.js`, `nature3d2.js` | 빵·부엌 재료 8종, 자연물 8종 |
-| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 309종의 목록과 형태 도구 |
+| `src/extra/src/food3d2.js`, `produce3d.js`, `nature3d2.js` | 빵·부엌 재료 8종, 과일·채소 13종, 자연물 8종 |
+| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 322종의 목록과 형태 도구 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
 | `src/extra/src/places3d.js` | 도시·자연 131종 목록. `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/climb3d.js`, `climb3d2.js` | 클라이밍 홀드 29종, 발홀드 9종, 볼륨·벽 19종 |
