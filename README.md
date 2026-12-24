@@ -36,7 +36,7 @@ node build.mjs
 | `src/v24-maps.js` | 3D 소재의 색 바꾸기, 색상·노멀·거칠기·높이 이미지 내려받기와 다시 올리기 |
 | `src/v25-view.js`, `src/v25-view.css` | 3D 소재 상세의 좌우·위아래·전체화면 보기 |
 | `src/v27-menus.js` | 메뉴 정리. 왼쪽 메뉴를 3D·웹·디자인으로 묶고, UI·버튼·웹 모션을 한 메뉴로 합치고 목업·게임 이펙트·캐릭터 모션을 메뉴에서 뺌 |
-| `src/v28-3d.js` | 사물·도시·자연·장면 세트·3D 글자·HDRI 환경·카메라 움직임 메뉴를 앱에 붙이고 3D 소재와 연결하는 부분 |
+| `src/v28-3d.js` | 사물·도시·자연·게임 그래픽·장면 세트·3D 글자·HDRI 환경·카메라 움직임 메뉴를 앱에 붙이고 3D 소재와 연결하는 부분 |
 | `src/v25-tabs.js` | 원단·패턴, 목업, 글자 효과, 그라디언트, 스티커 메뉴를 앱에 붙이는 부분 |
 | `src/v26-studio.js` | 3D 소재 화면의 조명 셋업 64종과 STL 저장. 추가한 그림자 무늬와 설정은 `src/extra/src/gobos30.js` |
 | `src/v26-design.js`, `src/v26-style.css` | 앱과 샘플의 색·표시 정리, SNS 템플릿 8종 그림, 견본 물건 교체 (`src/baked/objects-20.json`) |
@@ -74,7 +74,9 @@ node build.mjs
 | `src/extra/src/gplay.js` | 3D 편집 화면의 '게임' 탭. 물체의 모양과 소재를 읽어 로우 폴리·복셀·종이 접기 등으로 바꾸고 게임 엔진에 넘김 |
 | `src/extra/src/gengine.js`, `gpost.js`, `gpixel.js` | 게임 그래픽을 그리는 부분. 빛·그림자·외곽선, 수채화·코믹북·스케치 같은 마무리, 도트 찍기 |
 | `src/extra/src/gstyle.js` | 그림체 33가지, 분위기 10가지, 시점 8가지의 값 |
-| `src/extra/src/gkit.js`, `gprops.js`, `ghero.js`, `gworld.js`, `gconvert.js` | 게임 장면의 집·나무·풀·캐릭터와 배경 세계, 면 줄이기·블록 쌓기 도구 |
+| `src/extra/src/games.js` | 게임 그래픽 메뉴 56종의 목록. 그림체·장면·분위기의 조합 |
+| `src/extra/src/gworld.js`, `gworld2~4.js`, `gprops2.js` | 게임 장면 25곳. 마을, 시점이 다른 광장, 사이버펑크·스팀펑크 같은 세계, 수영장·클라이밍장·테니스장·러닝 트랙과 그 소품 |
+| `src/extra/src/gkit.js`, `gprops.js`, `ghero.js`, `gconvert.js` | 게임 장면의 집·나무·풀·캐릭터, 면 줄이기·블록 쌓기 도구 |
 | `src/extra/src/shape3d.js` | 3D 사물·동물의 너비·높이·깊이, 머리·다리·통통함, 휘기·비틀기·부풀리기 조절 |
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
@@ -93,6 +95,8 @@ node build.mjs
 사진 소재 대부분은 [Poly Haven](https://polyhaven.com) (CC0)입니다. 소재별 출처는 앱에 표시됩니다.
 
 아이콘은 [Lucide](https://lucide.dev) (ISC)와 [Tabler Icons](https://tabler.io/icons) (MIT)이고, 한국 아이콘은 이 프로젝트에서 직접 그렸습니다. 저장한 SVG 안에 해당 라이선스가 함께 들어갑니다.
+
+게임 그래픽에서 면을 줄이는 계산은 [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT)를 씁니다. 장면과 캐릭터는 모두 이 프로젝트에서 코드로 만들었습니다.
 
 예시 사진과 목업 장면은 Blender로 직접 만들고 렌더했습니다. 장면의 나무·벽·천 표면에는 Poly Haven(CC0) 소재를 썼고, 예시에 나오는 상표와 문구는 지어낸 것입니다. 글꼴은 모두 SIL Open Font License이며 출처는 `src/fonts25/LICENSES.md`에 있습니다.
 

@@ -1,7 +1,11 @@
 // 게임 그래픽 장면. 집과 아이가 있는 언덕 마을 셋
+import { voxel } from './gconvert.js';
 import { Soup, LOD, sheet, turn, mix, clamp, ss, noise, fbm, rnd, bx, orb, pipe, KIND } from './gkit.js';
 import { ground, grass, flower, tree, bush, stone, fence, house, mountains, cloud, hamlet, smoke } from './gprops.js';
 import { hero, acorn } from './ghero.js';
+import { SPORT } from './gworld4.js';
+import { MOOD } from './gworld3.js';
+import { TOWN, hands } from './gworld2.js';
 const { sin, cos, PI, max, min, abs, sqrt, hypot } = Math;
 // 길: 점들을 잇는 부드러운 띠까지의 거리로 0~1
 export const road = (P, w) => { const S = []; for (let i = 0; i < P.length - 1; i++) for (let k = 0; k < 8; k++) { const f = t => { const a = P[max(0, i - 1)], b = P[i], c = P[i + 1], d = P[min(P.length - 1, i + 2)]; return [0, 1, 2].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t)); }; S.push([f(k / 8), f((k + 1) / 8)]); } return (x, z) => { let m = 9; for (const [a, b] of S) { const dx = b[0] - a[0], dz = b[1] - a[1], t = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1)), d = hypot(x - a[0] - dx * t, z - a[1] - dz * t) / (w * mix(a[2], b[2], t)); if (d < m) m = d; } return 1 - ss(.8, 1.12, m + (noise(x * 2.1, z * 2.1) - .5) * .28); }; };
@@ -58,7 +62,19 @@ export const WORLDS = {
     mountains(s, { z: -38, h: 8.5, c: '#4d7f63', seed: 6, w: 170, base: -2 }); mountains(s, { z: -64, h: 19, c: '#5277a6', seed: 3, w: 260, base: -3 }); if (s.lod.clouds !== 0) { cloud(s, -16, 10.5, -60, 7, { seed: 3 }); cloud(s, 7, 9.0, -64, 4.6, { seed: 8 }); cloud(s, 25, 12.4, -66, 6, { seed: 5 }); }
   } },
 };
+Object.assign(WORLDS, TOWN, MOOD, SPORT);
+/* 장면마다 어울리는 빛. L: 늘, R: 입체 채색일 때, T: 만화·도트 채색일 때, P: 도트 값 */
+const FREE = new Set(['sil', 'bit1', 'hose', 'wire']);
+export function worldLook(L, id, look, mood) { const w = WORLDS[id]; if (!w || FREE.has(look)) return L; if (mood && mood === w.mood) mood = null; const o = { ...L }; if (w.sun && look !== 'photo' && !mood) o.sun = w.sun; if (!mood) { Object.assign(o, w.L, L.mode === 1 ? w.T : w.R); if (L.bg && w.L?.bg === undefined && L.clip) o.bg = L.bg; } else if (w.noFog) o.fog = null; if (L.vox && w.vox) o.vox = w.vox; if (L.pixel && w.P) { o.pixel = { ...L.pixel, ...w.P }; if (w.rows) o.rows = Math.round(L.rows * w.rows); } if (w.noClip) o.clip = 0; return o; }
+// 장면을 네모 블록으로. 빗줄기와 별은 그대로 둠
+export function blocks(q, size, opt = {}) {
+  const ids = new Set([...(q.names.rain || []), ...(q.names.stars || [])]), T = []; if (ids.size) for (let t = 0; t < q.n; t += 3) if (q.I[t * 4] === KIND.glow && ids.has(q.I[t * 4 + 1])) T.push(t);
+  let src = q, keep = null; if (T.length) { const on = new Set(T), rest = []; for (let t = 0; t < q.n; t += 3) if (!on.has(t)) rest.push(t); const cut = L => { const o = { ...q, n: L.length * 3 }; for (const [k, w] of [['P', 3], ['N', 3], ['U', 2], ['C', 4], ['I', 4], ['el', 1]]) if (q[k]) { const a = o[k] = new q[k].constructor(o.n * w); L.forEach((t, i) => a.set(q[k].subarray(t * w, (t + 3) * w), i * 3 * w)); } return o; }; src = cut(rest); keep = cut(T); }
+  const v = voxel(src, size, { skip: ['grass'], box: [-9, 9, -11, 8], farSize: .9, ...opt }); if (!keep) return v; const o = { ...v, n: v.n + keep.n }; for (const k of ['P', 'N', 'U', 'C', 'I', 'el']) if (v[k]) { o[k] = new v[k].constructor(v[k].length + keep[k].length); o[k].set(v[k]); o[k].set(keep[k], v[k].length); } return o;
+}
+// 장면의 카메라. 디오라마처럼 그림체가 자리를 정하면 그쪽을 따름
+export const camOf = (id, L) => { const w = WORLDS[id]; return { ...w.cam, ...(L?.cam && w.clip && !w.noClip ? L.cam : null) }; };
 export const KID = { boy: { hair: '#6a3d25', top: '#efe3c8', vest: '#b8432f', short: '#33507c', scarf: '#d8a544', pack: '#a8703c' }, back: { hair: '#5c3521', top: '#4f7ba8', vest: null, short: '#2f4668', scarf: '#b8432f', pack: '#a8703c', roll: '#8d7a4a' } };
-export function buildWorld(id, lod = LOD.real, opt = {}) { const s = new Soup(lod), w = WORLDS[id]; s.kid = opt.kid || ((q, back) => hero(q, { ...(back ? KID.back : KID.boy), ...opt.hero })); w.build(s, opt); if (opt.dio && w.clip) stand(s, w.clip); const q = s.done(); q.hero = s.heroId; q.h = s.h; return q; }
+export function buildWorld(id, lod = LOD.real, opt = {}) { const s = new Soup(lod), w = WORLDS[id]; s.kid = opt.kid || (opt.hose ? q => acorn(q, { step: 1 }) : (q, back) => hero(q, { ...(back ? KID.back : KID.boy), ...opt.hero }));  w.build(s, opt); if (opt.dio && w.clip) stand(s, w.clip); const q = s.done(); q.hero = s.heroId; q.h = s.h; if (w.hands && !opt.empty) { const g = new Soup(lod); hands(g); q.held = g.done(); } return q; }
 // 디오라마 받침: 흙 단면과 둥근 나무 받침, 탁자
 export function stand(s, [cx, cz, R]) { s.next('stand'); s.at(cx, 0, cz); s.add(turn([[R - .01, -.55], [R - .01, .03]], 90), { k: 'far', c: '#6b5238' }); s.add(turn([[0, -.34], [R + .10, -.34], [R + .16, -.36], [R + .20, -.44], [R + .20, -.62], [R + .30, -.70], [R + .42, -.78], [R + .46, -.92], [R + .46, -1.18], [R + .40, -1.26], [R + .1, -1.28]], 110), { k: 'far', c: '#6a4128', r: .5 }); s.next(); s.add(sheet(2, 2, (u, v) => [mix(-60, 60, u), -1.28, mix(-60, 30, v)]), { k: 'far', c: '#7a5840', r: .85 }); s.pop(); }

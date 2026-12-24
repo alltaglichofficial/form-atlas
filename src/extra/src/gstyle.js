@@ -25,21 +25,21 @@ export const LOOKS = {
   clay: { lod: 'soft', ...REAL, skin: 1, det: .3, bump: 1, sscat: .22, spec: .55, lens: .11, sky: { ...FLATDAY, top: '#57a0d8', hor: '#a9d2ea' }, bloom: .1, grade: [1.06, 1.14, 1.02, 0] },
   toy: { lod: 'soft', ...REAL, skin: 2, det: 0, bump: 0, plast: 1.0, spec: 1.2, lens: .13, sat: 1.12, sky: { ...FLATDAY, top: '#5fb0ee', hor: '#cfeaf8' }, bloom: .35, grade: [1.08, 1.08, 1.0, 0] },
   stylized: { lod: 'soft', ...REAL, skin: 5, det: .35, bump: .6, sscat: .3, rimK: .5, lens: .06, sky: { ...FLATDAY, top: '#4aa0ec', hor: '#c9e8f8' }, sunC: '#ffeccb', ambI: 1.25, bloom: .5, grade: [1.06, 1.12, 1.0, 0] },
-  px16: { lod: 'pix', ...PX, crisp: .4, rows: 180, pixel: { K: 40, line: .72, inner: .30, clean: 1, soft: .30, sat: 1.12, con: 1.16 } },
+  px16: { lod: 'pix', ...PX, crisp: .4, rows: 142, pixel: { K: 28, line: .85, inner: .30, clean: 1, soft: .30, sat: 1.12, con: 1.16 } },
   px8: { lod: 'pixbig', ...PX, crisp: 0, bands: 2, det: 0, rows: 100, foliageK: 1, lineD: 14, pixel: { K: 16, line: 1, inner: 0, clean: 2, soft: .06, sat: 1.2, con: 1.18 } },
   bit1: { lod: 'pixbig', ...PX, crisp: 0, bands: 2, det: 0, rows: 124, pixel: { bit1: .26, clean: 1 } },
   voxel: { lod: 'block', ...REAL, vox: .15, det: 0, bump: .9, spec: .35, sky: { ...FLATDAY, top: '#4f9fe4', hor: '#bfe0f4' }, lens: .03, grade: [1.08, 1.12, 1.02, 0] },
   paper: { lod: 'poly', hard: 1, ...REAL, skin: 3, edge: 14, det: 0, bump: 1, spec: .0, envK: 0, bloom: 0, sky: { ...FLATDAY, top: '#7fb6d6', hor: '#a9cfe2' }, sunI: 2.3, ambI: 1.15, aoK: 1.3, fog: { n: 30, f: 220, c: '#a9cfe2', max: .5 }, grade: [1.04, .94, 1.0, 0], grain: .035, vig: .1 },
   wire: { lod: 'poly', hard: 1, ...REAL, edge: 28, thinOut: 1, wire: 1.35, inkF: '#17d8e6', inkG: '#d95cf0', bg: ['#010203', '#010203'], sun: [-40, 50], fog: null, post: 'wire', bloom: .55, det: 0, bump: 0, spec: 0, aoK: 0, noLights: 1, lineD: 12, grade: [1, 1, 1, 0], samples: 12, grain: 0, vig: 0 },
   knit: { lod: 'soft', ...REAL, skin: 7, knit: 8.5, det: 0, bump: 1, spec: 0, envK: .15, lens: .07, ambI: 1.15, bloom: 0, sky: { ...FLATDAY, top: '#6fa6d2', hor: '#a9cbe0' }, grade: [1.08, 1.06, 1.02, 0] },
-  dio: { lod: 'real', ...REAL, clip: 1, bg: ['#0f0b09', '#5a3a28'], sun: [-58, 46], sunC: '#ffe6c0', sunI: 3.3, amb: ['#c9b7a4', '#6a5238'], ambI: .75, fog: null, lens: .26, cam: { el: 15, dist: 19, look: [.1, 1.1, -.4], fov: 36 }, grade: [1.1, 1.02, 1, 0], vig: .4 },
+  dio: { lod: 'real', ...REAL, clip: 1, bg: ['#0f0b09', '#5a3a28'], sun: [-58, 46], sunC: '#ffe6c0', sunI: 3.3, amb: ['#c9b7a4', '#6a5238'], ambI: .75, fog: null, lens: .26, cam: { el: 14, dist: 17.2, look: [.1, 1.6, -.5], fov: 36 }, grade: [1.1, 1.02, 1, 0], vig: .4 },
   stop: { lod: 'soft', ...REAL, skin: 6, det: .5, bump: 1.1, fps: 8, sun: [-58, 34], sunC: '#ffd9a0', sunI: 2.5, amb: ['#7f97c4', '#6b5a48'], ambI: .85, lens: .13, sky: { ...FLATDAY, top: '#31507e', hor: '#7d9cc0' }, fog: { n: 14, f: 90, c: '#6e8bb0', max: .9 }, spec: .25, grade: [1.12, .92, .98, 0], grain: .045, vig: .5, bloom: .3 },
 };
 // ───── 픽셀 세부 ─────
 const pxl = (o, p) => ({ ...LOOKS.px16, ...o, pixel: { ...LOOKS.px16.pixel, ...p } });
 Object.assign(LOOKS, {
   pixel: pxl({ rows: 150 }, { K: 32, line: .85, inner: .4 }),
-  px32: pxl({ rows: 232, det: .8, soft: .16, bands: 4 }, { K: 72, line: .55, inner: .2, soft: .4, sat: 1.1 }),
+  px32: pxl({ rows: 256, det: .8, soft: .16, bands: 4 }, { K: 72, line: .55, inner: .2, soft: .4, sat: 1.1 }),
   hibit: { ...LOOKS.high, lod: 'pix', rows: 270, crisp: .5, samples: 16, line: [1, 0], low: 1, lineD: 13, foliageK: 0, bloom: .4, pixel: { K: 128, line: .42, inner: 0, soft: .45, sat: 1.1, con: 1.1, clean: 0 } },
   isopx: pxl({ rows: 210, bands: 3, soft: .05 }, { K: 36, line: .95, inner: .55, soft: .14 }),
   dither: pxl({ rows: 170, soft: .3, det: .4 }, { K: 20, line: .6, inner: .25, dith: 1.35, clean: 0, sat: 1.15 }),
