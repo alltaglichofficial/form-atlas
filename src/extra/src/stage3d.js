@@ -21,6 +21,7 @@ import './scenes3d2.js';
 import './scenes3d3.js';
 import './scenes3d4.js';
 import './scenes3d5.js';
+import './scenes3d6.js';
 import './text3d2.js';
 import './text3d3.js';
 import './text3d4.js';
