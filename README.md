@@ -49,8 +49,9 @@ node build.mjs
 | `src/extra/src/flower3d.js` | 화병에 꽂은 꽃 10종 |
 | `src/extra/src/ride3d.js`, `strokes.js` | 탈것 9종과 획으로 그린 숫자·글자 |
 | `src/extra/src/wear3d.js` | 운동화·볼캡·에코백 등 패션 소품 8종 |
+| `src/extra/src/cook3d.js` | 냄비·주전자·토스터 등 주방 도구 9종 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
-| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 349종의 목록과 형태 도구 |
+| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 358종의 목록과 형태 도구 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
 | `src/extra/src/places3d.js` | 도시·자연 131종 목록. `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/climb3d.js`, `climb3d2.js` | 클라이밍 홀드 29종, 발홀드 9종, 볼륨·벽 19종 |
