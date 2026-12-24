@@ -10,7 +10,7 @@ import { whole } from './zoo3d2.js';
 import { eyes } from './zoo3d3.js';
 import { near0 } from './breed3d.js';
 import { FARM_GROUP } from './wild3d.js';
-import { block, limb, fcap, legSdf, legSide, tag, ell, cap, mir, join, less, bell } from './sculpt3d.js';
+import { warp, block, limb, fcap, legSdf, legSide, tag, ell, cap, mir, join, less, bell } from './sculpt3d.js';
 const { sin, cos, abs, max, min, pow, PI } = Math, TAU = PI * 2;
 const STAGE = ['제작 단계 (블록·자세·점토·조각·털)', 1, 5, 5, 1];
 // 머리 좌표: T 정수리, a 앞으로 숙인 각. [좌우, 주둥이 쪽, 이마 위쪽]
@@ -19,7 +19,7 @@ const frame = (T, a) => { const D = [0, -sin(a), cos(a)], N = [0, cos(a), sin(a)
 const cloven = ([s, P], R, H) => [1, -1].map(q => { const [x, , z] = P[P.length - 1]; return tint(sheet(40, 22, (u, v) => { const a = u * TAU, k = v < .8 ? v / .8 : 1, r = v < .8 ? mix(1.12, .86, k) : .86 * (1 - (v - .8) / .2), y = v < .8 ? k * H : H + (v - .8) * .3, c = cos(a), sx = sin(a), flat = q * sx * s < 0 ? .30 : 1; return [s * x + q * R * .12 + sx * r * R * .62 * flat + q * R * .12 * k, y * (c < 0 ? 1 + .22 * c : 1), z + c * r * R * (c > 0 ? 1.12 : .86) * (1 - .12 * abs(sx)) + mix(.42, -.05, k) * R]; }, { closeU: true }), (x, y) => { const e = .9 + .1 * sin(y * 16 / H); return [e, e * .97, e * .93]; }); });
 /* 공통 진행: o.trunk 몸통 블록, o.legs(g) 다리, o.body(다리, 조각할지) → {f}, o.skin(ctx) 5단계 마감 */
 const stages = (o, p) => {
-  const legs = o.legs(p.st < 2 ? 0 : p.g ?? .6), done = L => { const seen = new Set(); for (const [, g] of L) if (!seen.has(g)) { seen.add(g); g.scale(o.K, o.K, o.K); } return L; }, turn = L => pose(L, o.turn.w, { c: o.turn.c, yaw: p.st < 2 ? 0 : o.turn.yaw, roll: p.st < 2 ? 0 : o.turn.roll || 0 });
+  const legs = o.legs(p.st < 2 ? 0 : p.g ?? .6), done = L => { const seen = new Set(); for (const [, g] of L) if (!seen.has(g)) { seen.add(g); if (o.warp) warp(g, o.warp); g.scale(o.K, o.K, o.K); } return L; }, turn = L => pose(L, o.turn.w, { c: o.turn.c, yaw: p.st < 2 ? 0 : o.turn.yaw, roll: p.st < 2 ? 0 : o.turn.roll || 0 });
   if (p.st < 3) return done(turn(block([...o.trunk, ...legs.flatMap(([s, P, R]) => R.map(([r, e, w], i) => ['다리', [P[i][0] * s, P[i][1], P[i][2]], [P[i + 1][0] * s, P[i + 1][1], P[i + 1][2]], r, e, w]))]).map(g => ['clay', g])));
   const B = o.body(legs, p.st > 3), g = whole(B.f, o.R, o.step, o.C); if (p.st < 5) { const q = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < q.count; i++) u.setXY(i, (q.getZ(i) + q.getX(i) * .3) / 5, q.getY(i) / 5); } if (p.st < 4) return done(turn([['clay', g]]));
   const parts = o.parts(B, legs, p); if (p.st < 5) return done(turn([['clay', g], ...parts.map(([, q]) => ['clay', q])])); return done(turn([...parts, ...o.fur(g, B, p, legs)]));

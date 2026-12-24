@@ -7,7 +7,7 @@ import { curveOf } from './tool3d.js';
 import { addZoo as add, on, pelt, ss, V } from './zoo3d.js';
 import { whole } from './zoo3d2.js';
 import { WILD_GROUP, FARM_GROUP } from './wild3d.js';
-import { equid, toHead, fromHead, pull, strands, cap, join, bell } from './sculpt3d.js';
+import { horseSlot, horseHair, equid, toHead, fromHead, pull, strands, cap, join, bell } from './sculpt3d.js';
 const { sin, cos, abs, max, min, pow, PI, atan2 } = Math, TAU = PI * 2;
 const PAR = (n, m = '갈기 길이') => ({ st: ['제작 단계 (블록·자세·점토·조각·털)', 1, 5, 5, 1], g: ['걸음', 0, 1, .6, .05], n: ['털 가닥 (천)', 40, 240, n, 10], l: ['털 길이', .5, 2, 1, .05], m: [m, .4, 1.6, 1, .05] });
 // 짧게 선 갈기: pick(앞뒤 위치)로 색 칸을 정함
@@ -27,3 +27,6 @@ add('zebra', '얼룩말', 'Zebra', '말의 뼈대에서 다리와 귀, 선 갈�
 /* 당나귀: 큰 머리와 긴 귀, 등줄과 어깨 십자, 흰 주둥이 */
 add('donkey', '당나귀', 'Donkey', '큰 머리와 긴 귀, 어깨 십자 무늬를 말의 뼈대에서 다시 조각한 회색 당나귀.', { a: ['회색 털', 'fur', '#8b8278'], b: ['밝은 털', 'fur', '#e4dbcb'], d: ['갈기와 등줄', 'fur', '#3a3029'], eye: ['눈', 'eye', '#ffffff'], dark: ['콧속과 입선', 'satin', '#1d1714'], hoof: ['발굽', 'horn', '#3f372f'], clay: ['점토', 'matte', '#b9a48f'] }, { ...PAR(110), l: ['털 길이', .5, 2.4, 1.5, .05] }, equid({ K: 3.7, hs: 1.13, lk: .84, ear: [2.15, 1.35], blend: .22, slot: ({ ears }) => ([x, y, z]) => { const w = wob(x * .8, y * .8 + z * .5, 3); if (ears(x, y, z) < .3 && y > 40.4) return y > 43.4 + .4 * w ? 'd' : 'a'; if (z > 18 && y > 25) { const [a, t, n] = toHead(x, y, z); if (t > 8.3 + .3 * w || hypot(abs(a) - 1.9, t - 3.75, n + 1.05) < 1.35 + .1 * w || (n < -5.0 + .3 * w && t > 2.5)) return 'b'; return 'a'; } if (y < 17.0 + .5 * w && y > 13 && abs(x) < 3.4 && z < 8.5) return 'b'; if (y < 14.5 && y > 2.6 && z * 0 + x * 0 === 0 && abs(x) < 2.75 + .15 * w) return 'b'; if (abs(x) < .42 + .08 * w && y > 24 && z < 9) return 'd'; if (abs(z - 7.4 - (y - 25) * .06) < .38 + .07 * w && y > 21.5) return 'd'; return 'a'; },
   hair: o => { o.L.push(...standing(o, () => 'd', 1.9, 150), ...tuft(o, () => 'a', 'd', 12)); } }), { az: 58, el: 6 }, FARM_GROUP);
+
+/* 조랑말: 짧은 다리, 넓은 몸통, 큰 머리와 풍성한 갈기 */
+add('pony', '조랑말', 'Shetland pony', '짧은 다리와 넓은 몸통, 풍성한 갈기의 셰틀랜드 조랑말.', { a: ['털', 'fur', '#6f5140'], b: ['흰 무늬', 'fur', '#ece3d3'], k: ['주둥이', 'fur', '#3a2a22'], mane: ['갈기와 꼬리', 'fur', '#cdbb9b'], eye: ['눈', 'eye', '#ffffff'], dark: ['콧속과 입선', 'satin', '#1d1512'], hoof: ['발굽', 'horn', '#4a3e34'], clay: ['점토', 'matte', '#b9a48f'] }, { ...PAR(130), l: ['털 길이', .5, 2.6, 1.7, .05], m: ['갈기 길이', .5, 1.6, 1.25, .05] }, equid({ K: 3.0, hs: 1.17, lk: .70, ear: [.82, 1.05], warp: (x, y, z) => [x * 1.2, y > 24 ? 24 + (y - 24) * .90 : y, z * .90], slot: c => { const h = horseSlot(c); return q => { const k = h(q), w = .5 * wob(q[0], q[1] + q[2], 4); return q[1] < 16 && (k === 'k' || k === 'b') ? (q[1] < 5.4 + w ? 'b' : 'a') : k; }; }, hair: horseHair }), { az: 58, el: 6 }, FARM_GROUP);
