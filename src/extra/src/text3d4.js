@@ -1,0 +1,20 @@
+// 3D 글자 추가분 셋째 묶음 (v34). 새 3D 소재를 입힌 글자
+import { add } from './text3d.js';
+const P = '부푼 글자', K = '재료';
+const t = (id, ko, en, g, desc, text, font, mat, p, o) => add(id, ko, en, g, desc, text, font, ['@v18-' + mat, '#ffffff'], null, { p, ...o });
+t('inkwoodtext', '먹감나무', 'Black persimmon', K, '먹이 번진 듯 검은 무늬가 스민 전통 가구 나무.', '목공', 'BlackHanSans', 'inkwood-317', { depth: 22, bevel: 3, space: 5 }, { light: 'window', bg: '#d9d2bf' });
+t('burltext', '월넛 벌', 'Walnut burl', K, '혹 무늬가 촘촘한 호두나무를 윤나게 깎았어요.', 'Bar', 'Playfair', 'burl-311', { depth: 24, bevel: 7, space: 3, size: 13 }, { hdri: 'softbox', bg: '#c9b79a' });
+t('cabletext', '꽈배기 니트', 'Cable knit', P, '아란 스웨터처럼 굵게 꼰 니트 글자.', '겨울', 'Jua', 'cable-375', { mode: 'puff', puff: 1.15, space: 3 }, { light: 'window', bg: '#8a5a4a' });
+t('mosstext', '이끼 벽돌', 'Mossy brick', K, '이끼가 덮은 오래된 벽돌담 글자.', '정원', 'BlackHanSans', 'mossbrick-362', { depth: 34, bevel: 1, round: 0, space: 6 }, { light: 'golden', bg: '#dfe0cb' });
+t('leaftext', '금박 옻칠', 'Gold leaf lacquer', K, '붉은 옻칠 위 금박이 군데군데 벗겨진 글자.', '복', 'SongMyung', 'goldleaf-383', { depth: 18, bevel: 6, size: 16 }, { hdri: 'gallery', bg: '#2b1f1c' });
+t('malatext', '공작석', 'Malachite', K, '초록 동심원 띠가 선명한 보석 글자.', 'JADE', 'Syne', 'agate-27', { depth: 26, bevel: 4, space: 4 }, { hdri: 'softbox', bg: '#e9dfc9' });
+t('pourtext', '푸어링 물감', 'Paint pour', P, '흘린 물감이 셀을 만들며 굳은 글자.', 'FLOW', 'TitanOne', 'pour-359', { mode: 'puff', puff: 1.1, space: 3 }, { hdri: 'cove', bg: '#f0e6d2' });
+t('beadtext', '비즈 글자', 'Seed beads', P, '작은 구슬을 무늬대로 엮어 감쌌어요.', '여름', 'DoHyeon', 'beadwork-379', { mode: 'puff', puff: 1, space: 4 }, { light: 'broad', bg: '#f0d9b5' });
+t('berrytext', '산딸기', 'Raspberry', P, '알알이 맺힌 산딸기로 빚은 글자.', '잼', 'Jua', 'berry-386', { mode: 'puff', puff: 1.2, size: 15 }, { light: 'window', bg: '#f3e3d3' });
+t('kintext', '킨츠기', 'Kintsugi', K, '깨진 백자를 금으로 이어 붙인 글자.', '이음', 'SongMyung', 'breccia-385', { depth: 24, bevel: 8, size: 14 }, { hdri: 'cove', bg: '#3f4f4c' });
+t('leotext', '레오파드', 'Leopard fur', P, '재규어 무늬 털을 씌운 통통한 글자.', 'WILD', 'BowlbyOne', 'leopard-328', { mode: 'puff', puff: 1.1, space: 4 }, { light: 'broad', bg: '#7a3f35' });
+t('azultext', '아줄레주', 'Azulejo tile', K, '푸른 붓그림 타일을 붙인 포르투갈풍 글자.', 'SOL', 'Anton', 'azul-365', { depth: 30, bevel: 1, round: 0, space: 6, size: 14 }, { light: 'golden', bg: '#e8b96a' });
+t('postertext', '찢긴 포스터', 'Torn posters', K, '겹겹이 붙었다 찢긴 거리 포스터 글자.', '골목', 'BlackHanSans', 'posters-361', { depth: 28, bevel: 1, round: 0, space: 6 }, { light: 'hard', bg: '#cfc9bc' });
+t('druzytext', '자수정 결정', 'Amethyst druse', K, '보랏빛 수정이 빽빽하게 돋은 글자.', '별', 'DoHyeon', 'druse-349', { depth: 26, bevel: 7, size: 16 }, { hdri: 'softbox', bg: '#e9e3ee' });
+t('nerotext', '금맥 흑대리석', 'Portoro marble', K, '검은 대리석에 금빛 결이 지나가는 글자.', 'NOIR', 'Playfair', 'marble-294', { depth: 24, bevel: 4, space: 4 }, { hdri: 'gallery', bg: '#d8cbb4' });
+t('quilttext', '조각 이불', 'Patchwork', P, '천 조각을 이어 솜을 넣은 이불 글자.', '낮잠', 'Jua', 'patch-377', { mode: 'puff', puff: 1.25, space: 3 }, { light: 'window', bg: '#a9bcb4' });

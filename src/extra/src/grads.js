@@ -6,6 +6,7 @@ import { download } from './light.js';
 import { gradCombos } from './combos.js';
 import { more } from './grads2.js';
 import { more3 } from './grads3.js';
+import { more4 } from './grads4.js';
 const TAU = Math.PI * 2, { sin, cos, PI, floor, abs, max, min, sqrt, hypot, pow, exp } = Math;
 const match = (q, text) => !q || q.trim().split(/\s+/).every(w => text.toLowerCase().includes(w.toLowerCase()));
 const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -47,6 +48,7 @@ add('stripes', '빛 줄무늬', 'Blurred Stripes', '기하', '굵은 색 띠가 
 add('topo', '등고선', 'Contour Lines', '기하', '지도 등고선처럼 겹치는 선.', ['#0f2b2a', '#1d4a44', '#8fd6b4', '#f3e7c4'], (c, C, st) => { const n = nz(12), k = 100 / st.scale, o = st.seed * .17, W = c.width; px(c, 1600, (x, y, a) => { const X = x * min(1.8, a) * .5 * k + o, Y = y * .5 * k, v = n(X, Y, 3, 3) * 17, e = 700 / min(1600, W) * .018 * 4, f = abs(v - Math.round(v)), dx = (n(X + .001, Y, 3, 3) - n(X - .001, Y, 3, 3)) * 17, dy = (n(X, Y + .001, 3, 3) - n(X, Y - .001, 3, 3)) * 17, gr = min(.16, max(.02, hypot(dx, dy) * .5 * k / min(1600, W) * 1000 * .62)), l = 1 - ss(.45, 1.25, f / gr), big = Math.round(v) % 5 === 0; return mm(mm(C[0], C[1], cl(v / 17 * 1.3 - .2)), big ? C[3] : C[2], l * (big ? .95 : .55)); }); }, { grain: 10 });
 more(add, { canvas, rng, nz, px, mm, ramp, loop, mesh, meshAt, pts, cl, ss, out });
 more3(add, { canvas, rng, nz, px, mm, ramp, loop, mesh, meshAt, pts, cl, ss, out });
+more4(add, { rng, nz, px, mm, ramp, mesh, cl, ss, out });
 { const first = ['riso', 'moss', 'layers', 'topo', 'sphere', 'silk', 'grainy', 'halftone', 'fluted', 'stripes', 'liquid', 'mesh'], at = e => { const i = first.indexOf(e.id); return i < 0 ? 99 : i; }; E.sort((a, b) => at(a) - at(b)); }
 export const GRADS = E; export const GRAD_GROUPS = ['메시', '흐름', '빛', '금속·유리', '입자·인쇄', '기하'];
 const SIZE = { wide: ['가로 16:9', 1600, 900], std: ['가로 4:3', 1400, 1050], sq: ['정사각', 1200, 1200], feed: ['세로 4:5', 1000, 1250], story: ['스토리 9:16', 810, 1440] };
