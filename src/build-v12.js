@@ -103,9 +103,19 @@ once("합성은 활성화된 두 질감과 원본의 굴절을 포함합니다. 
 once("let o=edits[i]??=defaults(i),out,layer,cache","sample=picked25.get(i)||sampleFor(i);let o=edits[i]??=defaults(i),out,layer,cache;if(S25()&&!S25().ready())S25().load().then(()=>{if(!p.isConnected)return;sample=picked25.get(i)||sampleFor(i);if(!source){dimensions();render()}pics25()})","v19 효과별 예시 선택")
 once("btn(more,'예시 이미지로',()=>{source=sample;","btn(more,'기본 예시로',()=>{source=null;picked25.delete(i);sample=sampleFor(i);","v19 예시 되돌리기")
 once("img.src=stills11[i];card.append(img)","img.src=(window.__still19||[])[i]||stills11[i];card.append(img)","v19 오버레이 카드")
-// 릴스 UI의 벡터 풍경을 사진으로
-once("background:radial-gradient(circle at 70% 28%,#fff2aa 0 8%,transparent 8.5%),linear-gradient(150deg,#253581,var(--c),#ffbcc4)","background:url("+JSON.parse(fs.readFileSync(__dirname+"/baked/land.json","utf8"))+") center/cover","v19 사진 열기 그림")
-once('.land:after{content:""',".land:after{content:none","v19 사진 열기 산 그림 제거")
+// v32: 조작 UI 예제 36개를 실제 앱 화면처럼 새로 만듦
+{const a=html.indexOf('function widget(root,i,o){'),b=html.indexOf('const labs=[',a);if(a<0||b<0)throw Error('v32 조작 UI');html=html.slice(0,a)+'const PIC32='+JSON.stringify(Object.values(JSON.parse(fs.readFileSync(__dirname+'/baked/ui-pics.json','utf8'))))+';const PHOTO32=PIC32.map(u=>{const m=new Image();m.src=u;return m});\n'+fs.readFileSync(__dirname+'/v32-widgets.js','utf8')+html.slice(b)}
+once("const palettes=['#8570fc','#ff567a','#24a6bd','#e37630','#367fec','#be52da']","const palettes=['#c4452f','#2f6b5c','#2b5a94','#b06a26','#35506b','#8d3c4c']",'v32 강조색')
+once("skin:[0,0,0,0,0,3,1,0,1,2,0,3][i%12],speed:480","skin:({5:3,6:1,10:3,13:3,14:3,18:3,24:1,25:3,29:3,31:1})[i]||0,pics:[2,7,12,20,28,31,33,34,35].includes(i)?PIC32:[],speed:480",'v32 기본 바탕')
+once("spark:[7,9,17,28].includes(i)","spark:i===7",'v32 반짝임')
+once("['네온','클래식','코믹','파스텔'].forEach","['밝게','어둡게','만화','차분하게'].forEach",'v32 바탕 이름')
+once("max-width:580px;margin:10vh auto","max-width:580px;margin:10vh auto;font-family:Pretendard,Inter,Apple SD Gothic Neo,Noto Sans KR,system-ui,sans-serif",'v32 내보내기 글꼴')
+// v32: 제작 도구 기본 그림을 사진으로
+once("scene(c,.46,o);let req;","const ph=PHOTO32[[1,2,4,2,6,5,1,7,2,0,3,5][i]],up=p=>scene(c,p,o,ph.naturalWidth?ph:null);ph.decode().catch(()=>{}).then(()=>up(.46));let req;",'v32 제작 도구 카드')
+once("scene(c,((now-start)/3000)%1,o);req=","up(((now-start)/3000)%1);req=",'v32 제작 도구 재생')
+once("cancelAnimationFrame(req);scene(c,.46,o)}","cancelAnimationFrame(req);up(.46)}",'v32 제작 도구 멈춤')
+once("layers:[],duration:4},img,p=.48","layers:[],duration:4},img=PHOTO32[[1,2,4,2,6,5,1,7,2,0,3,5][i]],p=.48",'v32 제작 도구 사진')
+once("f.addColorStop(0,'white');f.addColorStop(.43,j%2?'#ffb489':co);f.addColorStop(1,'#241951')","f.addColorStop(0,j%2?'#ffe9cf':'#f0b79c');f.addColorStop(.4,j%2?'#e9a45c':co);f.addColorStop(1,j%2?'#8a4a1c':'#3d140c')",'v32 공 색')
 once("return {list,async use(img)","return {list,async bake19(i,q=.86){await loaded;up24();const im=sampleFor(i),p=canvas(1440,960),k=Math.max(1440/im.width,960/im.height),g=p.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,(1440-im.width*k)/2,(960-im.height*k)/2,im.width*k,im.height*k);const d=defaults(i);if(i===10)d.v[0]=16;const o=compose(p,texture(i,1440,960,0,d,p),d.mode,d.alpha),c=canvas(960,640),h=c.getContext('2d');h.imageSmoothingQuality='high';h.drawImage(o,0,0,960,640);return c.toDataURL('image/webp',q)},async use(img)","v19 카드 굽기")
 once('switchSet(2);go("audio")', 'switchSet(false);go("home")', '시작 탭')
 // 시작 시 '엄선'이 잠깐 선택돼 보이던 문제 (실제 기본값은 고품질)

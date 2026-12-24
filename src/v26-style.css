@@ -60,7 +60,7 @@ html.dark .view25{--chip25:#20211d}html.dark #lab .view25 button[aria-pressed=tr
 #kinds button{flex:none;padding:8px 0 10px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap}
 #kinds button:hover{color:var(--ink)}#kinds button.on{color:var(--ink);border-bottom-color:var(--accent)}#kinds small{margin-left:5px;font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 #grid.mixed .xStageMini{height:auto;aspect-ratio:1.6}#grid.mixed .xReact{align-self:stretch}
-@media(max-width:940px){.uiTiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.uiTiles{grid-template-columns:1fr}#kinds{gap:18px}}
+#grid .uiTiles{max-width:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}.gCard>div:first-child{border-radius:0;--r0:0}@media(max-width:940px){.uiTiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.uiTiles{grid-template-columns:1fr}#kinds{gap:18px}}
 @media(pointer:coarse){#kinds button{min-height:44px}}
 html.dark #kinds button,html.dark #kinds button.on{background:none!important;color:#a9a89f}html.dark #kinds button.on{color:#f1f0ea!important}
 #grid.mixed .card .tile{aspect-ratio:1.6}#grid.mixed .card{align-self:stretch}

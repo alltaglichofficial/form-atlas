@@ -59,7 +59,7 @@ const menuOf=k=>MENUS[k]?k:Object.keys(MENUS).find(m=>MENUS[m].kinds.includes(k)
 
  function uiAll(){
   const p=$('grid'),secs=[];let hits=0
-  for(const [k,n] of [['reels',9],['craft',6]]){reels.list(k);const cards=[...p.querySelectorAll('.gCard')];if(!cards.length)continue
+  for(const [k,n] of [['reels',12],['craft',12]]){reels.list(k);const cards=[...p.querySelectorAll('.gCard')];if(!cards.length)continue
    hits+=cards.length
    const s=document.createElement('section');s.className='cSec';const h=el(s,'div','cHead');el(h,'strong','',types[k][0]+'　'+cards.length)
    const ctl=el(h,'div','cCtl');if(!query)btn(ctl,'모두 보기',()=>jump(k),'compareC')
