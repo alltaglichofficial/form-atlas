@@ -4,7 +4,7 @@ import { FRAMES, FRAME_CONTROLS, renderFrame } from './frames.js';
 import { GLASS, GLASS_CONTROLS, renderGlass, glassTexture } from './glass.js';
 import { HEROES, ACTIONS, FPS, stage, sheet, frameCount } from './pixel-core.js';
 import PIXEL_SRC from './pixel-core.js?raw';
-import { openStudio, cardList, savePng, el } from './studio.js';
+import { openStudio, cardList, tallyOf, savePng, el } from './studio.js';
 import { download } from './light.js';
 import { TONES, toned, frameCombos, comboRow } from './combos.js';
 
@@ -28,8 +28,8 @@ const FRAME_MOD = {
 };
 export function listFrames(ctx) {
   const relist = () => listFrames(ctx); frameState.relist = relist;
-  const items = FRAMES.filter(f => (!frameState.group || FRAME_GROUPS[f.id] === frameState.group) && match(ctx.query, [f.ko, f.en, f.desc, FRAME_GROUPS[f.id]].join(' ')));
-  cardList(ctx, { heading: '이미지 프레임 · ' + FRAMES.length, desc: '사진을 감싸는 우표·콜라주·인화 레이아웃이에요. 열어서 내 사진을 넣고 크기와 모양을 바꾼 뒤 PNG로 저장하세요.', groups: [...new Set(Object.values(FRAME_GROUPS))], state: frameState, items,
+  const pool = FRAMES.filter(f => match(ctx.query, [f.ko, f.en, f.desc, FRAME_GROUPS[f.id]].join(' '))); const items = pool.filter(f => !frameState.group || FRAME_GROUPS[f.id] === frameState.group);
+  cardList(ctx, { heading: '이미지 프레임 · ' + FRAMES.length, desc: '사진을 감싸는 우표·콜라주·인화 레이아웃이에요. 열어서 내 사진을 넣고 크기와 모양을 바꾼 뒤 PNG로 저장하세요.', tally: tallyOf(pool, f => FRAME_GROUPS[f.id]), groups: [...new Set(Object.values(FRAME_GROUPS))], state: frameState, items,
     mod: FRAME_MOD, thumbSize: f => frameSize(f, false), paintThumb: (c, f, k) => { const [w, h] = frameSize(f, false), st = {}; if (k) FRAME_MOD.pick(f, st, k); c.getContext('2d').drawImage(renderFrame(f, imgsFor(st, f.photos), {}, w, h, { colors: st.dark ? { dark: st.dark, light: st.light } : undefined }), 0, 0); },
     badge: f => FRAME_GROUPS[f.id], open: i => openStudio(FRAME_MOD, i, items, ctx), cls: 'xStudioCard xFrameCard' });
 }

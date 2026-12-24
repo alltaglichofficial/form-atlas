@@ -47,7 +47,7 @@ once("k==='posts'?8:", "k==='posts'?" + (8 + v22.templates.length) + ":", 'v22 �
 once("wave2.slice().sort((a,b)=>{","wave2.slice().sort((a,b)=>{const nw=s=>+!/(vitre|texture)-/.test(s.id+' '+s.key);if(nw(a)!==nw(b))return nw(a)-nw(b);",'v30 새 버튼 먼저')
 once("'신규 컬렉션 · 44'", "'신규 컬렉션 · '+wave2.length", 'v22 신규 개수')
 once("신규 소스 27개를 아래에 모았어요. SNS 템플릿 8개와 모션·오버레이·도감 각 3개는 바로가기로 확인하세요.", "신규 소스를 아래에 모았어요. 버튼 말고 다른 메뉴에 새로 들어간 소스는 아래 바로가기에서 볼 수 있어요.", 'v22 신규 안내')
-once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [['object',276],['scene',60],['text3d',34],['hdri',32],['camera',30],['light',20],['posts',32],['wrap',16],['fabric',37],['sticker',50],['gradient',40],['textfx',35],['frame',31],['guide',17],['optic',21],['react',16]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
+once("for(let k of ['posts','actor','wrap','guide'])btn($('filters'),types[k][0]+(k==='posts'?' +8 ↗':' +3 ↗')", "for(let [k,n] of [['object',500],['scene',60],['text3d',34],['hdri',32],['camera',30],['light',20],['posts',32],['wrap',16],['fabric',37],['sticker',50],['gradient',40],['textfx',35],['frame',31],['guide',17],['optic',21],['react',16]])if(types[k])btn($('filters'),types[k][0]+' +'+n+' ↗'", 'v22 신규 바로가기')
 once("if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", "if(glass&&s.rim)skin+=';'+s.rim;if(s.surfaceCSS&&!off.surface)skin=s.surfaceCSS", 'v22 유리 테두리')
 // v21 불러온 3D 파일: 무늬 맞춤 방식 고르기 (계산은 v21-fit.js)
 once('<select id=part></select>','<select id=part></select><select id=fitMode aria-label="무늬 맞춤 방식" title="불러온 모델에 무늬를 입히는 방식" hidden><option value=auto>무늬 자동 맞춤</option><option value=box>입체로 감싸기</option><option value=tube>원통으로 감싸기</option><option value=uv>파일의 UV 그대로</option></select>','v21 무늬 맞춤')
@@ -166,6 +166,9 @@ once('return {listCards}', 'return {listCards,edit,paint,moves,opts}', '모션�
 once('const opts=moves.map(a=>({color:a[5],distance:334,actor:true,trail:true,flash:true,particles:true,shadow:true,', 'const opts=moves.map((a,i)=>({color:a[5],distance:334,actor:i<8,trail:true,flash:true,particles:true,shadow:i<8,', '스킬 캐릭터 숨김')
 once("dlg.onclose=()=>{start(false);if(tab==='actor')listCards()}", "dlg.onclose=()=>{start(false);if(window.__skillsRefresh)window.__skillsRefresh()}", '스킬 닫기')
 once("tags=[...extras,...tags];let p=$('filters')", "tags=[...new Set([...(tab==='pbr'?['신규']:[]),...extras,...tags])];let p=$('filters')", '필터 중복 제거')
+// 소카테고리 버튼마다 몇 개 들었는지 적음 (이름에 이미 숫자가 있으면 그대로)
+once("filtered=all.filter(o=>!group||(", "const inGroup=(o,group)=>!group||(", '묶음 조건 떼어 내기 1')
+once("extras.indexOf(group):group===o.group))", "extras.indexOf(group):group===o.group);filtered=all.filter(o=>inGroup(o,group));if(!newOnly)for(const b of p.children){const t=b.textContent;if(b.tagName==='BUTTON'&&!/\\d$/.test(t)){const s=document.createElement('small');s.className='fCount';s.textContent=all.filter(o=>inGroup(o,t==='전체'?'':t)).length;b.append(s)}}", '묶음별 개수')
 once("all=all.filter(s=>[s.id,s.name,s.group,s.label,types[s.cat][0]]", "all=all.filter(s=>[s.id,s.name,s.group,s.label,s.theme,types[s.cat][0]]", '테마 검색')
 once("(s.cat==='icon'&&alias[query]&&s.name.includes(alias[query]))",
      "(s.cat==='icon'&&aliasMatch(query,s.name))", '아이콘 별칭 검색')
@@ -235,6 +238,7 @@ button:focus-visible{outline:3px solid var(--accent-ring);outline-offset:2px}
 #filters button{border-color:var(--line);color:#3d4550}
 #filters button:hover{border-color:#9aa1ab}
 #filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#filters .fCount{margin-left:6px;font-size:11px;font-weight:500;opacity:.62;font-variant-numeric:tabular-nums}
 #search{border-radius:var(--r-m);transition:box-shadow .15s,border-color .15s}
 #search:focus-within{box-shadow:0 0 0 4px #2449e81c}
 .primary:hover{background:var(--accent);border-color:var(--accent)}

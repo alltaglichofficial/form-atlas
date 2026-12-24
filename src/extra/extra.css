@@ -122,3 +122,5 @@ html.dark :is(.xPals button,.xText input,.xText textarea,.xSelect select){backgr
 @media(max-width:900px){.xStudio header b,.xStudio .xSp{display:none}.xStudio header{flex-wrap:nowrap;gap:6px}.xStudio header button{padding:9px 11px;white-space:nowrap}.xStudio header .xPos{flex:1}.xStudio .xBody{grid-template-rows:minmax(240px,42vh) auto}.xStudio.xFull .xBody{grid-template-rows:1fr}.ov25{grid-template-columns:repeat(6,1fr);gap:7px}}
 @media(pointer:coarse){.xCtl .xSwatch{width:40px;height:40px}.xCtl input[type=range]{min-height:32px}}
 @media(min-width:1280px){.xGlassGrid{grid-template-columns:repeat(7,1fr)}}
+
+.x3dShapes{margin:0 0 12px}.x3dDims{font-variant-numeric:tabular-nums;margin-top:4px}.x3dForm{margin:0 0 14px}.x3dForm summary{cursor:pointer;font:600 13px var(--sans,system-ui);padding:8px 0}.x3dForm summary:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:6px}

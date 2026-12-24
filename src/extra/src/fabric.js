@@ -3,7 +3,7 @@ import { canvas } from './photos.js';
 import { PATTERNS, PATTERN_GROUPS, drawTile } from './patterns.js';
 import { WEAVES, shadeTile, weftTile, mapsOf } from './weave.js';
 import { renderMock, loadMock, mockReady, canMock, mockData } from './mock.js';
-import { openStudio, cardList, savePng, zip, pngBytes } from './studio.js';
+import { openStudio, cardList, tallyOf, savePng, zip, pngBytes } from './studio.js';
 import { download } from './light.js';
 const match = (q, text) => !q || q.trim().split(/\s+/).every(w => text.toLowerCase().includes(w.toLowerCase()));
 export const PALETTES = [
@@ -64,8 +64,8 @@ export function listFabric(ctx) {
   state.relist = () => listFabric(ctx);
   const ALSO = { leopard: '호피 표범', zebra: '얼룩말', tiger: '호랑이 호피', cow: '소 젖소 얼룩', gingham: '깅엄 식탁보', houndstooth: '하운드투스 사냥개 이빨', herringbone: '청어뼈', dot: '땡땡이 물방울 도트', polka: '땡땡이 물방울', jogakbo: '보자기 한복 한국', cloud: '한복 한국 비단', dancheong: '한국 한옥', tweed: '트위드 모직', denim: '청바지 데님', camo: '군복 카무플라주' };
   const also = p => Object.entries(ALSO).filter(([k]) => p.id.includes(k)).map(x => x[1]).join(' ');
-  const items = PATTERNS.filter(p => (!state.group || p.group === state.group) && match(ctx.query, [also(p), p.ko, p.en, p.desc, p.group, WEAVES[p.weave]?.ko, '원단 패턴 fabric pattern textile'].join(' ')));
-  const go = () => cardList(ctx, { heading: ctx.types.fabric[2], desc: ctx.types.fabric[3], groups: PATTERN_GROUPS, state, items, thumbSize: () => [560, 420], paintThumb: thumb, open: i => openStudio(MOD, i, items, ctx), sub: p => p.en + ' · ' + p.group, cls: 'xStudioCard' });
+  const pool = PATTERNS.filter(p => match(ctx.query, [also(p), p.ko, p.en, p.desc, p.group, WEAVES[p.weave]?.ko, '원단 패턴 fabric pattern textile'].join(' '))); const items = pool.filter(p => !state.group || p.group === state.group);
+  const go = () => cardList(ctx, { heading: ctx.types.fabric[2], desc: ctx.types.fabric[3], tally: tallyOf(pool), groups: PATTERN_GROUPS, state, items, thumbSize: () => [560, 420], paintThumb: thumb, open: i => openStudio(MOD, i, items, ctx), sub: p => p.en + ' · ' + p.group, cls: 'xStudioCard' });
   go(); if (canMock() && mockData().swatch && !mockReady('swatch')) loadMock('swatch').then(() => { if (ctx.isOn?.('fabric')) go(); }).catch(() => {});
 }
 export const fabricCount = PATTERNS.length; export const resetFabric = () => { state.group = ''; };

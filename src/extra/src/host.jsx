@@ -51,8 +51,9 @@ function pumpThumbs() {
 }
 
 function chips(ctx, tabKey, tags) {
+  const count = t => (tabKey === 'light' ? lightItems : reactItems)(ctx, t).length;
   const p = ctx.filters; p.replaceChildren();
-  for (const t of ['', ...tags]) { const b = el(p, 'button', filterState[tabKey] === t ? 'on' : '', t || '전체'); b.onclick = () => { filterState[tabKey] = t; list(tabKey, ctx); }; }
+  for (const t of ['', ...tags]) { const b = el(p, 'button', filterState[tabKey] === t ? 'on' : '', t || '전체'); el(b, 'small', 'fCount', String(count(t))); b.onclick = () => { filterState[tabKey] = t; list(tabKey, ctx); }; }
 }
 const match = (q, text) => !q || q.trim().split(/\s+/).every(w => text.toLowerCase().includes(w.toLowerCase()));
 
@@ -88,8 +89,8 @@ export function list(tabKey, ctx) {
   }
   if (!g.children.length) { const p = el(g, 'div', 'emptyState'); el(p, 'b', '', '조건에 맞는 항목이 없어요'); const b = el(p, 'button', '', '필터 해제'); b.onclick = () => { filterState[tabKey] = ''; ctx.clearQuery?.(); list(tabKey, ctx); }; }
 }
-function lightItems(ctx) { const f = filterState.light; return LIGHT_LIST.filter(l => (!f || l.tags.includes(f)) && match(ctx.query, [l.ko, l.en, l.desc, l.id, ...l.tags].join(' '))); }
-function reactItems(ctx) { const f = filterState.react; return REACT_ITEMS.filter(it => (!f || it.group === f) && match(ctx.query, [it.ko, it.en, it.desc, it.group, it.id, 'react'].join(' '))); }
+function lightItems(ctx, f = filterState.light) { return LIGHT_LIST.filter(l => (!f || l.tags.includes(f)) && match(ctx.query, [l.ko, l.en, l.desc, l.id, ...l.tags].join(' '))); }
+function reactItems(ctx, f = filterState.react) { return REACT_ITEMS.filter(it => (!f || it.group === f) && match(ctx.query, [it.ko, it.en, it.desc, it.group, it.id, 'react'].join(' '))); }
 function refresh(id) { const card = document.querySelector(`.xLight[data-id="${id}"] canvas`); if (card) { thumbQueue.push({ id, canvas: card }); pumpThumbs(); } }
 
 // ───── 리액트 상세 ─────

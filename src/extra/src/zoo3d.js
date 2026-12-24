@@ -6,7 +6,7 @@ import { ground, set, pipe } from './food3d.js';
 import { curveOf } from './tool3d.js';
 const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, exp, pow, sign } = Math, TAU = PI * 2, H = PI / 2;
 export const ZOO = [], ZOO_GROUP = '동물';
-const add = (id, ko, en, desc, slots, params, build, cam) => ZOO.push({ id: 'zoo_' + id, ko, en, group: ZOO_GROUP, desc, slots, params, build: p => ground(build(p)), cam: { az: -30, el: 9, ...cam } });
+const add = (id, ko, en, desc, slots, params, build, cam, group = ZOO_GROUP) => ZOO.push({ id: 'zoo_' + id, ko, en, group, desc, slots, params, build: p => ground(build(p)), cam: { az: -30, el: 9, ...cam } });
 // ── 거리 함수 조각
 export const ell = (cx, cy, cz, rx, ry, rz, pitch = 0, roll = 0, yaw = 0) => { const a = cos(pitch), b = sin(pitch), c = cos(roll), d = sin(roll), e = cos(yaw), f = sin(yaw); return (x, y, z) => { x -= cx; y -= cy; z -= cz; [x, z] = [x * e - z * f, x * f + z * e]; [x, y] = [x * c + y * d, -x * d + y * c]; [y, z] = [y * a + z * b, -y * b + z * a]; const k0 = hypot(x / rx, y / ry, z / rz), k1 = hypot(x / rx / rx, y / ry / ry, z / rz / rz); return k1 < 1e-6 ? -min(rx, ry, rz) : k0 * (k0 - 1) / k1; }; };
 export const cap = (a, b, r, s = r) => { const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = d[0] ** 2 + d[1] ** 2 + d[2] ** 2 || 1e-9; return (x, y, z) => { x -= a[0]; y -= a[1]; z -= a[2]; const t = clamp((x * d[0] + y * d[1] + z * d[2]) / l); return hypot(x - d[0] * t, y - d[1] * t, z - d[2] * t) - mix(r, s, t); }; };

@@ -87,10 +87,12 @@ export function openStudio(mod, start, items, ctx) {
 
 // 카드 목록 공용 (썸네일은 보이는 순서대로 천천히 그림)
 let io = null;
-export function cardList(ctx, { heading, desc, groups, state, items, thumbSize, paintThumb, open, badge, sub, cls = 'xStudioCard', hover, mod }) {
+// 묶음별 개수 세기: 그룹 조건을 뺀 목록과 묶음 이름을 돌려주는 함수로
+export const tallyOf = (pool, groupOf = i => i.group) => { const n = new Map(); for (const i of pool) n.set(groupOf(i), (n.get(groupOf(i)) || 0) + 1); return t => t ? n.get(t) || 0 : pool.length; };
+export function cardList(ctx, { heading, desc, groups, state, items, thumbSize, paintThumb, open, badge, sub, cls = 'xStudioCard', hover, mod, tally }) {
   io?.disconnect(); const g = ctx.grid; g.replaceChildren(); g.className = 'gList xList'; ctx.more.hidden = true; ctx.heading.textContent = heading; ctx.desc.textContent = desc;
   const p = ctx.filters; p.replaceChildren();
-  if (groups) for (const t of ['', ...groups]) { const b = el(p, 'button', state.group === t ? 'on' : '', t || '전체'); b.onclick = () => { state.group = t; state.relist(); }; }
+  if (groups) for (const t of ['', ...groups]) { const b = el(p, 'button', state.group === t ? 'on' : '', t || '전체'); if (tally) el(b, 'small', 'fCount', String(tally(t))); b.onclick = () => { state.group = t; state.relist(); }; }
   const queue = []; let busy = false;
   const pump = () => { if (busy) return; busy = true; const step = () => { const j = queue.shift(); if (j && j.c.isConnected) { try { paintThumb(j.c, j.it, mod?.picks.get(j.it.id) || 0); j.row?.original(j.c); j.c.parentElement.classList.add('ready'); } catch (e) { if (e.message !== 'later') console.warn(e); } } if (queue.length) setTimeout(step, 0); else busy = false; }; setTimeout(step, 16); };
   io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target._job); pump(); } }, { rootMargin: '300px' });

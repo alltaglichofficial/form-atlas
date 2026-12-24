@@ -1,7 +1,7 @@
 // 그라디언트 배경 탭
 import { canvas, rng } from './photos.js';
 import { mix, rgb, pnoise, lum } from './patterns.js';
-import { openStudio, cardList, savePng } from './studio.js';
+import { openStudio, cardList, tallyOf, savePng } from './studio.js';
 import { download } from './light.js';
 import { gradCombos } from './combos.js';
 import { more } from './grads2.js';
@@ -64,5 +64,5 @@ const MOD = {
   note: '긴 쪽이 3840px(4K)인 PNG로 저장돼요. CSS는 같은 색으로 만든 단순한 직선 그라디언트예요.',
 };
 const state = { group: '' };
-export function listGrad(ctx) { state.relist = () => listGrad(ctx); const items = E.filter(e => (!state.group || e.group === state.group) && match(ctx.query, [e.ko, e.en, e.desc, e.group, '그라디언트 배경 gradient background'].join(' '))); cardList(ctx, { heading: ctx.types.gradient[2], desc: ctx.types.gradient[3], groups: GRAD_GROUPS, state, items, thumbSize: () => [560, 350], mod: MOD, paintThumb: (c, e, k) => { const st = init(e); if (k) MOD.pick(e, st, k); drawGrad(c, e, st); }, open: i => openStudio(MOD, i, items, ctx), sub: e => e.en + ' · ' + e.group }); }
+export function listGrad(ctx) { state.relist = () => listGrad(ctx); const pool = E.filter(e => match(ctx.query, [e.ko, e.en, e.desc, e.group, '그라디언트 배경 gradient background'].join(' '))); const items = pool.filter(e => !state.group || e.group === state.group); cardList(ctx, { heading: ctx.types.gradient[2], desc: ctx.types.gradient[3], tally: tallyOf(pool), groups: GRAD_GROUPS, state, items, thumbSize: () => [560, 350], mod: MOD, paintThumb: (c, e, k) => { const st = init(e); if (k) MOD.pick(e, st, k); drawGrad(c, e, st); }, open: i => openStudio(MOD, i, items, ctx), sub: e => e.en + ' · ' + e.group }); }
 export const gradCount = E.length; export const resetGrad = () => { state.group = ''; }; export { init as initGrad, lum };

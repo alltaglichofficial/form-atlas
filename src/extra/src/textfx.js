@@ -2,7 +2,7 @@
 import { canvas, rng } from './photos.js';
 import { mix, rgb, pnoise } from './patterns.js';
 import { shadeTile, weftTile } from './weave.js';
-import { openStudio, cardList, savePng } from './studio.js';
+import { openStudio, cardList, tallyOf, savePng } from './studio.js';
 import { loadFont, fontReady, family, FONTS, fontData } from './assets25.js';
 import { PALETTES } from './fabric.js';
 import { textCombos } from './combos.js';
@@ -92,7 +92,7 @@ const MOD = {
 };
 const state = { group: '' };
 export function listText(ctx) {
-  state.relist = () => listText(ctx); const items = E.filter(e => (!state.group || e.group === state.group) && match(ctx.query, [e.ko, e.en, e.desc, e.group, '글자 효과 텍스트 text effect 타이포'].join(' ')));
-  cardList(ctx, { heading: ctx.types.textfx[2], desc: ctx.types.textfx[3], groups: TEXT_GROUPS, state, items, thumbSize: () => [560, 420], mod: MOD, paintThumb: (c, e, k) => { const st = init(e); if (k) MOD.pick(e, st, k); st.redraw = () => { if (c.isConnected) { draw(c, e, st); c.parentElement.classList.add('ready'); } }; if (!draw(c, e, st)) throw new Error('later'); }, open: i => openStudio(MOD, i, items, ctx), sub: e => e.en + ' · ' + e.group });
+  state.relist = () => listText(ctx); const pool = E.filter(e => match(ctx.query, [e.ko, e.en, e.desc, e.group, '글자 효과 텍스트 text effect 타이포'].join(' '))); const items = pool.filter(e => !state.group || e.group === state.group);
+  cardList(ctx, { heading: ctx.types.textfx[2], desc: ctx.types.textfx[3], tally: tallyOf(pool), groups: TEXT_GROUPS, state, items, thumbSize: () => [560, 420], mod: MOD, paintThumb: (c, e, k) => { const st = init(e); if (k) MOD.pick(e, st, k); st.redraw = () => { if (c.isConnected) { draw(c, e, st); c.parentElement.classList.add('ready'); } }; if (!draw(c, e, st)) throw new Error('later'); }, open: i => openStudio(MOD, i, items, ctx), sub: e => e.en + ' · ' + e.group });
 }
 export const textCount = E.length; export const resetText = () => { state.group = ''; }; export { draw as drawText, init as initText, PALETTES };

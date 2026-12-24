@@ -1,7 +1,7 @@
 // 스티커·도형 탭: 벡터(SVG)로 그려서 그대로 저장
 import { canvas, rng } from './photos.js';
 import { mix, lum } from './patterns.js';
-import { openStudio, cardList, savePng } from './studio.js';
+import { openStudio, cardList, tallyOf, savePng } from './studio.js';
 import { download } from './light.js';
 import { more } from './stickers2.js';
 import { loadFont, loadFonts, fontReady, fontCss, family, FONTS, fontData } from './assets25.js';
@@ -149,5 +149,5 @@ const MOD = {
   note: 'SVG로 저장하면 피그마와 일러스트레이터에서 색과 모양을 계속 고칠 수 있어요. 글자가 있는 스티커는 글꼴도 파일 안에 함께 담겨요.',
 };
 const state = { group: '' };
-export function listSticker(ctx) { state.relist = () => listSticker(ctx); const items = STICKERS.filter(e => (!state.group || e.group === state.group) && match(ctx.query, [e.ko, e.en, e.desc, e.group, '스티커 도형 sticker shape svg'].join(' '))); cardList(ctx, { heading: ctx.types.sticker[2], desc: ctx.types.sticker[3], groups: STICKER_GROUPS, state, items, thumbSize: () => [420, 420], paintThumb: (c, e) => { const s = init(e); s.style = e.group === '도형' || e.clear ? 'flat' : 'cut'; paint(c, e, s).then(() => c.parentElement?.classList.add('ready')).catch(() => {}); throw new Error('later'); }, open: i => openStudio(MOD, i, items, ctx), sub: e => e.en + ' · ' + e.group, cls: 'xStudioCard xStickerCard' }); }
+export function listSticker(ctx) { state.relist = () => listSticker(ctx); const pool = STICKERS.filter(e => match(ctx.query, [e.ko, e.en, e.desc, e.group, '스티커 도형 sticker shape svg'].join(' '))); const items = pool.filter(e => !state.group || e.group === state.group); cardList(ctx, { heading: ctx.types.sticker[2], desc: ctx.types.sticker[3], tally: tallyOf(pool), groups: STICKER_GROUPS, state, items, thumbSize: () => [420, 420], paintThumb: (c, e) => { const s = init(e); s.style = e.group === '도형' || e.clear ? 'flat' : 'cut'; paint(c, e, s).then(() => c.parentElement?.classList.add('ready')).catch(() => {}); throw new Error('later'); }, open: i => openStudio(MOD, i, items, ctx), sub: e => e.en + ' · ' + e.group, cls: 'xStudioCard xStickerCard' }); }
 export const stickerCount = E.length; export const resetSticker = () => { state.group = ''; }; export { init as initSticker, paint as paintSticker };
