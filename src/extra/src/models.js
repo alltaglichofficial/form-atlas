@@ -8,6 +8,7 @@ import { FOOD, FOOD_GROUP } from './food3d.js';
 import './food3d2.js';
 import { FINDS, FINDS_GROUP } from './nature3d2.js';
 import { PRODUCE, PRODUCE_GROUP } from './produce3d.js';
+import { FLOWERS, FLOWERS_GROUP } from './flower3d.js';
 import { DESK, DESK_GROUP, ROOM, ROOM_GROUP } from './room3d.js';
 import { icons } from './icon3d.js';
 import { GEAR, GEAR_GROUP, PLAY, PLAY_GROUP } from './gear3d.js';
@@ -193,8 +194,8 @@ obj('magnifier', '돋보기', 'Magnifier', I, '검색을 나타내는 돋보기.
 
 O.push(...icons({ puffy, fat, group: I }));
 O.push(...CLIMB.map(m => ({ ...m, cam: m.cam || (m.id === 'climbwall' ? { az: -30, el: 10 } : { az: -34, el: 20 }) })));
-O.push(...TILES, ...SWIM, ...FOOD, ...PRODUCE, ...FINDS, ...DESK, ...ROOM, ...GEAR, ...PLAY);
+O.push(...TILES, ...SWIM, ...FOOD, ...PRODUCE, ...FLOWERS, ...FINDS, ...DESK, ...ROOM, ...GEAR, ...PLAY);
 export const MODELS = O;
-export const MODEL_GROUPS = [G, S, L, FOOD_GROUP, PRODUCE_GROUP, FINDS_GROUP, DESK_GROUP, ROOM_GROUP, GEAR_GROUP, PLAY_GROUP, TILE_GROUP, SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
+export const MODEL_GROUPS = [G, S, L, FOOD_GROUP, PRODUCE_GROUP, FLOWERS_GROUP, FINDS_GROUP, DESK_GROUP, ROOM_GROUP, GEAR_GROUP, PLAY_GROUP, TILE_GROUP, SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
 export const model = id => O.find(m => m.id === id);
 export const defaults = m => Object.fromEntries(Object.entries(m.params).map(([k, v]) => [k, v[3]]));
