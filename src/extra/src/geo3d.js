@@ -45,7 +45,10 @@ export function boxUV(g, s = TILE) {
   }
   h.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); h.clearGroups?.(); return h;
 }
-export const rbox = (w, h, d, r = .3, n = 5) => { r = min(r, w / 2.001, h / 2.001, d / 2.001); const g = boxUV(new RoundedBoxGeometry(w, h, d, n, r)); g.translate(0, h / 2, 0); return g; };
+export const rbox = (w, h, d, r = .3, n = 5) => { r = min(r, w / 2.001, h / 2.001, d / 2.001); const g = boxUV(new RoundedBoxGeometry(w, h, d, n, r)); if (max(w, d) > h) g.userData.grain = grainOf(g, w >= d); g.translate(0, h / 2, 0); return g; };
+// 나무 상자는 가장 긴 쪽으로 결이 흐름: 결을 눕혀야 하는 꼭짓점을 적어 두고 나무 재질일 때만 씀
+const grainOf = (g, alongX) => { const n = g.attributes.position.count, p = g.attributes.position, f = new Uint8Array(n), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(); for (let i = 0; i < n; i += 3) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1).sub(a); c.fromBufferAttribute(p, i + 2).sub(a); b.cross(c); const x = abs(b.x), y = abs(b.y), z = abs(b.z), top = y >= x && y >= z, side = !top && x >= z; f[i] = f[i + 1] = f[i + 2] = alongX ? !side : side; } return f; };
+export const woodUV = (g, du = 0, dv = 0) => { const f = g.userData.grain, t = g.attributes.uv; if (f && f.length === t.count) { g = g.clone(); const u = g.attributes.uv; for (let i = 0; i < f.length; i++) { const x = u.getX(i), y = u.getY(i); f[i] ? u.setXY(i, y + du, x + dv) : u.setXY(i, x + du, y + dv); } g.userData = {}; } return g; };
 export const cyl = (r, h, b = .2, seg = 96) => lathe(soft([[0, 0], [r, 0, b], [r, h, b], [0, h]]), { seg });
 export const ball = (r, seg = 64) => { const g = lathe(Array.from({ length: 49 }, (_, i) => { const a = -PI / 2 + PI * i / 48; return [max(0, cos(a) * r), r + sin(a) * r]; }), { seg }); return g; };
 export function tube(points, r, { n = 80, seg = 14, closed = false } = {}) { const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), closed, 'centripetal'); return boxUV(new THREE.TubeGeometry(c, n, r, seg, closed)); }
