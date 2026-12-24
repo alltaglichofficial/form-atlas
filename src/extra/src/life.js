@@ -21,6 +21,9 @@ const TYPE = {
   walnut: ['float a=abs(f3(p*1.25)-.5),b=abs(f3(p*2.7+4.)-.5);return .050*smoothstep(.0,.13,a)+.022*smoothstep(0.,.12,b)+.012*f3(p*9.);', 'float a=abs(f3(p*1.25)-.5),b=abs(f3(p*2.7+4.)-.5),c=f3(p*9.);col*=(.72+.28*smoothstep(0.,.12,a))*(.88+.12*smoothstep(0.,.10,b))*(.80+.40*c);'],
   scale: ['return .02*f3(p*4.)+.008*f3(p*17.);', 'float a=f3(p*1.6),b=f3(p*vec3(9.,3.,9.));col*=(.70+.40*a)*(.74+.52*b);col=mix(col,col*vec3(1.35,1.22,1.05)+.02,smoothstep(.55,.8,f3(p*5.+2.))*.5);'],
   sea: ['return .012*f3(p*7.)+.004*n3(p*30.);', 'float a=f3(p*1.7),b=f3(p*11.);col*=(.86+.20*a)*(.90+.2*b);rg=clamp(rg*(.8+.6*b),.1,1.);'],
+  garment: ['return .085*f3(p*vec3(.9,1.3,.9))+.030*f3(p*vec3(3.,4.4,3.)+9.)+.0035*n3(p*34.);', 'float a=f3(p*.7),s=n3(p*46.),t=f3(p*vec3(2.2,3.,2.2)+4.);col*=(.92+.16*a)*(.92+.14*s)*(.95+.10*t);rg=1.;'],
+  hair: ['float a=f3(p*vec3(1.2,.5,1.2));vec3 q=vec3(p.x*7.,p.y*1.1,p.z*7.)+a*2.6;return .055*f3(q)+.018*n3(q*3.1);', 'float a=f3(p*vec3(1.2,.5,1.2));vec3 q=vec3(p.x*7.,p.y*1.1,p.z*7.)+a*2.6;float b=f3(q),c=n3(q*3.1);col*=(.55+.62*b)*(.80+.36*c);rg=.62;'],
+  water: ['vec3 q=vec3(p.x*.9+p.z*.35,p.y*.4,p.z*1.7-p.x*.2);float w=f3(q*.8);float a=f3(q*1.6+w*1.6),b=1.-abs(n3(q*vec3(3.4,1.,3.9)+a*2.4)*2.-1.),c=1.-abs(n3(q*vec3(9.,1.,11.)+b*1.7)*2.-1.);return .11*a+.034*b*b*(1.-smoothstep(.10,.34,lifeF))+.009*c*c*(1.-smoothstep(.03,.12,lifeF));', 'vec3 q=vec3(p.x*.9+p.z*.35,p.y*.4,p.z*1.7-p.x*.2);float w=f3(q*.8),a=f3(q*1.6+w*1.6),b=1.-abs(n3(q*vec3(3.4,1.,3.9)+a*2.4)*2.-1.);col*=mix(.62,.72+.55*a+.16*b*b,smoothstep(.2,.7,up));col+=vec3(.010,.022,.022)*b*b*smoothstep(.2,.7,up);rg=mix(rg,rg*2.2,smoothstep(.45,.75,f3(p*.55+6.)));rg=mix(.42,rg+.10*smoothstep(.03,.3,lifeF),smoothstep(.2,.7,up));', 'smoothstep(.25,.75,up)'],
   pit: ['return .02*f3(p*1.6);', 'float a=f3(vec3(p.x*2.,p.y*.7,p.z*2.)),b=f3(p*vec3(11.,3.,11.));col*=.74+.34*a+.22*(b-.5);rg=clamp(rg*(.8+.5*b),.1,1.);'],
   flesh: ['return .016*f3(p*6.)+.004*n3(p*30.);', 'float a=f3(p*1.2),b=f3(p*vec3(10.,3.,10.));col*=.92+.16*a+.10*(b-.5);col=mix(col,col*vec3(1.03,.94,.76),smoothstep(.5,.8,f3(p*2.+8.))*.5);rg=clamp(rg*(.7+.7*b),.1,1.);'],
 };
@@ -28,10 +31,10 @@ export const lifeKey = m => m.userData.life || '';
 export function live(s, type) {
   const T = TYPE[type]; if (!T) return;
   s.vertexShader = 'varying vec3 vO;varying mat3 vNm;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvO=position*length(modelMatrix[0].xyz);vNm=normalMatrix;');
-  s.fragmentShader = NOISE + (T[0] ? `float lifeH(vec3 p){${T[0]}}\n` : '') + s.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+  s.fragmentShader = NOISE + (T[0] ? `float lifeF=0.;float lifeH(vec3 p){${T[0]}}\n` : '') + s.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
   { vec3 p=vO;vec3 col=diffuseColor.rgb;float rg=roughnessFactor,up=(transpose(vNm)*normal).y/max(1e-5,length(transpose(vNm)*normal));
-    ${T[1]}
+    ${T[2] ? 'lifeF=length(fwidth(p));' : ''}${T[1]}
     diffuseColor.rgb=clamp(col,0.,1.);roughnessFactor=rg;
-    ${T[0] ? 'vec2 e=vec2(.012,0.);float h=lifeH(p);vec3 g=vNm*(vec3(lifeH(p+e.xyy)-h,lifeH(p+e.yxy)-h,lifeH(p+e.yyx)-h)/e.x)/max(1e-5,length(vNm[0]));normal=normalize(normal-(g-dot(g,normal)*normal));' : ''}
+    ${T[0] ? 'vec2 e=vec2(max(.012,lifeF),0.);float h=lifeH(p);vec3 g=vNm*(vec3(lifeH(p+e.xyy)-h,lifeH(p+e.yxy)-h,lifeH(p+e.yyx)-h)/e.x)/max(1e-5,length(vNm[0]));normal=normalize(normal-(g-dot(g,normal)*normal)' + (T[2] ? '*(' + T[2] + ')' : '') + ');' : ''}
   }`);
 }
