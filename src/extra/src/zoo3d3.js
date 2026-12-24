@@ -9,10 +9,10 @@ import { whole, leafy, round, skinMesh2, flatFoot } from './zoo3d2.js';
 const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, exp, pow, sign } = Math, TAU = PI * 2, H = PI / 2;
 const FUR = { n: ['털 촘촘함', 20, 80, 50, 1], l: ['털 길이', .5, 1.6, 1, .05] };
 // 긴 털 다발(갈기·꼬리): from(i,f) 뿌리, go(f,i) 끝까지의 두 점
-const locks = (n, seed, from, r = .1) => { const f = rnd(seed), L = []; for (let i = 0; i < n; i++) { const [a, b, c] = from(f, i / n); L.push(tube([a, b, c], r * (.7 + f() * .6), { n: 9, seg: 4 })); } return L; };
-const shade = (gs, k = .28, seed = 3) => { const f = rnd(seed); return gs.map(g => { const q = 1 + (f() - .5) * k * 2; return tint(g, [q, q, q]); }); };
-const nostril = (f, q, r, slot, d = -.3) => { const L = []; for (const s of [1, -1]) { const [o, n] = on(f, [q[0] * s, q[1], q[2]], d * r[2]); L.push([slot, ball(1, 18).translate(0, -1, 0).scale(...r).rotateY(atan2(n[0], n[2])).translate(...o)]); } return L; };
-const eyes = (f, EY, r, dep, d, o, k, lids) => [1, -1].flatMap(s => { const [c] = on(f, EY, dep), q = [c[0] * s, c[1], c[2]], D = [d[0] * s, d[1], d[2]]; return [['eye', eye(q, r, D, o)], [k, rimLid(lid(q, r, D, { ...lids, tilt: s * (lids.tilt || 0) }), lids.k ?? .8, lids.d ?? .1)]]; });
+export const locks = (n, seed, from, r = .1) => { const f = rnd(seed), L = []; for (let i = 0; i < n; i++) { const [a, b, c] = from(f, i / n); L.push(tube([a, b, c], r * (.7 + f() * .6), { n: 9, seg: 4 })); } return L; };
+export const shade = (gs, k = .28, seed = 3) => { const f = rnd(seed); return gs.map(g => { const q = 1 + (f() - .5) * k * 2; return tint(g, [q, q, q]); }); };
+export const nostril = (f, q, r, slot, d = -.3) => { const L = []; for (const s of [1, -1]) { const [o, n] = on(f, [q[0] * s, q[1], q[2]], d * r[2]); L.push([slot, ball(1, 18).translate(0, -1, 0).scale(...r).rotateY(atan2(n[0], n[2])).translate(...o)]); } return L; };
+export const eyes = (f, EY, r, dep, d, o, k, lids) => [1, -1].flatMap(s => { const [c] = on(f, EY, dep), q = [c[0] * s, c[1], c[2]], D = [d[0] * s, d[1], d[2]]; return [['eye', eye(q, r, D, o)], [k, rimLid(lid(q, r, D, { ...lids, tilt: s * (lids.tilt || 0) }), lids.k ?? .8, lids.d ?? .1)]]; });
 const hoof = (x, z, r, slot = 'hoof', h = 4.6) => [1, -1].flatMap(s => [[slot, tint(flatFoot(pipe(curveOf([[s * x, h, z], [s * x, h * .4, z + r * .24], [s * x, -r * .6, z + r * .5]]), t => mix(r * .86, r * 1.18, t), { n: 40, seg: 30 })), (X, Y) => { const k = 1 + .10 * sin(Y * 5) - .15 * ss(1, 0, Y); return [k, k, k]; })], [slot, new THREE.CircleGeometry(r * 1.17, 30).rotateX(H).translate(s * x, .02, z + r * .5)]]);
 
 add('horse', '말', 'Horse', '갈기와 근육이 살아 있는 밤색 말.', { a: ['털', 'fur', '#74503a'], b: ['흰 무늬', 'fur', '#eee6d8'], k: ['다리 아래', 'fur', '#2f221b'], mane: ['갈기와 꼬리', 'satin', '#2a1d17'], eye: ['눈', 'eye', '#ffffff'], dark: ['콧구멍', 'satin', '#1d1512'], hoof: ['발굽', 'horn', '#4a3e34'] }, FUR, p => {

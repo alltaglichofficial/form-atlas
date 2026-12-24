@@ -55,9 +55,9 @@ node build.mjs
 | `src/extra/src/bath3d.js` | 칫솔·드라이어·화장붓·디퓨저 등 욕실·미용 소품 9종 |
 | `src/extra/src/camp3d.js` | 덤벨·요가 매트·배낭·텐트·모닥불 등 운동·캠핑 용품 9종 |
 | `src/extra/src/yard3d.js` | 물뿌리개·장화·토분·선인장·허브 상자 등 정원·화분 9종 |
-| `src/extra/src/zoo3d.js`, `zoo3d2.js`, `zoo3d3.js` | 토끼·고양이·시바견·판다·코끼리·말·사자·꿀벌·금붕어 등 동물 32종과 털 심기 도구 |
+| `src/extra/src/zoo3d.js`, `zoo3d2.js`, `zoo3d3.js`, `zoo3d4.js` | 토끼·고양이·시바견·판다·코끼리·말·사자·호랑이·꿀벌·금붕어 등 동물 39종과 털 심기 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
-| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 435종의 목록과 형태 도구 |
+| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 442종의 목록과 형태 도구 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
 | `src/extra/src/places3d.js` | 도시·자연 131종 목록. `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/climb3d.js`, `climb3d2.js` | 클라이밍 홀드 29종, 발홀드 9종, 볼륨·벽 19종 |
