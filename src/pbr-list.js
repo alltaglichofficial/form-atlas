@@ -57,8 +57,8 @@ const PBR_LEGACY=`80|wood|#8a5526|{"n":6,"seed":3,"rough":0.55}
 134|weave|#141c34|{"n":70,"mono":1,"ply":1,"rough":0.45,"a":0.8}
 135|weave|#c9d2dc|{"n":56,"tw":2,"rough":0.92,"slub":0.5,"hex":"#2c4870"}
 136|weave|#7d6a45|{"n":38,"mono":1,"slub":0.8,"var":0.6,"rough":0.95}
-137|paper|#7d5a32|{"fib":0.5,"dk":0.4,"lt":0.25,"rough":0.95}
-138|paper|#cfc9ba|{"fib":0.1,"a":0.25,"L":0.2,"rough":1}
+137|creased|#7d5a32|{"hex3":"#e2c79c","rough":0.95}
+138|coldpress|#cfc6b2|{"rough":1}
 139|smooth||{"rough":0.05,"f":0,"c":0}
 140|smooth||{"rough":0.14,"f":0.01,"c":0}
 141|smooth||{"rough":0.18,"f":0.01,"c":0}
@@ -90,7 +90,7 @@ const PBR_LEGACY=`80|wood|#8a5526|{"n":6,"seed":3,"rough":0.55}
 170|granite|#4e1f18|{"g":34,"dark":0.12,"light":0.25,"rough":0.5,"hex3":"#e2bdae"}
 171|crack|#4a2f18|{"n":6,"rough":0.98}
 172|crack|#2b231d|{"n":9,"rough":0.32,"cup":1.6,"w":0.05}
-173|rock|#3f2c20|{"seed":9,"a":1.1,"rough":0.35}
+173|tread|#3a281d|{"rough":0.7,"hex":"#7a5a45"}
 174|trowel|#7d3e29|{"rough":0.65,"a":4}
 175|crack|#4d371f|{"n":5,"w":0.12,"cup":1.2,"rough":0.95}
 176|grass|#1f3a10|{"g":30,"sp":1.4,"hex3":"#c9c26a","rough":0.85,"fur":0.1}
@@ -116,10 +116,10 @@ const PBR_LEGACY=`80|wood|#8a5526|{"n":6,"seed":3,"rough":0.55}
 198|rib|#4a120f|{"n":46,"w":3,"rough":0.45,"sheen":0.6}
 199|carbon||{"n":10,"rough":0.22,"coat":1,"hex":"#33373e"}
 200|rib|#4e3617|{"n":18,"rough":0.95,"sheen":0.7}
-201|folds|#cfa8b8|{"n":2,"rough":0.3,"sheen":0.8,"aniso":0.5,"a":16}
-202|folds|#5f7fb5|{"n":2,"w":4.5,"rough":0.26,"sheen":0.6,"aniso":0.6,"a":18}
+201|satin|#c493a6|{"rise":50,"rough":0.3,"sheen":0.8,"aniso":0.5}
+202|satin|#4a69a2|{"rise":50,"seed":11,"n":2,"w":3,"rough":0.26,"sheen":0.6,"aniso":0.6}
 203|weave|#caa3b4|{"n":90,"mono":1,"a":0.6,"rough":0.35,"trans":0.35,"thickness":0.1,"sheen":0.6}
-204|corrug|#8f6a38|{"n":18,"a":1.8,"rough":0.95}
+204|kraftbox|#7d5a30|{"hex3":"#e6cfa6","rough":0.95}
 205|rib|#5d0a16|{"n":40,"a":0.9,"f":0.2,"rough":0.35,"sheen":0.5}
 206|pile|#b08a72|{"g":110,"a":0.7,"sheen":0.8,"fur":0.018}
 207|boucle|#c79f62|{"g":26,"sheen":0.6,"fur":0.03}
@@ -153,17 +153,17 @@ const PBR_LEGACY=`80|wood|#8a5526|{"n":6,"seed":3,"rough":0.55}
 235|paper|#8f7f52|{"fib":0.95,"g":12,"dk":0.45,"lt":0.7,"a":0.7,"L":1,"rough":1}
 236|paper|#4e3f2f|{"fib":0.9,"g":26,"dk":0.7,"lt":0.4,"rough":1}
 237|smooth||{"rough":0.3,"coat":0.25,"f":0.03}
-238|crumple||{"n":5,"a":2,"rough":0.95}
+238|fold|#d9c6b6|{"n":2,"a":7,"rough":0.9,"trans":0.15,"thickness":0.05}
 239|bubble|#a9cfda|{"n":8,"rough":0.08,"trans":0.75,"coat":0.8,"thickness":0.1,"hex":"#e2f2f6"}
 240|lattice||{"n":18,"rough":0.85}
 241|studs||{"n":18,"rough":0.22,"metal":0.9}
 242|studs||{"n":16,"r":0.47,"a":5,"rough":0.16,"coat":0.9}
 250|ice|#2f7fa5|{"rough":0.06,"coat":1,"trans":0.35,"hex":"#a9dcec"}
 251|ice|#1c6f9e|{"rough":0.2,"a":3,"coat":0.7,"trans":0.3,"hex":"#79c3e2"}
-252|snow|#a9cfe4|{"a":1,"rough":0.7}
-253|snow|#c2d4ec|{"a":2.6,"rough":0.95}
-254|snow|#b4ccd8|{"a":1.2,"rough":0.8}
-255|pearl|#7fc4d8|{"c3":1.2,"hex3":"#ffa98f","irid":1,"rough":0.14,"trans":0.15,"hex":"#dff0ec","st":2.2}
+252|rime|#6f9db8|{"hex3":"#ffffff","rough":0.4,"hex":"#cfe4ee"}
+253|drift|#9db8d8|{"rough":0.95}
+254|groom|#a9c2d3|{"rough":0.85,"hex":"#eef3f6"}
+255|milkopal||{"blend":1,"pal":["#eaf1ee","#7fd0f2","#eaf1ee","#7fe3b4","#eaf1ee","#f6c76c","#eaf1ee","#f58a6e","#eaf1ee","#b796ec"],"irid":0.5,"coat":1,"rough":0.08}
 256|nacre||{"rough":0.18,"irid":0.9,"coat":1,"pal":["#dfe9e4","#c9d7ee","#ecd2e2","#bfe2dc","#f0e6cf"]}
 257|pearl|#c9a9a4|{"c3":0.7,"hex3":"#ffd0dc","irid":0.9,"rough":0.16,"a":0.3,"hex":"#f0e2da","coat":0.8}
 258|holo||{"rough":0.12,"metal":0.9,"irid":1,"blend":1,"n":3,"pal":["#ff9bd2","#ffe08a","#9bf0b0","#8ad4ff","#c3a0ff"]}
@@ -187,8 +187,8 @@ const PBR_LEGACY=`80|wood|#8a5526|{"n":6,"seed":3,"rough":0.55}
 276|lattice|#4a4170|{"n":24,"a":1.2,"rough":0.95}
 277|studs||{"n":20,"rough":0.62,"a":2.6}
 278|lattice|#3c4146|{"n":34,"a":0.8,"rough":0.8}
-279|crumple||{"n":3,"a":1.6,"rough":0.16}
-280|crumple||{"n":3,"a":1.8,"rough":0.12}
+279|leafcr||{"rough":0.24}
+280|fold|#9aa0a8|{"n":3,"a":8,"rough":0.16}
 281|glitter|#4a1060|{"g":64,"irid":0.9,"coat":1,"rough":0.16,"metal":0.5,"hex3":"#ffd0f6"}
 282|pearl|#b06a80|{"irid":0.6,"coat":1,"rough":0.16,"hex3":"#ffe6dc","c3":0.8}
 283|corrug||{"n":10,"a":4.5,"rough":0.36,"metal":0.9}`
@@ -531,7 +531,19 @@ LED 전광판|테크·SF|led|#111114||0|.4|.5|0|0|0|0|led panel 전광판 도트
 산딸기 알갱이|공예와 식품|berry|#bf2b48|#5a0a1c|0|.3|.8|0|0|0|0|raspberry drupelet 라즈베리 산딸기|{"hair":1,"hex3":"#f3c9cf"}
 연어알|공예와 식품|berry|#ee7d3c|#a83c10|0|.05|1|.15|0|0|0|salmon roe ikura 이쿠라 연어알|{"core":1,"n":8,"hex3":"#fff0dc"}
 캐비아|공예와 식품|berry|#2f3236|#0a0b0c|0|.08|1|0|0|0|0|black caviar 철갑상어 알|{"n":14,"hex3":"#c9d3da"}
-블루베리|공예와 식품|berry|#3a4a78|#141a30|0|.45|.3|0|0|0|0|blueberry bloom 블루베리 과분|{"n":5,"bloom":1,"hex3":"#a9b6d3"}`
+블루베리|공예와 식품|berry|#3a4a78|#141a30|0|.45|.3|0|0|0|0|blueberry bloom 블루베리 과분|{"n":5,"bloom":1,"hex3":"#a9b6d3"}
+창문 성에|액체·얼음|rime|#b9d3df|#3d6277|0|.3|.6|.25|0|0|0|window frost 성에 유리창 겨울|{"hex3":"#ffffff","n":3,"arm":6}
+스키 슬로프|액체·얼음|groom|#f7f9fb|#a8bfdb|0|.9|0|0|0|0|0|ski slope corduroy 슬로프 정설 눈|{"n":26,"l":1}
+노을빛 눈밭|액체·얼음|drift|#fbeee4|#a9a3cc|0|.95|0|0|0|0|0|sunset snow drift 눈밭 노을|{"n":4}
+청록 새틴|섬유·종이|satin|#2f8f86|#0d3d3e|0|.24|0|0|0|.5|.6|teal satin 새틴 청록 드레스|{"rise":50,"seed":17}
+블랙 실크|섬유·종이|satin|#2a2b2e|#08090a|0|.22|0|0|0|.12|.6|black silk 검은 비단 실크|{"rise":50,"seed":23}
+샴페인 새틴|섬유·종이|satin|#ead6b4|#a98452|0|.26|0|0|0|.5|.6|champagne satin 샴페인 새틴 웨딩|{"rise":50,"seed":31}
+수채화 용지|섬유·종이|coldpress|#f7f3e9|#d5cdbb|0|1|0|0|0|0|0|cold press watercolor paper 수채 용지 황목|{"n":22,"a":4}
+접었다 편 지도지|패키지|creased|#efe4c9|#b79f73|0|.95|0|0|0|0|0|folded paper creases 접은 종이 접힌 자국|{"n":3,"hex3":"#fffaf0","fib":0.15}
+찢어진 흰 골판지|패키지|kraftbox|#eae5da|#9c7a4c|0|.95|0|0|0|0|0|torn white corrugated 흰 골판지 찢어진 상자|{"n":18,"seed":13,"hex3":"#d2b283"}
+바퀴 자국 난 흙길|모래·흙|tread|#a88560|#5c4229|0|1|0|0|0|0|0|tire track dirt road 바퀴 자국 흙길|{"n":9,"l":1}
+백금박|특수 광택|leafcr|#e4e2dc||1|.24|0|0|0|0|0|platinum leaf 백금박 화이트골드|{"n":4}
+구리박|특수 광택|leafcr|#d08a66|#4a6f66|1|.26|0|0|0|0|0|copper leaf 구리박 동박|{"n":3,"tear":0.9}`
 // 목록 끝에서부터 '신규'로 보여 줄 개수
-const PBR_FRESH=100
+const PBR_FRESH=112
 if(typeof module!=='undefined')module.exports={PBR_LEGACY,PBR_FIX,PBR_NEW,PBR_FRESH}
