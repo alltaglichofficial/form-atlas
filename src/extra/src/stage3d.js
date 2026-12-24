@@ -5,7 +5,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { woodUV } from './geo3d.js';
 import { createLighting, PRESETS } from './lighting34.js';
-import { LIGHT_LIST, label as lightLabel, threeCode, download } from './light.js';
+import { LIGHT_LIST, LIGHT_FIELDS, label as lightLabel, threeCode, r3fCode, lightReset, camel, useRig, download } from './light.js';
+import { STILLS } from './stills3d.js';
 import { MODELS, MODEL_GROUPS, model as thing, defaults, labelOf } from './models.js';
 import { PLACES, PLACE_GROUPS } from './places3d.js';
 import { HDRIS, HDRI_GROUPS, hdri, hdriMaps, hdrFile } from './hdri.js';
@@ -194,7 +195,7 @@ function fill(group, parts, mats, S, inScene, split) {
 function dressMesh(m) { m.material.vertexColors = !!m.geometry.attributes.color; const d = m.material.userData; m.castShadow = !d.noShadow; m.receiveShadow = !d.glass; m.userData.glass = !!d.glass; m.layers.set(0); if (d.glass) m.layers.enable(GLASS); else if (!d.decal) m.layers.enable(SOLID); m.renderOrder = d.decal ? 3 : d.glass ? 2 : 0; }
 const box = new THREE.Box3();
 function build(S) { // 형상까지 새로
-  const g = stage(); clear(g.objG); clear(g.setG); if (S.solo) { S._list = null; S._h = 16; S._w = S._d = 10; return dress(S); } const set = S.scene && scene3d(S.scene); if (set) fill(g.setG, set.parts(), S.sceneMats, S, true);
+  const g = stage(); clear(g.objG); clear(g.setG); if (S.solo) { S._list = null; S._h = 16; S._w = S._d = 10; return dress(S); } const set = S.scene && scene3d(S.scene); if (set) { fill(g.setG, set.parts(), S.sceneMats, S, true); if (S.scene === 'seamless') for (const m of g.setG.children) m.castShadow = false; } // 배경지는 뒤에서 오는 빛을 막지 않음
   g.objG.scale.setScalar(1); g.objG.position.set(0, 0, 0); g.objG.rotation.set(0, 0, 0);
   if (S.custom) { const c = S.custom.clone(true); c.traverse(o => { if (o.isMesh) { o.userData = { keep: !S.mats.a.on, slot: 'a' }; if (S.mats.a.on) { o.geometry = o.geometry.clone(); o.material = makeMaterial(S.mats.a, S); dressMesh(o); } else { o.castShadow = o.receiveShadow = true; o.layers.enable(SOLID); } } }); g.objG.add(c); }
   else if (S.obj === 'balls') fill(g.objG, ballsParts(), S.mats, S);
@@ -239,7 +240,7 @@ function gameShoot(S, u, aspect, t, n = 1, k = 1) { const g = stage(), [w, h] = 
 const lampSize = S => { const k = PRESETS[S.hdri ? '_h' : S.light].key; return k.gobo ? .012 : .014 + .15 * (k.pen ?? .9) ** 2; };
 let quick = 10; // 움직이는 동안 재는 방향 수. 느린 컴퓨터에서는 줄임
 function shoot(S, u, aspect, t = 1) { if (gameOn(S)) return gameShoot(S, u, aspect, t, 1, quick < 7 ? .5 : .75); const g = aim(S, u, aspect, t); g.real.occlude(g.camera, quick, 60, S.scene ? 1.9 : 1.05); g.real.plain(g.camera); }
-function fine(S, u, aspect, t = 1, n = 20) { if (gameOn(S)) return gameShoot(S, u, aspect, t, 24); const g = aim(S, u, aspect, t), k = lampSize(S); g.real.occlude(g.camera, 90, 30, S.scene ? 1.9 : 1.05); for (let i = 0; i < n; i++) g.real.sample(g.camera, i, n, k); g.real.show(); }
+function fine(S, u, aspect, t = 1, n = 20) { if (gameOn(S)) return gameShoot(S, u, aspect, t, 24); const g = aim(S, u, aspect, t), k = lampSize(S); g.real.occlude(g.camera, n < 10 ? 32 : 90, 30, S.scene ? 1.9 : 1.05); for (let i = 0; i < n; i++) g.real.sample(g.camera, i, n, k); g.real.show(); }
 // 큰 그림은 한 장씩 끝내고 쉬어 가며 겹침 (한꺼번에 맡기면 그래픽 장치가 멈출 수 있음)
 async function fineSlow(S, u, aspect, t, n, dirs = 72) {
   if (gameOn(S)) { const g = stage(), r = g.renderer, gl = r.getContext(), one = new Uint8Array(4), [w, h] = dims2(g), L = gameBegin(S, u, aspect, t, w, h, { cut: S.clearBg }), N = L.samples || (dirs === 72 ? 48 : 14), P = player(); for (let i = 0; i < N; i++) { if (G !== g) throw new Error('그래픽 화면이 멈춤'); P.add(1, N, t); if (dirs === 72 || i % 4 === 3) { r.setRenderTarget(null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one); await new Promise(y => setTimeout(y, 0)); } } P.show(null, t); if (gl.isContextLost()) throw new Error('그래픽 화면이 멈춤'); return; }
@@ -250,7 +251,7 @@ const grade = S => gameOn(S) ? '' : S.hdri ? '' : PRESETS[S.light].grade || '';
 
 // ───── 처음 상태 ─────
 const slotsTo = s => Object.fromEntries(Object.entries(s).map(([k, [, kind, c, o]]) => [k, { k: kind, c, ...o }]));
-const PALE = { '제품 용기': '#e6ddcd', '받침·무대': '#d5d9d0', '생활 소품': '#e9e1d2', '입체 아이콘': '#e2ddd3', '자연물': '#dedad0', '과일·채소': '#e6e0d0', '꽃': '#dcd8cc', '탈것': '#d9d6cc', '패션 소품': '#e3dccd', '옷': '#dcd7cc', '신발': '#ddd9cf', '주방 도구': '#dfd9ca', '공구': '#d9d3c5', '계절 소품': '#cdc3b2', '욕실·미용': '#ddd3c6', '운동·캠핑': '#cfc8b8', '정원·화분': '#d6d3c2', '강아지': '#d3cfc4', '고양이': '#d6cfc3', '새': '#cfd2cb', '농장 동물': '#d3d1c2', '작은 동물': '#d8d0c3', '야생 동물': '#d0cbbd', '바다·물 동물': '#c9d3d3', '파충류·양서류': '#d2d0c1', '곤충·벌레': '#d5d3c6', '음식': '#e8dcc6', '문구·책상': '#e4dccb', '가구·조명': '#e3dccd', '전자기기': '#dfd9cb', '악기·놀이': '#e7decc' };
+const PALE = { '석고·정물': '#cfc7b8', '제품 용기': '#e6ddcd', '받침·무대': '#d5d9d0', '생활 소품': '#e9e1d2', '입체 아이콘': '#e2ddd3', '자연물': '#dedad0', '과일·채소': '#e6e0d0', '꽃': '#dcd8cc', '탈것': '#d9d6cc', '패션 소품': '#e3dccd', '옷': '#dcd7cc', '신발': '#ddd9cf', '주방 도구': '#dfd9ca', '공구': '#d9d3c5', '계절 소품': '#cdc3b2', '욕실·미용': '#ddd3c6', '운동·캠핑': '#cfc8b8', '정원·화분': '#d6d3c2', '강아지': '#d3cfc4', '고양이': '#d6cfc3', '새': '#cfd2cb', '농장 동물': '#d3d1c2', '작은 동물': '#d8d0c3', '야생 동물': '#d0cbbd', '바다·물 동물': '#c9d3d3', '파충류·양서류': '#d2d0c1', '곤충·벌레': '#d5d3c6', '음식': '#e8dcc6', '문구·책상': '#e4dccb', '가구·조명': '#e3dccd', '전자기기': '#dfd9cb', '악기·놀이': '#e7decc' };
 function base(o) { return { obj: null, params: {}, mats: {}, scene: null, sceneMats: {}, light: 'loop', hdri: null, sky: 1, blur: 9, turn: 0, envI: 1, exp: 100, bg: null, clearBg: false, size: 100, spin: 0, shape: newShape(), move: null, sec: 6, k: 1, label: { text: '', auto: '', img: null }, cam: { az: 0, el: 9, z: 1, x: 0, y: 0, fov: 30 }, ...o }; }
 function setObject(S, id) { const m = model(id); S.obj = id; S.custom = null; S.text = null; S.params = defaults(m); S.shape = newShape(); S.mats = slotsTo(m.slots); if (!S.label.img && S.label.text === S.label.auto) S.label.text = S.label.auto = labelOf(id); }
 function setScene(S, id) { const s = scene3d(id); S.scene = id || null; if (!s) { S.sceneMats = {}; return; } S.sceneMats = slotsTo(s.slots); S.light = s.light || 'soft'; S.hdri = s.hdri || null; S.sky = 0; S.bg = null; S.exp = s.exp || 100; S.cam = { az: s.cam.az, el: s.cam.el, z: 1, x: 0, y: 0, fov: s.cam.fov }; }
@@ -269,7 +270,14 @@ const START = {
   camera: it => { const S = base({ move: it.id, sec: it.sec }), all = MOVES, wide = m => { for (let u = 0; u <= 1; u += .02) { const q = m.f(u, 1); if (Math.abs(q.az || 0) > 42 || (q.z || 1) > 1.7) return true; } return false; }, w = wide(it), n = all.filter(m => wide(m) === w).findIndex(m => m.id === it.id);
     if (it.id === 'macro') { setObject(S, 'mug'); setScene(S, 'shelf'); } else if (w) { const [o, h, el] = ROUND_LOOK[n % ROUND_LOOK.length]; setObject(S, o); S.hdri = h; S.cam.el = el; } else { const [sc, o] = FRONT_LOOK[n % FRONT_LOOK.length]; setObject(S, o || scene3d(sc).obj); setScene(S, sc); } S.move = it.id; return S; },
 };
-const TABS = { object: '사물', place: '도시·자연', game: '게임 그래픽', scene: '장면 세트', text3d: '3D 글자', hdri: 'HDRI 환경', camera: '카메라 움직임' };
+// 조명마다 어울리는 피사체: 인물 조명은 흉상, 옆면 반사는 유리병, 무늬 빛은 석고 도형
+const SITTER = Object.fromEntries([['bust', 'highkey lowkey rembrandt butterfly split loop broad short chiaroscuro silhouette rim hard soft bounce top under neon tealorange red screen strobe theatrical ring clamshell sunsetlamp chainlink doorslit northlight threepoint crosslight duotone firelight'], ['glass', 'striplight brightfield sweep darkfield glasscaustic'], ['beauty', 'overhead fluorescent palmshadow branchshadow prism water sheercurtain'], ['table', 'window raindrop lace golden dappled candle practical moonlight bluehour dayfornight dawnmist flat streetlamp']].flatMap(([k, v]) => v.split(' ').map(id => [id, 'still_' + k])));
+const sitterOf = id => SITTER[id] || 'still_solids';
+// 배경지는 조명의 배경색을 따르되, 어두운 조명은 빛이 맺힐 만큼만 밝힘. 뒤에서 비추는 조명은 배경지 없이
+const SIZE_L = { still_solids: 158, still_table: 172, still_beauty: 132, still_glass: 118 }, BARE = new Set(['silhouette', 'brightfield', 'darkfield', 'striplight', 'sweep', 'volumetric']), WARM = new THREE.Color('#5d5c5a');
+const backdrop = id => { const c = new THREE.Color(PRESETS[id].background), l = c.r * .3 + c.g * .59 + c.b * .11, to = PRESETS[id].key.gobo ? .2 : .085; if (l < to) c.multiplyScalar(to / max(l, .002)).lerp(WARM, .45); return '#' + c.getHexString(); };
+START.light = it => { const S = base({ light: it.id, bg: null }), id = sitterOf(it.id); setObject(S, id); if (!BARE.has(it.id)) { setScene(S, 'seamless'); S.light = it.id; S.sceneMats.bg.c = backdrop(it.id); } S.cam = { az: 0, el: 9, z: 1, x: 0, y: 0, fov: 30, ...model(id).cam, ...model(id).shot }; if (S.scene) { S.cam.z *= .86; S.size = SIZE_L[id] || 100; } return S; };
+const TABS = { light: '조명 셋업', object: '사물', place: '도시·자연', game: '게임 그래픽', scene: '장면 세트', text3d: '3D 글자', hdri: 'HDRI 환경', camera: '카메라 움직임' };
 
 // 한 번 만든 셰이더는 버리지 않고 다시 씀 (카드를 넘길 때마다 다시 만들면 느려짐)
 const hold = g => { for (const p of g.renderer.info.programs) if (!p._held) { p._held = true; p.usedTimes++; } };
@@ -283,6 +291,14 @@ function paint(kind, c, it, u, t) {
   if (last?.key !== kind + it.id) { g.renderer.setPixelRatio(1); g.renderer.setSize(c.width, c.height, false); build(S); last = { key: kind + it.id, S }; }
   (u == null ? fine : shoot)(S, u ?? (kind === 'camera' ? .3 : 0), c.width / c.height, t); const x = c.getContext('2d'); x.filter = grade(S) || 'none'; x.drawImage(g.canvas, 0, 0, c.width, c.height); x.filter = 'none'; hold(g);
 }
+// 조명 카드: 같은 피사체가 이어지면 형상은 그대로 두고 빛만 바꿈
+const KEEP = ['_h', '_w', '_d', '_k', '_real', '_wide', '_dim', '_list'], lateLight = new Map();
+function lightThumb(id, c) {
+  if (live) { lateLight.set(c, id); return; } const S = START.light({ id }); if (!ready(S)) { wait(S).then(() => { if (c.isConnected) queue(() => lightThumb(id, c)); }); return; }
+  const g = stage(), key = 'light:' + S.obj + S.scene, small = c.width < 400; g.renderer.setPixelRatio(1); g.renderer.setSize(small ? 480 : c.width, small ? Math.round(480 * c.height / c.width) : c.height, false);
+  if (last?.key === key) { for (const k of KEEP) S[k] = last.S[k]; for (const m of g.setG.children) m.material.color.set(S.sceneMats.bg.c); dress(S); } else build(S); last = { key, S }; fine(S, 0, c.width / c.height, 1, small ? 8 : 20); const x = c.getContext('2d'); x.filter = grade(S) || 'none'; x.drawImage(g.canvas, 0, 0, c.width, c.height); x.filter = 'none'; hold(g);
+}
+useRig({ thumb: lightThumb, open: (id, ui) => { const items = ui.list().map(l => ({ ...l, ko: lightLabel(l) })); openStage('light', items.find(l => l.id === id) || items[0], items, ui); } });
 let jobs = [], busy = false; function queue(f) { jobs.push(f); if (busy) return; busy = true; const go = () => { const j = jobs.shift(); if (!j) { busy = false; return; } try { j(); } catch (e) { if (e.message !== 'later') console.warn(e); } setTimeout(go, 0); }; setTimeout(go, 0); }
 const LISTS = { object: [MODELS, MODEL_GROUPS], place: [PLACES, PLACE_GROUPS], game: [GAMES, GAME_GROUPS], scene: [SCENES, SCENE_GROUPS], text3d: [TEXTS, TEXT3D_GROUPS], hdri: [HDRIS, HDRI_GROUPS], camera: [MOVES, MOVE_GROUPS] };
 const st = Object.fromEntries(Object.keys(LISTS).map(k => [k, { group: '' }]));
@@ -305,7 +321,7 @@ function refill(kind) {
 
 // ───── 편집 화면 ─────
 export function openStage(kind, item, items, ctx) {
-  const g = stage(); let idx = items.indexOf(item), S, raf = 0, dirty = true, geo = false, shooting = false, was = 0, still_ = 0, play = true, t0 = performance.now(), u = 0, sec = { object: 'obj', place: 'obj', text3d: 'obj', scene: 'set', hdri: 'env', camera: 'cam', game: 'game' }[kind], ratio = 0, rec = null, slot = null, find = '', grp = '', formOpen = false, fresh = false; const undo = { sceneMats: null }; last = null;
+  const g = stage(); let idx = items.indexOf(item), S, raf = 0, dirty = true, geo = false, shooting = false, was = 0, still_ = 0, play = true, t0 = performance.now(), u = 0, sec = { light: 'env', object: 'obj', place: 'obj', text3d: 'obj', scene: 'set', hdri: 'env', camera: 'cam', game: 'game' }[kind], ratio = 0, rec = null, slot = null, find = '', grp = '', formOpen = false, fresh = false; const undo = { sceneMats: null }; last = null;
   const dlg = el(document.body, 'div', 'xDlg x3d'); dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
   dlg.innerHTML = `<header><button class="xBack">← 목록</button><b>${TABS[kind]}</b><span class="xSp"></span><button class="xPrev" aria-label="이전">‹</button><span class="xPos"></span><button class="xNext" aria-label="다음">›</button><button class="xHome">시점 초기화</button></header>
   <div class="xBody"><div class="x3dMain"><div class="xStage x3dStage"></div><div class="x3dBar"><button class="x3dPlay"></button><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><output></output><label>비율 <select class="x3dRatio"><option value="0">화면에 맞춤</option><option value="1.7778">16:9</option><option value="1">1:1</option><option value=".8">4:5</option><option value=".5625">9:16</option></select></label></div></div>
@@ -377,6 +393,15 @@ export function openStage(kind, item, items, ctx) {
     if (Q.draw || Q.mood || Q.view) { const r = el(pane, 'button', 'xReset', '원래 그림으로'); r.onclick = () => { S.cam = { ...nat.cam }; S.game = null; Object.assign(S, { hdri: nat.hdri, sky: nat.sky, blur: nat.blur }); S._nat = null; if (on && isAnimal(S)) rebuild(); relight(); draw(); }; }
   }
   const view = v => { S.cam = { ...S.cam, x: 0, y: 0, ...v.cam }; };
+  // 조명 값 하나하나와 코드
+  let lampOpen = kind === 'light', codeKind = 'three';
+  function lampPane() {
+    const id = S.light, p = PRESETS[id]; let at = pane; if (kind === 'light') head('조명 값'); else { at = el(pane, 'details', 'x3dForm'); el(at, 'summary', '', '조명 값 세밀하게'); at.open = lampOpen; at.ontoggle = () => { lampOpen = at.open; }; }
+    const box = el(at, 'div', 'xCtl'); let code = () => {}; for (const [n, grp_, k, a, z, step, unit] of LIGHT_FIELDS) { const o = grp_ ? p[grp_] : p; slide(box, n, a, z, step, () => o[k], v => { o[k] = v; relight(); code(); ctx.dirty?.(id); }, unit); }
+    const r = el(at, 'button', 'xReset', '조명 값 처음으로'); r.onclick = () => { lightReset(id); relight(); draw(); ctx.dirty?.(id); }; if (kind !== 'light') return;
+    head('코드'); const t = el(pane, 'div', 'xCodeTabs'), c = el(pane, 'pre', 'xCode'); t.setAttribute('role', 'tablist'); for (const [k, n] of [['three', 'three.js'], ['r3f', 'React Three Fiber']]) { const b = el(t, 'button', codeKind === k ? 'on' : '', n); b.onclick = () => { codeKind = k; draw(); }; } code = () => { c.textContent = (codeKind === 'three' ? threeCode : r3fCode)(id); }; code();
+    const w = el(pane, 'div', 'xRow'), y = el(w, 'button', 'xCopy xPrimary', '코드 복사'), f = el(w, 'button', 'xSave', '파일 저장'); y.onclick = async () => { try { await navigator.clipboard.writeText(c.textContent); say('코드를 복사했어요'); } catch { say('복사하지 못했어요. 코드를 직접 선택해 주세요'); } }; f.onclick = () => download(new Blob([c.textContent], { type: 'text/plain' }), codeKind === 'three' ? `${id}-lighting.js` : `${camel(id)}Lighting.jsx`);
+  }
   const PANES = {
     game: gamePane,
     obj: () => {
@@ -393,8 +418,8 @@ export function openStage(kind, item, items, ctx) {
     env: () => {
       const b = ctl(); chips(b, '빛', [['light', '조명 셋업'], ['hdri', 'HDRI 환경']], () => S.hdri ? 'hdri' : 'light', v => { if (v === 'hdri') { S.hdri ||= items[idx].glsl ? items[idx].id : 'softbox'; S.sky = S.scene ? 0 : 1; } else S.hdri = null; relight(); });
       if (S.hdri) { select(b, '환경', HDRIS.map(h => [h.id, h.ko, h.group]), () => S.hdri, v => { S.hdri = v; relight(); }); slide(b, '방향 돌리기', -180, 180, 1, () => S.turn, v => { S.turn = v; relight(); }, '°'); if (!S.scene) { chips(b, '배경에 보이기', [[1, '보이기'], [0, '숨기기']], () => S.sky, v => { S.sky = v; relight(); }); if (S.sky) slide(b, '배경 흐림', 0, 60, 1, () => S.blur, v => { S.blur = v; relight(); }); } el(pane, 'p', 'xNote', hdri(S.hdri).desc); }
-      else { select(b, '조명', LIGHT_LIST.map(l => [l.id, lightLabel(l), l.tags[0]]), () => S.light, v => { S.light = v; relight(); }); el(pane, 'p', 'xNote', LIGHT_LIST.find(l => l.id === S.light)?.desc || ''); }
-      const c = ctl(); slide(c, '반사 세기', 0, 3, .05, () => S.envI, v => { S.envI = v; relight(); }); slide(c, '밝기', 40, 200, 1, () => S.exp, v => { S.exp = v; relight(); }, '%');
+      else { select(b, '조명', LIGHT_LIST.map(l => [l.id, lightLabel(l), l.tags[0]]), () => S.light, v => { S.light = v; if (kind === 'light' && S.scene === 'seamless') { S.sceneMats.bg.c = backdrop(v); wear(g.setG, 'bg', S.sceneMats.bg, true); } relight(); }); if (kind !== 'light' || S.light !== items[idx].id) el(pane, 'p', 'xNote', LIGHT_LIST.find(l => l.id === S.light)?.desc || ''); if (kind === 'light') { head('비춰 볼 물체'); const w = el(pane, 'div', 'xChips x3dShapes'); for (const m of STILLS) { const b = el(w, 'button', S.obj === m.id ? 'on' : '', m.ko); b.setAttribute('aria-pressed', S.obj === m.id); b.onclick = () => { setObject(S, m.id); S.cam = { ...S.cam, x: 0, y: 0, z: 1, ...m.cam, ...m.shot }; if (S.scene === 'seamless') { S.cam.z *= .86; S.size = SIZE_L[m.id] || 100; } else S.size = 100; slot = null; settle(); rebuild(); draw(); }; } } lampPane(); }
+      if (kind === 'light' && !S.hdri) return; const c = ctl(); slide(c, '반사 세기', 0, 3, .05, () => S.envI, v => { S.envI = v; relight(); }); slide(c, '밝기', 40, 200, 1, () => S.exp, v => { S.exp = v; relight(); }, '%');
     },
     cam: () => { const b = ctl(); select(b, '움직임', [['', '멈춤'], ...MOVES.map(m => [m.id, m.ko, m.group])], () => S.move, v => { S.move = v; if (v) S.sec = move(v).sec; t0 = performance.now(); u = 0; play = true; bars(); redraw(); }); if (S.move) { slide(b, '길이', 1, 20, .5, () => S.sec, v => { S.sec = v; t0 = performance.now(); redraw(); }, '초'); if (S.move !== 'orbit' && S.move !== 'turntable') slide(b, '세기', .2, 1.5, .05, () => S.k, v => { S.k = v; redraw(); }); el(pane, 'p', 'xNote', move(S.move).desc + ' 화면을 끌어서 돌리면 그 자리를 기준으로 움직여요.'); } const c = ctl(); slide(c, '화각', 12, 70, 1, () => S.cam.fov, v => { S.cam.fov = v; redraw(); }, '°'); },
     out: () => {
@@ -410,7 +435,7 @@ export function openStage(kind, item, items, ctx) {
   function draw() { const at = pane.scrollTop, top = $('.xSide').scrollTop, nav = $('.x3dTabs'); nav.replaceChildren(); for (const [k, n] of Object.entries(NAMES)) { if (S.solo && !['game', 'cam', 'out'].includes(k)) continue; const b = el(nav, 'button', k === sec ? 'on' : '', k === 'obj' && S.text ? '글자' : k === 'game' && S.solo ? '그림체와 장면' : n); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === sec); b.onclick = () => { sec = k; slot = null; draw(); }; } endView(); pane.replaceChildren(); PANES[sec](); $('.xSide').scrollTop = top; pane.scrollTop = at; bars(); }
   function bars() { const m = !!S.move; for (const n of bar.querySelectorAll('.x3dPlay,input,output')) n.hidden = !m; $('.x3dPlay').textContent = play ? '멈춤' : '재생'; }
   // ── 저장 ──
-  const name = () => 'form-atlas-' + (S.solo ? 'game-' + S.game.world : S.text ? 'text-' + items[idx].id : S.custom ? 'model' : S.obj) + (S.scene ? '-' + S.scene : '') + (gameOn(S) ? [S.game.draw, S.game.mood, S.game.view].filter(Boolean).map(v => '-' + v).join('') : '');
+  const name = () => 'form-atlas-' + (S.solo ? 'game-' + S.game.world : kind === 'light' ? 'lighting-' + S.light : S.text ? 'text-' + items[idx].id : S.custom ? 'model' : S.obj) + (S.scene ? '-' + S.scene : '') + (gameOn(S) ? [S.game.draw, S.game.mood, S.game.view].filter(Boolean).map(v => '-' + v).join('') : '');
   const foot2 = () => { g.contact.visible = !S.scene; };
   async function still(cut) {
     const game = gameOn(S), L = window.__long || (game ? 2560 : 3840), w = aspect >= 1 ? L : Math.round(L * aspect), h = aspect >= 1 ? Math.round(L / aspect) : L, v = g.setG.visible; shooting = true; try { if (cut) { S.clearBg = true; g.setG.visible = false; dress(S); g.floor.visible = false; g.contact.visible = false; } g.renderer.setPixelRatio(1); g.renderer.setSize(w, h, false); await fineSlow(S, u, w / h, performance.now() / 1000, 16); const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.filter = grade(S) || 'none'; x.drawImage(g.canvas, 0, 0); if (cut && game) { player().mask(); x.globalCompositeOperation = 'destination-in'; x.imageSmoothingEnabled = !player().look.rows; x.drawImage(g.canvas, 0, 0); } const b = await new Promise(r => c.toBlob(r, 'image/png')); download(b, name() + (cut ? '-cutout' : '') + '.png'); } finally { shooting = false; S.clearBg = false; g.setG.visible = v; g.floor.visible = true; foot2(); dress(S); size(); dirty = true; }
@@ -455,7 +480,7 @@ export function openStage(kind, item, items, ctx) {
 
   function show() { const it = items[idx], g0 = S?.game; S = START[kind](it); if (S.solo) { S._hold = 3; const src = window.__game?.[it.id]; if (src) { host.style.background = `url("${src}") center/contain no-repeat`; g.canvas.style.visibility = 'hidden'; } } else if (g0 && gameOn({ game: g0 })) { S.game = { ...g0 }; S._nat = { hdri: S.hdri, sky: S.sky, blur: S.blur, cam: { ...S.cam } }; const v = VIEWS.find(v => v.id === g0.view); if (v) S.cam = { ...S.cam, ...v.cam }; } slot = null; u = 0; t0 = performance.now(); play = !matchMedia('(prefers-reduced-motion: reduce)').matches; $('h2').textContent = it.ko; $('.xEn').textContent = it.en; $('.xDesc').textContent = it.desc; $('.xPos').textContent = (idx + 1) + ' / ' + items.length; rebuild(); settle(); draw(); }
   const step = d => { if (rec || shooting) return; idx = (idx + d + items.length) % items.length; show(); };
-  function close() { if (live !== dlg) return; if (shooting) { say('저장하는 중이에요. 끝나면 닫아 주세요'); return; } live = null; endView(); cancelAnimationFrame(raf); ro.disconnect(); g.canvas.removeEventListener('wheel', wheel); g.canvas.onpointerdown = g.canvas.onpointermove = g.canvas.onpointerup = null; g.canvas.remove(); g.canvas.style.filter = ''; dlg.remove(); document.documentElement.classList.remove('xOpen'); removeEventListener('keydown', key, true); last = null; refill(kind); }
+  function close() { if (live !== dlg) return; if (shooting) { say('저장하는 중이에요. 끝나면 닫아 주세요'); return; } live = null; endView(); cancelAnimationFrame(raf); ro.disconnect(); g.canvas.removeEventListener('wheel', wheel); g.canvas.onpointerdown = g.canvas.onpointermove = g.canvas.onpointerup = null; g.canvas.remove(); g.canvas.style.filter = ''; dlg.remove(); document.documentElement.classList.remove('xOpen'); removeEventListener('keydown', key, true); last = null; if (kind === 'light') { const L = [...lateLight]; lateLight.clear(); for (const [c, id] of L) if (c.isConnected) queue(() => lightThumb(id, c)); } else refill(kind); }
   function key(e) { const typing = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName); if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (!typing) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.stopPropagation(); e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } else e.stopPropagation(); } else e.stopPropagation(); }
   addEventListener('keydown', key, true); $('.xBack').onclick = close; $('.xPrev').onclick = () => step(-1); $('.xNext').onclick = () => step(1); $('.xHome').onclick = () => { if (S.solo) { S.cam = worldCam(S.game.world, S.game.draw); redraw(); return draw(); } const z = START[kind](items[idx]); S.cam = S.scene ? { az: scene3d(S.scene).cam.az, el: scene3d(S.scene).cam.el, z: 1, x: 0, y: 0, fov: 30 } : z.cam; redraw(); draw(); };
   $('.x3dPlay').onclick = () => { play = !play; if (play) t0 = performance.now() - (u % 1) * S.sec * 1000; bars(); }; bar.querySelector('input').oninput = e => { play = false; u = e.target.value / 1000; bar.querySelector('output').textContent = (u * S.sec).toFixed(1) + '초'; bars(); redraw(); }; $('.x3dRatio').onchange = e => { ratio = +e.target.value; size(); };

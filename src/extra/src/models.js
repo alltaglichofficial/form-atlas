@@ -43,6 +43,7 @@ import { BUG_GROUP } from './insect3d.js';
 import { DESK, DESK_GROUP, ROOM, ROOM_GROUP } from './room3d.js';
 import { icons } from './icon3d.js';
 import { GEAR, GEAR_GROUP, PLAY, PLAY_GROUP } from './gear3d.js';
+import { STILLS, STILL_GROUP, useThings } from './stills3d.js';
 import { wob, ribs, sweep, twist, drops, soft, curve, lathe, rbox, cyl, ball, tube, sheet, wrapLabel, flatLabel, extrude, poly, rrect, shapeOf, inflate, coverage, boxUV, TILE } from './geo3d.js';
 import { hypot } from './fast.js';
 const { sin, cos, PI, max, min, abs, pow, sign } = Math, TAU = PI * 2;
@@ -231,8 +232,8 @@ O.push(...CLIMB.map(m => ({ ...m, cam: m.cam || (m.id === 'climbwall' ? { az: -3
 const KIN = { [DOG_GROUP]: 'shiba poodle', [CAT_GROUP]: 'cat', [BIRD_GROUP]: 'chick penguin owl budgie mallard flamingo magpie rooster', [FARM_GROUP]: 'sheep cow horse pig', [SMALL_GROUP]: 'rabbit hedgehog hamster squirrel', [WILD_GROUP]: 'panda elephant lion fox giraffe koala tiger', [SEA_GROUP]: 'octopus crab goldfish sealpup seaturtle clownfish', [REPTILE_GROUP]: 'tortoise frog chameleon', [BUG_GROUP]: 'ladybug butterfly bee snail' };
 for (const [g, ids] of Object.entries(KIN)) for (const id of ids.split(' ')) { const m = ZOO.find(m => m.id === 'zoo_' + id); if (m) m.group = g; }
 const ANIMAL_GROUPS = [DOG_GROUP, CAT_GROUP, BIRD_GROUP, FARM_GROUP, SMALL_GROUP, WILD_GROUP, SEA_GROUP, REPTILE_GROUP, BUG_GROUP]; ZOO.sort((a, b) => ANIMAL_GROUPS.indexOf(a.group) - ANIMAL_GROUPS.indexOf(b.group));
-O.push(...ZOO, ...TILES, ...SWIM, ...FOOD, ...PRODUCE, ...FLOWERS, ...FINDS, ...COOK, ...TOOLS, ...SEASON, ...BATH, ...CAMP, ...YARD, ...CLOTHES, ...SHOES, ...WEAR, ...RIDES, ...DESK, ...ROOM, ...GEAR, ...PLAY);
+useThings(id => O.find(m => m.id === id)); O.push(...STILLS, ...ZOO, ...TILES, ...SWIM, ...FOOD, ...PRODUCE, ...FLOWERS, ...FINDS, ...COOK, ...TOOLS, ...SEASON, ...BATH, ...CAMP, ...YARD, ...CLOTHES, ...SHOES, ...WEAR, ...RIDES, ...DESK, ...ROOM, ...GEAR, ...PLAY);
 export const MODELS = O;
-export const MODEL_GROUPS = [G, S, L, ...ANIMAL_GROUPS, FOOD_GROUP, PRODUCE_GROUP, FLOWERS_GROUP, FINDS_GROUP, COOK_GROUP, TOOL_GROUP, SEASON_GROUP, BATH_GROUP, CAMP_GROUP, YARD_GROUP, CLOTHES_GROUP, SHOE_GROUP, WEAR_GROUP, RIDES_GROUP, DESK_GROUP, ROOM_GROUP, GEAR_GROUP, PLAY_GROUP, TILE_GROUP, SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
+export const MODEL_GROUPS = [G, S, L, STILL_GROUP, ...ANIMAL_GROUPS, FOOD_GROUP, PRODUCE_GROUP, FLOWERS_GROUP, FINDS_GROUP, COOK_GROUP, TOOL_GROUP, SEASON_GROUP, BATH_GROUP, CAMP_GROUP, YARD_GROUP, CLOTHES_GROUP, SHOE_GROUP, WEAR_GROUP, RIDES_GROUP, DESK_GROUP, ROOM_GROUP, GEAR_GROUP, PLAY_GROUP, TILE_GROUP, SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
 export const model = id => O.find(m => m.id === id);
 export const defaults = m => Object.fromEntries(Object.entries(m.params).map(([k, v]) => [k, v[3]]));

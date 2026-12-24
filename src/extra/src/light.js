@@ -1,10 +1,7 @@
 // 조명 셋업 34 (+ 기본 2) — Alltäglich 3D 웹 lighting-34 브랜치의 프리셋을 그대로 사용
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { GOBO_SRC, DESC30, COLOR30, PRODUCT30 } from './gobos30.js';
-import { createLighting, PRESETS, MOOD_NAMES, sweepAt } from './lighting34.js';
+import { PRESETS, MOOD_NAMES } from './lighting34.js';
 
 const DESC = {
   lamp: '3D 웹의 기본 조명. 왼쪽 위 따뜻한 키 조명과 반대편의 차가운 보조광.',
@@ -72,70 +69,18 @@ export const LIGHT_LIST = MOOD_NAMES.map(id => {
 });
 export const label = l => (l.no ? String(l.no).padStart(2, '0') : '00') + ' ' + l.ko;
 
-let studio = null;
-function makeStudio() {
-  const canvas = document.createElement('canvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(1); renderer.setSize(640, 400, false);
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-  const lighting = createLighting(scene, renderer, {});
-  const c = new THREE.Vector3(0, -1.6, 4), top = -1.64 + .7;
-  const camera = new THREE.PerspectiveCamera(28, 1.6, 1, 400);
-  const dir = new THREE.Vector3(15, 9.5, 29).normalize();
-  camera.position.copy(c).addScaledVector(dir, 44); const look = c.clone().add(new THREE.Vector3(0, 2.4, 0)); camera.lookAt(look);
-  // 정물 세트: 받침대 위 점토 구, 유광 매듭, 도자기 화병, 금속 큐브
-  const add = (geo, mat, x, y, z, r = [0, 0, 0]) => { const m = new THREE.Mesh(geo, mat); m.position.set(c.x + x, y, c.z + z); m.rotation.set(...r); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
-  const clay = new THREE.MeshStandardMaterial({ color: 0xe9e3d8, roughness: .78 });
-  add(new THREE.CylinderGeometry(9.5, 9.8, .7, 128), new THREE.MeshStandardMaterial({ color: 0xdcd6cc, roughness: .9 }), 0, -1.64 + .35, 0);
-  const glaze = new THREE.MeshPhysicalMaterial({ color: 0x1d4a47, roughness: .22, clearcoat: 1, clearcoatRoughness: .02 }), ball = add(new THREE.SphereGeometry(2.3, 96, 64), clay, -3.6, top + 2.3, .8);
-  const bowl = new THREE.LatheGeometry([[0, 0], [.72, 0], [.76, .22], [1.3, .6], [1.85, 1.35], [2.05, 2.1], [1.96, 2.16], [1.72, 1.45], [1.1, .72], [0, .5]].map(([x, y]) => new THREE.Vector2(x, y)), 96);
-  const dish = add(bowl, new THREE.MeshPhysicalMaterial({ color: 0xa8401f, roughness: .3, clearcoat: .8, clearcoatRoughness: .15, side: THREE.DoubleSide }), 1.2, top, 3.6);
-  const vase = new THREE.LatheGeometry(Array.from({ length: 24 }, (_, i) => { const t = i / 23; return new THREE.Vector2(.25 + 1.55 * Math.sin(Math.PI * (.12 + .78 * t)) ** 1.4 + (t > .86 ? .35 * (t - .86) / .14 : 0), t * 6.4); }), 128);
-  add(vase, new THREE.MeshPhysicalMaterial({ color: 0xf4efe6, roughness: .32, clearcoat: .6 }), 3.6, top, -1.6);
-  add(new RoundedBoxGeometry(2.3, 2.3, 2.3, 6, .28), new THREE.MeshStandardMaterial({ color: 0xd8b26a, metalness: 1, roughness: .28 }), -.6, top + 1.15, -2.6, [0, .6, 0]);
-  // 유리병: 옆면 반사와 비침이 중요한 조명에서만 그릇 대신 세움
-  const glass = new THREE.LatheGeometry([[0, .04], [1.25, .04], [1.42, .2], [1.45, .5], [1.45, 3.5], [1.38, 4], [1, 4.5], [.58, 4.85], [.5, 5.2], [.5, 6.1], [.6, 6.15], [.6, 6.4], [.42, 6.4]].map(([x, y]) => new THREE.Vector2(x, y)), 96);
-  const bottle = add(glass, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .03, transmission: 1, thickness: 2.2, ior: 1.42, attenuationColor: 0xd9822b, attenuationDistance: 2.6, side: THREE.DoubleSide, specularIntensity: 1 }), 1.2, top, 3.4); bottle.visible = false;
-  const plain = scene.environment, envs = new Map();
-  function envFor(id) {
-    const p = PRESETS[id]; if (!p.boxes) return plain; if (envs.has(id)) return envs.get(id);
-    const w = new THREE.Scene(); w.background = new THREE.Color(p.envBase);
-    for (const b of p.boxes) { const m = new THREE.Mesh(b.form === 'ring' ? new THREE.RingGeometry(b.w / 2 - b.h, b.w / 2, 64) : new THREE.PlaneGeometry(b.w, b.h), new THREE.MeshBasicMaterial({ color: new THREE.Color(b.c ?? 0xffffff).multiplyScalar(b.i), side: THREE.DoubleSide, toneMapped: false })); const a = HOME + rad(b.az), e = rad(b.el); m.position.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(9); m.lookAt(0, 0, 0); w.add(m); }
-    const t = pmrem.fromScene(w, .006).texture; envs.set(id, t); w.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); return t;
-  }
-  const props = id => { bottle.visible = PRESETS[id].prop === 'bottle'; dish.visible = !bottle.visible; ball.material = PRESETS[id].prop === 'gloss' ? glaze : clay; };
-  const controls = new OrbitControls(camera, canvas); controls.target.copy(look); controls.enableDamping = true; controls.enablePan = false;
-  controls.minDistance = 22; controls.maxDistance = 80; controls.maxPolarAngle = rad(84); controls.update();
-  const home = camera.position.clone();
-  return { canvas, renderer, scene, camera, controls, lighting, home, look, envFor, props };
-}
-const get = () => studio || (studio = makeStudio());
-
-function apply(id, time = 1) {
-  const s = get(), env = s.envFor(id); s.lighting.setMood(id); s.props(id); if (s.scene.environment !== env) s.scene.environment = env; s.scene.environmentIntensity = .35 * (PRESETS[id].reflections ?? 1); s.lighting.update(time, false, s.camera);
-}
-// 카드 썸네일: 하나의 WebGL 화면으로 차례대로 그려 2D 캔버스에 복사(동시 WebGL 1개만 사용)
-const thumbs = new Map();
-// 편집 화면이 열려 있는 동안 썸네일을 그리면 같은 3D 화면의 크기·시점이 바뀌어 모형이 늘어나므로, 닫은 뒤로 미룸
-let live = false; const later = new Map();
-function flush() { if (live) return; const n = later.entries().next().value; if (!n) return; later.delete(n[0]); if (n[0].isConnected) thumb(n[1], n[0]); setTimeout(flush, 0); }
-export function thumb(id, target) {
-  if (live) { later.set(target, id); return; }
-  const s = get(); s.renderer.setSize(640, 400, false); s.camera.aspect = 1.6; s.camera.position.copy(s.look).lerp(s.home, .74); s.controls.target.copy(s.look); s.camera.lookAt(s.look); s.camera.updateProjectionMatrix();
-  apply(id); s.renderer.render(s.scene, s.camera);
-  const g = target.getContext('2d'); g.filter = PRESETS[id].grade || 'none'; g.drawImage(s.canvas, 0, 0, target.width, target.height); g.filter = 'none';
-  thumbs.set(id, true);
-}
+// 카드와 편집 화면은 3D 무대(stage3d.js)가 그림. 정물·흉상 위에 이 조명을 비춤
+let RIG = null; export const useRig = r => { RIG = r; };
+export const thumb = (id, target) => RIG.thumb(id, target);
+export const openLight = (id, ui) => RIG.open(id, ui);
+export const lightReset = id => { PRESETS[id] = structuredClone(ORIGINAL[id]); };
+export const LIGHT_FIELDS = [['키 밝기', 'key', 'i', 0, 8, .05], ['키 방향', 'key', 'az', -180, 180, 1, '°'], ['키 높이', 'key', 'el', 3, 89, 1, '°'], ['키 퍼짐', 'key', 'ang', .1, 1.1, .01], ['가장자리 부드러움', 'key', 'pen', 0, 1, .01], ['보조광', 'fill', 'i', 0, 4, .05], ['뒤쪽 빛', 'rim', 'i', 0, 4, .05], ['공간광', 'room', 2, 0, 3, .01], ['노출', null, 'exposure', .4, 1.6, .01], ['그림자 농도', null, 'shadow', 0, .8, .01], ['반사', null, 'reflections', 0, 4, .05]];
 
 // ───── 코드 내보내기 ─────
 const hex = n => '0x' + n.toString(16).padStart(6, '0'), css = n => '#' + n.toString(16).padStart(6, '0');
 const r2 = v => Math.round(v * 100) / 100;
 function pos(s) { const a = rad(s.az), e = rad(s.el); return [Math.sin(a) * Math.cos(e) * s.dist, Math.sin(e) * s.dist, Math.cos(a) * Math.cos(e) * s.dist].map(r2); }
-const camel = id => id.replace(/(^|[^a-z])([a-z])/g, (_, a, b) => b.toUpperCase());
+export const camel = id => id.replace(/(^|[^a-z])([a-z])/g, (_, a, b) => b.toUpperCase());
 const GOBO = `
 // 키 조명에 끼우는 패턴(고보)
 function goboTexture(kind) {
@@ -224,47 +169,4 @@ export function r3fCode(id) {
   return out.join('\n') + '\n';
 }
 
-// ───── 상세 화면 ─────
-export function openLight(id, ui) {
-  const s = get(), list = ui.list(); let idx = Math.max(0, list.findIndex(x => x.id === id)), raf = 0, start = performance.now(), codeKind = 'three';
-  const dlg = document.createElement('div'); dlg.className = 'xDlg'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
-  dlg.innerHTML = `<header><button class="xBack">← 목록</button><b>조명 셋업</b><span class="xSp"></span><button class="xPrev" aria-label="이전 조명">‹</button><span class="xPos"></span><button class="xNext" aria-label="다음 조명">›</button><button class="xPng">PNG 저장</button><button class="xHome">시점 초기화</button></header>
-  <div class="xBody"><div class="xStage"></div><aside class="xSide"><small class="xEyebrow">LIGHTING SETUP</small><h2></h2><p class="xEn"></p><p class="xDesc"></p><div class="xTags"></div>
-  <div class="xCtl"></div><button class="xReset">값 초기화</button>
-  <div class="xCodeTabs" role="tablist"><button data-k="three" class="on">three.js</button><button data-k="r3f">React Three Fiber</button></div><pre class="xCode"></pre>
-  <div class="xRow"><button class="xCopy xPrimary">코드 복사</button><button class="xSave">파일 저장</button></div></aside></div>`;
-  document.body.append(dlg); document.documentElement.classList.add('xOpen');
-  const $ = q => dlg.querySelector(q), stage = $('.xStage');
-  live = true; stage.append(s.canvas); s.camera.position.copy(s.home); s.controls.target.copy(s.look); s.controls.update();
-  function size() { const r = stage.getBoundingClientRect(), w = Math.max(200, r.width), h = Math.max(160, r.height); s.renderer.setPixelRatio(Math.min(2, devicePixelRatio)); s.renderer.setSize(w, h, false); s.camera.aspect = w / h; s.camera.updateProjectionMatrix(); }
-  const ro = new ResizeObserver(size); ro.observe(stage);
-  const fields = [['키 밝기', 'key', 'i', 0, 8, .05], ['키 방향 (°)', 'key', 'az', -180, 180, 1], ['키 높이 (°)', 'key', 'el', 3, 89, 1], ['키 퍼짐', 'key', 'ang', .1, 1.1, .01], ['가장자리 부드러움', 'key', 'pen', 0, 1, .01], ['보조광', 'fill', 'i', 0, 4, .05], ['뒤쪽 빛', 'rim', 'i', 0, 4, .05], ['공간광', 'room', 2, 0, 3, .01], ['노출', null, 'exposure', .4, 1.6, .01], ['그림자 농도', null, 'shadow', 0, .8, .01], ['반사', null, 'reflections', 0, 4, .05]];
-  function show() {
-    const l = list[idx], p = PRESETS[l.id];
-    $('h2').textContent = label(l); $('.xEn').textContent = l.en; $('.xDesc').textContent = l.desc; $('.xPos').textContent = (idx + 1) + ' / ' + list.length;
-    $('.xTags').replaceChildren(...l.tags.concat(l.fx ? [{ fire: '깜빡임', pass: '움직이는 빛', haze: '안개 빛줄기', water: '움직이는 물결', sweep: '지나가는 빛', cone: '빛기둥' }[l.fx]] : []).map(t => Object.assign(document.createElement('span'), { textContent: t })));
-    const box = $('.xCtl'); box.replaceChildren();
-    for (const [name, grp, k, min, max, step] of fields) {
-      const obj = grp ? p[grp] : p, row = document.createElement('label'); row.innerHTML = `<span>${name}</span><input type="range" min="${min}" max="${max}" step="${step}"><output></output>`;
-      const input = row.querySelector('input'), out = row.querySelector('output'); input.value = obj[k]; out.textContent = (+obj[k]).toFixed(step < 1 ? 2 : 0);
-      input.oninput = () => { obj[k] = +input.value; out.textContent = (+input.value).toFixed(step < 1 ? 2 : 0); apply(l.id, (performance.now() - start) / 1000); code(); ui.dirty(l.id); };
-      box.append(row);
-    }
-    apply(l.id); code(); s.canvas.style.filter = p.grade || '';
-  }
-  function code() { $('.xCode').textContent = (codeKind === 'three' ? threeCode : r3fCode)(list[idx].id); }
-  function loop(t) { raf = requestAnimationFrame(loop); s.controls.update(); const l = list[idx]; if (PRESETS[l.id].fx) s.lighting.update((t - start) / 1000, matchMedia('(prefers-reduced-motion: reduce)').matches, s.camera); s.renderer.render(s.scene, s.camera); }
-  function step(d) { idx = (idx + d + list.length) % list.length; show(); }
-  function close() { live = false; setTimeout(flush, 30); cancelAnimationFrame(raf); ro.disconnect(); s.canvas.style.filter = ''; s.canvas.remove(); dlg.remove(); document.documentElement.classList.remove('xOpen'); removeEventListener('keydown', key, true); ui.closed(); }
-  function key(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (e.target.tagName !== 'INPUT' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.stopPropagation(); e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } }
-  addEventListener('keydown', key, true);
-  $('.xBack').onclick = close; $('.xPrev').onclick = () => step(-1); $('.xNext').onclick = () => step(1);
-  $('.xHome').onclick = () => { s.camera.position.copy(s.home); s.controls.target.copy(s.look); s.controls.update(); };
-  $('.xReset').onclick = () => { const id = list[idx].id; PRESETS[id] = structuredClone(ORIGINAL[id]); show(); ui.dirty(id); };
-  $('.xPng').onclick = () => { const l = list[idx], c = document.createElement('canvas'); c.width = s.canvas.width; c.height = s.canvas.height; s.renderer.render(s.scene, s.camera); const g = c.getContext('2d'); g.filter = PRESETS[l.id].grade || 'none'; g.drawImage(s.canvas, 0, 0); c.toBlob(b => download(b, `lighting-${String(l.no).padStart(2, '0')}-${l.id}.png`)); };
-  dlg.querySelectorAll('.xCodeTabs button').forEach(b => b.onclick = () => { codeKind = b.dataset.k; dlg.querySelectorAll('.xCodeTabs button').forEach(x => x.classList.toggle('on', x === b)); code(); });
-  $('.xCopy').onclick = async () => { try { await navigator.clipboard.writeText($('.xCode').textContent); ui.say('코드를 복사했어요'); } catch { ui.say('복사하지 못했어요. 코드를 직접 선택해 주세요'); } };
-  $('.xSave').onclick = () => { const l = list[idx]; download(new Blob([$('.xCode').textContent], { type: 'text/plain' }), codeKind === 'three' ? `${l.id}-lighting.js` : `${camel(l.id)}Lighting.jsx`); };
-  size(); show(); raf = requestAnimationFrame(loop); $('.xBack').focus();
-}
 export function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }

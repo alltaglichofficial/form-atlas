@@ -1,4 +1,4 @@
-// ───────── v26: 3D 소재 화면의 조명 셋업 64종 · STL 저장 ─────────
+// ───────── v26: 3D 소재 화면의 조명 셋업 72종 · STL 저장 ─────────
 ;(()=>{
 const X=window.__pbrX;if(!X||typeof openItem!=='function')return
 const E=(p,t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.append(e);return e}
@@ -12,7 +12,7 @@ stl.onclick=()=>{window.__relief?.plain(false);X.root.updateMatrixWorld(true);le
   const [A,B,C]=V,u=B.map((v,k)=>v-A[k]),w=C.map((v,k)=>v-A[k]),N=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...N)||1;for(const v of [N.map(v=>v/l),A,B,C])for(const q of v){b.setFloat32(o,q,true);o+=4}o+=2}}
  dl(new Blob([b.buffer],{type:'model/stl'}),'model.stl');say('STL을 저장했어요. 형상만 담기고 색과 질감은 빠져요.')}
 
-// ── 조명 셋업 64종 ──
+// ── 조명 셋업 72종 ──
 const AX=window.AtlasExtra;let dockEl,cur='',raf=0,maps={}
 const hx=n=>'#'+n.toString(16).padStart(6,'0')
 function goboTex(kind){if(maps[kind])return maps[kind];const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=kind==='dapple'?'#161616':'#000';g.fillRect(0,0,256,256);g.fillStyle='#fff'
@@ -40,8 +40,10 @@ function dock(on){if(!AX?.PRESETS)return;if(!dockEl){if(!on)return;dockEl=docume
   const h=E(dockEl,'div','ldHead');E(h,'b','','조명 셋업');const now=E(h,'span','','기본 스튜디오');now.id='lightNow'
   const f=E(h,'button','','세부 조정');f.onclick=()=>{$('lighting').open=true;$('lighting').scrollIntoView({block:'start',behavior:'smooth'})}
   const r=E(h,'button','','기본으로');r.onclick=()=>{cancelAnimationFrame(raf);X.studio()};const c=E(h,'button','','닫기');c.onclick=()=>dock(false)
-  const s=E(dockEl,'div','ldList'),jobs=[];for(const l of AX.LIGHT_LIST){const b=E(s,'button');b.type='button';b.dataset.id=l.id;b.title=l.desc;const cv=E(b,'canvas');cv.width=240;cv.height=150;E(b,'span','',l.ko);b.onclick=()=>setup(l.id);jobs.push([l.id,cv])}
-  const step=()=>{const j=jobs.shift();if(!j)return;try{AX.lightThumb(...j)}catch(e){console.warn(e);return}setTimeout(step,0)};setTimeout(step,60)}
+  const s=E(dockEl,'div','ldList'),jobs=[];for(const l of AX.LIGHT_LIST){const b=E(s,'button');b.type='button';b.dataset.id=l.id;b.title=l.desc;const cv=E(b,'canvas');cv.width=240;cv.height=150;E(b,'span','',l.ko);b.onclick=()=>setup(l.id);cv._light=l.id}
+  let busy=false;const step=()=>{const cv=jobs.shift();if(!cv){busy=false;return}try{AX.lightThumb(cv._light,cv)}catch(e){console.warn(e)}setTimeout(step,24)}
+  // 보이는 것만 그려서 소재 편집을 방해하지 않게 함
+  const io=new IntersectionObserver(L=>{for(const e of L)if(e.isIntersecting){io.unobserve(e.target);jobs.push(e.target)}if(jobs.length&&!busy){busy=true;setTimeout(step,60)}},{root:s,rootMargin:'120px'});s.querySelectorAll('canvas').forEach(c=>io.observe(c))}
  dockEl.hidden=!on;tog.classList.toggle('on',on);tog.setAttribute('aria-pressed',on);mark()}
 const tog=document.createElement('button');tog.id='lightToggle';tog.type='button';tog.innerHTML=(icons['lamp']||'')+'<span>조명 셋업</span>';$('part').after(tog);tog.onclick=()=>dock(!dockEl||dockEl.hidden)
 $('lighting').querySelector('summary').textContent='조명 세부 조정'

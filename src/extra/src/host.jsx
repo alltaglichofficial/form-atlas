@@ -44,7 +44,8 @@ export function cleanup() { studioCleanup(); roots.forEach(r => { try { r._ro?.d
 function pumpThumbs() {
   if (thumbBusy || !thumbQueue.length) return; thumbBusy = true;
   const step = () => {
-    const job = thumbQueue.shift();
+    // 화면에 보이는 카드부터
+    const near = thumbQueue.findIndex(j => { const r = j.canvas.getBoundingClientRect(); return r.bottom > -80 && r.top < innerHeight + 80; }), job = thumbQueue.splice(Math.max(0, near), 1)[0];
     if (job && job.canvas.isConnected) { try { thumb(job.id, job.canvas); job.canvas.parentElement?.classList.add('ready'); } catch (e) { console.warn(e); } }
     if (thumbQueue.length) setTimeout(step, 0); else thumbBusy = false;
   };
