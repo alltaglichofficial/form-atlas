@@ -4,7 +4,8 @@ import { soft, lathe, rbox, cyl, ball, tube, sheet, wob, extrude, shapeOf } from
 import { rnd, mix, clamp, ease, move, many, rods, tint, rod, limb } from './kit3d.js';
 import { ground, set, pipe, egg } from './food3d.js';
 import { slab } from './cook3d.js';
-const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, exp, pow, round, sign } = Math, TAU = PI * 2, H = PI / 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, exp, pow, round, sign } = Math, TAU = PI * 2, H = PI / 2;
 export const SEASON = [], SEASON_GROUP = '계절 소품';
 const add = (id, ko, en, desc, slots, params, build, cam) => SEASON.push({ id: 'season_' + id, ko, en, group: SEASON_GROUP, desc, slots, params, build: p => ground(build(p)), cam: { az: -22, el: 12, ...cam } });
 const L8 = (P, seg = 96) => lathe(soft(P, 9), { seg }), bell = (x, w) => exp(-(x / w) * (x / w));

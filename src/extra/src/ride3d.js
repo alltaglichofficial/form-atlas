@@ -5,7 +5,8 @@ import { rnd, mix, clamp, ease, move, many, rods, tint, join } from './kit3d.js'
 import { ground, set, egg, pipe } from './food3d.js';
 import { carParts, shell, curve, lift } from './car3d.js';
 import { strokeText } from './strokes.js';
-const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, exp, pow, round, sign } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, exp, pow, round, sign } = Math, TAU = PI * 2;
 export const RIDES = [], RIDES_GROUP = '탈것';
 const add = (id, ko, en, desc, slots, params, build, cam) => RIDES.push({ id: 'ride_' + id, ko, en, group: RIDES_GROUP, desc, slots, params, build: p => ground(build(p)), cam: { az: 34, el: 13, ...cam } });
 const mix3 = (a, b, t) => a.map((v, i) => mix(v, b[i], t)), TURN = PI / 2, run = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));

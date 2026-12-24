@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { soft, lathe, rbox, cyl, sheet, boxUV, wob } from './geo3d.js';
 import { rnd, mix, clamp, ease, move, many, rods, slabBox, blob, limb } from './kit3d.js';
 import { CLIMB, FOOT_GROUP, WALL_GROUP, add, panel, bolt, pit, COL, place } from './climb3d.js';
-const { sin, cos, PI, max, min, abs, hypot, pow, round, floor, sqrt, atan2 } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, pow, round, floor, sqrt, atan2 } = Math, TAU = PI * 2;
 const S = ['크기', .6, 1.8, 1, .05], back = (x, y, z) => -z;
 // 식으로 정한 덩어리: fn(x, y, z) < 0 이 안쪽
 const solid = (fn, R, step, pits = [], round = .6) => boxUV(blob([[[0, 0, 0], [0, 0, 0], R, R], ...pits], step, .01, { cut: (x, y, z) => max(-z, fn(x, y, z)), round, floor: 0, wide: R }));

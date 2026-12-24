@@ -28,6 +28,8 @@ import { SEA_GROUP } from './sea3d.js';
 import { BIRD_GROUP } from './bird3d.js';
 import { WILD_GROUP, FARM_GROUP, SMALL_GROUP } from './wild3d.js';
 import './herd3d.js';
+import './sculpt3d.js';
+import './sculpt3d2.js';
 import './produce3d2.js';
 import { DOG_GROUP } from './dog3d.js';
 import { CAT_GROUP } from './catbreed3d.js';
@@ -37,7 +39,8 @@ import { DESK, DESK_GROUP, ROOM, ROOM_GROUP } from './room3d.js';
 import { icons } from './icon3d.js';
 import { GEAR, GEAR_GROUP, PLAY, PLAY_GROUP } from './gear3d.js';
 import { wob, ribs, sweep, twist, drops, soft, curve, lathe, rbox, cyl, ball, tube, sheet, wrapLabel, flatLabel, extrude, poly, rrect, shapeOf, inflate, coverage, boxUV, TILE } from './geo3d.js';
-const { sin, cos, PI, max, min, abs, hypot, pow, sign } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, pow, sign } = Math, TAU = PI * 2;
 // 부품: [소재 칸, 형상, 위치, 회전]
 const O = [];
 const R = { rot: [-PI / 2, 0, 0] };

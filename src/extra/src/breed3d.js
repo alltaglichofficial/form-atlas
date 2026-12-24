@@ -8,7 +8,8 @@ import { ell, cap, chain, mir, join, less, body, pelt, on, pose, whisk, calm, ne
 import { whole } from './zoo3d2.js';
 import { eyes } from './zoo3d3.js';
 import { wob } from './geo3d.js';
-const { sin, cos, PI, hypot, max, min, abs, sqrt, atan2, pow, sign } = Math, TAU = PI * 2, H = PI / 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, sqrt, atan2, pow, sign } = Math, TAU = PI * 2, H = PI / 2;
 const sub = (a, b) => a.map((v, i) => v - b[i]);
 // 멀면 공까지의 거리만 재서 계산을 아낌
 const near0 = (f, c, r) => (x, y, z) => { const d = hypot(x - c[0], y - c[1], z - c[2]) - r; return d > 3.5 ? d : f(x, y, z); };

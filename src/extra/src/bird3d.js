@@ -7,7 +7,8 @@ import { curveOf } from './tool3d.js';
 import { addZoo as add, ell, cap, chain, mir, join, pelt, on, ss, V, near, tintUV, calm, pose } from './zoo3d.js';
 import { whole, round } from './zoo3d2.js';
 import { eyes } from './zoo3d3.js';
-const { sin, cos, PI, hypot, max, min, abs, sqrt, atan2, exp, pow, floor } = Math, TAU = PI * 2, bell = (x, w) => exp(-(x / w) * (x / w));
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, sqrt, atan2, exp, pow, floor } = Math, TAU = PI * 2, bell = (x, w) => exp(-(x / w) * (x / w));
 export const BIRD_GROUP = '새';
 const PLUME = { n: ['깃 촘촘함', 20, 80, 50, 1], l: ['깃 길이', .5, 1.6, 1, .05] };
 // 깃 한 장: at(e, v, w) e=-1..1 가로, v=0..1 길이

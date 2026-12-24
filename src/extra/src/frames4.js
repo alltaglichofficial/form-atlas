@@ -1,7 +1,8 @@
 // 이미지 프레임 추가분 둘째 묶음 (v30): 네거티브, 이중 노출, 냉장고, 여권, 꼬리표, 칠판, 벌집, 꽃잎, 계단, 비행기 창, 카세트, 책, 텔레비전, 성냥갑, 옥상 간판
 import { canvas, cover, rng } from './photos.js';
 const SANS = 'system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif', MONO = '"IBM Plex Mono",ui-monospace,Consolas,monospace', SERIF = '"Nanum Myeongjo",Batang,"AppleMyungjo",Georgia,serif', HAND = '"Nanum Pen Script","Gaegu","Comic Sans MS",cursive';
-const { sin, cos, PI, floor, abs, max, min, hypot, round, sqrt } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, floor, abs, max, min, round, sqrt } = Math, TAU = PI * 2;
 const text = (g, t, x, y, s, col, font = SANS, w = 500, align = 'left', mw) => { g.fillStyle = col; g.font = `${w} ${s}px ${font}`; g.textAlign = align; g.textBaseline = 'alphabetic'; mw ? g.fillText(t, x, y, mw) : g.fillText(t, x, y); };
 const drop = (g, b, oy, a, fn, ox = 0) => { g.save(); g.shadowColor = `rgba(18,14,10,${a})`; g.shadowBlur = b; g.shadowOffsetY = oy; g.shadowOffsetX = ox; fn(); g.restore(); };
 const fleck = (g, x, y, w, h, n, seed, a = .22) => { const r = rng(seed); for (let i = 0; i < n; i++) { g.fillStyle = r() < .6 ? `rgba(60,45,30,${r() * a})` : `rgba(255,255,255,${r() * a})`; g.fillRect(x + r() * w, y + r() * h, r() * 1.6 + .5, r() * 1.6 + .5); } };

@@ -1,5 +1,6 @@
 // 완성된 모델의 크기·비율·모양 바꾸기. 원본 꼭짓점을 간직해 두고 매번 그 위에서 다시 계산
-const { sin, cos, PI, max, min, abs, hypot, round, sqrt, floor, tan } = Math, rad = PI / 180;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, round, sqrt, floor, tan } = Math, rad = PI / 180;
 const clamp = (v, a = 0, b = 1) => max(a, min(b, v)), ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
 export const SHAPE0 = { w: 100, h: 100, d: 100, taper: 0, twist: 0, side: 0, front: 0, flat: 0, puff: 0, head: 100, leg: 100, fat: 100 };
 export const newShape = () => ({ ...SHAPE0 });

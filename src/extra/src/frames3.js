@@ -1,7 +1,8 @@
 // 이미지 프레임 추가분 (v30): 슬라이드, 청사진, 게시판, 달력, 입장권, 영수증, 스프링 노트, 원, 물결, 모자이크, 망점, 신문, LP, 정류장, 병풍, 족자
 import { canvas, cover, rng } from './photos.js';
 const SANS = 'system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif', MONO = '"IBM Plex Mono",ui-monospace,Consolas,monospace', SERIF = '"Nanum Myeongjo",Batang,"AppleMyungjo",Georgia,serif';
-const { sin, cos, PI, floor, abs, max, min, hypot, round } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, floor, abs, max, min, round } = Math, TAU = PI * 2;
 const text = (g, t, x, y, s, col, font = SANS, w = 500, align = 'left', mw) => { g.fillStyle = col; g.font = `${w} ${s}px ${font}`; g.textAlign = align; g.textBaseline = 'alphabetic'; mw ? g.fillText(t, x, y, mw) : g.fillText(t, x, y); };
 const drop = (g, b, oy, a, fn) => { g.save(); g.shadowColor = `rgba(18,14,10,${a})`; g.shadowBlur = b; g.shadowOffsetY = oy; fn(); g.restore(); };
 const fleck = (g, x, y, w, h, n, seed, a = .22) => { const r = rng(seed); for (let i = 0; i < n; i++) { g.fillStyle = r() < .6 ? `rgba(60,45,30,${r() * a})` : `rgba(255,255,255,${r() * a})`; g.fillRect(x + r() * w, y + r() * h, r() * 1.6 + .5, r() * 1.6 + .5); } };

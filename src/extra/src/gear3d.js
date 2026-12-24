@@ -4,7 +4,8 @@ import { soft, curve, lathe, rbox, cyl, ball, tube, sheet, boxUV, wob, extrude, 
 import { rnd, mix, clamp, ease, move, many, rods, blob } from './kit3d.js';
 import { smax, smin, boxf, pipe, aim, set, egg, ground, solid, skin } from './food3d.js';
 export const GEAR = [], GEAR_GROUP = '전자기기', PLAY = [], PLAY_GROUP = '악기·놀이';
-const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, exp, sign, pow, round } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, exp, sign, pow, round } = Math, TAU = PI * 2;
 const mk = (L, pre, group) => (id, ko, en, desc, slots, params, build, cam) => L.push({ id: pre + id, ko, en, group, desc, slots, params, build: p => ground(build(p)), cam: { az: -26, el: 14, ...cam } });
 const E = mk(GEAR, 'gear_', GEAR_GROUP), G = mk(PLAY, 'play_', PLAY_GROUP);
 const box = (w, h, d, x = 0, y = 0, z = 0, r = .15) => move(rbox(w, h, d, r), x, y, z);

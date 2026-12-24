@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { soft, lathe, rbox, cyl, ball, tube, sheet, sweep, extrude, poly, rrect, shapeOf, flatLabel } from './geo3d.js';
 import { mix, clamp, ease, move, many, rods } from './kit3d.js';
 import { pipe, set, egg, aim, ground } from './food3d.js';
-const { sin, cos, PI, hypot, max, min, abs, sqrt, pow, atan2, round } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, sqrt, pow, atan2, round } = Math, TAU = PI * 2;
 const C = { red: '#b8432a', ochre: '#e2a126', teal: '#2f6f73', green: '#3f6e63', cream: '#f1e6d1', ink: '#2a2c2b', orange: '#d9772f', sky: '#8fb3bd', plum: '#7a3a48', sand: '#d8bf94', white: '#f7f1e4' };
 export const icons = ({ puffy, fat, group }) => {
   const L = [], orb = (r, s = 48) => ball(r, s).translate(0, -r, 0), front = g => g.rotateX(PI / 2);

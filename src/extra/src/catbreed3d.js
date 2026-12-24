@@ -2,7 +2,8 @@
 import { addZoo as add, ss, cell } from './zoo3d.js';
 import { beast, COAT } from './breed3d.js';
 import { wob } from './geo3d.js';
-const { sin, cos, abs, max, min, hypot, PI } = Math;
+import { hypot } from './fast.js';
+const { sin, cos, abs, max, min, PI } = Math;
 export const CAT_GROUP = '고양이';
 const S = (a, x = {}, o = {}) => ({ a: ['털', 'fur', a], ...x, ear: ['귀 안쪽', 'fur', o.ear || '#d9aa9a'], eye: ['눈', 'eye', '#ffffff'], nose: ['코', 'satin', o.nose || '#c08377'], dark: ['입선', 'satin', o.dark || '#4a3022'], w: ['수염', 'satin', o.w || '#f6f2ea'] }), W = (c = '#f2ece1') => ({ b: ['흰 털', 'fur', c] }), D = (c, n) => ({ d: [n || '무늬', 'fur', c] }), T = (c, n) => ({ t: [n || '갈색 털', 'fur', c] });
 const wrap = (s = 1) => b => [[0, 2.6, b[2]], [4.8 * s, 1.9, b[2] - .4], [8.6 * s, 1.8, b[2] * .45], [8.7 * s, 1.8, 2.2], [6.4 * s, 1.7, 6.6], [4.2 * s, 1.7, 8.8]];

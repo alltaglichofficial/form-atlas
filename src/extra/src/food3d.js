@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { soft, lathe, rbox, cyl, sheet, sweep, boxUV, wob, extrude, poly, rrect, shapeOf, curve, inflate, coverage } from './geo3d.js';
 import { rnd, mix, clamp, ease, move, many, blob, carve, tint } from './kit3d.js';
 export const FOOD = [], FOOD_GROUP = '음식';
-const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, exp, sign, pow } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, exp, sign, pow } = Math, TAU = PI * 2;
 // 바닥에 딱 닿게 올리거나 내림
 export const ground = parts => { let lo = 1e9; for (const [, g] of parts) { const a = g.attributes.position; for (let i = 0; i < a.count; i++) lo = min(lo, a.getY(i)); } const seen = new Set(); for (const [, g] of parts) if (!seen.has(g)) { seen.add(g); g.translate(0, -lo, 0); } return parts; };
 const SIT = new Set(['avocado', 'citrus', 'choco', 'bungeo', 'icecream', 'melon', 'apple', 'cookie', 'pizza', 'bread', 'croissant']);

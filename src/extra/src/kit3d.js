@@ -1,7 +1,8 @@
 // 도시·자연 모델용 도구: 많은 부품 찍어내기, 가지와 잎, 한옥 지붕, 매끈하게 이어지는 몸
 import * as THREE from 'three';
 import { sheet, boxUV, TILE, wob } from './geo3d.js';
-const { sin, cos, PI, hypot, max, min, abs, round, sqrt, floor, sign, pow } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, round, sqrt, floor, sign, pow } = Math, TAU = PI * 2;
 export const rnd = s => { let a = (s * 2654435761) >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 export const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => max(a, min(b, v)), ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
 const colors = new Map(); export const col = c => { if (Array.isArray(c)) return c; let v = colors.get(c); if (!v) { const k = new THREE.Color(c); v = [k.r, k.g, k.b]; colors.set(c, v); } return v; };

@@ -4,7 +4,8 @@ import { soft, lathe, rbox, cyl, tube, sheet, wob, extrude, shapeOf } from './ge
 import { rnd, mix, clamp, ease, move, many, rods, tint } from './kit3d.js';
 import { ground, set, egg, pipe } from './food3d.js';
 import { strokeText } from './strokes.js';
-const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, exp, pow, round, sign } = Math, TAU = PI * 2, H = PI / 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, exp, pow, round, sign } = Math, TAU = PI * 2, H = PI / 2;
 export const COOK = [], COOK_GROUP = '주방 도구';
 const add = (id, ko, en, desc, slots, params, build, cam) => COOK.push({ id: 'cook_' + id, ko, en, group: COOK_GROUP, desc, slots, params, build: p => ground(build(p)), cam: { az: -28, el: 20, ...cam } });
 const L8 = (P, seg = 128) => lathe(soft(P, 9), { seg }), bell = (x, w) => exp(-(x / w) * (x / w)), run = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));

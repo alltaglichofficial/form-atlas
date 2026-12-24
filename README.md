@@ -63,6 +63,8 @@ node build.mjs
 | `src/extra/src/bird3d.js` | 흰머리수리·앵무새·참새·비둘기·백조·공작 등 깃털을 한 장씩 겹친 새 11종 |
 | `src/extra/src/herd3d.js` | 하이랜드 소·조랑말·송아지·어린 양·순록·낙타·오소리·수달·스컹크 9종 |
 | `src/extra/src/produce3d2.js` | 오이·브로콜리·체리·서양배·파인애플·단감·양배추·래디시·라즈베리 9종 |
+| `src/extra/src/sculpt3d.js`·`sculpt3d2.js` | 비율표 → 블록 → 자세 → 점토 → 조각 → 털 순서로 만드는 단계별 조각 도구와 말·양·돼지 |
+| `src/extra/src/fast.js` | 모양 계산용 빠른 거리 함수 |
 | `src/extra/src/shoe3d.js` | 운동화·워커·첼시부츠·로퍼·하이힐·플랫슈즈·슬리퍼 7종 |
 | `src/extra/src/bag3d.js` | 핸드백·보스턴백·벨트·진주 목걸이·벙거지 5종 |
 | `src/extra/src/clothes3d.js` | 티셔츠·후드티·청바지·패딩·원피스 등 옷 10종 |

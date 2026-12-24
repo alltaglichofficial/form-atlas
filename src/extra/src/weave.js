@@ -1,7 +1,8 @@
 // 직물 조직: 실이 오가는 높이를 계산해 결(명암)·노멀·거칠기 맵을 만든다. 한 칸은 이음매 없이 반복된다.
 import { canvas, rng } from './photos.js';
 import { pnoise } from './patterns.js';
-const { sin, cos, PI, floor, abs, max, min, hypot, sqrt } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, floor, abs, max, min, sqrt } = Math, TAU = PI * 2;
 const N1 = pnoise(101), N2 = pnoise(202);
 // 씨실·날실: up(i,j)=1이면 세로 실이 위
 const threads = (nx, ny, up, o = {}) => (x, y) => {

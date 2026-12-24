@@ -5,7 +5,8 @@ import { rnd, mix, clamp, ease, move, many, rods, beams, limb, join, slabBox, ro
 import { SEOUL, HAN, han, at, waterBlock, tuft, dots, curtain } from './seoul3d.js';
 import { PLANTS, PARK, rock, lawn, bench, shrub } from './nature3d.js';
 import { PEOPLE, LOD } from './people3d.js';
-const { sin, cos, PI, max, min, abs, hypot, pow, round, floor, sqrt } = Math, TAU = PI * 2, B1 = slabBox(1, 1, 1);
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, pow, round, floor, sqrt } = Math, TAU = PI * 2, B1 = slabBox(1, 1, 1);
 export const CITY = [], WATER = [], VIEWS = [];
 const city = (id, ko, en, unit, desc, slots, params, build, more) => CITY.push({ id, ko, en, group: '건물·거리', unit, desc, slots, params, build, ...more });
 const land = (id, ko, en, unit, desc, slots, params, build, more) => WATER.push({ id, ko, en, group: '물·지형', unit, desc, slots, params, build, ...more });

@@ -1,6 +1,7 @@
 // 표면의 결: 종이 섬유, 도자기 유약, 나뭇결, 돌, 천 짜임 같은 미세한 요철과 얼룩을 코드로 만듦 (한 칸 = 12cm, 이어 붙여도 이음매 없음)
 import * as THREE from 'three';
-const { sin, cos, PI, floor, abs, max, min, pow, hypot, sqrt } = Math, TAU = PI * 2, clamp = (v, a = 0, b = 1) => max(a, min(b, v)), mix = (a, b, t) => a + (b - a) * t, step = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+import { hypot } from './fast.js';
+const { sin, cos, PI, floor, abs, max, min, pow, sqrt } = Math, TAU = PI * 2, clamp = (v, a = 0, b = 1) => max(a, min(b, v)), mix = (a, b, t) => a + (b - a) * t, step = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
 const hash = (x, y, s) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 982451653); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
 const noise = (u, v, fx, fy, s) => { const x = u * fx, y = v * fy, i = floor(x), j = floor(y); let a = x - i, b = y - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); const X = (i % fx + fx) % fx, Y = (j % fy + fy) % fy, X1 = (X + 1) % fx, Y1 = (Y + 1) % fy; return mix(mix(hash(X, Y, s), hash(X1, Y, s), a), mix(hash(X, Y1, s), hash(X1, Y1, s), a), b); };
 const fbm = (u, v, fx, fy, o, s) => { let a = 0, k = .5, t = 0; for (let i = 0; i < o; i++) { a += noise(u, v, fx << i, fy << i, s + i * 17) * k; t += k; k *= .5; } return a / t; };

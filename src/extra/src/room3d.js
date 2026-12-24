@@ -6,7 +6,8 @@ import { plankUV, soft, lathe, rbox, cyl, ball, tube, sheet, boxUV, wob, extrude
 import { rnd, mix, clamp, ease, move, many, rods, blob, tint } from './kit3d.js';
 import { smax, boxf, pipe, skin, aim, set, spots, egg, flat, ground, pill } from './food3d.js';
 export const DESK = [], DESK_GROUP = '문구·책상', ROOM = [], ROOM_GROUP = '가구·조명';
-const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, exp, sign, pow, round } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, exp, sign, pow, round } = Math, TAU = PI * 2;
 const D = (id, ko, en, desc, slots, params, build0, cam, build = p => ground(build0(p))) => DESK.push({ id: 'desk_' + id, ko, en, group: DESK_GROUP, desc, slots, params, build, cam: { az: -28, el: 22, ...cam } });
 const F = (id, ko, en, desc, slots, params, build0, cam, build = id === 'pendant' ? build0 : p => ground(build0(p))) => ROOM.push({ id: 'room_' + id, ko, en, group: ROOM_GROUP, desc, slots, params, build, cam: { az: -30, el: 14, ...cam } });
 const hexa = (r, h) => { const g = new THREE.CylinderGeometry(r, r, h, 6, 1); return boxUV(g); };

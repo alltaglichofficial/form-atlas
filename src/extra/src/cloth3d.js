@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { sheet, TILE } from './geo3d.js';
 import { mix, clamp, many, slabBox } from './kit3d.js';
-const { sin, cos, PI, hypot, max, min, abs, round, sqrt, pow, sign } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, round, sqrt, pow, sign } = Math, TAU = PI * 2;
 const G = (pos, nor, uv) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return g; };
 // 같은 자리의 꼭짓점을 하나로
 function weld(g) {

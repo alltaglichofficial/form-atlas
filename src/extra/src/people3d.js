@@ -4,7 +4,8 @@ import { soft, lathe, rbox, cyl, sheet, tube, wob } from './geo3d.js';
 import { rnd, mix, clamp, ease, move, many, rods, limb, join, rod, warp, blob, tint, leaves, shadeOf } from './kit3d.js';
 import { at, waterBlock } from './seoul3d.js';
 import { bench } from './nature3d.js';
-const { sin, cos, PI, max, min, abs, hypot, pow, round, sqrt } = Math, TAU = PI * 2, rad = PI / 180;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, pow, round, sqrt } = Math, TAU = PI * 2, rad = PI / 180;
 export const PEOPLE = [], LOD = { k: 1 }; // 풍경 속 작은 사람은 k를 키워 가볍게
  const G = '사람';
 const add = (id, ko, en, desc, slots, params, build, more) => PEOPLE.push({ id, ko, en, group: G, unit: .1, desc, slots, params, build, ...more });

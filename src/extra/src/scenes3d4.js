@@ -4,7 +4,8 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { woodUV, rbox, cyl, sheet, lathe, soft, tube, wob } from './geo3d.js';
 import { rnd, many, rods, mix, move, tint } from './kit3d.js';
 import { plane, wall, put, add } from './scenes3d.js';
-const { sin, cos, PI, max, min, abs, pow, hypot, floor, sign } = Math, TAU = PI * 2, H = PI / 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, pow, floor, sign } = Math, TAU = PI * 2, H = PI / 2;
 const B = '공간 연출', C = '계절·행사';
 const box = (w, h, d, x, y, z, r = .2) => move(rbox(w, h, d, r), x, y, z);
 // 주름이 잡힌 천. 가장자리가 자연스럽게 휨

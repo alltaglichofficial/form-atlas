@@ -4,7 +4,8 @@ import { beast, COAT } from './breed3d.js';
 import { wob } from './geo3d.js';
 import { mix } from './kit3d.js';
 import { F, S, WH, SHORT, HOOF, horn, wild, farm, small, WILD_GROUP } from './wild3d.js';
-const { sin, cos, abs, max, min, hypot, exp } = Math, bell = (x, w) => exp(-(x / w) * (x / w));
+import { hypot } from './fast.js';
+const { sin, cos, abs, max, min, exp } = Math, bell = (x, w) => exp(-(x / w) * (x / w));
 const hoofed = s => s.k === 'leg' && s.y < 1.95;
 const mane = s => (s.k === 'body' || s.k === 'head') && s.X < 1.5 && s.y > s.K.yc + 3.6 && s.z > 5.5 && s.hz < .2 && s.hy > (s.hz > -3 ? 2.6 : -99), lock = s => s.k === 'head' && s.hx < 1.7 && s.hy > 2.7 && s.hz > -1.4 && s.hz < 3.2;
 

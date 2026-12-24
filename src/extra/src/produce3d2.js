@@ -3,7 +3,8 @@ import { sheet } from './geo3d.js';
 import { rnd, mix, clamp, ease, many, tint } from './kit3d.js';
 import { set, egg } from './food3d.js';
 import { addProduce as add, pipe, wav, bell, lerp3, hull, leaf, face } from './produce3d.js';
-const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, pow, sign } = Math, TAU = PI * 2, GA = 2.39996;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, pow, sign } = Math, TAU = PI * 2, GA = 2.39996;
 // 앞뒤가 다 보이는 얇은 면
 const two = (nu, nv, f) => [sheet(nu, nv, f), sheet(nu, nv, f, { flip: true })];
 

@@ -4,7 +4,8 @@ import { soft, lathe, rbox, cyl, sheet, extrude, boxUV, wob, tube, TILE } from '
 import { rnd, mix, clamp, ease, move, many, rods, beams, slabBox, rod, tint, warp, hanokRoof, bays, brackets, blob, leaves, blades, shadeOf } from './kit3d.js';
 import { HAN, han, at, waterBlock } from './seoul3d.js';
 import { prism, spire, arches } from './seoul3d2.js';
-const { sin, cos, PI, max, min, abs, hypot, pow, round, floor, sqrt } = Math, TAU = PI * 2, B1 = slabBox(1, 1, 1);
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, pow, round, floor, sqrt } = Math, TAU = PI * 2, B1 = slabBox(1, 1, 1);
 export const KOREA = [];
 const add = (id, ko, en, unit, desc, slots, params, build, more) => KOREA.push({ id, ko, en, group: '전국 랜드마크', unit, desc, slots, params, build, ...more });
 const GR = ['화강암', 'stone', '#cdc4b2'];

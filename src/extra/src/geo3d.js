@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 export const TILE = 12;
-const { sin, cos, PI, hypot, max, min, abs, round, sqrt } = Math, TAU = PI * 2, K = .5523;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, round, sqrt } = Math, TAU = PI * 2, K = .5523;
 
 // [x, y, 둥글기] 점 목록의 모서리를 둥글게
 export function soft(pts, n = 7) {

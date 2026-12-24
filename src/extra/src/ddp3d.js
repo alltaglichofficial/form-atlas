@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { sheet, cyl, extrude, rbox, wob } from './geo3d.js';
 import { rnd, mix, clamp, ease, move, many, rods, beams, leaves, blades, shadeOf, slabBox, geo } from './kit3d.js';
-const { sin, cos, PI, max, min, abs, hypot, pow, round, floor, sqrt } = Math, TAU = PI * 2, B1 = slabBox(1, 1, 1);
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, pow, round, floor, sqrt } = Math, TAU = PI * 2, B1 = slabBox(1, 1, 1);
 export const DDP_SLOTS = { skin: ['알루미늄 패널', 'panel', '#d2cfc9'], seam: ['패널 이음선', 'matte', '#747b7f'], lawn: ['잔디', 'grass', '#8b9d63'], blade: ['풀잎', 'foliage', '#8ea55a'], glass: ['유리', 'pane', '#1f2a30'], plaza: ['바닥', 'plaster', '#cfcbc2'], pit: ['낮은 광장', 'plaster', '#9b9890'], wall: ['노출 콘크리트', 'plaster', '#dad6cd'], light: ['패널 불빛', 'light', '#ffdf9e'], old: ['한양도성 성돌', 'ashlar', '#b8ae9a'], tower: ['옛 야구장 조명탑', 'metal', '#a9adab', { r: .5 }], water: ['연못', 'water', '#4a6468'], bark: ['나무 줄기', 'bark', '#7c6a56'], leaf: ['나뭇잎', 'foliage', '#7f9b4b'] };
 export const DDP_PARAMS = { h: ['높이', .7, 1.5, 1, .05], over: ['내민 정도', 0, 1.6, 1, .05], lamp: ['패널 불빛 (%)', 0, 100, 40, 5], park: ['주변 공원', 0, 1, 1, 1] };
 // 배치도 좌표 → 모형 좌표

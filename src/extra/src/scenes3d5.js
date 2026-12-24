@@ -7,7 +7,8 @@ import { boards } from './scenes3d4.js';
 import { pipe } from './food3d.js';
 import { curveOf } from './tool3d.js';
 const box2 = (w, h, d) => rbox(w, h, d, .7, 4);
-const { sin, cos, PI, max, min, abs, pow, hypot, floor, exp, sqrt } = Math, TAU = PI * 2, H = PI / 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, pow, floor, exp, sqrt } = Math, TAU = PI * 2, H = PI / 2;
 const B = '공간 연출', C = '계절·행사';
 // 구름 무늬
 const h2 = (x, y) => { const q = sin(x * 127.1 + y * 311.7) * 43758.5453; return q - floor(q); }, vn = (x, y) => { const X = floor(x), Y = floor(y), a = x - X, b = y - Y, u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b); return mix(mix(h2(X, Y), h2(X + 1, Y), u), mix(h2(X, Y + 1), h2(X + 1, Y + 1), u), v); }, fbm = (x, y) => { let s = 0, a = .5; for (let i = 0; i < 6; i++) { s += a * vn(x, y); x = x * 2.03 + 1.7; y = y * 2.03 + 9.2; a *= .5; } return s; }, sm = (a, b, x) => { const t = min(1, max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

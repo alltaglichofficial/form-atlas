@@ -8,7 +8,8 @@ import { ell, cap, mir, join, less, on, cell, both2, near, ss, V, lin, addZoo as
 import { whole, skinMesh2 } from './zoo3d2.js';
 import { eyes } from './zoo3d3.js';
 import { near0 } from './breed3d.js';
-const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, exp, pow, sign } = Math, TAU = PI * 2, H = PI / 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, exp, pow, sign } = Math, TAU = PI * 2, H = PI / 2;
 export const REPTILE_GROUP = '파충류·양서류';
 const SC = { s: ['비늘 크기', .6, 1.6, 1, .05] };
 // 여러 마디를 묶음마다 거리로 걸러 빠르게

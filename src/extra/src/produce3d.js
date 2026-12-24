@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { soft, lathe, sheet } from './geo3d.js';
 import { rnd, mix, clamp, ease, many, tint } from './kit3d.js';
 import { ground, pipe as tubeOf, set, aim, egg, skin } from './food3d.js';
-const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, exp, pow } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, exp, pow } = Math, TAU = PI * 2;
 export const PRODUCE = [], PRODUCE_GROUP = '과일·채소';
 const add = (id, ko, en, desc, slots, params, build, cam) => PRODUCE.push({ id: 'veg_' + id, ko, en, group: PRODUCE_GROUP, desc, slots, params, build: p => ground(build(p)), cam: { az: -22, el: 22, ...cam } });
 // 끝을 막은 관

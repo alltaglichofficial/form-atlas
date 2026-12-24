@@ -9,7 +9,8 @@ import { trim, band, stitch } from './cloth3d.js';
 import { piece, big, line, patch } from './clothes3d.js';
 import { WEAR, WEAR_GROUP } from './wear3d.js';
 import { CAMP, CAMP_GROUP } from './camp3d.js';
-const { sin, cos, PI, hypot, max, min, abs, sqrt, atan2, exp, pow, sign, floor } = Math, TAU = PI * 2, H = PI / 2, bell = (x, w) => exp(-(x / w) * (x / w));
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, sqrt, atan2, exp, pow, sign, floor } = Math, TAU = PI * 2, H = PI / 2, bell = (x, w) => exp(-(x / w) * (x / w));
 const add = (id, ko, en, desc, slots, params, build, cam) => WEAR.push({ id: 'wear_' + id, ko, en, group: WEAR_GROUP, desc, slots, params, build: p => ground(build(p)), cam: { az: -28, el: 12, ...cam } });
 const off = (e, d) => ({ ...e, p: e.p.map((v, i) => v.map((c, k) => c + e.n[i][k] * d)) });
 // 상자 투영 결. 면마다 방향이 바뀌는 곳은 테두리가 가림

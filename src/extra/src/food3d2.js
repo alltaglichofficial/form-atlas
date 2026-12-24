@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { soft, lathe, rbox, sheet, boxUV } from './geo3d.js';
 import { rnd, mix, clamp, ease, many, tint, warp } from './kit3d.js';
 import { FOOD, FOOD_GROUP, ground, pipe, solid, aim, set, spots, egg, smin } from './food3d.js';
-const { sin, cos, PI, hypot, max, min, abs, floor, sqrt, atan2, exp, pow } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, exp, pow } = Math, TAU = PI * 2;
 const add = (id, ko, en, desc, slots, params, build, cam) => FOOD.push({ id: 'food_' + id, ko, en, group: FOOD_GROUP, desc, slots, params, build: p => ground(build(p)), cam: { az: -24, el: 22, ...cam } });
 const blobby = (x, y, z, s) => sin(x * 1.7 + s) * sin(y * 1.3 + s * 2.1) * sin(z * 1.9 - s) + .5 * sin(x * 3.1 - s * 1.7 + y) * sin(z * 2.7 + s);
 

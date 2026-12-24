@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { rbox, wob, TILE } from './geo3d.js';
 import { rnd, mix, clamp, move, join, col } from './kit3d.js';
-const { sin, cos, PI, max, min, abs, hypot, round, floor, ceil, sqrt } = Math, TAU = PI * 2;
+import { hypot } from './fast.js';
+const { sin, cos, PI, max, min, abs, round, floor, ceil, sqrt } = Math, TAU = PI * 2;
 export const TILES = [], TILE_GROUP = '타일';
 const area = P => P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
 // 다각형을 판 크기에 맞춰 자름
