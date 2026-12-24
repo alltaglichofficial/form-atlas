@@ -30,7 +30,7 @@ import './text3d4.js';
 import { mp4 } from './mp4.js';
 import { surface } from './surface.js';
 import { realStage, shade, floorShade, U, SOLID, GLASS, FLOOR_L } from './real3d.js';
-import { el, cardList, tallyOf } from './studio.js';
+import { stillOf, el, cardList, tallyOf } from './studio.js';
 import { solidify, toSTL, to3MF } from './print3d.js';
 import { printView } from './view3d.js';
 import { COAT } from './zoo3d.js';
@@ -291,10 +291,18 @@ function paint(kind, c, it, u, t) {
   if (last?.key !== kind + it.id) { g.renderer.setPixelRatio(1); g.renderer.setSize(c.width, c.height, false); build(S); last = { key: kind + it.id, S }; }
   (u == null ? fine : shoot)(S, u ?? (kind === 'camera' ? .3 : 0), c.width / c.height, t); const x = c.getContext('2d'); x.filter = grade(S) || 'none'; x.drawImage(g.canvas, 0, 0, c.width, c.height); x.filter = 'none'; hold(g);
 }
+// 목록 카드에 쓸 그림을 미리 찍음 (src/bake-cards.js에서 부름)
+export async function bakeCard(kind, id, w, h, k = 1.5) {
+  const it = kind === 'light' ? { id } : LISTS[kind][0].find(i => i.id === id), S = START[kind](it); if (!ready(S)) await wait(S);
+  const g = stage(); g.renderer.setPixelRatio(1); g.renderer.setSize(Math.round(w * k), Math.round(h * k), false); build(S); last = null; fine(S, kind === 'camera' ? .3 : 0, w / h, 1, 28); hold(g);
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = w; c.height = h; x.imageSmoothingQuality = 'high'; x.filter = grade(S) || 'none'; x.drawImage(g.canvas, 0, 0, w, h); return c.toDataURL('image/webp', .84);
+}
+export const bakeList = kind => kind === 'light' ? null : LISTS[kind][0].map(i => i.id);
 // 조명 카드: 같은 피사체가 이어지면 형상은 그대로 두고 빛만 바꿈
 const KEEP = ['_h', '_w', '_d', '_k', '_real', '_wide', '_dim', '_list'], lateLight = new Map();
-function lightThumb(id, c) {
-  if (live) { lateLight.set(c, id); return; } const S = START.light({ id }); if (!ready(S)) { wait(S).then(() => { if (c.isConnected) queue(() => lightThumb(id, c)); }); return; }
+function lightThumb(id, c, fresh) {
+  const pic = !fresh && stillOf('light', id); if (pic) { const i = new Image(); i.onload = () => c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); i.src = pic; return; }
+  if (live) { lateLight.set(c, id); return; } const S = START.light({ id }); if (!ready(S)) { wait(S).then(() => { if (c.isConnected) queue(() => lightThumb(id, c, fresh)); }); return; }
   const g = stage(), key = 'light:' + S.obj + S.scene, small = c.width < 400; g.renderer.setPixelRatio(1); g.renderer.setSize(small ? 480 : c.width, small ? Math.round(480 * c.height / c.width) : c.height, false);
   if (last?.key === key) { for (const k of KEEP) S[k] = last.S[k]; for (const m of g.setG.children) m.material.color.set(S.sceneMats.bg.c); dress(S); } else build(S); last = { key, S }; fine(S, 0, c.width / c.height, 1, small ? 8 : 20); const x = c.getContext('2d'); x.filter = grade(S) || 'none'; x.drawImage(g.canvas, 0, 0, c.width, c.height); x.filter = 'none'; hold(g);
 }
@@ -308,8 +316,8 @@ export const reset3d = () => { for (const k in st) st[k].group = ''; };
 const match = (q, text) => !q || q.trim().split(/\s+/).every(w => text.toLowerCase().includes(w.toLowerCase()));
 export function list3d(kind, ctx) {
   const [all, groups] = LISTS[kind], s = st[kind], T = ctx.types[kind]; s.relist = () => list3d(kind, ctx); jobs = []; last = null; const pool = all.filter(i => match(ctx.query, [i.ko, i.en, i.desc, i.group, i.id, T[0], '3d'].join(' '))); const items = pool.filter(i => !s.group || i.group === s.group);
-  cardList(ctx, { heading: T[2], desc: T[3], groups, tally: tallyOf(pool), state: s, items, thumbSize: () => kind === 'object' || kind === 'place' ? [560, 440] : kind === 'game' ? [800, 450] : [640, 400], cls: 'xStudioCard x3dCard', paintThumb: (c, it) => paint(kind, c, it), sub: i => i.en + ' · ' + i.group + (kind === 'camera' ? ` · ${i.sec}초` : ''),
-    hover: kind === 'game' || matchMedia('(prefers-reduced-motion: reduce)').matches ? null : (c, it, ms) => { try { if (kind === 'camera') paint(kind, c, it, min(it.loop ? 9 : 1.0, (ms / 1000 / it.sec) % (it.loop ? 1 : 1.25)), ms / 1000); else { if (last?.key !== kind + it.id) paint(kind, c, it); const S = last.S, a = S.cam.az; S.cam.az = a + Math.sin(ms / 1400) * (kind === 'hdri' ? 60 : 24); try { paint(kind, c, it, 0, ms / 1000); } finally { S.cam.az = a; } } } catch {} },
+  cardList(ctx, { heading: T[2], desc: T[3], groups, tally: tallyOf(pool), state: s, items, thumbSize: () => kind === 'object' || kind === 'place' ? [560, 440] : kind === 'game' ? [800, 450] : [640, 400], cls: 'xStudioCard x3dCard', still: it => stillOf(kind, it.id), paintThumb: (c, it) => paint(kind, c, it), sub: i => i.en + ' · ' + i.group + (kind === 'camera' ? ` · ${i.sec}초` : ''),
+    hover: kind !== 'camera' || matchMedia('(prefers-reduced-motion: reduce)').matches ? null : (c, it, ms) => { try { paint(kind, c, it, min(it.loop ? 9 : 1.0, (ms / 1000 / it.sec) % (it.loop ? 1 : 1.25)), ms / 1000); } catch {} },
     open: i => openStage(kind, items[i], items, ctx) });
   refill(kind);
 }

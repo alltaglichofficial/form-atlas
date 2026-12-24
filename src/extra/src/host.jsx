@@ -5,7 +5,7 @@ import { LIGHT_LIST, label, thumb, openLight, download } from './light.js';
 import REACT_ITEMS from './react-index.js';
 import { listFight, fightCount, FIGHT_GROUPS } from './fight.js';
 import { listFrames, glassCards, pixelExt, v16Counts } from './v16.js';
-import { studioCleanup } from './studio.js';
+import { studioCleanup, stillOf, stillImg } from './studio.js';
 import { listFabric, fabricCount, resetFabric, PATTERNS } from './fabric.js';
 import { listMockup, mockCount, resetMockup, samplePrint, sampleReady, loadSampleFonts, MOCKS } from './mockup.js';
 import { listText, textCount, resetText, TEXTFX } from './textfx.js';
@@ -16,6 +16,7 @@ const LIST25 = { fabric: listFabric, mockup: listMockup, textfx: listText, gradi
 import { list3d, counts3d, reset3d, useMaterials, openStage } from './stage3d.js';
 import { listMini, openMini, miniCount, resetMini, bakeMini, MINIS } from './mapmini.js';
 export { list3d, counts3d, reset3d, useMaterials, openStage, listMini, openMini, miniCount, resetMini, bakeMini, MINIS };
+export { bakeCard, bakeList } from './stage3d.js';
 const fightState = { group: '' };
 
 const el = (p, tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; p && p.append(e); return e; };
@@ -46,7 +47,7 @@ function pumpThumbs() {
   const step = () => {
     // 화면에 보이는 카드부터
     const near = thumbQueue.findIndex(j => { const r = j.canvas.getBoundingClientRect(); return r.bottom > -80 && r.top < innerHeight + 80; }), job = thumbQueue.splice(Math.max(0, near), 1)[0];
-    if (job && job.canvas.isConnected) { try { thumb(job.id, job.canvas); job.canvas.parentElement?.classList.add('ready'); } catch (e) { console.warn(e); } }
+    if (job && job.canvas.isConnected) { try { thumb(job.id, job.canvas, job.fresh); job.canvas.parentElement?.classList.add('ready'); } catch (e) { console.warn(e); } }
     if (thumbQueue.length) setTimeout(step, 0); else thumbBusy = false;
   };
   setTimeout(step, 30);
@@ -71,11 +72,11 @@ export function list(tabKey, ctx) {
     const items = lightItems(ctx);
     for (const l of items) {
       const card = el(g, 'button', 'gCard xCard xLight'); card.setAttribute('aria-label', label(l) + ' 조명 열기');
-      const tile = el(card, 'div', 'xThumb'); const c = el(tile, 'canvas'); c.width = 640; c.height = 400;
+      const tile = el(card, 'div', 'xThumb'); const pic = stillOf('light', l.id); let c = null; if (pic) stillImg(tile, pic); else { c = el(tile, 'canvas'); c.width = 640; c.height = 400; }
       if (l.fx) el(tile, 'em', 'xBadge', { fire: '깜빡임', pass: '움직임', haze: '빛줄기', water: '움직임', sweep: '움직임', cone: '빛기둥' }[l.fx]);
       el(card, 'strong', '', label(l)); el(card, 'small', '', l.en + ' · ' + l.tags[0]);
       card.onclick = () => openLight(l.id, { list: () => items, say: ctx.say, dirty: id => refresh(id), closed: () => {} });
-      card.dataset.id = l.id; thumbQueue.push({ id: l.id, canvas: c });
+      card.dataset.id = l.id; if (c) thumbQueue.push({ id: l.id, canvas: c });
     }
     pumpThumbs();
   } else {
@@ -93,7 +94,7 @@ export function list(tabKey, ctx) {
 }
 function lightItems(ctx, f = filterState.light) { return LIGHT_LIST.filter(l => (!f || l.tags.includes(f)) && match(ctx.query, [l.ko, l.en, l.desc, l.id, ...l.tags].join(' '))); }
 function reactItems(ctx, f = filterState.react) { return REACT_ITEMS.filter(it => (!f || it.group === f) && match(ctx.query, [it.ko, it.en, it.desc, it.group, it.id, 'react'].join(' '))); }
-function refresh(id) { const card = document.querySelector(`.xLight[data-id="${id}"] canvas`); if (card) { thumbQueue.push({ id, canvas: card }); pumpThumbs(); } }
+function refresh(id) { const tile = document.querySelector(`.xLight[data-id="${id}"] .xThumb`); if (!tile) return; let c = tile.querySelector('canvas'); if (!c) { tile.querySelector('.xStill')?.remove(); c = document.createElement('canvas'); c.width = 640; c.height = 400; tile.prepend(c); } thumbQueue.push({ id, canvas: c, fresh: true }); pumpThumbs(); }
 
 // ───── 리액트 상세 ─────
 function openReact(item, items, ctx) {

@@ -8,6 +8,7 @@
 .xThumb.ready{animation:none;background:#111}
 .xThumb canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .35s}
 .xThumb.ready canvas{opacity:1}
+.xStill{width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity .25s}.xThumb.ready .xStill{opacity:1}.xThumb .xLive{position:absolute;inset:0}
 .xBadge{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:99px;background:#000a;color:#fff;font:600 11px var(--sans,system-ui);font-style:normal;backdrop-filter:blur(6px)}
 @keyframes xShine{to{background-position:-150% 0}}
 .xReact{cursor:default}

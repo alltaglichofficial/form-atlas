@@ -71,7 +71,7 @@ export const label = l => (l.no ? String(l.no).padStart(2, '0') : '00') + ' ' + 
 
 // 카드와 편집 화면은 3D 무대(stage3d.js)가 그림. 정물·흉상 위에 이 조명을 비춤
 let RIG = null; export const useRig = r => { RIG = r; };
-export const thumb = (id, target) => RIG.thumb(id, target);
+export const thumb = (id, target, fresh) => RIG.thumb(id, target, fresh);
 export const openLight = (id, ui) => RIG.open(id, ui);
 export const lightReset = id => { PRESETS[id] = structuredClone(ORIGINAL[id]); };
 export const LIGHT_FIELDS = [['키 밝기', 'key', 'i', 0, 8, .05], ['키 방향', 'key', 'az', -180, 180, 1, '°'], ['키 높이', 'key', 'el', 3, 89, 1, '°'], ['키 퍼짐', 'key', 'ang', .1, 1.1, .01], ['가장자리 부드러움', 'key', 'pen', 0, 1, .01], ['보조광', 'fill', 'i', 0, 4, .05], ['뒤쪽 빛', 'rim', 'i', 0, 4, .05], ['공간광', 'room', 2, 0, 3, .01], ['노출', null, 'exposure', .4, 1.6, .01], ['그림자 농도', null, 'shadow', 0, .8, .01], ['반사', null, 'reflections', 0, 4, .05]];

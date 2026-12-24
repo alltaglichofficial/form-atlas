@@ -1,7 +1,7 @@
 // 지도 미니어처 메뉴: 지역을 고르는 지도, 모형 미리보기, 프린트 파일 저장
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
-import { el, cardList, tallyOf } from './studio.js';
+import { stillOf, el, cardList, tallyOf } from './studio.js';
 import { download } from './light.js';
 import { load, make, keyOf, START, LAYERS, vtile, demTile } from './mini3d.js';
 import { lon2x, lat2y, x2lon, y2lat } from './mapdata.js';
@@ -52,7 +52,7 @@ const st = { group: '', relist: null }; export const resetMini = () => { st.grou
 const own = { id: 'mini_own', group: '', ko: '지역 직접 고르기', en: 'Pick any place', desc: '동네 이름을 찾거나 지도를 끌어서, 원하는 곳을 원하는 크기로 잘라 내요.' };
 export function listMini(ctx) {
   const T = ctx.types.mini, q = (ctx.query || '').trim().toLowerCase(), hit = MINIS.filter(m => !q || q.split(/\s+/).every(w => [m.ko, m.en, m.desc, m.group, '지도 미니어처 3d 프린트 지형 도시 모형'].join(' ').toLowerCase().includes(w))), items = [...(!st.group && (!q || /지도|지역|동네|미니어처|프린트/.test(q)) ? [own] : []), ...hit.filter(m => !st.group || m.group === st.group)]; st.relist = () => listMini(ctx);
-  cardList(ctx, { heading: T[2], desc: T[3], groups: MINI_GROUPS, tally: tallyOf(hit), state: st, items, thumbSize: () => [560, 440], cls: 'xStudioCard x3dCard', sub: i => i === own ? '이름 검색, 지도에서 끌어서 고르기' : `${i.en} · 한 변 ${i.km}km`, paintThumb: (c, it) => { const src = window.__mini?.[it.id]; if (!src) return; const i = new Image(); i.onload = () => { c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); }; i.src = src; }, open: i => openMini(items[i], ctx) });
+  cardList(ctx, { heading: T[2], desc: T[3], groups: MINI_GROUPS, tally: tallyOf(hit), state: st, items, thumbSize: () => [560, 440], cls: 'xStudioCard x3dCard', still: i => stillOf('mini', i.id), sub: i => i === own ? '이름 검색, 지도에서 끌어서 고르기' : `${i.en} · 한 변 ${i.km}km`, paintThumb: (c, it) => { const src = window.__mini?.[it.id]; if (!src) return; const i = new Image(); i.onload = () => { c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); }; i.src = src; }, open: i => openMini(items[i], ctx) });
 }
 const PALS = { nature: ['자연색', {}], plaster: ['석고', Object.fromEntries(Object.keys(LAYERS).map(k => [k, k === 'text' ? '#ffffff' : k === 'plate' ? '#d9d5cb' : '#e9e6de'])).valueOf()], ink: ['먹색', { ground: '#4b4f55', green: '#43494a', water: '#23272d', road: '#8b8f92', trail: '#d9b45f', building: '#c9cac7', accent: '#d9b45f', peak: '#f0ede4', plate: '#23272d', text: '#d9b45f' }], wood: ['나무', { ground: '#c39b6c', green: '#a98355', water: '#6d4d34', road: '#e3c79c', trail: '#5a3420', building: '#e2c497', accent: '#5a3420', peak: '#4a2a1a', plate: '#6d4d34', text: '#e3c79c' }] };
 const colors = o => ({ ...Object.fromEntries(Object.entries(LAYERS).map(([k, v]) => [k, v[1]])), ...PALS[o.pal || 'nature'][1] });

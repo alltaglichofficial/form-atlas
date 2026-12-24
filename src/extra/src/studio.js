@@ -89,7 +89,10 @@ export function openStudio(mod, start, items, ctx) {
 let io = null;
 // 묶음별 개수 세기: 그룹 조건을 뺀 목록과 묶음 이름을 돌려주는 함수로
 export const tallyOf = (pool, groupOf = i => i.group) => { const n = new Map(); for (const i of pool) n.set(groupOf(i), (n.get(groupOf(i)) || 0) + 1); return t => t ? n.get(t) || 0 : pool.length; };
-export function cardList(ctx, { heading, desc, groups, state, items, thumbSize, paintThumb, open, badge, sub, cls = 'xStudioCard', hover, mod, tally }) {
+// 미리 찍어 둔 카드 그림 (src/bake-cards.js로 구움)
+export const stillOf = (kind, id) => (kind === 'game' ? window.__game : kind === 'mini' ? window.__mini : window.__cards?.[kind])?.[id];
+export function stillImg(tile, src) { const m = el(tile, 'img', 'xStill'); m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; m.draggable = false; m.onload = () => tile.classList.add('ready'); m.src = src; return m; }
+export function cardList(ctx, { still, heading, desc, groups, state, items, thumbSize, paintThumb, open, badge, sub, cls = 'xStudioCard', hover, mod, tally }) {
   io?.disconnect(); const g = ctx.grid; g.replaceChildren(); g.className = 'gList xList'; ctx.more.hidden = true; ctx.heading.textContent = heading; ctx.desc.textContent = desc;
   const p = ctx.filters; p.replaceChildren();
   if (groups) for (const t of ['', ...groups]) { const b = el(p, 'button', state.group === t ? 'on' : '', t || '전체'); if (tally) el(b, 'small', 'fCount', String(tally(t))); b.onclick = () => { state.group = t; state.relist(); }; }
@@ -98,10 +101,13 @@ export function cardList(ctx, { heading, desc, groups, state, items, thumbSize, 
   io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target._job); pump(); } }, { rootMargin: '300px' });
   items.forEach((it, i) => {
     const box = mod ? el(g, 'div', 'gCard xCard ' + cls) : g, card = el(box, 'button', mod ? 'xOpenCard' : 'gCard xCard ' + cls); card.setAttribute('aria-label', it.ko + ' 열기');
-    const tile = el(card, 'div', 'xThumb'); const [w, h] = thumbSize(it); const c = el(tile, 'canvas'); c.width = w; c.height = h; tile.style.aspectRatio = w + '/' + h;
+    const tile = el(card, 'div', 'xThumb'); const [w, h] = thumbSize(it), pic = !mod && still?.(it); let c = null; if (pic) stillImg(tile, pic); else { c = el(tile, 'canvas'); c.width = w; c.height = h; } tile.style.aspectRatio = w + '/' + h;
     if (badge) el(tile, 'em', 'xBadge', badge(it));
     el(card, 'strong', '', it.ko); el(card, 'small', '', sub ? sub(it) : it.en);
-    const job = { c, it }; card.onclick = () => open(i); tile._job = job; io.observe(tile);
+    card.onclick = () => open(i);
+    // 찍어 둔 그림이 있으면 3D는 켜지 않음. 움직임이 내용인 카메라 카드만 올렸을 때 재생
+    if (pic) { if (hover) { let id = 0; card.onpointerenter = () => { const my = ++id, t0 = performance.now(), v = el(tile, 'canvas', 'xLive'); v.width = w; v.height = h; const f = now => { if (my !== id || !card.isConnected) return; hover(v, it, now - t0); requestAnimationFrame(f); }; requestAnimationFrame(f); }; card.onpointerleave = () => { id++; tile.querySelector('.xLive')?.remove(); }; } return; }
+    const job = { c, it }; tile._job = job; io.observe(tile);
     if (mod) { job.row = comboRow(box, mod.combos(it), mod.picks.get(it.id), k => { mod.picks.set(it.id, k); queue.push({ c, it }); pump(); }); }
     if (hover) { let id = 0; card.onpointerenter = () => { const my = ++id, t0 = performance.now(); const f = now => { if (my !== id || !card.isConnected) return; hover(c, it, now - t0); requestAnimationFrame(f); }; requestAnimationFrame(f); }; card.onpointerleave = () => { id++; paintThumb(c, it); }; }
   });

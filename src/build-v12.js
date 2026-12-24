@@ -6,6 +6,8 @@ let html = fs.readFileSync(src, 'utf8')
 
 // 뷰어로 구운 구체 썸네일(baked/orbs-*.json) 합치기
 function bakedOrbs(){const d=__dirname+"/baked",o={};if(fs.existsSync(d))for(const f of fs.readdirSync(d).sort())if(/^orbs-/.test(f))Object.assign(o,JSON.parse(fs.readFileSync(d+"/"+f,"utf8")));return JSON.stringify(o)}
+// 미리 찍은 3D 카드 그림(baked/cards/<묶음>/<이름>.webp) 합치기
+function bakedCards(){const d=__dirname+'/baked/cards',o={};if(fs.existsSync(d))for(const k of fs.readdirSync(d).sort()){o[k]={};for(const f of fs.readdirSync(d+'/'+k).sort())if(f.endsWith('.webp'))o[k][f.slice(0,-5)]='data:image/webp;base64,'+fs.readFileSync(d+'/'+k+'/'+f).toString('base64')}return JSON.stringify(o)}
 function once(oldText, newText, label) {
   const i = html.indexOf(oldText)
   if (i < 0) throw Error('못 찾음: ' + label)
@@ -28,6 +30,7 @@ once("{go(k);if(k==='actor'){group='신규';grid()}}", "{go(k);if(k==='pbr'||k==
 once("return '<!--\\n'+lic+'\\n-->\\n'+icons[s.id].replace(", "return '<!--\\n'+(window.__iconLic?__iconLic(s):lic)+'\\n-->\\n'+icons[s.id].replace(/currentColor/g,s.color).replace(", 'v23 아이콘 라이선스·채움색')
 once("field(d,'선 굵기','stroke',[.5,4,.1]);$('explain').textContent='Lucide · SVG 벡터 경로와 라이선스가 함께 저장됩니다.'", "if(s.set!=='F')field(d,'선 굵기','stroke',[.5,4,.1]);$('explain').textContent=({T:'Tabler · ',F:'Tabler 채움 · ',K:'Form Atlas가 그린 아이콘 · '}[s.set]||'Lucide · ')+'SVG 벡터 경로와 라이선스가 함께 저장됩니다.'", 'v23 아이콘 설정')
 once("row('stroke','선 굵기 보정')", "if(s.set!=='F')row('stroke','선 굵기 보정')", 'v23 채움 굵기 숨김')
+once("if(k==='glass'){field(d,'불투명도','alpha',[0,100]);field(d,'배경 흐림','blur',[0,36])}", "if(k==='glass'){s.reliefNo??=Math.max(0,__glass34.RELIEF.indexOf(s.relief||''));field(d,'뒤 배경','scene',__glass34.SCENE);field(d,'굴절 무늬','reliefNo',__glass34.NAME,()=>{s.relief=__glass34.RELIEF[+s.reliefNo];redraw()});field(d,'무늬 간격','pitch',[4,60]);field(d,'무늬 깊이','refract',[0,140]);field(d,'가장자리 렌즈','edge',[0,70]);field(d,'색 갈라짐','split',[0,100]);field(d,'불투명도','alpha',[0,100]);field(d,'배경 흐림','blur',[0,36,.1])}", 'v34 유리 설정')
 const v22 = require('./v22-list.js'), n22 = v22.styles.split('\n').length, n30s = 18
 once("layered paper cut art poster|페이퍼컷 포스터`)", "layered paper cut art poster|페이퍼컷 포스터\n" + v22.styles + "`)", 'v22 도감 목록')
 once("function poster(i){\n let c=canvas(),g=c.getContext('2d'),pi=Math.PI", `const posterFonts=()=>Promise.all([AtlasExtra.loadShots(),AtlasExtra.loadFonts(window.__styleFonts)])
@@ -326,6 +329,8 @@ html = head + html.slice(headEnd)
 const design = require('./v26-design.js'), {recolor} = design
 design(html, once, v => v === undefined ? html : (html = v))
 {const h = html.indexOf('<script id="license"'); html = recolor(html.slice(0, h)) + html.slice(h)}
+// v34 릴스 장면 다시 입히기 (v34-scenes.js, v34-scenes.css)
+require('./v34-scenes.js')(() => html, v => { html = v })
 
 // v28 이미지 오버레이 색 조합: 사진 톤을 바꾼 뒤 질감을 얹음 (src/extra/src/combos.js)
 once("let card=btn(p,'',()=>detail(isStyle,i),'gCard')", "let box=isStyle?p:el(p,'div','gCard xCard'),card=btn(box,'',()=>detail(isStyle,i),isStyle?'gCard':'xOpenCard')", 'v28 오버레이 카드')
@@ -375,7 +380,7 @@ ${design.runtime}
 ${fs.readFileSync(__dirname + "/v12-features.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v13-quality.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v13-extra-glue.js", "utf8")}
-${recolor(fs.readFileSync(__dirname + "/v14-reels.js", "utf8"))}
+${fs.readFileSync(__dirname + "/v14-reels.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v15-glue.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v15-scenes.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v16-glue.js", "utf8")}
@@ -383,6 +388,7 @@ ${fs.readFileSync(__dirname + "/v25-tabs.js", "utf8")}
 window.__pbrOrbs=${bakedOrbs()};
 ${fs.readFileSync(__dirname + "/v24-overlay.js", "utf8").replace("/*V30*/", () => Object.entries(OV30.shaders).map(([k, [pre, code]]) => `F[${k}]=${pre ? pre + "+" : ""}` + "`" + code + "`").join("\n"))}
 window.__game=${fs.existsSync(__dirname+'/baked/game.json')?fs.readFileSync(__dirname+'/baked/game.json','utf8'):'{}'};
+window.__cards=${bakedCards()};
 window.__mini=${fs.existsSync(__dirname+'/baked/mini.json')?fs.readFileSync(__dirname+'/baked/mini.json','utf8'):'{}'};
 window.__still19=${fs.existsSync(__dirname+'/baked/stills.json')?fs.readFileSync(__dirname+'/baked/stills.json','utf8'):'[]'};
 ${fs.readFileSync(__dirname + "/v19-pbr.js", "utf8")}
@@ -393,6 +399,7 @@ ${fs.readFileSync(__dirname + "/v25-view.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v22-more.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v31-optics.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v30-buttons.js", "utf8")}
+${fs.readFileSync(__dirname + "/v34-glass.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v30-styles.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v33-styles.js", "utf8")}
 const __icons23=${JSON.stringify(ICONS23)}

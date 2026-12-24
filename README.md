@@ -29,6 +29,9 @@ node build.mjs
 | `src/v21-fit.js` | 불러온 3D 파일(GLB·OBJ·STL)의 크기와 모양에 무늬를 맞추는 기능 |
 | `src/v22-more.js`, `src/v22-list.js` | 추가한 스타일 도감·SNS 템플릿·유리 버튼의 그림과 목록 |
 | `src/v30-buttons.js` | 유리 버튼 18종과 표면 효과 21종. 나무·돌·천 같은 질감을 작은 SVG로 그림 |
+| `src/v34-glass.js` | 유리 버튼 62종. 뒤 배경이 실제로 휘어 보이는 굴절과 표면 무늬 20가지 |
+| `src/v34-scenes.js`, `src/v34-scenes.css`, `src/v14-reels.js` | 릴스 장면 351칸의 색·한글 문구·아이콘·사진 |
+| `src/bake-cards.js`, `src/baked/cards/` | 3D 카드에 쓰는 미리 찍은 그림과 그것을 찍는 도구 |
 | `src/v30-styles.js` | 스타일 도감 추가분 17종의 그림. 이름과 설명은 `src/v22-list.js` |
 | `src/v33-styles.js` | 스타일 도감 1~27번을 다시 그린 그림과 새 스타일 18종. 카드는 화면에 보일 때 그리고 PNG는 2160px로 저장 |
 | `src/v31-optics.js` | 광학 버튼 추가분 21종의 셰이더 |
