@@ -57,7 +57,7 @@ node build.mjs
 | `src/extra/src/swim3d.js` | 수영 용품 32종 |
 | `src/extra/src/kit3d.js` | 기와지붕, 나뭇가지, 풀, 매끈한 몸 같은 공통 형태 도구 |
 | `src/extra/src/real3d.js`, `surface.js`, `mp4.js` | 사물을 실제처럼 보이게 하는 그림자·빛 계산, 표면의 결, 프레임이 정확한 MP4 저장 |
-| `src/extra/src/scenes3d.js`, `text3d.js`, `hdri.js`, `camera3d.js` | 장면 세트 47종, 3D 글자 50종, HDRI 환경 48종, 카메라 움직임 46종. 추가분은 이름 끝에 `2`, `3`이 붙은 파일에 있음 |
+| `src/extra/src/scenes3d.js`, `text3d.js`, `hdri.js`, `camera3d.js` | 장면 세트 55종, 3D 글자 50종, HDRI 환경 48종, 카메라 움직임 46종. 추가분은 이름 끝에 `2`, `3`, `4`가 붙은 파일에 있음 |
 | `src/baked/` | 미리 만든 썸네일 (`src/bake.js`로 생성) |
 
 ## 출처

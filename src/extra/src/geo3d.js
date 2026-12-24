@@ -50,7 +50,10 @@ export const cyl = (r, h, b = .2, seg = 96) => lathe(soft([[0, 0], [r, 0, b], [r
 export const ball = (r, seg = 64) => { const g = lathe(Array.from({ length: 49 }, (_, i) => { const a = -PI / 2 + PI * i / 48; return [max(0, cos(a) * r), r + sin(a) * r]; }), { seg }); return g; };
 export function tube(points, r, { n = 80, seg = 14, closed = false } = {}) { const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), closed, 'centripetal'); return boxUV(new THREE.TubeGeometry(c, n, r, seg, closed)); }
 // 매개변수 면: fn(u, v) → [x, y, z]
+// 장면에 여러 개 넣을 때 면 수를 줄이는 비율 (put의 _d)
+export const detail = { k: 1 };
 export function sheet(nu, nv, fn, { closeU = false, su = 1, sv = 1, flip = false } = {}) {
+  if (detail.k !== 1) { nu = Math.max(Math.min(nu, 8), Math.round(nu * detail.k)); nv = Math.max(Math.min(nv, 8), Math.round(nv * detail.k)); }
   const pos = [], uv = [], idx = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { pos.push(...fn(i / nu, j / nv)); uv.push(i / nu * su, j / nv * sv); }
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + 1, d = a + nu + 1; flip ? idx.push(a, d + 1, b, a, d, d + 1) : idx.push(a, b, d + 1, a, d + 1, d); }
   const g = make(pos, null, uv, idx); g.computeVertexNormals();
