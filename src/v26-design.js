@@ -31,19 +31,19 @@ function region(html, from, to) {
 }
 
 const TEMPLATES = `[
-['소재 카탈로그','손에 남는 표면','제3호  나무와 흙','#efece4','#23241f'],
+['소재 카탈로그','손에 남는 표면','제3호  나무와 연장','#efece4','#23241f'],
 ['팝업 공지','성수에서 열흘만','12월 5일부터 14일까지  11시–20시','#a8401f','#f7efe2'],
-['밀착 인화','스물네 장 중 여섯','필름 no. 0417','#f2f0ea','#1e1f1c'],
+['밀착 인화','스물네 장 중 여섯','동네 동물 사진전  필름 no. 0417','#f2f0ea','#1e1f1c'],
 ['신제품 견본','체크 울, 겨울 색','먼저 만져 보기  12월 11일','#dfd8ca','#26231d'],
 ['전시 초대','돌이 식는 동안','2027. 1. 9 – 2. 21  평일 10시–18시','#f6f3ec','#2a2924'],
-['색 견본','산호 자갈 07','새로 나온 색  벽 미장 · 바닥','#fbfaf6','#24231f'],
+['색 견본','솔잎 청록 07','새로 나온 색  벽 페인트','#fbfaf6','#24231f'],
 ['가격 안내','두 장부터 30% 할인','타일 전 품목  재고 소진 때까지','#2f4a45','#f1ead9'],
-['작업 일지','비 온 다음 날','이끼가 가장 푸른 날이었다','#e6dfd0','#37392f']]`
+['작업 일지','비 온 다음 날','우산을 펴 말리는 아침','#e6dfd0','#37392f']]`
 const PHOTOS = `['walnut','brick_wall_001','forest_leaves_02','wool_boucle','marble_cliff_02','coral_gravel','floor_tiles_06','mossy_rock']`
 const SERIF = `"Nanum Myeongjo",Batang,"AppleMyungjo",serif`, SANS = `"Apple SD Gothic Neo","Malgun Gothic",sans-serif`
 const DRAW = `case 0:art(0,0,1080,H*.6);type(title,64,H*.6+178,124*n,'700 ${SERIF}','left');rect(64,H-150,952,2,b);type(sub,64,H-78,34,'400 ${SANS}','left');break
 case 1:type(title,64,196,120*n,'700 ${SANS}','left');type(sub,64,268,36,'400 ${SANS}','left');art(230,350,850,H-350);break
-case 2:{let w=452,h=(H-400)/3;for(let j=0;j<6;j++){let X=64+(j%2)*(w+48),Y=64+(j/2|0)*(h+34),O=o.x,P=o.y,Z=o.zoom;o.zoom=Z*(1.5+j%3*.35);o.x=O+[-22,18,8,-30,26,-6][j];o.y=P+[14,-20,26,-8,-24,18][j];art(X,Y,w,h);o.x=O;o.y=P;o.zoom=Z;type(String(j+12),X,Y+h+25,20,'400 ${SANS}','left')}
+case 2:{let w=452,h=(H-400)/3,I0=img,cs=!o.user&&img.__set;for(let j=0;j<6;j++){if(cs)img=cs[j];let X=64+(j%2)*(w+48),Y=64+(j/2|0)*(h+34),O=o.x,P=o.y,Z=o.zoom;if(!cs){o.zoom=Z*(1.5+j%3*.35);o.x=O+[-22,18,8,-30,26,-6][j];o.y=P+[14,-20,26,-8,-24,18][j]}art(X,Y,w,h);o.x=O;o.y=P;o.zoom=Z;type(String(j+12),X,Y+h+25,20,'400 ${SANS}','left')}img=I0
 g.strokeStyle='#b5401f';g.lineWidth=9;g.lineCap='round';g.beginPath();g.ellipse(64+w*1.5+48,64+h*1.5+34,w*.53,h*.57,-.06,.3,6.75);g.stroke()
 type(title,64,H-118,84*n,'700 ${SANS}','left');type(sub,64,H-58,32,'400 ${SANS}','left')}break
 case 3:art(0,0,1080,H);rect(64,H-420,640,356,a);g.fillStyle=b;g.beginPath();g.arc(652,H-372,13,0,7);g.fill();type(title,104,H-232,72*n,'700 ${SANS}','left',b,560);type(sub,104,H-120,30,'400 ${SANS}','left',b,560);break
@@ -67,7 +67,7 @@ module.exports = function (html, once, set) {
   once('svg{width:19px;height:19px;', 'svg:where(:not(.xFit *,.xMountBig *)){width:19px;height:19px;', '샘플 안 아이콘 크기'); once('button.on,.primary{background:', 'button.on:where(:not(.xFit *,.xMountBig *)),.primary{background:', '샘플 안 선택 버튼')
   html = set()
   const last = "'COLLECTED MOMENTS','#e9deca','#3c4730']"; let a = html.indexOf("const templates=[\n['편집숍 표지'"), b = html.indexOf(last, a) + last.length; if (a < 0 || b < 0) throw Error('템플릿 목록')
-  html = html.slice(0, a) + `let snsPics=null\nasync function loadSns(){if(!snsPics)snsPics=Promise.all(${PHOTOS.replace("'walnut'", "'dark_wood'")}.map(async id=>{let m=mats.find(x=>x.id===id),im=new Image;im.src=(m||mats[0]).files[0];await im.decode();return im}));return snsPics}\nconst templates=` + TEMPLATES.slice(0, -1) + html.slice(b)
+  html = html.slice(0, a) + `const SNSPIC=${require('fs').readFileSync(__dirname + '/baked/sns-pics.json', 'utf8')};let snsPics=null\nasync function loadSns(){if(!snsPics)snsPics=Promise.all(${PHOTOS.replace("'walnut'", "'dark_wood'")}.map(async(id,i)=>{let one=async u=>{let im=new Image;im.src=u;await im.decode();return im},q=SNSPIC[i];if(Array.isArray(q)){let a=await Promise.all(q.map(one));a[0].__set=a;return a[0]}let m=mats.find(x=>x.id===id);return one(q||(m||mats[0]).files[0])}));return snsPics}\nconst templates=` + TEMPLATES.slice(0, -1) + html.slice(b)
   a = html.indexOf("case 0:art(68,220,944,H-390)"); b = html.indexOf('default:__more22.post', a); if (a < 0 || b < 0) throw Error('템플릿 그리기')
   html = html.slice(0, a) + DRAW + html.slice(b)
   set(html)
