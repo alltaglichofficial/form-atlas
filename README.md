@@ -64,6 +64,8 @@ node build.mjs
 | `src/extra/src/yard3d.js` | 물뿌리개·장화·토분·선인장·허브 상자 등 정원·화분 9종 |
 | `src/extra/src/folk3d.js` | 청사초롱·갓·옹기·자개함·노리개·맷돌 등 전통 소품 12종 |
 | `src/extra/src/sci3d.js` | 현미경·플라스크·청진기·망원경·DNA 모형·구급상자 등 과학·의료 소품 12종 |
+| `src/extra/src/ride3d2.js` | 스쿠터·헬리콥터·굴착기·증기 기관차·복엽기·잠수함과, 길을 따라 단면이 바뀌는 몸을 만드는 도구 |
+| `src/extra/src/hand3d.js` | 전동 드릴·접이사다리·안전모·대나무 찜기·커피 그라인더·조리도구 통 |
 | `src/extra/src/zoo3d.js`, `zoo3d2.js`, `zoo3d3.js`, `zoo3d4.js` | 코끼리·부엉이·꿀벌·금붕어 등 동물 25종과 털 심기 도구 |
 | `src/extra/src/breed3d.js`, `dog3d.js`, `catbreed3d.js` | 개·고양이 품종용 뼈대와 강아지 7종, 고양이 4종 |
 | `src/extra/src/reptile3d.js`, `insect3d.js` | 도마뱀·뱀·악어·도롱뇽 12종, 장수풍뎅이·사마귀·잠자리·거미 등 곤충·벌레 13종 |
@@ -89,7 +91,7 @@ node build.mjs
 | `src/extra/src/shape3d.js` | 3D 사물·동물의 너비·높이·깊이, 머리·다리·통통함, 휘기·비틀기·부풀리기 조절 |
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
-| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 605종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
+| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 617종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
 | `src/extra/src/places3d.js` | 도시·자연 145종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/climb3d.js`, `climb3d2.js` | 클라이밍 홀드 29종, 발홀드 9종, 볼륨·벽 19종 |
