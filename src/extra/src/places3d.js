@@ -11,6 +11,8 @@ import './world3d4.js';
 import './world3d5.js';
 import './world3d6.js';
 import './world3d7.js';
+import './world3d8.js';
+import './world3d9.js';
 import './korea3d4.js';
 import './korea3d5.js';
 import { PARK2, CITY2 } from './urban3d.js';
