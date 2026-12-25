@@ -30,6 +30,7 @@ import './rework3d.js';
 import './rework3d2.js';
 import './rework3d3.js';
 import './rework3d4.js';
+import './rework3d5.js';
 import './town3d2.js';
 import './town3d3.js';
 import './town3d4.js';
