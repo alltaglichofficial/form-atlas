@@ -1,6 +1,6 @@
 // node serve.js → http://localhost:5174 완성본, /web/ 웹용 (개발용)
 const http=require('http'),fs=require('fs'),path=require('path'),R=__dirname,S=path.join(R,'src'),W=path.join(R,'dist'),PORT=5174
-const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.mp3':'audio/mpeg','.webm':'video/webm','.woff2':'font/woff2'}
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.mp3':'audio/mpeg','.webm':'video/webm','.woff2':'font/woff2','.bin':'application/octet-stream'}
 http.createServer((q,r)=>{let u;try{u=decodeURIComponent(q.url.split('?')[0])}catch{r.writeHead(400);return r.end()}
  // 썸네일 굽기용: 이 페이지에서만 src/baked/ 에 저장 가능
  if(q.method==='POST'&&/^\/baked\/[\w-]+\.json$/.test(u)&&q.headers.origin==='http://localhost:'+PORT){const w=fs.createWriteStream(path.join(S,u));q.pipe(w);w.on('finish',()=>r.end('ok'));return}

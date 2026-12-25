@@ -2,7 +2,7 @@
 // 사용: node build.js && node web.js <사이트 주소>   → dist/web/
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),R=__dirname
 const base=(process.argv[2]||'http://localhost:5174/web').replace(/\/$/,''),out=path.join(R,'dist/web')
-const EXT={'font/woff2':'woff2','image/webp':'webp','image/jpeg':'jpg','image/png':'png','audio/mpeg':'mp3','video/webm':'webm'}
+const EXT={'font/woff2':'woff2','image/webp':'webp','image/jpeg':'jpg','image/png':'png','audio/mpeg':'mp3','video/webm':'webm','application/x-atlas':'bin'}
 let html=fs.readFileSync(path.join(R,'dist/Atlas-HD.html'),'latin1')
 function once(a,b){a=Buffer.from(a).toString('latin1');b=Buffer.from(b).toString('latin1');if(html.split(a).length!==2)throw Error('위치 확인 필요: '+a);html=html.replace(a,()=>b)}
 // 파일 주소도 바이트로 읽기 (맵 저장, 소재 ZIP, 소리 저장)

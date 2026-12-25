@@ -79,7 +79,10 @@ node build.mjs
 | `src/extra/src/shoe3d.js` | 운동화·워커·첼시부츠·로퍼·하이힐·플랫슈즈·슬리퍼 7종 |
 | `src/extra/src/bag3d.js` | 핸드백·보스턴백·벨트·진주 목걸이·벙거지 5종 |
 | `src/extra/src/clothes3d.js` | 티셔츠·후드티·청바지·패딩·원피스 등 옷 10종 |
-| `src/extra/src/mapmini.js` | 지도 미니어처 메뉴. 지역을 고르는 지도, 이름 찾기, 모형 미리보기와 저장. **이 메뉴만 지도를 받을 때 인터넷을 씀** (버튼을 누르기 전에는 요청 없음) |
+| `src/extra/src/mapmini.js` | 지도 미니어처 메뉴. 지구본 → 나라 → 지역 → 핀 → 1km 모형 순서로 고르고, 모형 화면에서 400m부터 16km까지 범위를 바꿈. **이 메뉴만 지도를 받을 때 인터넷을 씀** (버튼을 누르기 전에는 요청 없음) |
+| `src/extra/src/globe.js` | 돌리고 확대하는 지구본. 나라 230여 곳과 지역 4,400여 곳의 경계를 그림. 인터넷 없이 작동 |
+| `src/extra/src/address.js` | 주소로 찾기. 찾기를 누를 때만 적은 주소를 Nominatim으로 보내고, 번지가 없으면 Overture 장소 자료의 주소로 맞춤 |
+| `src/bake-world.js` | 지구본 자료(`src/baked/world.bin`)를 다시 만드는 스크립트. 받는 곳과 순서는 파일 맨 위에 있음 |
 | `src/extra/src/mini3d.js`, `mapdata.js` | 실제 지형·건물·길·물을 닫힌 입체로 만드는 부분과 지도 자료(벡터 타일·고도 타일)를 읽는 부분 |
 | `src/extra/src/spots.js`, `gazetteer.json` | 추천 지역 28곳과 이름 찾기용 지명 7,500여 곳 |
 | `src/extra/src/print3d.js`, `view3d.js` | 3D 모델을 물 샐 틈 없는 한 덩어리로 다시 뜨기, STL·3MF 쓰기, 프린트 모양 미리보기 |
@@ -113,6 +116,8 @@ node build.mjs
 예시 사진과 목업 장면은 Blender로 직접 만들고 렌더했습니다. 장면의 나무·벽·천 표면에는 Poly Haven(CC0) 소재를 썼고, 예시에 나오는 상표와 문구는 지어낸 것입니다. 글꼴은 모두 SIL Open Font License이며 출처는 `src/fonts25/LICENSES.md`에 있습니다.
 
 지도 미니어처와 지명 목록은 [Overture Maps](https://overturemaps.org) 자료이고, 건물·길·물·지명의 원본은 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL)입니다. 지형은 AWS Open Data의 Terrain Tiles(Mapzen)입니다. 저장한 3MF 파일에도 출처가 들어갑니다. 만든 모형이나 사진을 공개할 때는 `© OpenStreetMap contributors`를 함께 적어 주세요.
+
+지구본의 경계·도시·그림은 [Natural Earth](https://www.naturalearthdata.com)(공개 도메인)이고, 한국 시도 경계는 통계청 자료([southkorea-maps](https://github.com/southkorea/southkorea-maps), 자유 이용)입니다. 경계는 참고용입니다. 주소 찾기는 OpenStreetMap의 [Nominatim](https://nominatim.org)을 씁니다.
 
 ## 새 버전 내기
 `git tag v30 && git push origin v30` 을 실행하면 GitHub가 빌드해서 Releases에 HTML을 첨부합니다.

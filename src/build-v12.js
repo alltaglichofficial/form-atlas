@@ -403,6 +403,8 @@ window.__pbrOrbs=${bakedOrbs()};
 ${fs.readFileSync(__dirname + "/v24-overlay.js", "utf8").replace("/*V30*/", () => Object.entries(OV30.shaders).map(([k, [pre, code]]) => `F[${k}]=${pre ? pre + "+" : ""}` + "`" + code + "`").join("\n"))}
 window.__game=${fs.existsSync(__dirname+'/baked/game.json')?fs.readFileSync(__dirname+'/baked/game.json','utf8'):'{}'};
 window.__cards=${bakedCards()};
+window.__world='data:application/x-atlas;base64,${fs.readFileSync(__dirname+'/baked/world.bin').toString('base64')}';
+window.__globe='data:image/webp;base64,${fs.readFileSync(__dirname+'/baked/globe.webp').toString('base64')}';
 window.__mini=${fs.existsSync(__dirname+'/baked/mini.json')?fs.readFileSync(__dirname+'/baked/mini.json','utf8'):'{}'};
 window.__still19=${fs.existsSync(__dirname+'/baked/stills.json')?fs.readFileSync(__dirname+'/baked/stills.json','utf8'):'[]'};
 ${fs.readFileSync(__dirname + "/v19-pbr.js", "utf8")}
