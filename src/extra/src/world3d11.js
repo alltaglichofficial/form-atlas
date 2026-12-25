@@ -158,3 +158,5 @@ add('fallingwater', '펜실베이니아 낙수장', 'Fallingwater, Pennsylvania'
   // 숲
   const T = []; for (let i = 0; i < 1200 && T.length < p.t; i++) { const x = (f() * 2 - 1) * (X - 1.6), z = mix(Z0 + 1.4, Z1 - 1.8, f()), d = abs(x - cx(z)) - hw(z); if (d < 2.4 || (x > -11.5 && x < 14.6 && z > -9.4 && z < zc + 1.5) || (z > 5 && abs(x) < 13) || T.some(q => hypot(q[0] - x, q[1] - z) < 2.9)) continue; T.push([x, z, 1.7 + f() * 1.1, 4.6 + f() * 4.4]); } T.forEach(([x, z, r, h], i) => { const t = []; plant(t, [[x, z, r, h]], 230, H(x, z) - .3, i + 3); for (const [s, g] of t) put(s === 'tree' && i % 3 === 0 ? 'leaf' : s, g); });
   return o; }, { uv: 1, cam: { az: -24, el: 13 } });
+
+export { arches, rail, band, ap, start };
