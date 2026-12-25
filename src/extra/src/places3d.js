@@ -19,6 +19,7 @@ import './korea3d4.js';
 import './korea3d5.js';
 import './korea3d6.js';
 import './korea3d7.js';
+import './korea3d8.js';
 import { PARK2, CITY2 } from './urban3d.js';
 import { PLANTS, PARK } from './nature3d.js';
 import { PEOPLE } from './people3d.js';
