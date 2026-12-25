@@ -33,6 +33,7 @@ import './rework3d4.js';
 import './rework3d5.js';
 import './world3d12.js';
 import './korea3d9.js';
+import './rework3d6.js';
 import './town3d2.js';
 import './town3d3.js';
 import './town3d4.js';
