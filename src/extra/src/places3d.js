@@ -12,12 +12,14 @@ import './world3d5.js';
 import './world3d6.js';
 import './world3d7.js';
 import './korea3d4.js';
+import './korea3d5.js';
 import { PARK2, CITY2 } from './urban3d.js';
 import { PLANTS, PARK } from './nature3d.js';
 import { PEOPLE } from './people3d.js';
 import { CITY, WATER, VIEWS } from './city3d.js';
 import { ROADS } from './roads3d.js';
 import { TOWN3, LAND3 } from './scenery3d.js';
+import './rework3d.js';
 for (const m of PLANTS) m.cam = { el: 8, ...m.cam };
 for (const m of PEOPLE) m.cam = { az: -32, el: 7, ...m.cam };
 // 1단위가 1m인 작은 모형은 표면의 결을 더 촘촘하게

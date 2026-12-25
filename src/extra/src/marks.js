@@ -9,11 +9,12 @@ export const MARKS = [
   ['stbasil', 37.62309, 55.75249, 270, 1], ['pantheon', 12.47683, 41.8986, 356], ['brandenburg', 13.3777, 52.51627, 84, 1], ['gherkin', -.08033, 51.51448, 0, 1], ['louvre', 2.33585, 48.86101, 290.5, 1, { back: 0 }], ['whitehouse', -77.03655, 38.89767, 0, 1], ['taipei101', 121.5645, 25.03397, 180], ['marinabay', 103.86066, 1.28364, 294, 1], ['chrysler', -73.97536, 40.75162, 209, 1], ['tokyotower', 139.74544, 35.65857, 214, 1],
   ['notredame', 2.34991, 48.85297, 296.5], ['duomo', 11.25654, 43.77313, 271.5, 1], ['capitol', -77.00906, 38.88978, 90, 1], ['taihedian', 116.39081, 39.9159, 178.5, 1], ['sagrada', 2.17427, 41.40359, 45, 1, { g: 0 }], ['neuschwanstein', 10.7493, 47.55748, 152, 1, { f: 0 }], ['angkorwat', 103.86704, 13.41247, 270, 1],
   ['hyangwonjeong', 126.97705, 37.58238, 180, 1], ['sac', 127.01377, 37.47925, 164.5, 1, { hall: 0 }], ['nurimaru', 129.15137, 35.15235, 230, 1],
+  ['injeongjeon', 126.99109, 37.57945, 173.5, 1, { c: 0 }], ['buyongjeong', 126.99298, 37.58162, 21.5, 1], ['janggyeong', 128.098735, 35.80161, 237.5, 1], ['bulguksa', 129.332106, 35.789944, 171, 1], ['natmuseum', 126.98028, 37.52385, 183.5, 1], ['independencehall', 127.22309, 36.78353, 129, 1],
   ['paldalmun', 127.01676, 37.2776, 181, 1], ['muryangsujeon', 128.68746, 36.99899, 187, 1], ['palsangjeon', 127.83306, 36.54197, 202.5, 1], ['woljeonggyo', 129.21814, 35.82927, 91], ['jeondong', 127.14921, 35.81336, 171], ['tribowl', 126.63489, 37.39422, 146], ['busantower', 129.03223, 35.10129, 180, 1], ['cheomseongdae', 129.21898, 35.8347, 180, 1], ['hanbit', 127.38806, 36.37664, 180, 1],
 ];
 // 바닥판과 나무처럼 땅에 속한 부분은 뺌
 const DROP = /^(ground|plaza|lawn|water|pool|pond|path|paving|tree|bark|blade|sand|moss|hedge|sea|walk|leaf|leafs|foam|sphinx|yard|bank|fire|flag|rock|light|torch|lily|soil|bridge2)$/;
-const OFF = { tajmahal: ['base'], marinabay: ['mall', 'win'], hyangwonjeong: ['bridge', 'edge'], brandenburg: ['ground'], neuschwanstein: ['court'], angkorwat: ['path'], sac: ['step'] };
+const OFF = { tajmahal: ['base'], marinabay: ['mall', 'win'], hyangwonjeong: ['bridge', 'edge'], brandenburg: ['ground'], neuschwanstein: ['court'], angkorwat: ['path'], sac: ['step'], injeongjeon: ['floor', 'trim'], buyongjeong: ['edge', 'leg'], natmuseum: ['edge', 'wood', 'celadon'] };
 const near = (o, m) => { const k = 111320, x = (m[1] - o.lon) * k * cos(o.lat * PI / 180), y = (m[2] - o.lat) * k; return hypot(x, y) < o.km * 720 + 200; };
 export const marksIn = o => MARKS.filter(m => near(o, m));
 const shapes = new Map(), solids = new Map();
