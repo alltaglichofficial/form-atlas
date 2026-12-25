@@ -33,11 +33,14 @@ import './rework3d4.js';
 import './rework3d5.js';
 import './world3d12.js';
 import './world3d13.js';
+import './world3d14.js';
 import './korea3d9.js';
+import './korea3d10.js';
 import './rework3d6.js';
 import './town3d2.js';
 import './town3d3.js';
 import './town3d4.js';
+import './town3d5.js';
 for (const m of PLANTS) m.cam = { el: 8, ...m.cam };
 for (const m of PEOPLE) m.cam = { az: -32, el: 7, ...m.cam };
 // 1단위가 1m인 작은 모형은 표면의 결을 더 촘촘하게
@@ -48,3 +51,5 @@ export const PLACE_GROUPS = ['풍경 모형', '서울 랜드마크', '전국 랜
 // 유리 외벽이 안쪽을 보고 있던 건물: 바깥을 보게 뒤집음
 const outward = g => { const s = g.index ? g.toNonIndexed() : g, P = s.attributes.position.array, N = s.attributes.normal.array; let cx = 0, cz = 0, o = 0, n = 0; for (let i = 0; i < P.length; i += 3) { cx += P[i]; cz += P[i + 2]; } cx /= P.length / 3; cz /= P.length / 3; for (let i = 0; i < P.length; i += 9) { const ux = P[i + 3] - P[i], uy = P[i + 4] - P[i + 1], uz = P[i + 5] - P[i + 2], vx = P[i + 6] - P[i], vy = P[i + 7] - P[i + 1], vz = P[i + 8] - P[i + 2], d = (uy * vz - uz * vy) * (P[i] - cx) + (ux * vy - uy * vx) * (P[i + 2] - cz); d > 0 ? o += d : n -= d; } if (o > n * .1) return g; for (const a of Object.values(s.attributes)) { const k = a.itemSize, v = a.array; for (let i = 0; i < v.length; i += k * 3) for (let j = 0; j < k; j++) { const t = v[i + k + j]; v[i + k + j] = v[i + k * 2 + j]; v[i + k * 2 + j] = t; } } for (let i = 0; i < N.length; i++) N[i] = -N[i]; return s; };
 for (const [id, ks] of Object.entries({ office: ['glass', 'lobby'], lottetower: ['glass', 'bglass', 'spine'], b63: ['glass', 'bglass'] })) { const m = PLACES.find(q => q.id === id), b = m.build; m.build = p => b(p).map(([k, g]) => [k, ks.includes(k) ? outward(g) : g]); }
+// 둘레가 넓은 모형은 카드에서 건물이 크게 보이도록 카메라를 당김
+for (const [id, z] of Object.entries({ angkorwat: .66, bigben: .78, brandenburg: .56, brasilia: .66, brooklyn: .6, budapest: .72, capitol: .66, charles: .62, colosseum: .7, duomo: .68, goldengate: .56, greatwall: .74, himeji: .6, kinkakuji: .56, louvre: .74, milano: .66, moai: .6, notredame: .62, opera: .64, osaka: .58, pantheon: .6, parthenon: .7, pyramid: .66, ronchamp: .6, sagrada: .66, sanmarco: .7, savoye: .52, stbasil: .62, stonehenge: .66, stpeters: .74, taihedian: .6, tajmahal: .56, tiantan: .56, towerbridge: .62, triomphe: .56, whitehouse: .62, petronas: .84, liberty: .78, chichenitza: .74, pisa: .74, montsaintmichel: .6, pontevecchio: .56, pompidou: .74, potala: .8, lincolnmemorial: .56 })) { const m = PLACES.find(q => q.id === id); if (m) m.cam = { ...m.cam, z: Math.min(m.cam?.z ?? 1, z) }; }
