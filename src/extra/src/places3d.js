@@ -26,6 +26,8 @@ import { ROADS } from './roads3d.js';
 import { TOWN3, LAND3 } from './scenery3d.js';
 import './rework3d.js';
 import './rework3d2.js';
+import './rework3d3.js';
+import './rework3d4.js';
 import './town3d2.js';
 import './town3d3.js';
 for (const m of PLANTS) m.cam = { el: 8, ...m.cam };
