@@ -329,6 +329,17 @@ html = head + html.slice(headEnd)
 const design = require('./v26-design.js'), {recolor} = design
 design(html, once, v => v === undefined ? html : (html = v))
 {const h = html.indexOf('<script id="license"'); html = recolor(html.slice(0, h)) + html.slice(h)}
+// v34: 제작 도구 24종으로 다시 만듦 (v34-craft.js)
+{ const a = html.indexOf('const labs=['), b = html.indexOf('function studio(i,body,pan){', a); if (a < 0 || b < 0) throw Error('v34 제작 도구'); html = html.slice(0, a) + fs.readFileSync(__dirname + '/v34-craft.js', 'utf8') + html.slice(b)
+  let c = html.indexOf('function studio(i,body,pan){'), d = html.indexOf('return {list,detail,ui,refs}', c), T = html.slice(c, d)
+  const r = (x, y) => { const n = typeof x === 'string' ? T.split(x).length - 1 : (T.match(new RegExp(x, 'g')) || []).length; if (n !== 1) throw Error('v34 제작 도구 문구(' + n + '): ' + x); T = T.replace(x, () => y) }
+  r(/o=\{txt:\['PULSE'[^\]]*'HELLO','FIELD','FLOW'\]\[i\],color:palettes\[i%6\]/, "o={txt:CRAFT.txt[i],color:CRAFT.color[i]"); r('img=PHOTO32[[1,2,4,2,6,5,1,7,2,0,3,5][i]]', 'img=PHOTO32[CRAFT.pic[i]]')
+  r(/if\(i<9\)add\(i\);else if[^\n]*/, 'CRAFT.layers(i).forEach(a=>add(...a))'); r('titles.slice(0,9).forEach', 'FXN.forEach'); r("'legend','',titles[l.id]", "'legend','',FXN[l.id]"); r('[1,7].includes(l.id)', '[1,11,14,15,20].includes(l.id)')
+  r("lines.value='FIELD\\nNOTES\\nVOL. 01'", "lines.value='작은 습관\\n물 한 잔\\n창문 열기'")
+  r("btn(body,'현재 화면 PNG'", "const ratio=el(body,'select');ratio.setAttribute('aria-label','화면 비율');for(const [n,w,h] of [['가로 16:10',1152,720],['가로 16:9',1280,720],['정사각 1:1',1080,1080],['세로 4:5',1080,1350],['세로 9:16',1080,1920]])el(ratio,'option','',n).value=w+' '+h;can.style.cssText='max-height:62vh;width:auto;max-width:100%;display:block;margin:auto';ratio.onchange=()=>{[can.width,can.height]=ratio.value.split(' ').map(Number);render()}\nif(can.captureStream&&window.MediaRecorder){const v=btn(body,'영상 저장',()=>{const ty=['video/mp4;codecs=avc1.42E01E','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',m=new MediaRecorder(can.captureStream(30),{mimeType:ty,videoBitsPerSecond:12e6}),q=[];v.disabled=true;v.textContent='녹화 중…';m.ondataavailable=e=>q.push(e.data);m.onstop=()=>{dl(new Blob(q,{type:ty.split(';')[0]}),'Atlas-Motion.'+(ty.includes('mp4')?'mp4':'webm'));v.disabled=false;v.textContent='영상 저장'};run=false;const s=performance.now();p=0;render();m.start();const f=n=>{p=Math.min(.999,(n-s)/1000/o.duration);bar.value=p*1000;render();if(p<.999&&can.isConnected)requestAnimationFrame(f);else setTimeout(()=>m.stop(),80)};requestAnimationFrame(f)})}\nbtn(body,'현재 화면 PNG'")
+  r('<canvas width=1152 height=720 style="width:100%"></canvas>', '<body style="margin:0;background:#141210;display:grid;place-items:center;min-height:100vh"><canvas width=\'+can.width+\' height=\'+can.height+\' style="max-width:100%;max-height:100vh"></canvas>')
+  r(/let o=\{txt:\['PULSE'[^\]]*\]\[i\],color:palettes\[i%6\],layers:\(i<9[^\n]*?\.map\(id=>\(\{id,start:0,end:100,size:100,alpha:100,on:true\}\)\)\}/, 'let o={txt:CRAFT.txt[i],color:CRAFT.color[i],layers:CRAFT.layers(i).map(([id])=>({id,start:0,end:100,size:100,alpha:100,on:true}))}'); r('PHOTO32[[1,2,4,2,6,5,1,7,2,0,3,5][i]],up', 'PHOTO32[CRAFT.pic[i]],up')
+  html = html.slice(0, c) + T + html.slice(d) }
 // v34 릴스 장면 다시 입히기 (v34-scenes.js, v34-scenes.css)
 require('./v34-scenes.js')(() => html, v => { html = v })
 

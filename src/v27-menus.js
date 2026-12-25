@@ -9,7 +9,7 @@ const menuOf=k=>MENUS[k]?k:Object.keys(MENUS).find(m=>MENUS[m].kinds.includes(k)
  const X27=window.AtlasExtra
  for(const k of ['mockup','fx','actor'])delete types[k]
  for(const list of [db,allSources,wave2,picks])for(let i=list.length;i--;)if(list[i]?.cat==='fx')list.splice(i,1)
- types.cells[0]='릴스 장면';types.reels[0]='조작 UI';types.reels[2]='조작 UI · 36';types.craft[0]='제작 도구'
+ types.cells[0]='릴스 장면';types.reels[0]='조작 UI';types.reels[2]='조작 UI · 36';types.craft[0]='제작 도구';types.craft[2]='제작 도구 · 24'
  types.button[0]=types.button[2]='기본 버튼'
  types.ui=['UI','layout-grid','UI','바로 눌러 보는 화면 요소와 릴스 장면, 제작 도구를 한곳에 모았어요. 이름을 누르면 설정과 코드가 열려요.']
  types.buttons=['버튼','mouse-pointer-click','버튼','기본·유리·표면 효과·광학 버튼을 한곳에 모았어요. 직접 눌러 보고, 이름을 누르면 코드와 설정이 열려요.']
@@ -17,7 +17,7 @@ const menuOf=k=>MENUS[k]?k:Object.keys(MENUS).find(m=>MENUS[m].kinds.includes(k)
  const first=['ui','buttons','motions'],t={}
  for(const k of ['home',...first,...Object.keys(types)])t[k]??=types[k]
  for(const k of Object.keys(types))delete types[k];Object.assign(types,t)
- const size={cells:()=>collection.entries.length,reels:()=>reels.ui.length,craft:()=>12,react:()=>X27?.counts.react||0}
+ const size={cells:()=>collection.entries.length,reels:()=>reels.ui.length,craft:()=>24,react:()=>X27?.counts.react||0}
  const count=k=>MENUS[k]?MENUS[k].kinds.reduce((n,x)=>n+count(x),0):size[k]?size[k]():db.filter(o=>o.cat===k).length
 
  // 합친 버튼 목록은 네 종류를 번갈아 놓는다 (v12 grid가 이 목록을 씀)
@@ -59,7 +59,7 @@ const menuOf=k=>MENUS[k]?k:Object.keys(MENUS).find(m=>MENUS[m].kinds.includes(k)
 
  function uiAll(){
   const p=$('grid'),secs=[];let hits=0
-  for(const [k,n] of [['reels',12],['craft',12]]){reels.list(k);const cards=[...p.querySelectorAll('.gCard')];if(!cards.length)continue
+  for(const [k,n] of [['reels',12],['craft',24]]){reels.list(k);const cards=[...p.querySelectorAll('.gCard')];if(!cards.length)continue
    hits+=cards.length
    const s=document.createElement('section');s.className='cSec';const h=el(s,'div','cHead');el(h,'strong','',types[k][0]+'　'+cards.length)
    const ctl=el(h,'div','cCtl');if(!query)btn(ctl,'모두 보기',()=>jump(k),'compareC')
