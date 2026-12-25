@@ -70,7 +70,8 @@ class Bag { constructor() { this.P = []; this.I = []; this.R = []; } put(P, I, i
 function prism(bag, R, z0, z1, id, prof) {
   const F = R.map((r, i) => { const a = ringArea(r); return (i ? a < 0 : a > 0) ? r : [...r].reverse(); }), all = F.flat(), n = all.length, P = [], I = []; for (const p of all) P.push([p[0], p[1], z0]); for (const p of all) P.push([p[0], p[1], z1]);
   const T = ShapeUtils.triangulateShape(F[0].map(p => new Vector2(p[0], p[1])), F.slice(1).map(r => r.map(p => new Vector2(p[0], p[1])))); if (T.length !== n + 2 * (F.length - 1) - 2) return false;
-  for (const [a, b, c] of T) { const k = (all[b][0] - all[a][0]) * (all[c][1] - all[a][1]) - (all[b][1] - all[a][1]) * (all[c][0] - all[a][0]) > 0; I.push(...(k ? [a, c, b] : [a, b, c])); if (!prof) I.push(...(k ? [a + n, b + n, c + n] : [a + n, c + n, b + n])); }
+  let ar = 0; for (const [a, b, c] of T) ar += (all[b][0] - all[a][0]) * (all[c][1] - all[a][1]) - (all[b][1] - all[a][1]) * (all[c][0] - all[a][0]); const k = ar > 0; // 앞뒤는 전체 넓이로 한 번에 정함: 거의 일직선인 조각이 뒤집히지 않게
+  for (const [a, b, c] of T) { I.push(...(k ? [a, c, b] : [a, b, c])); if (!prof) I.push(...(k ? [a + n, b + n, c + n] : [a + n, c + n, b + n])); }
   let o = 0; for (const r of F) { for (let i = 0; i < r.length; i++) { const a = o + i, b = o + (i + 1) % r.length; I.push(a, b, b + n, a, b + n, a + n); } o += r.length; }
   if (prof) { const m = F[0].length, c = mid(F[0]); let base = n; for (const [k, z] of prof) { const s = P.length; if (k <= 0) { P.push([c[0], c[1], z]); for (let i = 0; i < m; i++) I.push(base + i, base + (i + 1) % m, s); } else { for (const p of F[0]) P.push([mix(c[0], p[0], k), mix(c[1], p[1], k), z]); for (let i = 0; i < m; i++) { const j = (i + 1) % m; I.push(base + i, base + j, s + j, base + i, s + j, s + i); } base = s; } } }
   bag.put(P, I, id); return true;
