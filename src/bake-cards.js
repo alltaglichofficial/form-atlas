@@ -12,7 +12,7 @@ const dir = path.join(__dirname, 'baked/cards', kind); fs.mkdirSync(dir, { recur
   if (COPY) await p.route('**/web/**', r => { const f = path.join(COPY, new URL(r.request().url()).pathname.replace(/^\/web\/?/, '') || 'index.html'); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.abort() })
   await p.goto(SITE + '#/guide'); await p.waitForFunction(() => window.AtlasExtra?.bakeCard); await p.waitForTimeout(2500)
   const [m, n] = part.split('/').map(Number), all = await p.evaluate(k => AtlasExtra.bakeList(k) || AtlasExtra.LIGHT_LIST.map(l => l.id), kind)
-  const ids = (pick && pick !== '-' ? pick.split(',') : all.filter(i => !fs.existsSync(`${dir}/${i}.webp`))).filter((_, i) => i % n === m); let done = 0
+  const ids = (pick && pick !== '-' ? pick.split(',') : all).filter((_, i) => i % n === m).filter(i => (pick && pick !== '-') || !fs.existsSync(`${dir}/${i}.webp`)); let done = 0
   for (const id of ids) try { const u = await p.evaluate(([k, i, w, h]) => AtlasExtra.bakeCard(k, i, w, h), [kind, id, ...SIZE[kind]]); fs.writeFileSync(`${dir}/${id}.webp`, Buffer.from(u.split(',')[1], 'base64')); if (++done % 10 === 0) console.log(kind, part, done + '/' + ids.length) } catch (e) { console.log('실패', id, e.message.slice(0, 160)) }
   console.log(kind, part, '끝', done + '/' + ids.length); await b.close()
 })()

@@ -297,6 +297,15 @@ export async function bakeCard(kind, id, w, h, k = 1.5) {
   const g = stage(); g.renderer.setPixelRatio(1); g.renderer.setSize(Math.round(w * k), Math.round(h * k), false); build(S); last = null; fine(S, kind === 'camera' ? .3 : 0, w / h, 1, 28); hold(g);
   const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = w; c.height = h; x.imageSmoothingQuality = 'high'; x.filter = grade(S) || 'none'; x.drawImage(g.canvas, 0, 0, w, h); return c.toDataURL('image/webp', .84);
 }
+// 웹 모션에 쓸 물건 오려내기: 배경 없이 찍고 빈 가장자리를 잘라 정사각형에 맞춤 (src/bake-cuts.js에서 부름). finish 1 석고, 2 크롬
+export async function bakeCut(id, size, finish = 0, turn = 0, up = null) {
+  const S = START.object(MODELS.find(m => m.id === id)); if (!ready(S)) await wait(S); S.bg = null; S.cam.az += turn; if (up != null) S.cam.el = up;
+  if (finish) for (const k in S.mats) S.mats[k] = finish === 1 ? { k: 'plaster', c: '#efebe2', b: .4 } : { k: 'chrome', c: '#eef0f2' };
+  const g = stage(), N = Math.round(size * 2.2); g.renderer.setPixelRatio(1); g.renderer.setSize(N, N, false); S.clearBg = true; build(S); last = null; if (finish) g.objG.traverse(m => { if (m.material?.vertexColors) { m.material.vertexColors = false; m.material.needsUpdate = true; } }); g.floor.visible = g.contact.visible = false; fine(S, 0, 1, 1, 24); hold(g);
+  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = N; x.filter = grade(S) || 'none'; x.drawImage(g.canvas, 0, 0); g.floor.visible = true; g.contact.visible = true;
+  const d = x.getImageData(0, 0, N, N).data; let l = N, t = N, r = 0, b = 0; for (let i = 3, n = 0; i < d.length; i += 4, n++) if (d[i] > 12) { const X = n % N, Y = n / N | 0; if (X < l) l = X; if (X > r) r = X; if (Y < t) t = Y; if (Y > b) b = Y; }
+  const w = r - l + 1, h = b - t + 1, k = size * .97 / Math.max(w, h), o = document.createElement('canvas'); o.width = o.height = size; const q = o.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, l, t, w, h, (size - w * k) / 2, (size - h * k) / 2, w * k, h * k); return o.toDataURL('image/webp', .86);
+}
 export const bakeList = kind => kind === 'light' ? null : LISTS[kind][0].map(i => i.id);
 // 조명 카드: 같은 피사체가 이어지면 형상은 그대로 두고 빛만 바꿈
 const KEEP = ['_h', '_w', '_d', '_k', '_real', '_wide', '_dim', '_list'], lateLight = new Map();

@@ -342,6 +342,8 @@ design(html, once, v => v === undefined ? html : (html = v))
   html = html.slice(0, c) + T + html.slice(d) }
 // v34 릴스 장면 다시 입히기 (v34-scenes.js, v34-scenes.css)
 require('./v34-scenes.js')(() => html, v => { html = v })
+// v35 웹 모션 물건 묶음 (v35-motion.js, motion-sets.js, baked/motion)
+require('./v35-motion.js')(() => html, v => { html = v })
 
 // v28 이미지 오버레이 색 조합: 사진 톤을 바꾼 뒤 질감을 얹음 (src/extra/src/combos.js)
 once("let card=btn(p,'',()=>detail(isStyle,i),'gCard')", "let box=isStyle?p:el(p,'div','gCard xCard'),card=btn(box,'',()=>detail(isStyle,i),isStyle?'gCard':'xOpenCard')", 'v28 오버레이 카드')
@@ -388,6 +390,7 @@ for(const o of new Set([...allSources,...db]))if(o.cat==='pbr'){if(o.group==='�
 Object.assign(alias,{'오른쪽':'right','왼쪽':'left','위쪽':'up','아래쪽':'down','더하기':'plus','빼기':'minus','시계':'clock','시간':'clock','달력':'calendar','차트':'chart','그래프':'chart','사람':'user','유저':'user','휴지통':'trash','편집':'pen','연필':'pencil','복사':'copy','링크':'link','지도':'map','전화':'phone','메시지':'message','채팅':'message','장바구니':'cart','카드':'card','선물':'gift','태양':'sun','구름':'cloud','번개':'zap','불꽃':'flame','눈송이':'snowflake','잠금해제':'lock-open','보기':'eye','숨기기':'eye-off','새로고침':'refresh','업로드':'upload','필터':'filter','목록':'list','격자':'grid','이미지':'image','동영상':'video','비디오':'video','마이크':'mic','소리':'volume','볼륨':'volume','와이파이':'wifi','배터리':'battery','책':'book','태그':'tag','깃발':'flag','지구':'globe','언어':'languages','코드':'code','터미널':'terminal','데이터':'database','서버':'server','도움말':'help','정보':'info','경고':'alert','오류':'x','추가':'plus','좋아요':'heart','엄지':'thumbs','스마일':'smile','웃음':'smile','로켓':'rocket','전구':'lightbulb','아이디어':'lightbulb','다이아':'gem','왕관':'crown','트로피':'trophy','음표':'music','헤드폰':'headphones','프린터':'printer','모니터':'monitor','노트북':'laptop','휴대폰':'smartphone','키보드':'keyboard','마우스':'mouse','손':'hand','발자국':'footprints','나뭇잎':'leaf','꽃':'flower','나무':'tree','물방울':'droplet','바람':'wind','온도':'thermometer'})
 
 ${design.runtime}
+${require('./v35-motion.js').runtime}
 ${fs.readFileSync(__dirname + "/v12-features.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v13-quality.js", "utf8")}
 ${fs.readFileSync(__dirname + "/v13-extra-glue.js", "utf8")}

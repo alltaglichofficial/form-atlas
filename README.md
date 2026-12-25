@@ -33,6 +33,8 @@ node build.mjs
 | `src/v34-scenes.js`, `src/v34-scenes.css`, `src/v14-reels.js` | 릴스 장면 351칸의 색·한글 문구·아이콘·사진 |
 | `src/v34-craft.js` | 제작 도구 24종. 사진·글자 위에 얹는 움직임 효과 21가지와 조합 3종 |
 | `src/bake-cards.js`, `src/baked/cards/` | 3D 카드에 쓰는 미리 찍은 그림과 그것을 찍는 도구 |
+| `src/v35-motion.js` | 웹 모션 장면의 색·글꼴·문구·배치. 물건 묶음 8가지와 상세 화면의 "물건 묶음" 고르기 |
+| `src/motion-sets.js`, `src/bake-cuts.js`, `src/baked/motion/` | 웹 모션에 쓰는 물건 7묶음 56개(원래 색·석고·크롬)와 그것을 찍는 도구 |
 | `src/v30-styles.js` | 스타일 도감 추가분 17종의 그림. 이름과 설명은 `src/v22-list.js` |
 | `src/v33-styles.js` | 스타일 도감 1~27번을 다시 그린 그림과 새 스타일 18종. 카드는 화면에 보일 때 그리고 PNG는 2160px로 저장 |
 | `src/v31-optics.js` | 광학 버튼 추가분 21종의 셰이더 |
