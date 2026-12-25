@@ -84,6 +84,7 @@ node build.mjs
 | `src/extra/src/address.js` | 주소로 찾기. 찾기를 누를 때만 적은 주소를 Nominatim으로 보내고, 번지가 없으면 Overture 장소 자료의 주소로 맞춤 |
 | `src/bake-world.js` | 지구본 자료(`src/baked/world.bin`)를 다시 만드는 스크립트. 받는 곳과 순서는 파일 맨 위에 있음 |
 | `src/extra/src/mini3d.js`, `mapdata.js` | 실제 지형·건물·길·물을 닫힌 입체로 만드는 부분과 지도 자료(벡터 타일·고도 타일)를 읽는 부분 |
+| `src/extra/src/marks.js` | 지도 미니어처에 세우는 유명 건물 42곳. 실제 건물 터의 중심과 방향에 맞춰 도시·자연 모형을 닫힌 입체로 떠서 상자 대신 놓음. `[모형 이름, 경도, 위도, 정면 방위]` 한 줄로 더할 수 있음 |
 | `src/extra/src/spots.js`, `gazetteer.json` | 추천 지역 28곳과 이름 찾기용 지명 7,500여 곳 |
 | `src/extra/src/print3d.js`, `view3d.js` | 3D 모델을 물 샐 틈 없는 한 덩어리로 다시 뜨기, STL·3MF 쓰기, 프린트 모양 미리보기 |
 | `src/extra/src/gplay.js` | 3D 편집 화면의 '게임' 탭. 물체의 모양과 소재를 읽어 로우 폴리·복셀·종이 접기 등으로 바꾸고 게임 엔진에 넘김 |
@@ -97,7 +98,10 @@ node build.mjs
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
 | `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 625종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
-| `src/extra/src/places3d.js` | 도시·자연 145종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
+| `src/extra/src/places3d.js` | 도시·자연 174종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
+| `src/extra/src/world3d.js`·`world3d2.js`·`world3d3.js` | 세계 랜드마크 16곳(에펠탑, 콜로세움, 타지마할, 히메지성, 금문교 등). 실제 치수를 참고해 m 단위로 만들고 `arch3d.js`의 `fit`으로 줄임 |
+| `src/extra/src/korea3d2.js`·`korea3d3.js` | 국내 건축물 13곳(흥인지문, 돈화문, 황궁우, 석조전, 서울월드컵경기장, 팔달문, 무량수전, 팔상전, 월정교, 전동성당, 트라이볼, 영화의전당, 부산타워) |
+| `src/extra/src/arch3d.js` | 건축물 부품: 아치 벽, 도리아·이오니아 기둥, 난간, 철골 격자, 타원 배치 |
 | `src/extra/src/climb3d.js`, `climb3d2.js` | 클라이밍 홀드 29종, 발홀드 9종, 볼륨·벽 19종 |
 | `src/extra/src/tile3d.js` | 타일 24종. 조각마다 두께와 둥근 모서리, 줄눈이 있음 |
 | `src/extra/src/swim3d.js` | 수영 용품 32종 |
