@@ -5,6 +5,7 @@ import { tuft, SEOUL } from './seoul3d.js';
 import { KOREA } from './korea3d.js';
 import { SEOUL2 } from './seoul3d2.js';
 import { WORLD } from './world3d.js';
+import { VIEWS as PLACE1 } from './city3d.js';
 import { B1, flat } from './arch3d.js';
 import { rail } from './world3d11.js';
 import { hipRoof } from './world3d16.js';
@@ -15,7 +16,7 @@ import { neighbors as krNear, rowTrees, CITY, SOIL, TONE as KRT } from './rework
 import { hypot } from './fast.js';
 const { sin, cos, PI, max, min, abs, pow, round, floor, sqrt } = Math, TAU = PI * 2;
 // 모델의 원래 주변을 빼고 새로 채움. own: 원래 주변을 남기고 덧붙임, drop: 뺄 재질
-export const redo = (id, slots, extra, { cam, desc, drop = [], own = 0, params = {} } = {}) => { const list = [WORLD, SEOUL, SEOUL2, KOREA].find(l => l.some(m => m.id === id)); if (!list) throw Error('바꿀 모형 없음: ' + id); const i = list.findIndex(m => m.id === id), m = list[i], U = m.unit || 1, len = m.params.g && m.params.g[0] !== '주변' && m.params.g, G = p => ({ ...p, g: len ? p.len : 0 }); list[i] = { ...m, ...(cam && { cam }), ...(desc && { desc }), slots: { ...slots, ...m.slots }, params: { ...m.params, ...(len && { len }), ...params, g: ['주변', 0, 1, 1, 1] }, build: p => { if (p.g === 0) return m.build(G(p)); const base = m.build(own && !len ? p : G(p)), o = []; extra(p, (s, g) => o.push([s, ['road', 'walk', 'pave'].includes(s) ? flat(g) : g]), o, base); return [...base.filter(([s]) => !drop.includes(s)), ...o.map(([s, g]) => [s, g.scale(1 / U, 1 / U, 1 / U)])]; } }; };
+export const redo = (id, slots, extra, { cam, desc, drop = [], own = 0, params = {} } = {}) => { const list = [WORLD, SEOUL, SEOUL2, KOREA, PLACE1].find(l => l.some(m => m.id === id)); if (!list) throw Error('바꿀 모형 없음: ' + id); const i = list.findIndex(m => m.id === id), m = list[i], U = m.unit || 1, len = m.params.g && m.params.g[0] !== '주변' && m.params.g, G = p => ({ ...p, g: len ? p.len : 0 }); list[i] = { ...m, ...(cam && { cam }), ...(desc && { desc }), slots: { ...slots, ...m.slots }, params: { ...m.params, ...(len && { len }), ...params, g: ['주변', 0, 1, 1, 1] }, build: p => { if (p.g === 0) return m.build(G(p)); const base = m.build(own && !len ? p : G(p)), o = []; extra(p, (s, g) => o.push([s, ['road', 'walk', 'pave'].includes(s) ? flat(g) : g]), o, base); return [...base.filter(([s]) => !drop.includes(s)), ...o.map(([s, g]) => [s, g.scale(1 / U, 1 / U, 1 / U)])]; } }; };
 // 원래 모형의 언덕 면에서 고르게 고른 점 (미터). 언덕에 나무를 더 심을 때 씀
 export const onBase = (base, slot, U, f, n, gap, ok) => { const S = base.filter(([s]) => s === slot).map(([, g]) => g.attributes.position), R = []; for (let t = 0; t < n * 30 && R.length < n; t++) { const a = S[Math.floor(f() * S.length)], i = Math.floor(f() * a.count), q = [a.getX(i) * U, a.getY(i) * U, a.getZ(i) * U]; if (!ok(...q) || R.some(r => (r[0] - q[0]) ** 2 + (r[2] - q[2]) ** 2 < gap * gap)) continue; R.push(q); } return R; };
 export const lift = (put, y, x = 0, z = 0) => (s, g) => put(s, move(g, x, y, z));
