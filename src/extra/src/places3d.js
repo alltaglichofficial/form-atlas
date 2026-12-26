@@ -72,6 +72,8 @@ import './korea3d19.js';
 import './rework3d16.js';
 import './world3d24.js';
 import './korea3d20.js';
+import './world3d25.js';
+import './korea3d21.js';
 import './rework3d18.js';
 import './rework3d17.js';
 for (const m of PLANTS) m.cam = { el: 8, ...m.cam };

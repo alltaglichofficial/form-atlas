@@ -37,6 +37,7 @@ const R = {
   fallingwater: ['rock', { sz: 3, amp: .6, L: .38, edge: .7, sy: 1.6 }],
   abusimbel: ['rock', { sz: 17, amp: 3.4, L: 2, edge: 3, dark: .35, ok: (x, y, z) => x > -24 && x < 80 && z > -8 ? cl((y - 34) / 4) : 1 }],
   neuschwanstein: ['ground', { sz: 17, amp: 4.4, L: 2.4, edge: 4, n0: .56, n1: .4 }],
+  daewangam: ['ground', { sz: 7, amp: 2.7, L: 1.1, edge: 2, n0: .97, n1: .86, ok: (x, y) => y > -3 && (y > 1 || x > -44) ? (y > 11.5 && x < -30 ? 0 : 1) : 0 }],
   christ: ['ground', { sz: 19, amp: 4, L: 2.4, edge: 4, n0: .72, n1: .54, ok: (x, y, z) => y < -74 ? 0 : cl((Math.hypot(x, z - 6) - 14) / 8) }],
   moai: ['slope', { sz: 5, amp: 1.2, L: .8, edge: 1.5 }],
   segovia: ['rock', { sz: 9, amp: 2.4, L: 1.2 }],
