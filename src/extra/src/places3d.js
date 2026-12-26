@@ -107,6 +107,8 @@ import './korea3d35.js';
 import './korea3d36.js';
 import './world3d41.js';
 import './korea3d37.js';
+import './world3d42.js';
+import './korea3d38.js';
 import './rework3d18.js';
 import './rework3d19.js';
 import './rework3d20.js';
