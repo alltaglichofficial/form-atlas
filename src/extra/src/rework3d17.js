@@ -52,5 +52,5 @@ const R = {
 };
 for (const id in R) rocky(L, id, ...R[id]);
 // 카드에서 너무 멀리 보이던 모형을 가까이
-const CAM = { greatwall: { az: -30, el: 14, z: .52 }, tiantan: { az: -24, el: 12, z: .6 }, mountain: { az: -26, el: 14, z: .56 }, iceberg: { az: -22, el: 10, z: .5 }, island: { az: -20, el: 22, z: .6 }, petra: { az: 22, el: 9, z: .68 }, jukseoru: { az: -20, el: 10, z: .6 }, chokseongnu: { az: -20, el: 10, z: .6 }, uisangdae: { az: -20, el: 10, z: .6 }, fallingwater: { az: 14, el: 13, z: .52 }, machupicchu: { az: -16, el: 24, z: .62 } };
+const CAM = { greatwall: { az: -30, el: 14, z: .52 }, mountain: { az: -26, el: 14, z: .56 }, iceberg: { az: -22, el: 10, z: .5 }, island: { az: -20, el: 22, z: .6 }, petra: { az: 22, el: 9, z: .68 }, jukseoru: { az: -20, el: 10, z: .6 }, chokseongnu: { az: -20, el: 10, z: .6 }, uisangdae: { az: -20, el: 10, z: .6 }, fallingwater: { az: 14, el: 13, z: .52 }, machupicchu: { az: -16, el: 24, z: .62 } };
 for (const id in CAM) L.flat().find(q => q.id === id).cam = CAM[id];
