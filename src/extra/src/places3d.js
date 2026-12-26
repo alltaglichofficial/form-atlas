@@ -69,6 +69,9 @@ import './town3d6.js';
 import './rework3d15.js';
 import './world3d23.js';
 import './korea3d19.js';
+import './rework3d16.js';
+import './world3d24.js';
+import './korea3d20.js';
 for (const m of PLANTS) m.cam = { el: 8, ...m.cam };
 for (const m of PEOPLE) m.cam = { az: -32, el: 7, ...m.cam };
 // 1단위가 1m인 작은 모형은 표면의 결을 더 촘촘하게
