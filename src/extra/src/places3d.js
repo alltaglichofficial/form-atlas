@@ -55,6 +55,7 @@ import './rework3d6.js';
 import './rework3d7.js';
 import './rework3d8.js';
 import './rework3d9.js';
+import './rework3d13.js';
 import './town3d2.js';
 import './town3d3.js';
 import './town3d4.js';
