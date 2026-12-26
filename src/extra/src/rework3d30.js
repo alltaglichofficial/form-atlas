@@ -90,4 +90,4 @@ remake('moai', { desc: '바다를 등지고 돌 제단 위에 늘어선 거대�
 
 // ───── 구도와 색 손질 ─────
 const cam = (id, c, slots) => { const m = WORLD.find(q => q.id === id); if (!m) return; m.cam = { ...m.cam, ...c }; if (slots) for (const k in slots) if (m.slots[k]) m.slots[k] = [m.slots[k][0], m.slots[k][1], slots[k], ...m.slots[k].slice(3)]; };
-cam('christ', { az: -30, el: 6, z: .16, y: 2.4, x: -1.3 }); cam('taihedian', { z: .34, y: .4 }); cam('pyramid', { el: 13, z: .36 }); cam('kinkakuji', {}, { maple: '#93805a' });
+cam('christ', { az: -30, el: 6, z: .16, y: 2.4, x: -1.3 }); cam('taihedian', { z: .34, y: .4 }); cam('pyramid', { el: 14, z: .4, x: 1.4 }); cam('kinkakuji', {}, { maple: '#93805a' });
