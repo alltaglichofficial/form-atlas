@@ -13,7 +13,7 @@ import { APT, apts } from './rework3d22.js';
 import { hypot } from './fast.js';
 const { sin, cos, PI, max, min, abs, round, floor } = Math, GR = { ground2: ['보도', 'concrete', '#c6c1b6'] }, COT = { cot: ['집 벽', 'plaster', '#ffffff'], tileR: ['이웃집 기와', 'tile', '#6f6a66'], win: ['이웃집 창', 'gloss', '#55646b'] };
 const list = id => [CITY, CITY2, TOWN3].find(l => l?.some(m => m.id === id));
-const near = (id, slots, extra, more = {}) => { const l = list(id), own = l.find(m => m.id === id).slots, s = { ...slots }; for (const k of Object.keys(own)) delete s[k]; around(id, s, extra, { list: l, ...more }); };
+export const near = (id, slots, extra, more = {}) => { const l = list(id), own = l.find(m => m.id === id).slots, s = { ...slots }; for (const k of Object.keys(own)) delete s[k]; around(id, s, extra, { list: l, ...more }); };
 const lift = (put, y) => (s, g) => put(s, move(g, 0, y, 0));
 /** 건물 판(x0..x1, z0..z1)의 양옆과 뒤를 도심 거리로 채움. r: 앞길 [중심 z, 너비, 높이], fz: 이웃 건물 앞면, hs·hb: 옆·뒤 건물 높이 범위 */
 const street = (id, seed, { x0, x1, z0, z1, r, fz, X, back = 1, hs = [9, 16], hb = [12, 26], w = 13, gy = 0, cam }) => near(id, { ...CT, ...GR, ...LAMP, ...FOLK, lampN: LAMP.lamp }, (p, put, o) => {
