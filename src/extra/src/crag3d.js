@@ -1,7 +1,7 @@
 // 바위 벼랑 결: 어긋난 덩어리로 갈라진 면(crack)과 책을 쌓은 듯한 켜(layers)
 import { BufferAttribute, BufferGeometry } from 'three';
-import { wob } from './geo3d.js';
-import { clamp } from './kit3d.js';
+import { sheet, wob } from './geo3d.js';
+import { clamp, mix, tint } from './kit3d.js';
 import { land } from './rework3d13.js';
 import { hypot } from './fast.js';
 const { sin, abs, floor, min, max, sqrt } = Math;
@@ -26,3 +26,6 @@ export const cliffs = (put, H, X, Z0, Z1, B, pick, nx, nz, { k = 6, t = 1.6, m =
   for (const [i, j] of cells) for (let b = 0; b < m; b++) for (let a = 0; a < m; a++) { const I = i * m + a, J = j * m + b, p0 = pt(I, J), p1 = pt(I + 1, J), p2 = pt(I, J + 1), p3 = pt(I + 1, J + 1); tri(p0, p2, p1); tri(p1, p2, p3); }
   const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(P, 3)); g.setAttribute('normal', new BufferAttribute(N, 3)); g.setAttribute('uv', new BufferAttribute(U, 2)); g.setAttribute('color', new BufferAttribute(C, 3)); put(slot, g);
 };
+// ───── 곧추선 벼랑면: 땅 높이로는 늘어지는 수직면을 길을 따라 따로 촘촘히 세움 ─────
+/** P(u)=[x,z] 벼랑 밑 길(바깥에서 보아 왼쪽→오른쪽), lo·hi(u) 아래·위 높이, pick(x,y,z,덩어리값,틈,u,v). h 켜 두께, k·t 덩어리 폭과 세로 비, a·b 켜와 덩어리 깊이, lean 아래가 나온 정도, back 위끝이 안으로 눕는 길이, ends 양끝을 붙이는 길이 */
+export const wall = (put, P, lo, hi, pick, nu, nv, { h = 3, k = 8, t = 1, a = .6, b = .5, lean = 0, back = 6, ends = 5, closed = false } = {}, slot = 'ground') => { const S = [0], Q = [], N = []; for (let i = 0; i <= nu; i++) { const u = i / nu, q = P(u), e = .5 / nu, c = P(closed ? u + e : min(1, u + e)), d = P(closed ? u - e : max(0, u - e)), l = hypot(c[0] - d[0], c[1] - d[1]) || 1; Q.push(q); N.push([-(c[1] - d[1]) / l, (c[0] - d[0]) / l]); if (i) S.push(S[i - 1] + hypot(q[0] - Q[i - 1][0], q[1] - Q[i - 1][1])); } const L = S[nu], M = [], g = sheet(nu, nv, (u, v) => { const i = min(nu, floor(u * nu + .5)), q = Q[i], n = N[i], s = S[i], y0 = lo(u), y1 = hi(u), y = mix(y0, y1, v), w = (closed ? clamp(min(s, L - s) / (k * .5)) : clamp(min(s, L - s) / ends)) * clamp((1 - v) * 14), A = layers(s, y + h * wob(s * .06 / h, 2, 4), h), B = crack(s, y, k, t), o = lean * (1 - v) + (A[0] * a + B[0] * b) * w - back * clamp((v - .94) / .06) ** 2; M.push([A[1] * .6 + B[1] * .4, a ? min(clamp(.35 + A[2]), .35 + .65 * B[3]) : .35 + .65 * B[3], u, v]); return [q[0] + n[0] * o, y, q[1] + n[1] * o]; }, { su: L / 6, sv: 8 }); g.computeVertexNormals(); put(slot, tint(g, (x, y, z, i) => pick(x, y, z, ...M[i % M.length]))); };
