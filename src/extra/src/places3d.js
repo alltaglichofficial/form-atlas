@@ -59,6 +59,8 @@ import './rework3d13.js';
 import './world3d21.js';
 import './korea3d17.js';
 import './rework3d14.js';
+import './world3d22.js';
+import './korea3d18.js';
 import './town3d2.js';
 import './town3d3.js';
 import './town3d4.js';

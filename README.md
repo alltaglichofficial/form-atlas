@@ -98,7 +98,7 @@ node build.mjs
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
 | `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 625종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
-| `src/extra/src/places3d.js` | 도시·자연 378종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
+| `src/extra/src/places3d.js` | 도시·자연 389종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/world3d.js`·`world3d2.js`·`world3d3.js` | 세계 랜드마크 16곳(에펠탑, 콜로세움, 타지마할, 히메지성, 금문교 등). 실제 치수를 참고해 m 단위로 만들고 `arch3d.js`의 `fit`으로 줄임 |
 | `src/extra/src/world3d4.js`·`world3d5.js` | 세계 랜드마크 11곳(성 바실리 성당, 판테온, 루브르, 백악관, 타이베이 101, 도쿄 타워 등). `facade`가 평면 곡선을 따라 유리 외벽을 층별로 나눠 만듦 |
 | `src/extra/src/world3d6.js`·`world3d7.js` | 세계 랜드마크 8곳(노트르담, 피렌체 두오모, 미국 국회의사당, 태화전, 사그라다 파밀리아, 노이슈반슈타인성, 앙코르와트, 브루클린 브리지). 고딕 창·장미창·대리석 판을 찍는 부품이 들어 있음 |
@@ -129,6 +129,8 @@ node build.mjs
 | `src/extra/src/world3d21.js` | 세계 랜드마크 21: 베이징 국가체육장, 몬트리올 해비타트 67, 암스테르담 운하 집, 친퀘테레 마나롤라, 쉐다곤 파고다, 알베로벨로 트룰리 |
 | `src/extra/src/korea3d17.js` | 전국 건축물 17: 해미읍성, 병산서원, 제주 중문 주상절리, 화성행궁, 송도 센트럴파크 |
 | `src/extra/src/rework3d14.js` | 정자, 시골길, 동네 공원, 앙코르와트 해자와 밀림, 콜로세움 둘레를 넓은 장면으로 다시 지음 |
+| `src/extra/src/world3d22.js` | 세계 랜드마크 22: 카파도키아 열기구, 메테오라 수도원, 시라카와고, 카르카손 성, 헤이다르 알리예프 센터, 나이아가라 폭포 |
+| `src/extra/src/korea3d18.js` | 전국 건축물 18: 한양도성 낙산 성곽, 평창 스키점프대, 보성 녹차밭, 순천만습지, 관촉사 은진미륵 |
 | `src/extra/src/rework3d12.js` | 예전 모형 다듬기 7: 해변·강·섬을 넓은 풍경으로 새로 짓고 독립기념관, 예술의전당, 국립중앙박물관, 이순신 장군·세종대왕 동상 둘레 |
 | `src/extra/src/rework3d13.js` | 예전 모형 다듬기 8: 해안도로, 산길, 바닷가 휴가, 궁궐 나들이, 수어장대, 석굴암을 넓은 풍경으로 새로 지음 |
 | `src/extra/src/world3d13.js` | 세계 랜드마크 13: 몽생미셸, 라싸 포탈라궁, 피렌체 베키오 다리, 파리 퐁피두 센터, 상하이 동방명주, 시드니 하버 브리지, 링컨 기념관, 교토 후시미 이나리 도리이 길 |
