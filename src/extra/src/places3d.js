@@ -42,6 +42,7 @@ import './korea3d10.js';
 import './korea3d11.js';
 import './korea3d12.js';
 import './korea3d13.js';
+import './rework3d10.js';
 import './rework3d6.js';
 import './rework3d7.js';
 import './rework3d8.js';
