@@ -1,6 +1,7 @@
 // 예전 모형 다듬기 7: 작은 토막이던 해변, 강, 섬을 넓은 풍경으로 새로 짓고 독립기념관, 예술의전당, 국립중앙박물관, 광화문광장 동상 둘레를 채움
+import * as THREE from 'three';
 import { soft, lathe, rbox, cyl, sheet, wob } from './geo3d.js';
-import { rnd, mix, clamp, ease, move, many, rods, slabBox, shadeOf, tint } from './kit3d.js';
+import { rnd, mix, clamp, ease, move, many, rods, slabBox, shadeOf, tint, limb, join } from './kit3d.js';
 import { tuft } from './seoul3d.js';
 import { WATER } from './city3d.js';
 import { B1, fit, flat } from './arch3d.js';
@@ -20,7 +21,21 @@ const hill = (o, L, H, f, k = 70) => { for (const [x, z, r, h] of L) { const T =
 const pines = (put, L, f, H = 7) => pineTree(put, L.map(([x, z, y]) => [x, y, z, H * (.8 + f() * .4), .18 + f() * .1, f() * 6]), f, 6);
 const stones = (put, slot, L, H, f, up = .16) => put(slot, many(flat(rbox(1, 1, 1, .26, 2)), L.map(([x, z, k]) => [[x, H(x, z) + k * up, z], [f() * 3, f() * 6, f() * 3], [k * 1.3, k * .85, k], shadeOf(f)])));
 const CLOTH = ['#3f5a74', '#a8504a', '#d8c9a8', '#5f7a5c', '#3d3f42', '#c9b27c']; export const FOLK = { folk: ['사람 옷', 'fabric', '#ffffff'], skin: ['사람 얼굴', 'matte', '#d9b08c'] };
-export const crowd = (put, f, L) => { put('folk', many(lathe(soft([[0, 0], [.13, 0], [.13, .4, .05], [.17, .62, .06], [.14, .82, .05], [0, .86]], 4), { seg: 10 }), L.map(([x, y, z]) => [[x, y, z], [0, f() * 6, 0], [1.75, 1.7, 1.75], CLOTH[floor(f() * 6)]]))); put('skin', many(rbox(1, 1, 1, .48, 4), L.map(([x, y, z]) => [[x, y + 1.5, z], null, [.24, .26, .24]]))); };
+/** 작은 사람 자세: 0 걷기, 1 서기, 2 치마, 3 사진 찍기, 4 앉기, 5 배낭. 윗옷·아래옷·머리·신·살로 나눠 만듦 */
+const MANS = {}, man = k => MANS[k] ??= (() => {
+  const sit = k === 4, dy = sit ? -.4 : 0, at = P => P.map(([x, y, z]) => [x, y + dy, z]), leg = (s, zk, zf, yf = .07) => sit ? limb([[s * .09, .5, 0], [s * .11, .52, .4], [s * .1, .08, .42]], [.09, .07, .05], 8) : limb([[s * .085, .92, 0], [s * .09, .5, zk], [s * .09, yf, zf]], [.092, .066, .05], 8), arm = (s, E, W) => limb(at([[s * .165, 1.4, 0], [s * .215, 1.13, E], W]), [.062, .05, .038], 7), st = k === 0 ? 1 : 0;
+  const W = { 0: [[.22, .9, .16], [-.22, .92, -.14]], 1: [[.22, .86, .03], [-.22, .86, .03]], 2: [[.22, .87, .06], [-.15, 1.02, .2]], 3: [[.07, 1.44, .3], [-.07, 1.43, .3]], 4: [[.14, .95, .34], [-.14, .95, .34]], 5: [[.12, 1.16, .18], [-.12, 1.16, .18]] }[k], E = k === 0 ? [-.03, -.09] : k === 3 ? [.1, .1] : k === 4 ? [.06, .06] : [-.03, -.03];
+  const torso = flat0(lathe(soft([[0, .84], [.16, .85], [.15, 1.04], [.19, 1.33], [.155, 1.44], [.065, 1.5], [0, 1.5]], 4), { seg: 14 })).scale(1, 1, .66).translate(0, dy, 0), top = [torso, arm(1, E[0], W[0]), arm(-1, E[1], W[1])]; if (k === 5) top.push(move(rbox(.3, .42, .18, .06, 2), 0, 1.02, -.21));
+  const bottom = k === 2 ? [lathe(soft([[0, .4], [.25, .4], [.24, .46], [.17, .86], [.13, .98], [0, .98]], 3), { seg: 16 }).scale(1, 1, .8), leg(1, .01, 0), leg(-1, .01, .02)] : [leg(1, st * .1 + .015, st * -.16), leg(-1, st * .05 + .015, st * .2)];
+  const foot = (s, z) => move(rbox(.1, .085, .26, .035, 2), s * .09, 0, z + .045), shoe = sit ? [foot(1, .42), foot(-1, .42)] : [foot(1, st * -.16), foot(-1, st * .2)];
+  const ell = (x, y, z, a, b, c) => new THREE.SphereGeometry(1, 12, 8).scale(a, b, c).translate(x, y, z), hair = [ell(0, 1.685 + dy, -.022, .112, .108, .122)]; if (k === 2 || k === 4) hair.push(ell(0, 1.56 + dy, -.075, .1, .16, .06));
+  const skin = [ell(0, 1.645 + dy, .008, .093, .122, .108), move(cyl(.05, .14, .01, 10), 0, 1.44 + dy, 0), ...W.map(([x, y, z]) => ell(x, y + dy - .03, z + .01, .036, .05, .036))];
+  return [top, bottom, shoe, hair, skin].map(q => join(q.map(g => { const h = g.index ? g.toNonIndexed() : g; h.deleteAttribute('color'); return h; })));
+})(), flat0 = g => g;
+const PANTS = ['#39434f', '#5a5348', '#2f3236', '#8b8470', '#4d5d6b', '#6b5f55'], HAIRS = ['#2b2420', '#3a2c25', '#4e3a2e', '#28282a', '#8a8278'], SHOES = ['#d8d2c6', '#3a3634', '#7a6552'];
+/** L: [x, y, z, 자세, 방향] (자세와 방향은 비우면 고루 섞임) */
+export const crowd = (put, f, L) => { if (!L.length) return; const g = rnd(L.length * 7 + 3), by = {}; for (const [x, y, z, ps, dir] of L) { const a = f() * 6, c = CLOTH[floor(f() * 6)], t = g(), k = ps ?? (t < .34 ? 0 : t < .56 ? 1 : t < .76 ? 2 : t < .87 ? 3 : 5), s = g() < .08 ? .66 + g() * .12 : .93 + g() * .1; (by[k] ??= []).push([[x, y, z], [0, dir ?? a, 0], [s, s, s], c, g(), g(), g()]); }
+  for (const k in by) { const M = man(+k), P = by[k], cut = F => P.map(q => [q[0], q[1], q[2], F(q)]); put('folk', many(M[0], cut(q => q[3]))); put('folk', many(M[1], cut(q => k === '2' && q[4] < .6 ? CLOTH[floor(q[4] / .6 * 6)] : PANTS[floor(q[4] * 6)]))); put('folk', many(M[2], cut(q => SHOES[floor(q[5] * 3)]))); put('folk', many(M[3], cut(q => HAIRS[floor(q[6] * 5)]))); put('skin', many(M[4], P.map(q => [q[0], q[1], q[2]]))); } };
 // 물결: 방향과 길이가 다른 너울
 export const wave = (x, z, t = 0) => .5 * sin(x * .31 + z * .7 + t) + .3 * sin(x * -.42 + z * 1.05 + 1.7 + t) + .2 * wob(x * .8, z * .8, 5);
 

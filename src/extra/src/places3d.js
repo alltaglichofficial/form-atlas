@@ -78,11 +78,19 @@ import './world3d26.js';
 import './world3d27.js';
 import './world3d28.js';
 import './world3d29.js';
+import './world3d30.js';
+import './world3d31.js';
+import './world3d32.js';
+import './world3d33.js';
 import './korea3d21.js';
 import './korea3d22.js';
 import './korea3d23.js';
 import './korea3d24.js';
 import './korea3d25.js';
+import './korea3d26.js';
+import './korea3d27.js';
+import './korea3d28.js';
+import './korea3d29.js';
 import './rework3d18.js';
 import './rework3d19.js';
 import './rework3d20.js';
@@ -92,7 +100,9 @@ import './rework3d23.js';
 import './rework3d24.js';
 import './rework3d25.js';
 import './rework3d26.js';
+import './rework3d27.js';
 import './rework3d17.js';
+import { close } from './cards3d.js';
 for (const m of PLANTS) m.cam = { el: 8, ...m.cam };
 for (const m of PEOPLE) m.cam = { az: -32, el: 7, ...m.cam };
 // 1단위가 1m인 작은 모형은 표면의 결을 더 촘촘하게
@@ -105,3 +115,4 @@ const outward = g => { const s = g.index ? g.toNonIndexed() : g, P = s.attribute
 for (const [id, ks] of Object.entries({ office: ['glass', 'lobby'], lottetower: ['glass', 'bglass', 'spine'], b63: ['glass', 'bglass'] })) { const m = PLACES.find(q => q.id === id), b = m.build; m.build = p => b(p).map(([k, g]) => [k, ks.includes(k) ? outward(g) : g]); }
 // 둘레가 넓은 모형은 카드에서 건물이 크게 보이도록 카메라를 당김
 for (const [id, z] of Object.entries({ angkorwat: .66, bigben: .78, brandenburg: .56, brasilia: .66, brooklyn: .6, budapest: .72, capitol: .66, charles: .62, colosseum: .7, duomo: .68, goldengate: .56, greatwall: .74, himeji: .6, kinkakuji: .56, louvre: .74, milano: .66, moai: .6, notredame: .62, opera: .64, osaka: .58, pantheon: .6, parthenon: .7, pyramid: .66, ronchamp: .6, sagrada: .66, sanmarco: .7, savoye: .52, stbasil: .62, stonehenge: .66, stpeters: .74, taihedian: .6, tajmahal: .56, tiantan: .56, towerbridge: .62, triomphe: .56, whitehouse: .62, petronas: .84, liberty: .78, chichenitza: .74, pisa: .74, montsaintmichel: .6, pontevecchio: .56, pompidou: .74, potala: .8, lincolnmemorial: .56, bluehouse: .68, buyongjeong: .7, hyangwonjeong: .7, injeongjeon: .66, natmuseum: .68, sac: .66, seodaemun: .68, seokjojeon: .68, sevit: .7, bulguksa: .66, dosan: .74, gamcheon: .7, gwanghallu: .66, hwahongmun: .7, independencehall: .64, janggyeong: .68, nurimaru: .7, sueojangdae: .72, wolji: .7, banghwasu: .72, chokseongnu: .76, jukseoru: .76, woljeonggyo: .72, uisangdae: .7, dokdo: .72, hahoe: .74, ecc: .72, lct: .84, apartment: .66, office: .72, school: .64, warehouse: .66, library: .68, trainstation: .62, factory: .64, farm: .66, windfarm: .68, swimpool: .64, kindergarten: .68, ferris: .74, hospital: .74, busstop: .7, traffic: .66, policebox: .7, hanok: .72, house: .74, parking: .76, cinema: .72, breakwater: .72, streetlight: .74, windmill: .74, pojangmacha: .72, cvs: .7, firestation: .74 })) { const m = PLACES.find(q => q.id === id); if (m) m.cam = { ...m.cam, z: Math.min(m.cam?.z ?? 1, z) }; }
+close(PLACES);

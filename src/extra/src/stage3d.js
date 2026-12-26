@@ -141,6 +141,7 @@ function makeMaterial(v, S, aspect, inScene) {
   }
   const [, o, skin] = BASIC[v.k] || BASIC.matte, m = new THREE.MeshPhysicalMaterial({ ...o, color }); if (v.r != null) { m.roughness = v.r; if (m.clearcoat) m.clearcoatRoughness = min(1, v.r * .6); }
   if (skin) { const q = surface(v.skin || skin); m.normalMap = q.normalMap; m.roughnessMap = q.roughnessMap; m.map = q.map; m.normalScale.setScalar(q.n * (v.b ?? 1) * (inScene ? .45 : 1)); if (m.clearcoat && ['peel', 'glaze', 'porcelain'].includes(skin)) { m.clearcoatNormalMap = q.normalMap; m.clearcoatNormalScale.setScalar(q.n * .7); } }
+  if (v.o != null && !o.transmission) { m.transparent = true; m.opacity = v.o; m.depthWrite = false; m.side = THREE.DoubleSide; m.metalness = Math.min(m.metalness, .15); m.userData.noShadow = true; } // 속이 비치는 유리
   if (LIFE[v.k]) m.userData.life = LIFE[v.k];
   if (o.sheen) { const L = color.r * .3 + color.g * .59 + color.b * .11; m.sheenColor = color.clone().lerp(new THREE.Color(0xffffff), v.k === 'fur' || v.k === 'sheenfur' ? Math.min(.5, .07 + L * 2.2) : .5); } // 검은 털은 윤기도 어둡게
   if (v.k === 'light') { m.emissive = color.clone(); m.emissiveIntensity = 2.2; m.userData.noShadow = true; if (v.v) return shade(m, 'lit', s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#ifdef USE_COLOR\n totalEmissiveRadiance *= vColor;\n#endif'); }); }

@@ -1,6 +1,7 @@
 // 세계 랜드마크 4. 실제 치수와 칸 수를 참고해 m 단위로 만든 모형
+import * as THREE from 'three';
 import { soft, curve, lathe, rbox, cyl, sheet, extrude } from './geo3d.js';
-import { rnd, mix, clamp, move, many, rods, beams, slabBox, rod, warp, blob, leaves, shadeOf } from './kit3d.js';
+import { rnd, mix, clamp, move, many, rods, beams, slabBox, rod, warp, blob, leaves, shadeOf, join } from './kit3d.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { waterBlock as wb } from './seoul3d.js';
 import { prism, spire } from './seoul3d2.js';
@@ -15,7 +16,22 @@ export const pad = (w, d, h = .5, r = .2) => move(rbox(w, h, d, r), 0, -h, 0);
 export const frus = (w, d, w2, d2, h, y = 0) => move(flat(warp(slabBox(1, 1, 1), (x, y, z) => [x * mix(w, w2, y), y * h, z * mix(d, d2, y)])), 0, y, 0);
 const RP = (n, r, f) => Array.from({ length: n }, (_, i) => { const a = i / n * TAU; return f(sin(a) * r, cos(a) * r, a, i); });
 // 둥근 나무 여러 그루: [x, z, 반지름, 줄기 높이]
-export const trees = (L, seed = 4, k = 220) => { const f = rnd(seed), Lf = [], K = []; for (const [x, z, r, h] of L) { K.push([[x, 0, z], [x, h + r * .3, z], r * .09]); for (let j = 0; j < k; j++) { const b = f() * TAU, u = f() * 2 - 1, q = sqrt(1 - u * u), s = .78 + f() * .28; Lf.push([[x + cos(b) * q * r * s, h + r * .75 + u * r * .85 * s, z + sin(b) * q * r * s], [cos(b) * q, u, sin(b) * q], r * .36, r * .15, shadeOf(f, mix(.62, 1.1, u * .5 + .5))]); } } return [['bark', rods(K, 7)], ['tree', leaves(Lf, seed)]]; };
+// 나무: 크고 작은 잎 뭉치 여럿이 겹친 수관. 뭉치마다 어두운 속을 넣어 뒤가 비쳐 보이지 않고, 겉에는 작은 잎을 촘촘히 붙임
+const CORE = (() => { const g = new THREE.IcosahedronGeometry(1, 0), s = g.index ? g.toNonIndexed() : g; return s.attributes.position.array; })();
+export const trees = (L, seed = 4, k = 220) => {
+  const f = rnd(seed), Lf = [], K = [], C = [], m = k < 90 ? 2.2 : k < 260 ? 2.4 : 1.8, n = round(k * m), sz = 1.12 / sqrt(m) * (k < 90 ? min(1, sqrt(k / 60) + .12) : 1);
+  for (const [x, z, r, h] of L) {
+    const top = h + r * .3, w = r * .075, a0 = f() * TAU, lobes = [[0, h + r * 1.02, 0, r * .6]], nl = 6; K.push([[x, 0, z], [x, h * .5, z], w * 1.25], [[x, h * .5, z], [x, top, z], w]);
+    for (let j = 0; j < nl; j++) { const a = a0 + j / nl * TAU + (f() - .5) * .7, q = r * (.44 + f() * .16), y = h + r * (.38 + f() * .5); lobes.push([cos(a) * q, y, sin(a) * q, r * (.4 + f() * .13)]); if (j % 2 === 0) K.push([[x, h * .72, z], [x + cos(a) * q * .8, y, z + sin(a) * q * .8], w * .55]); }
+    for (const [u, y, v, s] of lobes) { const t = f() * TAU, c = cos(t), e = sin(t); C.push([x + u, y, z + v, s * .8, c, e, .44 + .16 * f()]); }
+    const A = lobes.map(q => q[3] * q[3]), S = A.reduce((a, b) => a + b);
+    for (let i = 0; i < lobes.length; i++) { const [u, y, v, s] = lobes[i], N = max(3, round(n * A[i] / S)); for (let j = 0; j < N; j++) { const b = f() * TAU, t = pow(f(), .8) * 2 - 1, q = sqrt(1 - t * t), e = .8 + f() * .28, dx = cos(b) * q, dz = sin(b) * q, X = u + dx * s * e, Y = y + t * s * .9 * e, Z = v + dz * s * e, g = (Y - h) / (r * 1.6); Lf.push([[x + X, Y, z + Z], [dx * .7 + X / r * .6, t * .8 + .25, dz * .7 + Z / r * .6], r * .3 * sz, r * .13 * sz, shadeOf(f, mix(.6, 1.12, max(0, min(1, g * .75 + t * .22 + .1))), .14)]); } }
+  }
+  const nv = C.length * CORE.length / 3, P = new Float32Array(nv * 3), Q = new Float32Array(nv * 3), T = new Float32Array(nv * 2), H = new Float32Array(nv * 3); let o = 0;
+  for (const [x, y, z, s, c, e, v] of C) for (let i = 0; i < CORE.length; i += 3) { const a = CORE[i] * c + CORE[i + 2] * e, b = CORE[i + 1], d = CORE[i + 2] * c - CORE[i] * e, w = o * 3, l = v * (.82 + .3 * b); P[w] = x + a * s; P[w + 1] = y + b * s * .9; P[w + 2] = z + d * s; Q[w] = a; Q[w + 1] = b; Q[w + 2] = d; H[w] = H[w + 1] = H[w + 2] = l; T[o * 2] = a; T[o * 2 + 1] = b; o++; }
+  const core = new THREE.BufferGeometry(); for (const [a, b, q] of [['position', P, 3], ['normal', Q, 3], ['uv', T, 2], ['color', H, 3]]) core.setAttribute(a, new THREE.BufferAttribute(b, q));
+  return [['bark', rods(K, 7)], ['tree', join([leaves(Lf, seed), core])]];
+};
 
 // 양파 지붕: 칸마다 색을 달리한 볼록한 조각을 이어 붙임
 const OP = curve([[.66, 0], [.9, .1], [1, .24], [.93, .4], [.7, .56], [.4, .71], [.17, .85], [.05, 1]], 60);
