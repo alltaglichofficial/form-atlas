@@ -87,6 +87,7 @@ import './world3d35.js';
 import './world3d36.js';
 import './world3d37.js';
 import './world3d38.js';
+import './world3d39.js';
 import './korea3d21.js';
 import './korea3d22.js';
 import './korea3d23.js';
