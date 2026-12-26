@@ -75,6 +75,7 @@ import './korea3d20.js';
 import './world3d25.js';
 import './korea3d21.js';
 import './rework3d18.js';
+import './rework3d19.js';
 import './rework3d17.js';
 for (const m of PLANTS) m.cam = { el: 8, ...m.cam };
 for (const m of PEOPLE) m.cam = { az: -32, el: 7, ...m.cam };
