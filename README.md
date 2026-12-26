@@ -98,7 +98,7 @@ node build.mjs
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
 | `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 625종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
-| `src/extra/src/places3d.js` | 도시·자연 337종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
+| `src/extra/src/places3d.js` | 도시·자연 346종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/world3d.js`·`world3d2.js`·`world3d3.js` | 세계 랜드마크 16곳(에펠탑, 콜로세움, 타지마할, 히메지성, 금문교 등). 실제 치수를 참고해 m 단위로 만들고 `arch3d.js`의 `fit`으로 줄임 |
 | `src/extra/src/world3d4.js`·`world3d5.js` | 세계 랜드마크 11곳(성 바실리 성당, 판테온, 루브르, 백악관, 타이베이 101, 도쿄 타워 등). `facade`가 평면 곡선을 따라 유리 외벽을 층별로 나눠 만듦 |
 | `src/extra/src/world3d6.js`·`world3d7.js` | 세계 랜드마크 8곳(노트르담, 피렌체 두오모, 미국 국회의사당, 태화전, 사그라다 파밀리아, 노이슈반슈타인성, 앙코르와트, 브루클린 브리지). 고딕 창·장미창·대리석 판을 찍는 부품이 들어 있음 |
@@ -119,6 +119,8 @@ node build.mjs
 | `src/extra/src/rework3d8.js` | 예전 랜드마크 다듬기 3: 엠파이어 스테이트, 크라이슬러, 종로타워, 스페이스 니들, 부르즈 할리파, 롯데월드타워, 아야 소피아, 성 베드로 대성전, 스톤헨지, 이쓰쿠시마, 경천사탑, 돌하르방, 청계천의 둘레 |
 | `src/extra/src/rework3d9.js` | 예전 랜드마크 다듬기 4: 남산서울타워, 부산타워, 63빌딩, 원 월드 트레이드 센터, 부다페스트 국회의사당, 구겐하임, 석조전, 향원정, 부용정, 모아이의 둘레와 새로 지은 산토리니 |
 | `src/extra/src/rework3d10.js` | 예전 랜드마크 다듬기 5: 타이베이 101, 페트로나스, 도쿄타워, 스카이트리, 동방명주, 부르즈 알 아랍, 초가집의 둘레와 새로 지은 마추픽추·성산일출봉 |
+| `src/extra/src/world3d18.js` | 세계 랜드마크 18: 베를린 국회의사당, 웨스트민스터 사원, 빈 슈테판 대성당, 부다페스트 어부의 요새, 크렘린 스파스카야 탑 |
+| `src/extra/src/korea3d14.js` | 전국 건축물 14: 전주 풍남문, 대구 계산성당, 공주 공산성 금서루, 부산 범어사 |
 | `src/extra/src/world3d13.js` | 세계 랜드마크 13: 몽생미셸, 라싸 포탈라궁, 피렌체 베키오 다리, 파리 퐁피두 센터, 상하이 동방명주, 시드니 하버 브리지, 링컨 기념관, 교토 후시미 이나리 도리이 길 |
 | `src/extra/src/world3d14.js` | 세계 랜드마크 14: 알함브라 사자의 중정, 빌바오 구겐하임, 버킹엄 궁전, 토론토 CN타워, 블레드 호수 섬 성당 |
 | `src/extra/src/world3d15.js` | 세계 랜드마크 15: 플랫아이언 빌딩, 델리 연꽃 사원, 하와 마할, 보로부두르, 왓 아룬, 암리차르 황금 사원 |
