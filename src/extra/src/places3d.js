@@ -66,6 +66,7 @@ import './town3d3.js';
 import './town3d4.js';
 import './town3d5.js';
 import './town3d6.js';
+import './town3d7.js';
 import './rework3d15.js';
 import './world3d23.js';
 import './korea3d19.js';
