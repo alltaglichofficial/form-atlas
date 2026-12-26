@@ -45,6 +45,9 @@ const R = {
   parthenon: ['cliff', { sz: 10, amp: 2.6, L: 1.7, edge: 3 }],
   segovia: ['rock', { sz: 9, amp: 2.4, L: 1.2 }],
   byeongsan: ['ground', { sz: 13, amp: 3.2, L: 1.7, edge: 3 }],
+  halong: ['ground', { sz: 30, amp: 8, L: 5, edge: 7, n0: .72, n1: .52 }],
+  zhangjiajie: ['ground', { sz: 26, amp: 7, L: 5, edge: 7, sy: .6, n0: .7, n1: .5 }],
+  horseshoe: ['ground', { sz: 52, amp: 14, L: 9, edge: 14, sy: .5, n0: .8, n1: .62 }],
   dubrovnik: ['ground', { sz: 9, amp: 2.4, L: 1.4, edge: 3 }],
 };
 for (const id in R) rocky(L, id, ...R[id]);
