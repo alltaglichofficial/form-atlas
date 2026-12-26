@@ -98,7 +98,7 @@ node build.mjs
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
 | `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 625종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
-| `src/extra/src/places3d.js` | 도시·자연 325종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
+| `src/extra/src/places3d.js` | 도시·자연 337종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/world3d.js`·`world3d2.js`·`world3d3.js` | 세계 랜드마크 16곳(에펠탑, 콜로세움, 타지마할, 히메지성, 금문교 등). 실제 치수를 참고해 m 단위로 만들고 `arch3d.js`의 `fit`으로 줄임 |
 | `src/extra/src/world3d4.js`·`world3d5.js` | 세계 랜드마크 11곳(성 바실리 성당, 판테온, 루브르, 백악관, 타이베이 101, 도쿄 타워 등). `facade`가 평면 곡선을 따라 유리 외벽을 층별로 나눠 만듦 |
 | `src/extra/src/world3d6.js`·`world3d7.js` | 세계 랜드마크 8곳(노트르담, 피렌체 두오모, 미국 국회의사당, 태화전, 사그라다 파밀리아, 노이슈반슈타인성, 앙코르와트, 브루클린 브리지). 고딕 창·장미창·대리석 판을 찍는 부품이 들어 있음 |
@@ -113,6 +113,7 @@ node build.mjs
 | `src/extra/src/korea3d10.js` | 전국·서울 건축물 10: 창경궁 명정전, 전주 경기전, 부산항대교 |
 | `src/extra/src/korea3d11.js` | 전국·서울 건축물 11: 화엄사 각황전, 미륵사지 석탑, 제주 관덕정, 한국은행 옛 본관 |
 | `src/extra/src/korea3d12.js` | 전국·서울 건축물 12: 봉정사 극락전, 소쇄원 광풍각, 낙선재, 약현성당, 강화 한옥 성당, 대릉원 |
+| `src/extra/src/korea3d13.js` | 부산 해동용궁사, 순천 선암사 승선교, 아산 공세리성당, 진안 마이산 탑사, 순천 낙안읍성, 국립세종도서관 |
 | `src/extra/src/rework3d6.js` | 예전 국내 건축물 28곳의 실제 둘레: 숭례문·흥인지문·팔달문 네거리, 경복궁·창덕궁·종묘 마당과 담장, 명동성당·옛 서울역·서울시청 거리, 63빌딩 한강변, 부석사·법주사·첨성대 등. 한국식 도심 건물 묶음(neighbors)도 여기 있음 |
 | `src/extra/src/rework3d7.js` | 예전 국내 건축물 11곳의 실제 둘레: 광안대교 해변, 인천대교 앞바다, 반포·올림픽대교 둔치, 광화문광장 두 동상, DDP, 국회의사당, 정림사지, 전동성당, 장안문 |
 | `src/extra/src/rework3d8.js` | 예전 랜드마크 다듬기 3: 엠파이어 스테이트, 크라이슬러, 종로타워, 스페이스 니들, 부르즈 할리파, 롯데월드타워, 아야 소피아, 성 베드로 대성전, 스톤헨지, 이쓰쿠시마, 경천사탑, 돌하르방, 청계천의 둘레 |
@@ -121,6 +122,7 @@ node build.mjs
 | `src/extra/src/world3d14.js` | 세계 랜드마크 14: 알함브라 사자의 중정, 빌바오 구겐하임, 버킹엄 궁전, 토론토 CN타워, 블레드 호수 섬 성당 |
 | `src/extra/src/world3d15.js` | 세계 랜드마크 15: 플랫아이언 빌딩, 델리 연꽃 사원, 하와 마할, 보로부두르, 왓 아룬, 암리차르 황금 사원 |
 | `src/extra/src/world3d16.js` | 세계 랜드마크 16: 교토 기요미즈데라, 세고비아 알카사르, 바르셀로나 카사 밀라, 할슈타트 |
+| `src/extra/src/world3d17.js` | 쾰른 대성당, 셰이크 자이드 모스크, 에든버러성, 후지산과 충령탑, 싱가포르 슈퍼트리, 그리피스 천문대 |
 | `src/extra/src/town3d3.js` | 동네 건물 7종(종합병원, 지구대, 도서관, 전통시장, 기차역, 공장, 주차 빌딩) |
 | `src/extra/src/town3d4.js` | 아파트 단지·도심 오피스·놀이공원 대관람차·가로등 길을 다시 만든 것과 새 장소 5종(농장, 풍력발전 언덕, 야외 수영장, 영화관, 유치원) |
 | `src/extra/src/town3d5.js` | 우리 동네 건물 4: 호텔, 은행, 고속도로 휴게소 |
