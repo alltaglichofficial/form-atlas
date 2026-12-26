@@ -132,6 +132,21 @@ const LOOKING = s => { s.fragmentShader = s.fragmentShader.replace('#include <op
 const SOFTSKIN = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', '{ float e = 1. - abs(dot(normal, normalize(vViewPosition))); outgoingLight += diffuseColor.rgb * (.05 + .16 * e * e) * (.4 + .6 * keyCol / max(1., max(keyCol.r, keyCol.b))); }\n#include <opaque_fragment>'); };
 // 표면 계산(life.js)을 붙일 재질. 빛나거나 비치는 것, 잎·물은 빼고 나머지는 옅은 얼룩만
 const LIFE = Object.assign(Object.fromEntries(['matte', 'satin', 'gloss', 'ceramic', 'porcelain', 'rubber', 'leather', 'paper', 'kraft', 'fabric', 'cotton', 'resin', 'metal', 'plaster', 'wax', 'wood', 'ply'].map(k => [k, 'std'])), Object.fromEntries(['baked', 'dough', 'crumb', 'cloth', 'terry', 'apple', 'pit', 'flesh', 'eggshell', 'tuber', 'shroom', 'garlic', 'walnut', 'scale', 'sea', 'water', 'garment', 'hair', 'fruit', 'zest', 'fuzz', 'petal'].map(k => [k, k])), { root: 'fruit' });
+/** 잔디: 자리마다 빛깔이 얼룩지고, 짧은 풀잎이 누운 결과 그늘이 보임 */
+const GRASSY = s => {
+  s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec3 vGp;varying vec3 vGn;varying vec3 vGx;varying vec3 vGy;varying vec3 vGz;void main() {vGp=position;vGn=normal;vGx=normalize(normalMatrix*vec3(1,0,0));vGy=normalize(normalMatrix*vec3(0,1,0));vGz=normalize(normalMatrix*vec3(0,0,1));');
+  s.fragmentShader = `varying vec3 vGp;varying vec3 vGn;varying vec3 vGx;varying vec3 vGy;varying vec3 vGz;
+float gh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(gh(i),gh(i+vec2(1,0)),f.x),mix(gh(i+vec2(0,1)),gh(i+vec2(1,1)),f.x),f.y);}
+float gb(vec2 p){float t=(gn(p*.5)-.5)*2.4;float c=cos(t),n=sin(t);vec2 q=mat2(c,-n,n,c)*p;return gn(q*vec2(5.2,1.25))*.6+gn(q.yx*vec2(8.4,2.1)+7.)*.4;}
+` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  float gup = abs(normalize(vGn).y); vec2 gp = (gup > .35 ? vGp.xz : vec2(vGp.x + vGp.z, vGp.y)) * GSCALE;
+  float gl = gn(gp * .045) * .55 + gn(gp * .13 + 9.) * .45, gm = gn(gp * .5 + 3.), gf = gb(gp * 1.9), fade = 1. - smoothstep(.3, 1., length(fwidth(gp)) * 3.2);
+  gf = mix(.5, gf, fade);
+  vec3 gd = diffuseColor.rgb * vec3(.8, .79, .76), gy = diffuseColor.rgb * vec3(1.17, 1.01, .94);
+  diffuseColor.rgb = mix(gd, gy, smoothstep(.22, .8, gl * .62 + gm * .38)) * mix(.74, 1.18, smoothstep(.18, .82, gf));`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+  if (fade > .01) { vec2 e = vec2(.09, 0.); vec3 gx = vGx, gy2 = gup > .35 ? vGz : vGy; float h0 = gb(gp * 1.9), hx = gb((gp + e.xy) * 1.9) - h0, hz = gb((gp + e.yx) * 1.9) - h0; vec3 gq = hx * gx + hz * gy2; normal = normalize(normal - (gq - normal * dot(gq, normal)) * GBUMP * fade); }`).replaceAll('GSCALE', '1.').replaceAll('GBUMP', '2.2');
+};
 function makeMaterial(v, S, aspect, inScene) {
   const color = new THREE.Color(v.c);
   if (v.k === 'print' || v.k === 'info' || v.k === 'screen' || v.k === 'engrave') { const t = printTexture(S, aspect || 1, v.k, v), img = v.k !== 'info' && (!!S.label.img || v.k === 'screen'); let m; if (v.k === 'screen') m = new THREE.MeshPhysicalMaterial({ map: t, roughness: .2, clearcoat: 1, clearcoatRoughness: .03, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: v.lit ?? .35 }); else m = new THREE.MeshPhysicalMaterial({ map: t, transparent: true, roughness: .5, metalness: v.m || 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false }); m._own = [t]; if (v.k === 'engrave') { const [a, n] = engraved(t); m.map = a; m.normalMap = n; m.normalScale.setScalar(1.4); m._own.push(a, n); if (v.r != null) m.roughness = v.r; } if (!img || v.k === 'engrave') m.color.copy(color); m.userData.noShadow = true; m.userData.decal = true; return shade(m); }
@@ -145,6 +160,7 @@ function makeMaterial(v, S, aspect, inScene) {
   if (LIFE[v.k]) m.userData.life = LIFE[v.k];
   if (o.sheen) { const L = color.r * .3 + color.g * .59 + color.b * .11; m.sheenColor = color.clone().lerp(new THREE.Color(0xffffff), v.k === 'fur' || v.k === 'sheenfur' ? Math.min(.5, .07 + L * 2.2) : .5); } // 검은 털은 윤기도 어둡게
   if (v.k === 'water') return shade(m, 'water', s => { s.fragmentShader = s.fragmentShader.replace('#include <envmap_physical_pars_fragment>', THREE.ShaderChunk.envmap_physical_pars_fragment.replace(/reflectVec = inverseTransformDirection\([^;]+;/, q => q + ' reflectVec.y = abs( reflectVec.y ) + .05; reflectVec = normalize( reflectVec );')); }); // 물결이 기울어도 바닥이 아니라 하늘이 비침
+  if (v.k === 'grass' && !inScene) return shade(m, 'grass', GRASSY);
   if (v.k === 'light') { m.emissive = color.clone(); m.emissiveIntensity = 2.2; m.userData.noShadow = true; if (v.v) return shade(m, 'lit', s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#ifdef USE_COLOR\n totalEmissiveRadiance *= vColor;\n#endif'); }); }
   if (v.k === 'glow') { m.emissive = color.clone(); m.emissiveIntensity = .9; } if (v.k === 'glowpaper') { m.emissive = color.clone(); m.emissiveIntensity = .55; }
   if (v.k === 'lampshade') { m.emissive = new THREE.Color('#ffc27a'); m.emissiveIntensity = 1; return shade(m, 'shade', s => { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vU;void main() {vU=uv;'); s.fragmentShader = 'varying vec2 vU;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance *= mix(.3, 1.15, exp(-pow((vU.y - .3) * 2.6, 2.))) * diffuseColor.rgb;'); }); }
