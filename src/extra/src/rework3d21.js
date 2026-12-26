@@ -20,12 +20,12 @@ import { rampart } from './korea3d22.js';
 import { willows } from './korea3d21.js';
 import { pool } from './world3d23.js';
 import { hypot } from './fast.js';
-const { sin, cos, PI, max, min, abs, pow, round, floor, atan2, sqrt, exp } = Math, TAU = PI * 2, GN = { groundN: ['지형', 'soil', '#ffffff'] };
-const lerpC = (a, b, t) => a.map((v, i) => mix(v, b[i], t)), as = (put, m) => (s, g) => put(m[s] ?? s, g), G = put => as(put, { ground: 'groundN' });
-const bush = (put, H, X, Z0, Z1, n, f, ok, k0 = .3, k1 = .8, slot = 'tree') => { const T = []; for (let i = 0; i < n; i++) { const x = (f() - .5) * X * 1.95, z = mix(Z0 + .5, Z1 - .5, f()); if (!ok(x, z)) continue; const k = k0 + f() * f() * k1; T.push([[x, H(x, z), z], [f(), f() * 6, 0], [k, k * .75, k], shadeOf(f)]); } put(slot, many(tuft, T)); };
+const { sin, cos, PI, max, min, abs, pow, round, floor, atan2, sqrt, exp } = Math, TAU = PI * 2; export const GN = { groundN: ['지형', 'soil', '#ffffff'] };
+export const lerpC = (a, b, t) => a.map((v, i) => mix(v, b[i], t)), as = (put, m) => (s, g) => put(m[s] ?? s, g), G = put => as(put, { ground: 'groundN' });
+export const bush = (put, H, X, Z0, Z1, n, f, ok, k0 = .3, k1 = .8, slot = 'tree') => { const T = []; for (let i = 0; i < n; i++) { const x = (f() - .5) * X * 1.95, z = mix(Z0 + .5, Z1 - .5, f()); if (!ok(x, z)) continue; const k = k0 + f() * f() * k1; T.push([[x, H(x, z), z], [f(), f() * 6, 0], [k, k * .75, k], shadeOf(f)]); } put(slot, many(tuft, T)); };
 // 이 묶음에서 쓰는 한옥 조각은 이름을 따로 두어 원래 건물 색과 섞이지 않게 함
-const HN = Object.fromEntries(Object.entries(HAN).map(([k, [n, ...r]]) => ['n_' + k, ['둘레 ' + n, ...r]])), H1 = put => (s, g) => put('n_' + s, g);
-const ST = { stoneN: ['축대 돌', 'ashlar', '#bfb5a1'], trimN: ['다듬은 돌', 'plaster', '#d2c9b8'] };
+export const HN = Object.fromEntries(Object.entries(HAN).map(([k, [n, ...r]]) => ['n_' + k, ['둘레 ' + n, ...r]])), H1 = put => (s, g) => put('n_' + s, g);
+export const ST = { stoneN: ['축대 돌', 'ashlar', '#bfb5a1'], trimN: ['다듬은 돌', 'plaster', '#d2c9b8'] };
 
 // ───── 청와대: 북악산과 넓은 앞마당 ─────
 redo('bluehouse', { ...GN, ...TREE, ...PINE, ...STREET, ...LAMP, ...FOLK, ...ST, ...HN, fenceN: ['정문 창살', 'satin', '#3d4442'] }, (p, put, o) => {
