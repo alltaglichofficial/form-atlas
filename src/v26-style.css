@@ -90,6 +90,7 @@ html.dark .xCombos button[aria-pressed=true],html.dark #grid .xCombos button[ari
 .x3dCard .xThumb.ready{background:var(--surface,#eceae4)}
 .x3dMain{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0}
 .xStage.x3dStage{display:grid;place-items:center;margin-bottom:0;border-radius:12px;background:#dedbd3}html.dark .xStage.x3dStage{background:#1b1c1a}
+.xStage.x3dStage{position:relative}.x3dBusy{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);padding:10px 16px;border-radius:10px;background:#1d1c1ae6;color:#f4f1ea;font-size:14px;white-space:nowrap;pointer-events:none}
 .xStage.x3dStage canvas{position:static;inset:auto;max-width:100%;max-height:100%}
 .x3dBar{display:flex;align-items:center;gap:12px;min-height:40px;margin:10px 18px 16px;font-size:13px;color:var(--muted)}.x3dBar [hidden]{display:none}
 .x3dBar input{flex:1;min-width:60px;accent-color:var(--accent)}.x3dBar output{min-width:46px;text-align:right;font-variant-numeric:tabular-nums}.x3dBar label{margin-left:auto;white-space:nowrap}

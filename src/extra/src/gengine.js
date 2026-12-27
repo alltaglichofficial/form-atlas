@@ -225,7 +225,10 @@ export function engine(r) {
   const dir = (u, az, el) => u.set(sin(az * rad) * cos(el * rad), sin(el * rad), cos(az * rad) * cos(el * rad));
   // soup → 메시. inst가 있으면 같은 조각을 여러 번 찍음
   function meshOf(q, unit = 1, { scale = 1, map = null, cut = 0 } = {}) {
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(q.P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(q.N, 3)); g.setAttribute('uv', new THREE.BufferAttribute(q.U, 2)); g.setAttribute('aC', new THREE.BufferAttribute(q.C, 4, true)); g.setAttribute('aI', new THREE.BufferAttribute(q.I, 4, true)); g.setAttribute('aL', new THREE.BufferAttribute(q.el, 1, true)); g.setAttribute('aE', new THREE.BufferAttribute(q.E || new Uint8Array(q.n * 4).fill(255), 4, true));
+    const g = new THREE.BufferGeometry(), once = function () { this.array = null; }, put = (k, a, n, norm) => g.setAttribute(k, new THREE.BufferAttribute(a, n, norm).onUpload(once)); // 그래픽 장치로 넘긴 뒤에는 메모리를 비움
+    let N = q.N; if (N instanceof Float32Array) { N = new Int16Array(q.n * 4); for (let i = 0, a = 0, b = 0; i < q.n; i++, a += 3, b += 4) { N[b] = round(q.N[a] * 32767); N[b + 1] = round(q.N[a + 1] * 32767); N[b + 2] = round(q.N[a + 2] * 32767); } }
+    put('position', q.P, 3); put('normal', N, 4, true); put('uv', q.U, 2); put('aC', q.C, 4, true); put('aI', q.I, 4, true); put('aL', q.el, 1, true); put('aE', q.E || new Uint8Array(q.n * 4).fill(255), 4, true);
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1); // 비운 배열에서 다시 재지 않도록
     let m; const inst = !!q.inst; if (inst) { m = new THREE.InstancedMesh(g, matFor(unit, true, scale).g, q.inst.n); m.instanceMatrix = new THREE.InstancedBufferAttribute(q.inst.M, 16); g.setAttribute('iC', new THREE.InstancedBufferAttribute(q.inst.C, 4, true)); g.setAttribute('iI', new THREE.InstancedBufferAttribute(q.inst.I, 4, true)); } else m = new THREE.Mesh(g, matFor(unit, false, scale, map).g); m.frustumCulled = false; m.userData = { unit, inst, scale, map, noCast: !!map }; return m;
   }
   const swap = k => root.traverse(o => { if (o.isMesh) { const m = matFor(o.userData.unit, o.userData.inst, o.userData.scale, o.userData.map); o.material = k === 'd' ? (o.userData.noCast ? hidden : m.d) : m.g; } }), hidden = new THREE.MeshBasicMaterial({ visible: false });
