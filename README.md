@@ -93,6 +93,7 @@ node build.mjs
 | `src/extra/src/games.js` | 게임 그래픽 메뉴 56종의 목록. 그림체·장면·분위기의 조합 |
 | `src/extra/src/gworld.js`, `gworld2~4.js`, `gprops2.js` | 게임 장면 25곳. 마을, 시점이 다른 광장, 사이버펑크·스팀펑크 같은 세계, 수영장·클라이밍장·테니스장·러닝 트랙과 그 소품 |
 | `src/extra/src/gkit.js`, `gprops.js`, `ghero.js`, `gconvert.js` | 게임 장면의 집·나무·풀·캐릭터, 면 줄이기·블록 쌓기 도구 |
+| `src/extra/src/items3d.js`, `items-names.js` | 3D 모델을 물건별로 나누기(낱개 탭). 닿아 있는 조각끼리 묶고, 땅·나무·사람·차를 건물에서 떼어 내고, 물건마다 색·숨기기·따로 저장. 이름표와 예외는 `items-names.js` |
 | `src/extra/src/shape3d.js` | 3D 사물·동물의 너비·높이·깊이, 머리·다리·통통함, 휘기·비틀기·부풀리기 조절 |
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
