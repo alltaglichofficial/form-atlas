@@ -42,11 +42,13 @@ const K = {
   foil: { n: 1.1, t: .8, f: (u, v) => { const w = fbm(u, v, 4, 4, 3, 2) * .16, a = cells(u + w, v - w, 7, 4), b = cells(u - w, v + w, 17, 8); return [(a[1] - a[0]) * .55 + (b[1] - b[0]) * .22, .8 + b[2] * .2, 1]; } },
 };
 const made = new Map(), N = 512;
+// 그래픽 장치가 끊기면 캔버스 그림이 지워질 수 있어(모든 표면이 거울처럼 보임) 다음에 쓸 때 새로 만듦
+export function renewSurfaces() { for (const o of made.values()) for (const t of [o.normalMap, o.roughnessMap, o.map]) t?.dispose(); made.clear(); }
 export function surface(id) {
   if (made.has(id)) return made.get(id); const k = K[id], H = new Float32Array(N * N), rgh = new Uint8ClampedArray(N * N * 4), alb = new Uint8ClampedArray(N * N * 4); let tint = false;
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, [h, r, c] = k.f(x / N, y / N); H[i] = h; rgh[i * 4] = 255; rgh[i * 4 + 1] = r * 255; rgh[i * 4 + 2] = 255; rgh[i * 4 + 3] = 255; const [a, b, d] = c.length ? c : [c, c, c]; if (c !== 1) tint = true; alb[i * 4] = a * 255; alb[i * 4 + 1] = b * 255; alb[i * 4 + 2] = d * 255; alb[i * 4 + 3] = 255; }
   const nor = new Uint8ClampedArray(N * N * 4), S = 9; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, dx = (H[y * N + (x + 1) % N] - H[y * N + (x + N - 1) % N]) * S, dy = (H[((y + 1) % N) * N + x] - H[((y + N - 1) % N) * N + x]) * S, l = 1 / hypot(dx, dy, 1); nor[i * 4] = (-dx * l * .5 + .5) * 255; nor[i * 4 + 1] = (-dy * l * .5 + .5) * 255; nor[i * 4 + 2] = (l * .5 + .5) * 255; nor[i * 4 + 3] = 255; }
-  // 캔버스로 만들어야 GLB로 저장할 때도 그대로 담김
-  const tex = (d, srgb) => { const c = document.createElement('canvas'); c.width = c.height = N; c.getContext('2d').putImageData(new ImageData(d, N, N), 0, 0); const t = new THREE.CanvasTexture(c); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.repeat.set(k.t, k.tv ?? k.t); if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+  // 캔버스로 만들어야 GLB로 저장할 때도 그대로 담김. willReadFrequently: 그래픽 장치가 다시 시작돼도 그림이 지워지지 않게 일반 메모리에 둠
+  const tex = (d, srgb) => { const c = document.createElement('canvas'); c.width = c.height = N; c.getContext('2d', { willReadFrequently: true }).putImageData(new ImageData(d, N, N), 0, 0); const t = new THREE.CanvasTexture(c); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.repeat.set(k.t, k.tv ?? k.t); if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
   const o = { normalMap: tex(nor), roughnessMap: tex(rgh), map: tint ? tex(alb, true) : null, n: k.n }; made.set(id, o); return o;
 }

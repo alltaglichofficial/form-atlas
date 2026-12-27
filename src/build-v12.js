@@ -82,6 +82,8 @@ once("else if(s.proc)ensureMaps(s);pbr.open(resolveState(s))","else if(s.proc)en
 once("s.files=surfaceMaps(s,1024);let img=d.querySelector('.maps img');if(img)img.src=s.files[0];","__maps24.base(o,s,surfaceMaps(s,1024));","v24 원색 바꾸기")
 once("let r=el(d,'div','maps');s.files.forEach((x,i)=>{let b=btn(r,['색상','노멀 GL','거칠기'][i],()=>dl(decode(s.files[i]),mapNames[i]));let im=new Image;im.src=x;b.prepend(im)})\nel(d,'small','','맵을 눌러 개별 저장 · 1024 × 1024')","__maps24.panel(o,s,d)","v24 소재 이미지 칸")
 // v26 3D 소재 조명 셋업 (화면은 v26-studio.js)
+// 그래픽 장치가 다시 시작되면 구워 둔 환경 빛이 사라져 소재가 까맣게 보임: 다시 굽고 새로 그림
+once("let s=new ls(b0),e=new pa;it.environment=s.fromScene(e,.04).texture,e.dispose(),s.dispose(),", "let bakeEnv=()=>{let s=new ls(b0),e=new pa;it.environment=s.fromScene(e,.04).texture;e.dispose();s.dispose()};bakeEnv();o0('canvas').addEventListener('webglcontextrestored',()=>setTimeout(()=>{bakeEnv();b0.shadowMap.needsUpdate=!0;Bt&&Bt.traverse(o=>{for(let m of [].concat(o.material||[]))m.needsUpdate=!0});ya();nn()},0));", '그래픽 재시작 뒤 환경 빛')
 once("window.pbr={open(s)","window.__pbrX={get sel(){return Ql()},get all(){return Ti},get root(){return Bt},get mine(){return !!xa},get type(){return o0('modelType').value},get lamps(){return Kl},F32:Je,Tex:S0,draw:nn,shadow(){b0&&(b0.shadowMap.needsUpdate=true)},config(){return v0},light(o){let q=v0.q;Object.assign(v0,o);v0.q=q;ds=0;Qn();ps()},studio(){let q=v0.q;v0=sc(0);v0.q=q;v0.ex=.87;v0.bg='#e2e3e0';ds=0;Qn();ps()}};window.pbr={open(s)","v26 뷰어 접근")
 once("t.penumbra=e.soft)}ya()}function L8(s){","t.penumbra=e.soft)}window.__lamps?.(v0,Kl);ya()}function L8(s){","v26 조명 훅")
 // 구체·매듭 모형: 무늬가 가로로 늘어나지 않게 UV 비율 보정
