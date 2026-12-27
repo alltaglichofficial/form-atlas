@@ -98,7 +98,7 @@ node build.mjs
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
 | `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 625종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
-| `src/extra/src/places3d.js` | 도시·자연 783종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
+| `src/extra/src/places3d.js` | 도시·자연 793종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/world3d.js`·`world3d2.js`·`world3d3.js` | 세계 랜드마크 16곳(에펠탑, 콜로세움, 타지마할, 히메지성, 금문교 등). 실제 치수를 참고해 m 단위로 만들고 `arch3d.js`의 `fit`으로 줄임 |
 | `src/extra/src/world3d4.js`·`world3d5.js` | 세계 랜드마크 11곳(성 바실리 성당, 판테온, 루브르, 백악관, 타이베이 101, 도쿄 타워 등). `facade`가 평면 곡선을 따라 유리 외벽을 층별로 나눠 만듦 |
 | `src/extra/src/world3d6.js`·`world3d7.js` | 세계 랜드마크 8곳(노트르담, 피렌체 두오모, 미국 국회의사당, 태화전, 사그라다 파밀리아, 노이슈반슈타인성, 앙코르와트, 브루클린 브리지). 고딕 창·장미창·대리석 판을 찍는 부품이 들어 있음 |
@@ -210,6 +210,7 @@ node build.mjs
 | `src/extra/src/rework3d44.js` | 다시 지은 랜드마크: 루브르, 파리 개선문, 엠파이어 스테이트 빌딩, 크라이슬러 빌딩, 거킨, 브라질리아 대성당 |
 | `src/extra/src/rework3d45.js` | 다시 지은 랜드마크: 백악관, 로마 판테온, 원 월드 트레이드 센터, 롯데월드타워, 남산서울타워 |
 | `src/extra/src/rework3d46.js` | 다시 지은 랜드마크: 피사 두오모 광장, 성 베드로 대성당과 광장, 파리 노트르담 대성당 |
+| `src/extra/src/rework3d47.js` | 다시 지은 랜드마크: 에펠탑, 사그라다 파밀리아, 금문교, 피렌체 두오모, 브란덴부르크 문 |
 | `src/extra/src/facade3d.js` | 건물 겉면 짓는 도구: 다각형 벽·창·처마·망사르드 지붕·아치, 아르데코 고층 벽, 파리 거리 건물 |
 | `src/extra/src/block3d.js` | 도시 배경 부품: 길로 나눈 구획 건물, 생김새가 다른 고층 건물 |
 | `src/extra/src/world3d47.js` | 세계 랜드마크 47: 구아타페 엘 페뇰, 엘로라 카일라사 사원, 후마윤 묘, 시부야 스크램블 교차로 |
@@ -228,6 +229,7 @@ node build.mjs
 | `src/extra/src/world3d60.js` | 세계 랜드마크 60: 포츠담 산수시 궁전, 제라시 타원 광장, 아말피 해안 마을, 오르세 미술관, 하노이 기찻길 마을 |
 | `src/extra/src/world3d61.js` | 세계 랜드마크 61: 글렌피넌 고가교, 구엘 공원, 카이로 성채와 무함마드 알리 모스크, 파탄 더르바르 광장, 베를린 대성당 |
 | `src/extra/src/world3d62.js` | 세계 랜드마크 62: 옥스퍼드 래드클리프 카메라, 헬싱키 대성당, 광저우 타워, 마라케시 제마엘프나 광장, 샌프란시스코 팰리스 오브 파인 아츠 |
+| `src/extra/src/world3d63.js` | 세계 랜드마크 63: 도하 카타르 국립박물관, 하이데라바드 차르미나르, 크라쿠프 중앙시장광장, 두바이 미래박물관, 소피아 알렉산드르 넵스키 대성당 |
 | `src/extra/src/korea3d43.js` | 전국 랜드마크 43: 저도 콰이강의 다리, 쌍봉사, 국립과천과학관, 우도, 왕곡마을, 하회마을 다시 짓기 |
 | `src/extra/src/korea3d44.js` | 전국 랜드마크 44: 성읍민속마을, 노들섬, 명재고택, 영덕 풍력발전단지, 땅끝전망대와 맴섬 |
 | `src/extra/src/korea3d45.js` | 전국 랜드마크 45: 추암 촛대바위, 거창 Y자형 출렁다리, 고령 지산동 고분군, 영월 청령포, 뮤지엄 산 |
@@ -243,6 +245,7 @@ node build.mjs
 | `src/extra/src/korea3d55.js` | 전국 랜드마크 55: 인천국제공항, 세종문화회관, 잠실야구장, 고속철도 서울역 |
 | `src/extra/src/korea3d56.js` | 전국 랜드마크 56: 국립아시아문화전당, 풍수원성당, 구룡포 일본인 가옥거리, 수원월드컵경기장, 목포 해상케이블카 |
 | `src/extra/src/korea3d57.js` | 전국 랜드마크 57: 연천 전곡선사박물관, 순천만국가정원 호수정원, 여수 엑스포 빅오, 서천 국립생태원 에코리움, 파주 미메시스 아트 뮤지엄 |
+| `src/extra/src/korea3d58.js` | 전국 랜드마크 58: 전주 덕진공원 연화정도서관, 익산 나바위성당, 아산 외암민속마을, 단양 온달산성, 양양 하조대 |
 | `src/extra/src/crag3d.js` | 바위 벼랑 결: 갈라진 덩어리와 얇은 켜, 지형의 가파른 면만 촘촘히 나눠 암벽으로 바꾸기 |
 | `src/extra/src/world3d25.js` | 세계 랜드마크 25: 울룰루, 브뤼헤 종탑, 마테라, 자이살메르 요새, 셰프샤우엔 |
 | `src/extra/src/korea3d21.js` | 전국 건축물 21: 궁남지, 대왕암, 남해 독일마을, 백제문화단지, 양동마을, 서울로7017 |
