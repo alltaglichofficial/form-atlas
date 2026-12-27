@@ -28,7 +28,7 @@ import './text3d2.js';
 import './text3d3.js';
 import './text3d4.js';
 import { mp4 } from './mp4.js';
-import { surface } from './surface.js';
+import { surface, renewSurfaces } from './surface.js';
 import { realStage, shade, floorShade, U, SOLID, GLASS, FLOOR_L } from './real3d.js';
 import { stillOf, el, cardList, tallyOf } from './studio.js';
 import { solidify, toSTL, to3MF } from './print3d.js';
@@ -196,7 +196,7 @@ function stage() {
   const scene = new THREE.Scene(), pmrem = new THREE.PMREMGenerator(renderer), plain = pmrem.fromScene(studioRoom(), .008).texture, lighting = createLighting(scene, renderer, {}), bg = scene.background, floor = scene.children.find(o => o.material?.isShadowMaterial);
   lighting.aim(0, -4, { x: 0, z: 1 }); const camera = new THREE.PerspectiveCamera(30, 1.6, .3, 400), root = new THREE.Group(); root.scale.setScalar(W); root.position.y = FLOOR; scene.add(root);
   const contact = new THREE.Mesh(new THREE.PlaneGeometry(300, 300).rotateX(-PI / 2), floorShade()); contact.position.y = FLOOR + .004; contact.renderOrder = 1; scene.add(contact); floor.layers.enable(FLOOR_L); floor.material.depthWrite = false; // 겹친 두 바닥이 깊이를 다투면 그늘에 네모난 구멍이 생김
-  G = { canvas, renderer, scene, pmrem, plain, lighting, bg, floor, camera, root, contact, floorY: FLOOR, envs: new Map(), objG: new THREE.Group(), setG: new THREE.Group(), made: [] }; const glow = G.glow = new THREE.PointLight(0xffa552, 0, 0, 1.3); scene.add(glow); root.add(G.setG, G.objG); G.real = realStage(G); canvas.addEventListener('webglcontextlost', () => { if (G?.canvas !== canvas) return; G = null; last = null; if (live) { live._lost?.(); } }); return G;
+  G = { canvas, renderer, scene, pmrem, plain, lighting, bg, floor, camera, root, contact, floorY: FLOOR, envs: new Map(), objG: new THREE.Group(), setG: new THREE.Group(), made: [] }; const glow = G.glow = new THREE.PointLight(0xffa552, 0, 0, 1.3); scene.add(glow); root.add(G.setG, G.objG); G.real = realStage(G); canvas.addEventListener('webglcontextlost', () => { if (G?.canvas !== canvas) return; G = null; last = null; renewSurfaces(); if (live) { live._lost?.(); } }); return G;
 }
 function boxEnv(id) {
   const p = PRESETS[id]; if (!p.boxes) return G.plain; if (G.envs.has(id)) return G.envs.get(id); const w = new THREE.Scene(); w.background = new THREE.Color(p.envBase);
