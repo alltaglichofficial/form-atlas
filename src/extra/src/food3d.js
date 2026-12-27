@@ -24,8 +24,8 @@ export const pipe = (P, S, { n = 120, seg = 28, up = [0, 1, 0], su = 1, sv = 4 }
 export const skin = (f, u, v) => { const e = .002, p = f(u, v), a = f(u + e, v), b = f(u, v + e), x = a.map((q, i) => q - p[i]), y = b.map((q, i) => q - p[i]), n = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], l = hypot(...n) || 1; return [p, n.map(q => q / l)]; };
 // 위(+y)를 d로 눕히는 회전 (many 용)
 export const aim = (d, spin = 0) => { const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...d).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), spin)), e = new THREE.Euler().setFromQuaternion(q, 'YXZ'); return [e.x, e.y, e.z]; };
-export const set = (parts, [x, y, z] = [0, 0, 0], r = [0, 0, 0], s = 1) => { const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r, 'YXZ')), new THREE.Vector3(s, s, s)); return parts.map(([k, g]) => [k, g.clone().applyMatrix4(m)]); };
-export const spots = (parts, list) => parts.map(([k, g]) => [k, many(g, list)]);
+export const set = (parts, [x, y, z] = [0, 0, 0], r = [0, 0, 0], s = 1) => { const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r, 'YXZ')), new THREE.Vector3(s, s, s)); const id = {}; return parts.map(([k, g]) => { const q = g.clone().applyMatrix4(m); q.userData = { ...g.userData, tag: { id, m, up: g.userData.tag } }; return [k, q]; }); }; // tag: 함께 놓인 부품을 낱개 물건으로 나눌 때 씀
+export const spots = (parts, list) => { const run = {}; return parts.map(([k, g]) => { const q = many(g, list); q.userData = { ...q.userData, run }; return [k, q]; }); };
 export const pill = (r, l) => { const g = new THREE.CapsuleGeometry(r, l, 4, 10); return g; };
 export const egg = (a, b, c, s = 20) => { const g = new THREE.SphereGeometry(1, s, Math.round(s * .7)); g.scale(a, b, c); return g; };
 export const flat = g => g.rotateX(-PI / 2);
