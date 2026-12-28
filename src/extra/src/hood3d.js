@@ -5,9 +5,9 @@ import { bez, ss, Cloth, resample, offset, tailor } from './cutkit.js';
 const { max, abs, exp, sin } = Math, G9 = (d, w) => exp(-((d / w) ** 2)), HEM = 1;
 export const HOOD_W = 9.2, HOOD_D = 9;
 /** out에 후드를 더함. body: 몸판에서 자리를 찾는 도구, neckY: 앞 목점 높이 */
-export function hood(out, id, G, kw, body, neckY) {
+export function hood(out, id, G, kw, body, neckY, worn) {
   const B = clothOf(id); if (!B) return; const c = new Cloth(B), { w, top: h } = B.meta, thick = .10, wide = G.hoodHem || 2.6;
-  for (let i = 0; i < c.n; i++) { c.p[i * 3] *= kw; c.p[i * 3 + 2] *= kw; }
+  if (worn) c.p = Array.from(worn); else for (let i = 0; i < c.n; i++) { c.p[i * 3] *= kw; c.p[i * 3 + 2] *= kw; }
   for (const e of [-.14, .14, 0]) c.split(x => x - wide + e, e ? undefined : HEM);
   const seam = resample([[w, 0], ...[[[w, 0], [w + 3, 7.5], [w + 4.5, 16], [w + 3, 23.5]], [[w + 3, 23.5], [w + .5, 32.5], [w * .62, h + 1.2], [0, h]]].flatMap(q => Array.from({ length: 24 }, (_, i) => bez(...q, (i + 1) / 24)))], .5), near = (x, y) => { let d = 9; for (const p of seam) d = Math.min(d, Math.hypot(p[0] - x, p[1] - y)); return d; };
   const N = c.normals(), H = new Float32Array(c.n); for (let i = 0; i < c.n; i++) { const x = c.q[i * 2], y = c.q[i * 2 + 1], d = x - wide, s = near(x, y); H[i] = thick + .05 * (1 - ss(-.12, .12, d)) - .05 * G9(d, .17) + .03 * G9(s - .5, .3) - (c.v[i] ? 0 : .09) + .02 * sin(y * 7 + x) * G9(x, .8); if (G.quilt) { const t = y / G.quilt, q = (t - Math.round(t)) * G.quilt; H[i] += G.puff * .6 * (1 - G9(q, G.quilt * .24)) ** .8 * ss(0, 1.6, s) * ss(0, 1.6, d) * ss(0, 1.5, y); c.a[i] *= 1 - .3 * G9(q, .35) * (d > 0 ? 1 : 0); } c.a[i] *= 1 - .3 * G9(d, .14) - (c.v[i] ? .3 * G9(s, .16) : .42); }

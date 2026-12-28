@@ -2,12 +2,13 @@
 import { plan, baseOf, basesOf, NECKS, STITCHES } from './garment3d.js';
 import { WEARS, FITS, wear3d } from './garments.js';
 import { loadCloth, loadCloths, clothOf } from './blend3d.js';
+import { baseBody, bodyInfo, loadBodies, fitReady, SEXES, SIZES, BUILDS } from './body3d.js';
 import { readSketch, fitSketch, flatten } from './sketch.js';
 import { clamp, f1, r5, lum, mix, path, mir, shift, inkOn, pen } from './flatkit.js';
 import { limitsP, flatPants, handsP, panesP } from './pants-ui.js';
 const { min, max, abs, round, hypot, cos, sin, atan2, PI } = Math;
 /** 치수의 끝과 끝 */
-export const limits = (G, P) => G.fam === 'pants' ? limitsP(G, P) : ({ len: G.fam === 'sweat' ? [50, 78] : G.fam === 'dress' ? [72, 112] : [38, P ? Math.floor(P.T - P.B.meta.bottom) : 79], sleeve: G.fam === 'sweat' ? [44, 66] : G.fam === 'dress' ? [4, 19] : [4, 62], neckD: [8.6, 24], neckW: [8, 14], chest: P ? [round(P.B.meta.chest * 1.8), round(P.B.meta.chest * 2.24)] : [48, 66] });
+export const limits = (G, P) => G.fam === 'pants' ? limitsP(G, P) : ({ len: G.fam === 'sweat' ? [50, 78] : G.fam === 'dress' ? [72, 112] : [38, P ? Math.floor(P.T - P.B.meta.bottom) : 79], sleeve: G.fam === 'sweat' ? [44, 66] : G.fam === 'dress' ? [4, 19] : [4, 62], neckD: [8.6, 24], neckW: [8, 14], chest: P ? [round(P.B.meta.chest * 1.69), round(P.B.meta.chest * 2.24)] : [48, 66] });
 
 // ───── 도식화 그리기 ─────
 // 소매 어깨선에서 s만큼 내려온 곳의 통
@@ -68,7 +69,7 @@ export function wearUI(h) {
   // 되돌리기
   const snap = () => JSON.stringify({ p: P_(), m: S().mats }, (k, v) => k === 'img' ? undefined : v), push = () => { const s = snap(); if (hist[at] === s) return; hist = hist.slice(max(0, at - 40), at + 1); hist.push(s); at = hist.length - 1; tools(); }, go = d => { if (!hist[at + d]) return; at += d; const { p, m } = JSON.parse(hist[at]); S().params = p; for (const k in m) if (imgs()[k]) m[k].img = imgs()[k].img; S().mats = m; change(1); draw(); };
   function change(quiet) { stale = true; if (!plan(P_())) { const my = S(); loadCloths(basesOf(P_())).then(() => { if (S() === my) { flat(); if (!ui.edit) rebuild(); } }); } flat(); if (!ui.edit) { clearTimeout(slow); slow = setTimeout(() => { if (!ui.edit) see(); }, 220); } if (!quiet) { clearTimeout(timer); timer = setTimeout(push, 380); } tools(); }
-  function see() { if (!plan(P_())) { h.wait('천을 가져오는 중이에요'); settle(); return; } stale = false; h.wait('옷을 입혀 보는 중이에요'); rebuild(); }
+  function see() { if (!plan(P_())) { h.wait('천을 가져오는 중이에요'); settle(); return; } stale = false; h.wait(fitReady(plan(P_())) ? '옷을 입혀 보는 중이에요' : '몸에 맞춰 천을 떨어뜨리는 중이에요'); rebuild(); }
   // ── 도식화 ──
   function hands(P, side) {
     const { G, T, M, yh, Ls, tx, ty, ca, sa, w, front, bare, rb } = P, L = limits(G, P), H = [], add = (id, name, x, y, set, val, u = 'cm') => H.push({ id, name, x, y, set, val, u });
@@ -98,15 +99,18 @@ export function wearUI(h) {
   }
   // ── 아래 단추줄 ──
   function tools() { bar.replaceChildren(); const b = (t, fn, off, c = '') => { const x = el(bar, 'button', c, t); x.type = 'button'; x.disabled = !!off; x.onclick = fn; return x; }; b('되돌리기', () => go(-1), at < 1); b('다시 하기', () => go(1), at >= hist.length - 1); b('처음 값으로', () => { h.reset(); }, at < 1); el(bar, 'span', 'xSp'); if (ui.edit) b('미리보기', () => mode(false), 0, 'main'); else b('다시 수정', () => mode(true), 0, 'main'); }
-  function mode(e) { if (ui.edit === e) return; ui.edit = e; host.classList.toggle('flat', e); if (e) flat(); else if (stale) see(); else h.redraw(); if (e && h.sec() === 'out') h.sec('wcut'); if (e && h.sec() === 'env') h.sec('wcut'); tools(); draw(); }
+  function mode(e) { if (ui.edit === e) return; ui.edit = e; host.classList.toggle('flat', e); if (e) flat(); else if (stale) see(); else h.redraw(); if (e && h.sec() === 'out') h.sec('wcut'); if (e && (h.sec() === 'env' || h.sec() === 'wman')) h.sec('wcut'); tools(); draw(); }
   const set = (k, v) => { P_()[k] = v; change(); }, sl = (b, n, k, a, z, st, u = 'cm') => slide(b, n, a, z, st, () => P_()[k], v => set(k, v), u), KIND = Object.entries(STITCHES), pickSew = (b, n, k) => select(b, n, KIND, () => P_()[k], v => set(k, v));
   // ── 설정 칸 ──
-  const isP = () => P_().fam === 'pants', low = panesP({ el, pane, ctl, head, chips, slide, select, color, say, draw, set, sl, pickSew, change, KIND, ui, S, P_, item, plan: () => plan(P_()) || last });
+  const isP = () => P_().fam === 'pants', low = panesP({ el, pane, ctl, head, chips, slide, select, color, say, draw, set, sl, pickSew, sizeChips: b => sizeChips(b), change, KIND, ui, S, P_, item, plan: () => plan(P_()) || last });
+  // 옷 사이즈: 기본 천이 남성복 L, 원피스는 여성복 M. 여성 마네킹이면 여성복 치수로 읽음. 고쳐 둔 길이는 그대로 두고 사이즈 차이만큼만 더하고 뺌
+  const sizesOf = () => P_().fam === 'dress' ? [[-1, 'S'], [0, 'M'], [1, 'L'], [2, 'XL']] : (P_().body || '')[0] === 'f' ? [[-3, 'S'], [-2, 'M'], [-1, 'L'], [0, 'XL']] : [[-2, 'S'], [-1, 'M'], [0, 'L'], [1, 'XL'], [2, '2XL']], setSize = v => { const G = P_(), P = plan(G) || last, L = limits(G, P), d = v - (G.size || 0); if (!d || !P) return; G.size = v; const k = isP() ? 'waist' : 'chest', b = round((isP() ? P.B.meta.neck : P.B.meta.chest) * 2), w = clamp((G[k] || b) + d * (isP() ? 2 : 2.5), ...L[k]); G[k] = abs(w - b) < .3 ? 0 : w; G.len = r5(clamp(G.len + d * (isP() ? G.len * .025 : 2.5), ...L.len)); if (G.sleeve > 5) G.sleeve = r5(clamp(G.sleeve + d * (G.sleeve > 30 ? 2 : 1), ...L.sleeve)); };
+  const sizeChips = (b, n = '사이즈') => chips(b, n, sizesOf(), () => P_().size ?? 0, v => { setSize(v); change(); });
   const panes = {
     wsel: () => { el(pane, 'p', 'xNote', '만들 옷을 고르면 디테일을 고치는 화면으로 넘어가요. 도식화가 있으면 아래에서 바로 넣을 수 있어요.'); const g = el(pane, 'div', 'xWearList'); for (const w of WEARS) { const b = el(g, 'button', w.id === S().obj ? 'on' : ''); b.type = 'button'; b.setAttribute('aria-pressed', w.id === S().obj); const src = window.__cards?.wear?.[w.id]; if (src) { const i = el(b, 'img'); i.src = src; i.alt = ''; i.loading = 'lazy'; } el(b, 'span', '', w.ko); b.onclick = () => h.pick(w.id); } sketchPart(); },
     wcut: () => {
       if (isP()) return low.wcut();
-      const G = P_(), P = plan(G) || last, L = limits(G, P), b = ctl(); if (FITS[G.fam]) chips(b, '핏', FITS[G.fam], () => G.fit, v => { G.fit = v; G.chest = 0; change(); }); chips(b, '사이즈', [[-1, 'S'], [0, 'M'], [1, 'L'], [2, 'XL']], () => G.size ?? 0, v => { const g = item().g, c = round((P?.B.meta.chest || 27) * 2); G.size = v; G.chest = v ? clamp(c + v * 2.5, ...L.chest) : 0; G.len = clamp(g.len + v * 2, ...L.len); G.sleeve = clamp(g.sleeve + v, ...L.sleeve); change(); });
+      const G = P_(), P = plan(G) || last, L = limits(G, P), b = ctl(); if (FITS[G.fam]) chips(b, '핏', FITS[G.fam], () => G.fit, v => { G.fit = v; G.chest = 0; change(); }); sizeChips(b);
       sl(b, '총장', 'len', ...L.len, .5); sl(b, G.sleeve < 5 ? '팔 길이 (민소매)' : '팔 길이', 'sleeve', ...L.sleeve, .5); slide(b, '가슴 단면', ...L.chest, .5, () => G.chest || round((P?.M.chest || 27) * 2), v => set('chest', v), 'cm');
       if (!G.hood) { head('목'); const n = ctl(); chips(n, '모양', Object.entries(NECKS).map(([k, v]) => [k, v[0]]), () => G.neck, v => set('neck', v)); sl(n, '앞 파임', 'neckD', ...L.neckD, .1); slide(n, '너비', L.neckW[0] * 2, L.neckW[1] * 2, .5, () => G.neckW * 2, v => set('neckW', v / 2), 'cm'); chips(n, '시보리', [[1, '있음'], [0, '없음']], () => G.ribOn, v => set('ribOn', v)); if (G.ribOn) sl(n, '시보리 폭', 'rib', 1, 5, .1); } if (G.fam !== 'sweat') { head('밑단'); const m = ctl(); sl(m, '둥근 밑단', 'round', 0, 9, .5); }
     },
@@ -124,6 +128,15 @@ export function wearUI(h) {
       if (G.fam === 'sweat') { head('누빔'); const q = ctl(); chips(q, '솜 넣기', [[7.5, '있음'], [0, '없음']], () => G.quilt ? 7.5 : 0, v => { G.quilt = v; if (v && !G.puff) G.puff = 1.05; change(); }); if (G.quilt) { sl(q, '누빔 간격', 'quilt', 4, 14, .5); sl(q, '부푼 정도', 'puff', .3, 1.6, .05); } }
       head('주머니'); const p = ctl(); chips(p, '종류', [['none', '없음'], ['chest', '가슴'], ['kangaroo', '캥거루']], () => G.pocket, v => { set('pocket', v); }); if (G.pocket === 'chest') { sl(p, '좌우', 'pocketX', -18, 18, .5); sl(p, '높이', 'pocketY', 9, 50, .5); sl(p, '너비', 'pocketW', 6, 18, .5); } if (G.pocket === 'kangaroo') sl(p, '너비', 'kanW', 24, 40, .5); if (G.pocket !== 'none') color(p, '주머니 색', () => S().mats.pocket.c, c => { S().mats.pocket.c = c; change(); });
       head('상표'); const t = ctl(); chips(t, '목 안쪽', [[1, '있음'], [0, '없음']], () => G.tag, v => set('tag', v)); chips(t, '밑단 옆', [[1, '있음'], [0, '없음']], () => G.hemTag, v => set('hemTag', v)); if (G.tag || G.hemTag) color(t, '상표 색', () => S().mats.tag.c, c => { S().mats.tag.c = c; change(); });
+    },
+    wman: () => {
+      const G = P_(), base = baseBody(baseOf(G)), id = G.body || base, [sx, sz, bd] = id.split('_'), b = ctl(), view = () => Object.assign(S().cam, { az: 14, el: 4, x: 0, ...h.cam(G.fam, !G.mann || ui.full, !G.mann) }), pick = (s, z, k) => { G.body = [s, z, BUILDS[s].some(q => q[0] === k) ? k : 'reg'].join('_'); if (isP() && s !== sx) G.len = r5(G.len * (s === 'f' ? .965 : 1 / .965)); if (z !== sz || s !== sx) setSize(sizesOf().find(q => q[1] === z)[0]); view(); change(); draw(); };
+      chips(b, '마네킹', [[1, '있음'], [0, '옷만']], () => G.mann ? 1 : 0, v => { G.mann = v; view(); change(); draw(); });
+      if (!bodyInfo(id)) { el(pane, 'p', 'xNote', '마네킹을 불러오는 중이에요.'); loadBodies().then(() => { if (h.sec() === 'wman') draw(); }); return; }
+      chips(b, '성별', SEXES, () => sx, v => pick(v, sz, bd)); chips(b, '체형', BUILDS[sx], () => bd, v => pick(sx, sz, v)); chips(b, '사이즈', SIZES, () => sz, v => pick(sx, v, bd));
+      const I = bodyInfo(id), t = el(pane, 'dl', 'xManSize'); t.setAttribute('aria-label', '마네킹 치수'); for (const [n, v] of [['키', I.H], ['가슴', I.girth[0]], ['허리', I.girth[1]], ['엉덩이', I.girth[2]]]) { const r = el(t, 'div'); el(r, 'dt', '', n); el(r, 'dd', '', round(v) + 'cm'); }
+      const c = ctl(); sizeChips(c, '옷 사이즈'); el(pane, 'p', 'xNote', '마네킹 사이즈를 바꾸면 옷도 같은 사이즈로 따라가요. 크게 입거나 작게 입은 모습을 보려면 옷 사이즈만 따로 고르세요.');
+      if (G.mann) { head('보기'); const d = ctl(); chips(d, '화면', [[0, '옷 크게'], [1, '전신']], () => ui.full ? 1 : 0, v => { ui.full = v; view(); h.redraw(); }); chips(d, '받침', [[1, '있음'], [2, '없음']], () => G.mann, v => set('mann', v)); color(d, '마네킹 색', () => S().mats.mann.c, v => { S().mats.mann.c = v; change(); }); }
     },
     wart: () => {
       const G = P_(); file(pane, '내 그림·로고 넣기', 'image/*', async f => { const b = await createImageBitmap(f), k = min(1, 2048 / max(b.width, b.height)), c = document.createElement('canvas'); c.width = max(1, round(b.width * k)); c.height = max(1, round(b.height * k)); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); addPrint(c, f.name.replace(/\.\w+$/, '').slice(0, 16)); });
@@ -145,5 +158,5 @@ export function wearUI(h) {
     G.hood = 0; await loadCloth(baseOf(G)); const P = plan(G); G.prints = G.prints.filter(p => !p.sk); R.slice(0, 2).forEach((r, i) => { const q = flatten(r, { ...F, side: i }, P); if (q.ink > 40) addPrint(q.img, '도식화', { slot: 'sk' + i, side: i, x: 0, y: q.y, w: q.w, h: q.h, sk: 1 }); }); if (h.sec() === 'wsel') h.sec('wcut'); change(); say(`도식화를 읽었어요. 총장 ${G.len}cm, 팔 길이 ${G.sleeve}cm`); draw();
   }
   host.classList.add('flat');
-  return { panes, NAMES: { wsel: '옷', wcut: '치수', wsew: '봉제선', wtrim: '부자재', wart: '그림', mat: '원단', env: '빛', out: '저장' }, get edit() { return ui.edit; }, mode, change, sketch, addPrint, open() { hist = []; at = -1; stale = true; ui.side = 0; const my = S(); if (plan(P_())) flat(); else { box.classList.add('load'); loadCloths(basesOf(P_())).then(() => { if (S() === my) { flat(); draw(); } }); } push(); if (!ui.edit) see(); }, steps(n) { n.hidden = false; n.replaceChildren(); const on = h.sec() === 'wsel' ? 0 : ui.edit ? 1 : 2; ['1. 옷 고르기', '2. 디테일 수정', '3. 미리보기'].forEach((t, i) => { const b = el(n, 'button', on === i ? 'on' : '', t); b.type = 'button'; b.setAttribute('aria-pressed', on === i); b.onclick = () => { if (i === 0) h.sec('wsel'); else if (h.sec() === 'wsel') h.sec('wcut'); mode(i !== 2); draw(); }; }); } };
+  return { panes, NAMES: { wsel: '옷', wcut: '치수', wsew: '봉제선', wtrim: '부자재', wart: '그림', wman: '마네킹', mat: '원단', env: '빛', out: '저장' }, get edit() { return ui.edit; }, mode, change, sketch, addPrint, open() { hist = []; at = -1; stale = true; ui.side = 0; const my = S(); if (plan(P_())) flat(); else { box.classList.add('load'); loadCloths(basesOf(P_())).then(() => { if (S() === my) { flat(); draw(); } }); } push(); if (!ui.edit) see(); }, steps(n) { n.hidden = false; n.replaceChildren(); const on = h.sec() === 'wsel' ? 0 : ui.edit ? 1 : 2; ['1. 옷 고르기', '2. 디테일 수정', '3. 미리보기'].forEach((t, i) => { const b = el(n, 'button', on === i ? 'on' : '', t); b.type = 'button'; b.setAttribute('aria-pressed', on === i); b.onclick = () => { if (i === 0) h.sec('wsel'); else if (h.sec() === 'wsel') h.sec('wcut'); mode(i !== 2); draw(); }; }); } };
 }

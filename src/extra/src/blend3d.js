@@ -5,7 +5,7 @@ export const VIEWS3 = [['web', '기본 3D'], ['model', '블렌더 모델'], ['re
 export const hasBlend = id => !!window.__blend?.[id], renderOf = id => window.__cards?.blender?.[id];
 export const blendReady = id => got.has(id), blendParts = id => got.get(id) || [];
 export function loadBlend(id) { if (!busy.has(id)) busy.set(id, read(id).then(p => { got.set(id, p); }, e => { busy.delete(id); throw e; })); return busy.get(id); }
-async function unzip(src) { const raw = src.startsWith('data:') ? Uint8Array.from(atob(src.slice(src.indexOf(',') + 1)), c => c.charCodeAt(0)) : new Uint8Array(await fetch(src).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })), u = raw[0] === 0x1f ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : raw, H = new DataView(u.buffer).getUint32(0, true); return { u, H, head: JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + H))) }; }
+export async function unzip(src) { const raw = src.startsWith('data:') ? Uint8Array.from(atob(src.slice(src.indexOf(',') + 1)), c => c.charCodeAt(0)) : new Uint8Array(await fetch(src).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })), u = raw[0] === 0x1f ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : raw, H = new DataView(u.buffer).getUint32(0, true); return { u, H, head: JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + H))) }; }
 // 옷: 몸에 입혀 떨어뜨린 천 한 장. p 입은 자리(cm), q 펼친 자리(cm), a 그늘, t 면(앞판이 먼저)
 const cloths = new Map(), clothBusy = new Map();
 export const clothOf = id => cloths.get(id), hasCloth = id => !!window.__cloth?.[id];

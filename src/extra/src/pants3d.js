@@ -1,13 +1,14 @@
 // 바지 재단: 허리단·앞트임·밑위·요크·주머니·벨트 고리·조임끈·밑단. 좌표는 상의와 같은 cm, 위가 허리
 import * as THREE from 'three';
 import { clothOf } from './blend3d.js';
+import { fitOf, stand, under } from './body3d.js';
 import { ss, lerp, Cloth, rim, tailor } from './cutkit.js';
 const { min, max, abs, hypot, sin, cos, PI, exp } = Math;
 export const CUTS = { jean: '스트레이트', wide: '와이드', jogger: '조거' };
-export const DEFP = { fam: 'pants', cut: 'jean', waist: 0, len: 100, hemW: 0, wb: 3.8, fly: 1, loops: 1, front: 'scoop', back: 'patch', cargo: 0, yoke: 1, cord: 0, elastic: 0, roll: 0, hem: 2, hemStitch: 'single', sideStitch: 'none', inStitch: 'double', seatStitch: 'double', pocketStitch: 'double', wbStitch: 'single', rivet: 1, badge: 1, tag: 1, btn: 1.7, fade: 0, lines: [], prints: [] };
+export const DEFP = { fam: 'pants', cut: 'jean', waist: 0, len: 100, hemW: 0, wb: 3.8, fly: 1, loops: 1, front: 'scoop', back: 'patch', cargo: 0, yoke: 1, cord: 0, elastic: 0, roll: 0, hem: 2, hemStitch: 'single', sideStitch: 'none', inStitch: 'double', seatStitch: 'double', pocketStitch: 'double', wbStitch: 'single', rivet: 1, badge: 1, tag: 1, btn: 1.7, fade: 0, mann: 0, body: '', lines: [], prints: [] };
 const G9 = (d, w) => exp(-((d / w) ** 2));
 export function planPants(o) {
-  const G = { ...DEFP, ...o }, B = clothOf(G.cut); if (!B) return null; const M0 = B.meta, T = M0.top, rb = M0.ribs, zc = T - M0.rise, kw = G.waist ? min(1.12, max(.9, G.waist / 2 / M0.neck)) : 1, R0 = rim(G.cut, B), lo = M0.bottom, i0 = R0.findIndex(p => p[1] < lo + .1), i1 = R0.findLastIndex(p => p[1] < lo + .1), A0 = R0.slice(0, i0 + 1), Z0 = R0.slice(i1).reverse();
+  const G = { ...DEFP, ...o }, B = clothOf(G.cut); if (!B) return null; const M0 = B.meta, T = M0.top, rb = M0.ribs, zc = T - M0.rise, kw = G.waist ? min(1.12, max(.84, G.waist / 2 / M0.neck)) : 1, R0 = rim(G.cut, B), lo = M0.bottom, i0 = R0.findIndex(p => p[1] < lo + .1), i1 = R0.findLastIndex(p => p[1] < lo + .1), A0 = R0.slice(0, i0 + 1), Z0 = R0.slice(i1).reverse();
   const at = (P, y) => { if (y >= P[0][1]) return P[0][0]; for (let i = 1; i < P.length; i++) if (P[i][1] <= y) return lerp(P[i - 1][0], P[i][0], (P[i - 1][1] - y) / (P[i - 1][1] - P[i][1] || 1)); return P.at(-1)[0]; }, xo0 = y => at(A0, y), xi0 = y => y >= zc ? 0 : at(Z0, y), hem0 = (xo0(lo) - xi0(lo)) * kw, kh = G.hemW && !rb ? min(1.3, max(.72, G.hemW / hem0)) : 1, dl = rb ? T - lo - G.len : 0;
   const warp = (x, y, p) => { const s = Math.sign(x), kl = 1 + (kh - 1) * ss(zc + 1, zc - 38, y), r = (xo0(y) - xi0(y)) / 2 * kw, c = (xo0(y) + xi0(y)) / 2 * kw, sh = (kl - 1) * r * (kl > 1 ? 1 : .4), k = dl * min(1, max(0, (zc - y) / (zc - lo - rb))); if (p) { p[0] *= kw; p[2] *= kw; if (kl !== 1 && s) { const q = (8.8 + (45.5 - p[1]) * .0314) * kw; p[0] = s * (q + (s * p[0] - q) * kl + sh * .64); p[2] *= kl; } p[1] += k; } return [s * (c + (abs(x) * kw - c) * (y < zc ? kl : 1) + (y < zc ? sh : 0)), y + k]; };
   const O = R0.map(([x, y]) => warp(x, y)), io = O.slice(0, i0 + 1), ii = O.slice(i1).reverse(), xo = y => at(io, y), xi = y => y >= zc ? 0 : at(ii, y), yh = rb ? lo + dl : max(lo, T - G.len), wb = G.wb, W = xo(T), hemW = rb || (G.roll ? 4.5 : G.hem), yb = T - wb;
@@ -17,12 +18,13 @@ export function planPants(o) {
   const mouth = (off = 0) => { const L = []; for (let x = W - .1; x > W - 16; x -= .25) { let a = yb, b = yb - 20; const g = y => P.f(x, y) - off; if (g(a - .05) > 0) { if (!L.length) continue; L.push([x, yb - .02]); break; } for (let i = 0; i < 22; i++) { const m = (a + b) / 2; g(m) < 0 ? a = m : b = m; } if (u(x, a) > .05) L.push([x, a]); } return L; };
   if (P && G.front === 'slant') P.line = off => Array.from({ length: 30 }, (_, i) => { const y = yb - .1 - i / 29 * 16.6; return [xo(y) - 4.6 * (1 - (yb - y) / 17) - off, y]; });
   const yokeY = x => yb - 6.8 + 3.6 * min(1, abs(x) / W), outline = () => { const L = [[0, T], [W, T]]; for (const [x, y] of io) if (y < T && y > yh) L.push([x, y]); L.push([xo(yh), yh], [xi(yh), yh]); for (const [x, y] of [...ii].reverse()) if (y > yh) L.push([x, y]); return L; };
-  return { G, B, M: { ...M0, rise: M0.rise }, fleece: B.fabric === 'fleece', T, W, rb, zc, xo, xi, u, yh, yb, wb, hemW, hemF, warp, pocket: P, mouth: off => !P ? [] : P.line ? P.line(off || 0) : mouth(off), yokeY, outline, hem0, kw };
+  return { G, B, base: G.cut, warpK: [kw, kh, dl], kh, M: { ...M0, rise: M0.rise }, fleece: B.fabric === 'fleece', T, W, rb, zc, xo, xi, u, yh, yb, wb, hemW, hemF, warp, pocket: P, mouth: off => !P ? [] : P.line ? P.line(off || 0) : mouth(off), yokeY, outline, hem0, kw };
 }
 const BAND = 1, HEM = 2, BAG = 4;
 export function pants(o) {
   const L_ = planPants(o); if (!L_) return []; const { G, B, fleece, T, W, rb, zc, xo, xi, u, yh, yb, wb, hemW, hemF, warp, pocket: PK, mouth, yokeY } = L_, c = new Cloth(B), thick = fleece ? .10 : B.fabric === 'denim' ? .075 : .05;
   for (let i = 0; i < c.n; i++) { const p = [c.p[i * 3], c.p[i * 3 + 1], c.p[i * 3 + 2]], q = warp(c.q[i * 2], c.q[i * 2 + 1], p); c.q[i * 2] = q[0]; c.q[i * 2 + 1] = q[1]; for (let k = 0; k < 3; k++) c.p[i * 3 + k] = p[k]; }
+  const worn = fitOf(L_); if (worn) c.p = Array.from(worn.p);
   c.split(hemF, 'drop'); const edge = (f, tag, only) => { for (const e of [-.14, .14]) c.split((x, y, v) => { const q = f(x, y, v); return q === 9 ? 9 : q + e; }, undefined, only); c.split(f, tag, only); }, isF = i => !c.s[i], isB = i => !!c.s[i];
   edge((x, y) => yb - y, BAND); edge((x, y) => y - yh - hemW, HEM); if (PK) edge((x, y) => y > yb - .02 ? 9 : PK.f(x, y), BAG, i => isF(i) && !(c.g[i] & BAND) && c.mid(i)[1] > yb - PK.d - 1);
   const seat = i => { const [x, y] = c.mid(i); return y > zc - 1 && abs(x) < 1 && !(c.g[i] & BAND); }; for (const e of [-.18, 0, .18]) c.split(x => x + e, undefined, seat); if (G.yoke) for (const e of [-.18, 0, .18]) c.split((x, y) => y - yokeY(x) + e, undefined, i => isB(i) && abs(c.mid(i)[1] - yokeY(c.mid(i)[0])) < 2);
@@ -60,5 +62,5 @@ export function pants(o) {
   if (G.cord) for (const m of [1, -1]) { const y0 = T - wb / 2, e = find.at(0, m * 2, y0); if (!e) continue; place(e, new THREE.TorusGeometry(.34, .09, 10, 28), .02, 'button'); const P = [], len = 19 + m * 1.2, at = (x, y, h) => { const r = find.at(0, x, y); if (r) P.push(new THREE.Vector3(r.p[0] + r.n[0] * h, r.p[1] + r.n[1] * h, r.p[2] + r.n[2] * h)); }; at(m * 2, y0, -.05); at(m * 1.85, y0 - .5, .34); for (let t = 1.6; t < len; t += 1.6) at(m * (1.7 + .5 * sin(t * .22 + m)), y0 - t, .30); if (P.length < 4) continue; const k = new THREE.CatmullRomCurve3(P); out.push(['cord', new THREE.TubeGeometry(k, 120, .24, 12, false)]); const z = P.at(-1), d = z.clone().sub(P.at(-2)).normalize(); const g = new THREE.CapsuleGeometry(.27, 1.3, 6, 16); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d)); g.translate(z.x, z.y, z.z); out.push(['button', g]); }
   if (G.tag) label(T - .7, 5, 2.6);
   for (const p of G.prints) { const cy = T - p.y, a = (p.rot || 0) * PI / 180, C1 = cos(a), S1 = sin(a), Q = (x, y) => [(x - p.x) * C1 + (y - cy) * S1, -(x - p.x) * S1 + (y - cy) * C1], r = hypot(p.w, p.h) / 2, m = p.side ? -1 : 1; patch(p.slot || 'print', p.side, [(x, y) => p.w / 2 - abs(Q(x, y)[0]), (x, y) => p.h / 2 - abs(Q(x, y)[1])], [p.x - r, cy - r, p.x + r, cy + r], p.lift ?? .018, (x, y) => { const [s, t] = Q(x, y); return [.5 + m * s / p.w, .5 + t / p.h]; }, 0); }
-  return finish();
+  return [...finish(G.mann), ...stand(L_, G.mann ? under(c, (x, y) => min(T - y, y - yh)) : null)];
 }

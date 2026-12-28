@@ -2,7 +2,7 @@
 import { CUTS } from './pants3d.js';
 import { clamp, f1, r5, lum, mix, path, mir, inkOn, pen } from './flatkit.js';
 const { min, max, abs, round } = Math;
-export const limitsP = (G, P) => ({ len: P?.rb ? [86, 104] : [32, P ? Math.floor(P.T - P.B.meta.bottom) : 104], hemW: P ? [round(P.hem0 * .74 * 2) / 2, round(P.hem0 * 1.28 * 2) / 2] : [16, 34], waist: P ? [round(P.B.meta.neck * 1.8), round(P.B.meta.neck * 2.22)] : [37, 46] });
+export const limitsP = (G, P) => ({ len: P?.rb ? [86, 104] : [32, P ? Math.floor(P.T - P.B.meta.bottom) : 104], hemW: P ? [round(P.hem0 * .74 * 2) / 2, round(P.hem0 * 1.28 * 2) / 2] : [16, 34], waist: P ? [round(P.B.meta.neck * 1.69), round(P.B.meta.neck * 2.22)] : [37, 46] });
 const mid = (P, y) => (P.xo(y) + (y < P.zc ? P.xi(y) : P.xi(P.zc - .1))) / 2;
 export function flatPants(P, side, mats, imgs, o = {}) {
   const { G, T, W, rb, zc, xo, xi, yh, yb, wb, hemW, yokeY } = P, col = k => mats[k]?.c || '#ffffff', id = 'g' + side + (o.id || ''), D = p => [p[0], T - p[1]], half = P.outline().map(D), body = [...half, ...mir(half)], X = max(...half.map(p => p[0])), Hh = T - yh, S = [], { add, seam, dash, sew } = pen(S), ia = inkOn(col('a')), it = lum(col('thread')) > .5 === lum(col('a')) > .5 ? ia : col('thread'), M2 = f => { for (const m of [1, -1]) f(m); }, fl = (m, L) => L.map(([x, y]) => [m * x, T - y]), ys = (a, b, n = 50) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
@@ -38,10 +38,10 @@ export function handsP(P, side, G, L, add) {
   P.G.lines.forEach((l, i) => { if (l.side < 2 && l.side !== side) return; const y = l.dir === 'h' ? T - l.at : zc - 26, c = mid(P, y); add('ln' + i, '봉제선', l.dir === 'h' ? c : c + l.at, T - y, (x, y_) => { G.lines[i].at = l.dir === 'h' ? r5(clamp(y_, 8, T - yh - P.hemW - 1)) : r5(clamp(abs(x) - c, -8, 8)); }, () => G.lines[i].at); });
 }
 export function panesP(h) {
-  const { el, pane, ctl, head, chips, slide, select, color, say, draw, set, sl, pickSew, change, KIND, ui, S, P_, item, plan } = h, yn = (b, n, k, v = 1) => chips(b, n, [[v, '있음'], [0, '없음']], () => P_()[k], x => set(k, x)), tone = (b, n, k) => color(b, n, () => S().mats[k].c, c => { S().mats[k].c = c; change(); });
+  const { el, pane, ctl, head, chips, slide, select, color, say, draw, set, sl, pickSew, sizeChips, change, KIND, ui, S, P_, item, plan } = h, yn = (b, n, k, v = 1) => chips(b, n, [[v, '있음'], [0, '없음']], () => P_()[k], x => set(k, x)), tone = (b, n, k) => color(b, n, () => S().mats[k].c, c => { S().mats[k].c = c; change(); });
   return {
     wcut: () => {
-      const G = P_(), P = plan(), L = limitsP(G, P), b = ctl(); chips(b, '모양', Object.entries(CUTS), () => G.cut, v => { Object.assign(G, { cut: v, waist: 0, hemW: 0, size: 0 }); if (v === 'jogger') G.len = max(G.len, 92); change(); }); chips(b, '사이즈', [[-1, 'S'], [0, 'M'], [1, 'L'], [2, 'XL']], () => G.size ?? 0, v => { G.size = v; G.waist = v ? clamp(round(P.B.meta.neck * 2) + v * 2, ...L.waist) : 0; G.len = clamp(item().g.len + v * 1.5, ...L.len); change(); });
+      const G = P_(), P = plan(), L = limitsP(G, P), b = ctl(); chips(b, '모양', Object.entries(CUTS), () => G.cut, v => { Object.assign(G, { cut: v, waist: 0, hemW: 0, size: 0 }); if (v === 'jogger') G.len = max(G.len, 92); change(); }); sizeChips(b);
       sl(b, '총장', 'len', ...L.len, .5); slide(b, '허리 단면', ...L.waist, .5, () => G.waist || round((P?.W || 20) * 2), v => set('waist', v), 'cm'); if (P && !P.rb) slide(b, '밑단 통', ...L.hemW, .5, () => G.hemW || r5(P.hem0), v => set('hemW', v), 'cm'); sl(b, '허리단 폭', 'wb', 2.4, 7, .1);
     },
     wsew: () => {

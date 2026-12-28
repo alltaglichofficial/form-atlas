@@ -1,6 +1,7 @@
 // 옷 재단·봉제: Blender 작업에서 만든 '입은 천'(blend3d.js의 clothOf)을 펼친 좌표(cm)로 자르고, 립·밑단·박음질·주머니·단추·지퍼·상표·프린트를 붙임.
 // 도식화와 같은 좌표를 쓰기 때문에 값을 바꾸면 바로 모양이 바뀜
 import { clothOf } from './blend3d.js';
+import { fitOf, stand, under } from './body3d.js';
 import { ss, lerp, bez, Cloth, resample, offset, flip, segDist, arc, rim, tailor } from './cutkit.js';
 import { hood, HOOD_W, HOOD_D } from './hood3d.js';
 import { DEFP, planPants, pants } from './pants3d.js';
@@ -8,7 +9,7 @@ const { min, max, abs, hypot, sin, cos, PI } = Math;
 export const NECKS = { crew: ['라운드', u => (1 - u ** 2.3) ** .62], v: ['브이', u => 1 - u ** 1.12], u: ['유', u => (1 - u ** 3.4) ** .6], square: ['스퀘어', u => (1 - u ** 9) ** .35], boat: ['보트', u => (1 - u ** 2) ** .8] };
 export const STITCHES = { single: '한 줄', double: '두 줄', triple: '세 줄', zigzag: '지그재그', none: '안 보이게' };
 const G9_ = (d, w) => Math.exp(-((d / w) ** 2)), RIB = 1, HEM = 2, CUFF = 4, SLEEVE = 8, ZIP = 16, YOKE = 32, SIDEP = 64;
-export const DEF = { fam: 'tee', fit: 'reg', chest: 0, len: 70, sleeve: 20, neck: 'crew', neckW: 8.8, neckD: 10.5, rib: 2.1, ribOn: 1, hem: 2.2, hemStitch: 'double', cuff: 2, cuffStitch: 'double', armStitch: 'none', shoulderStitch: 'none', neckStitch: 'single', round: 0, pocket: 'none', pocketX: 9.5, pocketY: 18, pocketW: 11, open: 'none', buttons: 3, yoke: 0, raglan: 0, side: 0, tag: 1, hemTag: 0, btn: 1.15, btnGap: 3.4, kanW: 32, quilt: 0, puff: 1.5, hood: 0, cord: 1, hoodHem: 2.6, lines: [], prints: [] };
+export const DEF = { fam: 'tee', fit: 'reg', chest: 0, len: 70, sleeve: 20, neck: 'crew', neckW: 8.8, neckD: 10.5, rib: 2.1, ribOn: 1, hem: 2.2, hemStitch: 'double', cuff: 2, cuffStitch: 'double', armStitch: 'none', shoulderStitch: 'none', neckStitch: 'single', round: 0, pocket: 'none', pocketX: 9.5, pocketY: 18, pocketW: 11, open: 'none', buttons: 3, yoke: 0, raglan: 0, side: 0, tag: 1, hemTag: 0, btn: 1.15, btnGap: 3.4, kanW: 32, quilt: 0, puff: 1.5, hood: 0, cord: 1, hoodHem: 2.6, mann: 0, body: '', lines: [], prints: [] };
 /** 핏과 소매 길이에 맞는 천 */
 export const baseOf = G => G.fam === 'pants' ? G.cut || DEFP.cut : G.fam === 'dress' ? 'dress' : G.fam === 'sweat' ? G.fit === 'over' ? 'sweat_over' : 'sweat' : (G.sleeve > 26.5 ? 'long' : 'tee') + ({ slim: '_slim', over: '_over' }[G.fit] || '');
 /** 이 옷에 필요한 천 전부 */
@@ -16,7 +17,7 @@ export const basesOf = G => { const b = baseOf(G); return G.hood && G.fam === 's
 /** 치수 → 재단에 쓰는 선과 함수. 3D와 도식화가 함께 씀 */
 export function plan(o) {
   if (o.fam === 'pants') return planPants(o);
-  const G = { ...DEF, ...o }; G.base = baseOf(G); const B = clothOf(G.base); if (!B || G.fam !== 'sweat') G.hood = 0; if (!B || !basesOf(G).every(clothOf)) return null; const M0 = B.meta, kw = G.chest ? min(1.12, max(.9, G.chest / 2 / M0.chest)) : 1, sx = ([x, y]) => [x * kw, y], M = { ...M0, chest: M0.chest * kw, neck: M0.neck * kw, tip: sx(M0.tip), arm: sx(M0.arm), armhole: M0.armhole.map(sx) }, fleece = B.fabric === 'fleece', T = M.top, _h = G.hood && Object.assign(G, { neck: 'crew', neckW: HOOD_W * kw, neckD: HOOD_D, ribOn: 0, neckStitch: G.neckStitch === 'none' ? 'none' : 'single' }), [tx, ty] = M.tip, ca = cos(M.ang), sa = sin(M.ang), rb = M.ribs;
+  const G = { ...DEF, ...o }; G.base = baseOf(G); const B = clothOf(G.base); if (!B || G.fam !== 'sweat') G.hood = 0; if (!B || !basesOf(G).every(clothOf)) return null; const M0 = B.meta, kw = G.chest ? min(1.12, max(.84, G.chest / 2 / M0.chest)) : 1, sx = ([x, y]) => [x * kw, y], M = { ...M0, chest: M0.chest * kw, neck: M0.neck * kw, tip: sx(M0.tip), arm: sx(M0.arm), armhole: M0.armhole.map(sx) }, fleece = B.fabric === 'fleece', T = M.top, _h = G.hood && Object.assign(G, { neck: 'crew', neckW: HOOD_W * kw, neckD: HOOD_D, ribOn: 0, neckStitch: G.neckStitch === 'none' ? 'none' : 'single' }), [tx, ty] = M.tip, ca = cos(M.ang), sa = sin(M.ang), rb = M.ribs;
   const hole = (A, C) => y => { if (y >= A[0][1]) return A[0][0]; for (let i = 1; i < A.length; i++) if (A[i][1] <= y) return lerp(A[i - 1][0], A[i][0], (A[i - 1][1] - y) / (A[i - 1][1] - A[i][1] || 1)); return C; }, armX = hole(M.armhole, M.chest), armX0 = hole(M0.armhole, M0.chest), onArm = G.fam === 'dress' ? (x, y) => y < M.arm[1] - 8 ? -9 : abs(x) - armX(y) : (x, y) => abs(x) - armX(y), along = (x, y) => (abs(x) - tx) * ca + (y - ty) * sa, pit = M.arm[1];
   const dl = rb ? (T - M.bottom) - G.len : 0, dsl = rb ? M.sleeve - G.sleeve : 0, cp = cos(M.pose), sp = sin(M.pose), bottom = M.bottom + dl, slen = M.sleeve - dsl;
   // 품: 몸판은 옆으로 늘이고 소매는 그만큼 밀어냄. 립이 있는 옷은 자르는 대신 가운데를 늘이거나 줄여 립을 지킴
@@ -34,13 +35,14 @@ export function plan(o) {
   // 바깥 선: 소매 끝과 밑단에서 자름
   const outline = () => { const R = rim(G.base, B), P = R.map(([x, y]) => warp(x, y)), pi = R.reduce((b, q, i) => { const d = (q[0] - M0.arm[0]) ** 2 + (q[1] - M0.arm[1]) ** 2; return d < b[0] ? [d, i] : b; }, [1e9, 0])[1]; let at = 0; const keep = ([x, y]) => bare ? at > pi || onArm(x, y) <= .02 : cuffF(x, y) >= 0, o = [[w, shY(w)]]; for (let i = 0; i < P.length; i++) { if (P[i][0] < w && P[i][1] > pit) continue; const a = P[i - 1], b = P[i]; at = i; if (a && at <= pi + 1 && keep(a) !== keep(b)) { let u = 0, v = 1; const k = keep(a); for (let n = 0; n < 16; n++) { const m = (u + v) / 2; keep([lerp(a[0], b[0], m), lerp(a[1], b[1], m)]) === k ? u = m : v = m; } o.push([lerp(a[0], b[0], u), lerp(a[1], b[1], u)]); } if (!keep(b)) continue; if (hemF(...b) < 0) { if (a) o.push([a[0], yh + G.round]); break; } o.push(b); } for (let i = 20; i >= 0; i--) { const x = hx * i / 20; o.push([min(x, o.at(-1)[0]), yh + G.round * (i / 20) ** 2.2]); } return o; };
   const armLine = () => { const L = []; for (let y = ty; y > pit; y -= .4) { let a = 0, b = M.chest + 6; for (let k = 0; k < 22; k++) { const x = (a + b) / 2; armF(x, y) < 0 ? a = x : b = x; } if (!G.raglan || a > w * .9) L.push([a, y]); } if (G.raglan) { const L2 = []; for (let y = shY(w + 1.2); y > ty; y -= .4) { let a = w, b = M.chest + 6; for (let k = 0; k < 22; k++) { const x = (a + b) / 2; armF(x, y) < 0 ? a = x : b = x; } L2.push([a, y]); } L.unshift(...L2); } L.push([M.arm[0], pit]); return L; };
-  return { G, B, M, kw, hx, fleece, T, tx, ty, ca, sa, rb, armX, onArm, along, pit, warp, yh, Ls, bare, w, shY, front, back, neck1, seamNeck, hemF, cuffF, ribW, hemW, cufW, armF, outline, armLine };
+  return { G, B, base: G.base, warpK: [kw, dl, dsl], M, kw, hx, fleece, T, tx, ty, ca, sa, rb, armX, onArm, along, pit, warp, yh, Ls, bare, w, shY, front, back, neck1, seamNeck, hemF, cuffF, ribW, hemW, cufW, armF, outline, armLine };
 }
 /** 옷 하나 만들기 → [[칸, geometry], …] */
 export function garment(o) {
   if (o.fam === 'pants') return pants(o);
   const L_ = plan(o); if (!L_) return []; const { G, B, M, kw, hx, fleece, T, tx, ty, ca, sa, rb, onArm, along, pit, warp, yh, Ls, bare, w, shY, front, back, neck1, seamNeck, hemF, cuffF, ribW, hemW, cufW, armF } = L_, c = new Cloth(B), thick = fleece ? .10 : .035;
   for (let i = 0; i < c.n; i++) { const p = [c.p[i * 3], c.p[i * 3 + 1], c.p[i * 3 + 2]], q = warp(c.q[i * 2], c.q[i * 2 + 1], p); c.q[i * 2] = q[0]; c.q[i * 2 + 1] = q[1]; for (let k = 0; k < 3; k++) c.p[i * 3 + k] = p[k]; }
+  const worn = fitOf(L_); if (worn) c.p = Array.from(worn.p);
   if (G.quilt) c.relax(60, (x, y) => ss(0, 8, min(hemF(x, y), cuffF(x, y)) - (rb || 2)));   // 솜을 넣은 옷은 잔주름이 펴짐
   c.split(seamNeck, 'drop'); c.split(hemF, 'drop'); if (bare) c.split((x, y) => -onArm(x, y), 'drop', i => { const [x, y] = c.mid(i); return y > pit - 1 || abs(x) > M.chest; }); else c.split(cuffF, 'drop');
   const edge = (f, d, tag, only) => { c.split((x, y, v) => f(x, y, v) - d - .13, 0 || undefined, only); c.split((x, y, v) => f(x, y, v) - d + .13, undefined, only); c.split((x, y, v) => f(x, y, v) - d, tag, only); };
@@ -88,6 +90,6 @@ export function garment(o) {
   if (G.hemTag) { const x0 = M.chest - 6, y0 = yh + hemW + 1.2; patch('tag', 0, [x => 1.1 - abs(x - x0), (x, y) => y - y0, (x, y) => y0 + 3 - y], [x0 - 1.1, y0, x0 + 1.1, y0 + 3], .05, (x, y) => [(x - x0 + 1.1) / 2.2, (y - y0) / 3]); }
   // 프린트: {side, x, y(목점에서 아래로), w, h, slot}
   for (const p of G.prints) { const cy = T - p.y, a = (p.rot || 0) * PI / 180, C1 = cos(a), S1 = sin(a), L = (x, y) => [(x - p.x) * C1 + (y - cy) * S1, -(x - p.x) * S1 + (y - cy) * C1], r = hypot(p.w, p.h) / 2, m = p.side ? -1 : 1; patch(p.slot || 'print', p.side, [(x, y) => p.w / 2 - abs(L(x, y)[0]), (x, y) => p.h / 2 - abs(L(x, y)[1])], [p.x - r, cy - r, p.x + r, cy + r], p.lift ?? .018, (x, y) => { const [u, v] = L(x, y); return [.5 + m * u / p.w, .5 + v / p.h]; }, 0); }
-  if (G.hood) hood(out, 'hood_' + G.base, G, kw, find, front[0][1]);
-  return finish();
+  if (G.hood) hood(out, 'hood_' + G.base, G, kw, find, front[0][1], worn?.hood);
+  return [...finish(G.mann), ...stand(L_, G.mann ? under(c, (x, y, v) => min(seamNeck(x, y, v), hemF(x, y), bare ? -onArm(x, y) : cuffF(x, y))) : null)];
 }
