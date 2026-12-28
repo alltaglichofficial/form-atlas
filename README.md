@@ -108,9 +108,12 @@ node build.mjs
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
 | `src/extra/src/eyewear3d.js` | 안경·선글라스·러닝 선글라스·고글 17종(다리 접기, 렌즈 크기 조절) |
 | `src/extra/src/pro3d.js` | 실제 제품처럼 다시 만든 소품 34종(카메라, 게임패드, 드릴, 토스터, 소파, 노트북 등) |
+| `src/extra/src/tech3d.js` | 요즘 전자기기 12종(기계식 키보드, 스마트 워치, VR 헤드셋, 드론, 로봇 청소기, 에스프레소 머신 등) |
+| `src/extra/src/pack3d.js` | 포장 목업 7종(택배 상자, 우유갑, 과자 봉지, 분무기, 틴 케이스, 스틱, 종이 도시락). 라벨 칸에 내 디자인을 넣을 수 있음 |
+| `src/extra/src/cafe3d.js` | 한식·카페 메뉴 10종(비빔밥, 라면, 떡볶이, 만두, 빙수, 라테 아트, 버블티 등) |
 | `src/extra/src/sedan3d.js` | 승용차·택시의 차체. 옆·위·단면 곡선을 합친 뒤 창, 등, 문틈을 도려냄 |
 | `src/extra/src/pro-kit.js` | 분할선, 나사, 널링, 둥근 성형 몸체를 만드는 제품 모델링 도구 |
-| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 642종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
+| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 671종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
 | `src/extra/src/places3d.js` | 도시·자연 902종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/world3d.js`·`world3d2.js`·`world3d3.js` | 세계 랜드마크 16곳(에펠탑, 콜로세움, 타지마할, 히메지성, 금문교 등). 실제 치수를 참고해 m 단위로 만들고 `arch3d.js`의 `fit`으로 줄임 |
