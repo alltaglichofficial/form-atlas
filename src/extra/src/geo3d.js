@@ -73,6 +73,8 @@ export function ribs(r, y0, y1, n, d, { sharp = 1 } = {}) { const h = y1 - y0, e
 const pow01 = (v, k) => Math.pow(max(0, min(1, v)), k);
 // 굵기가 변하는 막대: size(t) → [폭, 두께]. 결이 길이 방향으로 흐름
 export function sweep(points, size, { n = 60, seg = 24, up = [0, 0, 1], pow = 2 } = {}) {
+  // 간략화 비율은 여기서 한 번만 적용 (마개와 몸통의 칸 수가 같아야 함)
+  const dk = detail.k; if (dk !== 1) { n = max(8, round(n * dk)); seg = max(8, round(seg * dk)); detail.k = 1; try { return sweep(points, size, { n, seg, up, pow }); } finally { detail.k = dk; } }
   const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, 'centripetal'), P = c.getSpacedPoints(n), U = new THREE.Vector3(...up), len = c.getLength(), T = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), q = P.map((p, i) => { T.subVectors(P[min(n, i + 1)], P[max(0, i - 1)]).normalize(); A.copy(U).addScaledVector(T, -U.dot(T)).normalize(); B.crossVectors(T, A); return [p, A.clone(), B.clone()]; }), e = 2 / pow, sg = Math.sign, P0 = i => P[i];
   const body = sheet(seg, n, (u, v) => { const [p, a, b] = q[round(v * n)], [w, h] = size(v), t = -u * TAU, x = sg(cos(t)) * abs(cos(t)) ** e * w, y = sg(sin(t)) * abs(sin(t)) ** e * h; return [p.x + a.x * x + b.x * y, p.y + a.y * x + b.y * y, p.z + a.z * x + b.z * y]; }, { closeU: true, flip: true, su: max(.25, TAU * size(.5)[0] / TILE), sv: len / TILE });
   // 양 끝을 막음

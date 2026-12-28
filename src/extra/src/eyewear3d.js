@@ -8,7 +8,7 @@ const { sin, cos, PI, max, min, abs, sqrt, atan2, exp, pow, sign, tan } = Math, 
 export const EYE = [], EYE_GROUP = '안경 · 고글';
 const bell = (x, w) => exp(-(x / w) * (x / w)), run = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 // 이어진 격자: 양쪽이 맞물리면 꼭짓점을 함께 써서 이음매가 없음. 닫힌 덩어리면 안팎도 스스로 맞춤
-function grid(nu, nv, fn, { cu = false, cv = false, open = false, flip = false } = {}) {
+export function grid(nu, nv, fn, { cu = false, cv = false, open = false, flip = false } = {}) {
   const W = cu ? nu : nu + 1, V = cv ? nv : nv + 1, pos = [], uv = [], idx = []; for (let j = 0; j < V; j++) for (let i = 0; i < W; i++) { const p = fn(i / nu, j / nv, i, j); pos.push(...p); uv.push(p[0] / 12 + p[2] / 12, p[1] / 12); }
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * W + i, b = j * W + (i + 1) % W, c = (j + 1) % V * W + i, d = (j + 1) % V * W + (i + 1) % W; idx.push(a, b, d, a, d, c); }
   let vol = 0; const P = pos; if (!open) for (let i = 0; i < idx.length; i += 3) { const [a, b, c] = [idx[i] * 3, idx[i + 1] * 3, idx[i + 2] * 3]; vol += P[a] * (P[b + 1] * P[c + 2] - P[b + 2] * P[c + 1]) - P[a + 1] * (P[b] * P[c + 2] - P[b + 2] * P[c]) + P[a + 2] * (P[b] * P[c + 1] - P[b + 1] * P[c]); }

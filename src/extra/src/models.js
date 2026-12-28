@@ -12,6 +12,7 @@ import { FLOWERS, FLOWERS_GROUP } from './flower3d.js';
 import { RIDES, RIDES_GROUP } from './ride3d.js';
 import { WEAR, WEAR_GROUP } from './wear3d.js';
 import { EYE, EYE_GROUP } from './eyewear3d.js';
+import { PRO } from './pro3d.js';
 import './bag3d.js';
 import { SHOES, SHOE_GROUP } from './shoe3d.js';
 import { CLOTHES, CLOTHES_GROUP } from './clothes3d.js';
@@ -238,7 +239,8 @@ O.push(...CLIMB.map(m => ({ ...m, cam: m.cam || (m.id === 'climbwall' ? { az: -3
 const KIN = { [DOG_GROUP]: 'shiba poodle', [CAT_GROUP]: 'cat', [BIRD_GROUP]: 'chick penguin owl budgie mallard flamingo magpie rooster', [FARM_GROUP]: 'sheep cow horse pig', [SMALL_GROUP]: 'rabbit hedgehog hamster squirrel', [WILD_GROUP]: 'panda elephant lion fox giraffe koala tiger', [SEA_GROUP]: 'octopus crab goldfish sealpup seaturtle clownfish', [REPTILE_GROUP]: 'tortoise frog chameleon', [BUG_GROUP]: 'ladybug butterfly bee snail' };
 for (const [g, ids] of Object.entries(KIN)) for (const id of ids.split(' ')) { const m = ZOO.find(m => m.id === 'zoo_' + id); if (m) m.group = g; }
 const ANIMAL_GROUPS = [DOG_GROUP, CAT_GROUP, BIRD_GROUP, FARM_GROUP, SMALL_GROUP, WILD_GROUP, SEA_GROUP, REPTILE_GROUP, BUG_GROUP]; ZOO.sort((a, b) => ANIMAL_GROUPS.indexOf(a.group) - ANIMAL_GROUPS.indexOf(b.group));
-useThings(id => O.find(m => m.id === id)); O.push(...STILLS, ...ZOO, ...TILES, ...SWIM, ...FOOD, ...PRODUCE, ...FLOWERS, ...FINDS, ...COOK, ...TOOLS, ...SEASON, ...BATH, ...CAMP, ...YARD, ...FOLK, ...SCI, ...CLOTHES, ...SHOES, ...WEAR, ...EYE, ...RIDES, ...RIDES2, ...HAND, ...MORE, ...DESK, ...ROOM, ...GEAR, ...PLAY);
+useThings(id => O.find(m => m.id === id)); O.push(...STILLS, ...ZOO, ...TILES, ...SWIM, ...FOOD, ...PRODUCE, ...FLOWERS, ...FINDS, ...COOK, ...TOOLS, ...SEASON, ...BATH, ...CAMP, ...YARD, ...FOLK, ...SCI, ...CLOTHES, ...SHOES, ...WEAR, ...EYE, ...RIDES, ...RIDES2, ...HAND, ...MORE, ...DESK, ...ROOM, ...GEAR, ...PLAY); // 현실적으로 다시 만든 제품은 같은 분류의 맨 앞에 놓음
+for (const m of [...PRO].reverse()) { const i = O.findIndex(q => q.group === m.group); O.splice(i < 0 ? O.length : i, 0, m); }
 export const MODELS = O;
 export const MODEL_GROUPS = [G, S, L, STILL_GROUP, ...ANIMAL_GROUPS, FOOD_GROUP, PRODUCE_GROUP, FLOWERS_GROUP, FINDS_GROUP, COOK_GROUP, TOOL_GROUP, SEASON_GROUP, BATH_GROUP, CAMP_GROUP, YARD_GROUP, FOLK_GROUP, SCI_GROUP, CLOTHES_GROUP, SHOE_GROUP, WEAR_GROUP, EYE_GROUP, RIDES_GROUP, DESK_GROUP, ROOM_GROUP, GEAR_GROUP, PLAY_GROUP, TILE_GROUP, SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
 export const model = id => O.find(m => m.id === id);
