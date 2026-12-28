@@ -101,7 +101,7 @@ node build.mjs
 | `src/extra/src/wear-ui.js`, `pants-ui.js`, `flatkit.js` | 의류 목업 화면. 점을 끌어 고치는 앞·뒤 도식화와 3D 미리보기를 오가며, 되돌리기와 도식화 SVG 저장을 맡음 |
 | `src/extra/src/sketch.js` | 도식화 그림의 윤곽을 찾아 치수를 재고, 안쪽 선과 그림을 옷에 옮김. 브라우저 안에서만 계산 |
 | `src/blender/render.py`, `glb.js` | 3D 사물의 블렌더 렌더링. 모델과 카메라를 GLB로 뽑아 Cycles로 그린 뒤 `src/baked/cards/blender/`에 저장. 그림이 있는 사물만 보기에 나옴 |
-| `src/extra/src/body3d.js`, `fit-core.js` | 마네킹 28종(남성 4체형·여성 3체형, S~XL)과 옷 입히기. 몸이나 옷 사이즈를 바꾸면 브라우저가 천을 그 몸 위에 다시 떨어뜨려 계산함(워커에서 몇 초) |
+| `src/extra/src/body3d.js`, `fit-core.js` | 마네킹 28종(남성 4체형·여성 3체형, S~XL. 여성은 올림머리)과 옷 입히기. 몸이나 옷 사이즈를 바꾸면 브라우저가 천을 그 몸 위에 다시 떨어뜨려 계산함(워커에서 몇 초) |
 | `src/blender/models/human.py`, `src/blender/bodies.py` | 마네킹 몸. MakeHuman 기본 인체를 키·가슴·허리·엉덩이 치수에 맞추고 매장 마네킹처럼 다듬어 `src/baked/body/bodies.bin`에 저장(`MHDATA`에 MakeHuman의 `data` 폴더 필요) |
 | `src/blender/models/garment.py`, `hood.py`, `figure.py`, `drape.py` | 의류 목업의 천. 앞·뒤판을 재단해 꿰매고 기준 마네킹 위에 걸쳐 주름을 계산한 뒤 `src/baked/cloth/`에 저장(Blender 4.5의 `bpy`, numba 필요) |
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
