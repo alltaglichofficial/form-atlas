@@ -7,6 +7,7 @@ import { curveOf } from './tool3d.js';
 import { body, on, cap, ell, ss } from './zoo3d.js';
 import { trim, band, stitch } from './cloth3d.js';
 import { hypot } from './fast.js';
+import { garment, DEF } from './garment3d.js';
 const { sin, cos, PI, max, min, abs, sqrt, atan2, exp, pow, sign, floor, round } = Math, TAU = PI * 2;
 export const CLOTHES = [], CLOTHES_GROUP = '옷';
 const add = (id, ko, en, desc, slots, params, build, cam) => CLOTHES.push({ id: 'cloth_' + id, ko, en, group: CLOTHES_GROUP, desc, slots, params, build: p => ground(build(p)), cam: { az: -24, el: 6, ...cam } });
@@ -48,13 +49,10 @@ const upper = o => {
 const mesh = (U, R = 41, step = .72, oy) => weave(body(U.f, R, step, oy ?? U.len / 2, 0), [U.W, U.D], U.arm && U.uv);
 const FIT = { l: ['길이 (cm)', 54, 84, 68, 1], w: ['품', .82, 1.3, 1, .01] };
 
-add('tshirt', '반팔 티셔츠', 'T-shirt', '목 시보리와 두 줄 박음질, 안감까지 있는 면 티셔츠.', { a: ['천', 'jersey', '#e9e4d8'], sleeve: ['소매', 'jersey', '#e9e4d8'], rib: ['목 시보리', 'knitted', '#e4ded0'], lining: ['안쪽', 'jersey', '#cfc9bb'], thread: ['실', 'cotton', '#c9c1b0'], tag: ['목 상표', 'fabric', '#2f3437'] }, { ...FIT, s: ['소매 길이', .5, 1.4, 1, .05] }, p => {
-  const U = upper({ len: p.l, w: 24.5 * p.w, d: 12.2 * p.w, al: 22 * p.s, short: 1, r0: 8.8, r1: 9.3 }), g = mesh(U), L = [], cutB = (x, y, z) => max(U.neck(x, y, z), 1.2 - y), KB = (x, y, z) => max(cutB(x, y, z), U.isArm(x, y, z)), KS = (x, y, z) => max(-U.isArm(x, y, z), U.cuff(x, y, z));
-  piece(L, g, KB, 'a'); piece(L, g, KS, 'sleeve'); const rn = trim(g, (x, y, z) => U.neck(x, y, z)).rims, rh = trim(g, (x, y) => 1.2 - y).rims, rc = trim(g, U.cuff).rims, ra = trim(g, U.isArm).rims; const N = big(rn);
-  L.push(['rib', band(N, 2.3, .5, { side: .75, K: (x, y, z) => -U.neck(x, y, z), seg: 18 })], ['thread', stitch(N, 1.0, U.neck, { len: .3, gap: .14, w: .07 })]); hem(L, big(rh), (x, y) => 1.2 - y, 'a', 'thread'); for (const r of sleeves(rc)) hem(L, r, U.cuff, 'sleeve', 'thread'); for (const r of sleeves(ra)) L.push(['a', band(r, .34, .22, { seg: 8 })]);
-  const b = on(U.f, [0, p.l - 1.5, -9], -.5)[0]; L.push(['tag', move(rbox(3.4, 2.2, .08, .03, 2).rotateX(.25), 0, b[1] - 2.6, b[2] + 1.2)]); return L;
-});
-add('sweat', '맨투맨', 'Sweatshirt', '목·소매·밑단에 골 시보리를 댄 도톰한 맨투맨.', { a: ['천', 'jersey', '#7d8a80'], sleeve: ['소매', 'jersey', '#7d8a80'], rib: ['시보리', 'knitted', '#6f7c73'], lining: ['안쪽', 'terry', '#c9c5b6'], thread: ['실', 'cotton', '#5d695f'] }, { ...FIT, s: ['소매 길이', .4, 1.05, 1, .05] }, p => sweat(p));
+// 티셔츠와 맨투맨은 천을 재단해 입힌 모양(garment3d.js). 단추·주머니·그림까지 고치는 화면은 '의류 목업'
+const cut = (id, ko, en, desc, slots, params, g) => { add(id, ko, en, desc, slots, params, null, { az: 14 }); Object.assign(CLOTHES.at(-1), { g, build: p => garment({ ...g, ...p }) }); };
+cut('tshirt', '반팔 티셔츠', 'T-shirt', '천을 재단하고 꿰매 주름까지 계산한 면 티셔츠. 목 시보리와 두 줄 박음질이 있어요.', { a: ['천', 'jersey', '#e9e4d8'], sleeve: ['소매', 'jersey', '#e9e4d8'], rib: ['목 시보리', 'ribknit', '#e4ded0'], lining: ['안쪽', 'jersey', '#e2dccd'], thread: ['실', 'cotton', '#d3ccbc'], tag: ['목 상표', 'fabric', '#2f3437'] }, { len: ['총장', 50, 79, 70, .5], chest: ['가슴 단면', 49, 60, 54, .5], sleeve: ['소매 길이', 6, 60, 20, .5] }, { ...DEF, neckW: 8.5, neckD: 9.6 });
+cut('sweat', '맨투맨', 'Sweatshirt', '천을 재단해 입힌 도톰한 맨투맨. 목·소매·밑단 시보리 위로 천이 자연스럽게 부풀어요.', { a: ['천', 'jersey', '#7d8a80'], sleeve: ['소매', 'jersey', '#7d8a80'], rib: ['시보리', 'ribknit', '#6f7c73'], lining: ['안쪽', 'terry', '#c9c5b6'], thread: ['실', 'cotton', '#5d695f'], tag: ['목 상표', 'fabric', '#f0ece2'] }, { len: ['총장', 54, 76, 68, .5], chest: ['가슴 단면', 52, 64, 58, .5], sleeve: ['소매 길이', 46, 66, 62, .5] }, { ...DEF, fam: 'sweat', neckW: 8.5, neckD: 10, rib: 2.4, hemStitch: 'single', cuffStitch: 'single', armStitch: 'double' });
 function sweat(p, o = {}) {
   const U0 = upper({ len: p.l, w: 26 * p.w, d: 13.2 * p.w, al: 56 * p.s, r0: 9.4, r1: mix(8.4, 5.8, p.s), loose: 1.25, seed: 2, ...o }), f0 = U0.f, hug = (x, y, z) => { const d = f0(x, y, z); return d; }, U = { ...U0, raw: f0, f: o.f ? o.f(hug, U0) : hug }, g = mesh(U, o.R || 51, .8, o.oy), L = [], bottom = 6, NK = o.neck || ((x, y, z) => U.neck(x, y, z)), KB = (x, y, z) => max(NK(x, y, z), bottom - y, U.isArm(x, y, z)), end = (x, y, z) => (U.isArm(x, y, z) > -1.5 ? U.arm(x, y, z)[0] - U.al + 6 : min(-1, U.arm(x, y, z)[0] - U.al + 6)), KS = (x, y, z) => max(-U.isArm(x, y, z), end(x, y, z));
   piece(L, g, KB, 'a'); piece(L, g, KS, 'sleeve'); const N = big(trim(g, NK).rims), rh = big(trim(g, (x, y) => bottom - y).rims), rc = sleeves(trim(g, end).rims), ra = sleeves(trim(g, U.isArm).rims);

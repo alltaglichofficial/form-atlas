@@ -3,3 +3,4 @@ dist/
 !src/extra/dist/
 src/v19-pbr.js
 .claude/
+__pycache__

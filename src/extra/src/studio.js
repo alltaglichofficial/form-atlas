@@ -92,9 +92,10 @@ export const tallyOf = (pool, groupOf = i => i.group) => { const n = new Map(); 
 // 미리 찍어 둔 카드 그림 (src/bake-cards.js로 구움)
 export const stillOf = (kind, id) => (kind === 'game' ? window.__game : kind === 'mini' ? window.__mini : window.__cards?.[kind])?.[id];
 export function stillImg(tile, src) { const m = el(tile, 'img', 'xStill'); m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; m.draggable = false; m.onload = () => tile.classList.add('ready'); m.src = src; return m; }
-export function cardList(ctx, { still, heading, desc, groups, state, items, thumbSize, paintThumb, open, badge, sub, cls = 'xStudioCard', hover, mod, tally }) {
+export function cardList(ctx, { still, heading, desc, groups, state, items, thumbSize, paintThumb, open, badge, sub, cls = 'xStudioCard', hover, mod, tally, views }) {
   io?.disconnect(); const g = ctx.grid; g.replaceChildren(); g.className = 'gList xList'; ctx.more.hidden = true; ctx.heading.textContent = heading; ctx.desc.textContent = desc;
   const p = ctx.filters; p.replaceChildren();
+  if (views) { const n = el(p, 'div', 'x3dViews inList'); n.setAttribute('aria-label', '보기'); for (const [v, t] of views) { const on = (state.view || 'web') === v, b = el(n, 'button', on ? 'on' : '', t); b.type = 'button'; b.setAttribute('aria-pressed', on); b.onclick = () => { state.view = v; state.relist(); }; } }
   if (groups) for (const t of ['', ...groups]) { const b = el(p, 'button', state.group === t ? 'on' : '', t || '전체'); if (tally) el(b, 'small', 'fCount', String(tally(t))); b.onclick = () => { state.group = t; state.relist(); }; }
   const queue = []; let busy = false;
   const pump = () => { if (busy) return; busy = true; const step = () => { const j = queue.shift(); if (j && j.c.isConnected) { try { paintThumb(j.c, j.it, mod?.picks.get(j.it.id) || 0); j.row?.original(j.c); j.c.parentElement.classList.add('ready'); } catch (e) { if (e.message !== 'later') console.warn(e); } } if (queue.length) setTimeout(step, 0); else busy = false; }; setTimeout(step, 16); };

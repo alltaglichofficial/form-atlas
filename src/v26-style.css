@@ -88,13 +88,18 @@ html.dark .xCombos button[aria-pressed=true],html.dark #grid .xCombos button[ari
 
 /* v28 3D 무대 */
 .x3dCard .xThumb.ready{background:var(--surface,#eceae4)}
-.x3dMain{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0}
+.x3dMain{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;min-width:0}
 .xStage.x3dStage{display:grid;place-items:center;margin-bottom:0;border-radius:12px;background:#dedbd3}html.dark .xStage.x3dStage{background:#1b1c1a}
 .xStage.x3dStage{position:relative}.x3dBusy{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);padding:10px 16px;border-radius:10px;background:#1d1c1ae6;color:#f4f1ea;font-size:14px;white-space:nowrap;pointer-events:none}
 .xStage.x3dStage canvas{position:static;inset:auto;max-width:100%;max-height:100%}
 .x3dBar{display:flex;align-items:center;gap:12px;min-height:40px;margin:10px 18px 16px;font-size:13px;color:var(--muted)}.x3dBar [hidden]{display:none}
 .x3dBar input{flex:1;min-width:60px;accent-color:var(--accent)}.x3dBar output{min-width:46px;text-align:right;font-variant-numeric:tabular-nums}.x3dBar label{margin-left:auto;white-space:nowrap}
 .x3dBar button,.x3dBar select{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel,#fff);color:var(--ink);font:600 13px var(--sans)}
+.x3dMain>.x3dStage{grid-row:2}.x3dMain>.x3dBar{grid-row:3}.x3dBar[hidden],.x3dViews[hidden],.x3dTabs[hidden]{display:none}
+.x3dViews{grid-row:1;justify-self:start;display:inline-flex;gap:2px;margin:0 0 12px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel,#fff)}.x3dViews.inList{display:flex;flex:0 0 100%;width:max-content;max-width:max-content;margin:0 0 10px}
+.x3dViews button{all:unset;box-sizing:border-box;min-height:36px;padding:0 14px;display:inline-flex;align-items:center;border-radius:7px;color:var(--muted);font:600 14px var(--sans);white-space:nowrap;cursor:pointer}.x3dViews button.on{background:var(--ink);color:var(--canvas,#fff)}.x3dViews button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.x3dRender{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px}
+@media(pointer:coarse){.x3dViews button{min-height:44px}}
 .x3dTabs{display:flex;gap:14px;margin:4px 0 16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .x3d .x3dTabs button{flex:none;all:unset;padding:9px 0 10px;border-bottom:2px solid transparent;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}.x3d .x3dTabs button.on{color:var(--ink);border-bottom-color:var(--accent)}.x3d .x3dTabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .x3dSlots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -113,3 +118,15 @@ html.dark .x3d .x3dTabs button,html.dark .x3d .x3dTabs button.on{background:none
 @media(pointer:coarse){.x3d .x3dItems button{min-height:44px}}
 .x3dFiles{margin-bottom:12px}.x3dSmall{margin:4px 0 6px;font-size:13px;color:var(--muted)}.x3dFiles.small{display:flex;gap:6px}.x3dFiles.small button{flex:1;padding-inline:6px}
 @media(max-width:799px){#lab #modelButtons [data-save]{order:-1}}
+/* 의류 목업: 도식화 편집 */
+.x3dMain:has(>.xWearBar){grid-template-rows:auto 1fr auto auto}.xFlat{position:absolute;inset:0;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:14px;border-radius:12px;background:#f7f6f2;color:#22241f;--accent:#a8401f}.x3dStage.flat .xFlat{display:grid}.xStage.x3dStage.flat canvas{visibility:hidden}.xFlat.load{opacity:.45}
+.xFlat figure{margin:0;min-width:0;min-height:0;display:grid;grid-template-rows:1fr auto;justify-items:center}.xFlat figcaption{font:600 13px var(--sans);color:#66685f}.xFlat svg{width:100%;height:100%;min-height:0;touch-action:none;font-family:var(--sans);user-select:none}
+.xFlatSide{position:absolute;left:12px;top:12px;z-index:1;display:none;gap:2px;padding:3px;border:1px solid #dddcd5;border-radius:9px;background:#fff}.xFlatSide button{all:unset;box-sizing:border-box;min-height:32px;padding:0 13px;display:inline-flex;align-items:center;border-radius:6px;font:600 13px var(--sans);color:#66685f;cursor:pointer}.xFlatSide button.on{background:#22241f;color:#fff}.xFlatSide button:focus-visible{outline:2px solid var(--accent)}
+.hands g[data-h]{cursor:grab;outline:none}.hands .hit{fill:transparent}.hands .dot{fill:#fff;stroke:var(--accent);stroke-width:.34}.hands .on .dot,.hands g[data-h]:hover .dot,.hands g[data-h]:focus-visible .dot{fill:var(--accent)}.hands g[data-h]:focus-visible .dot{stroke-width:.8}.hands .hit{stroke:none}.hands .lab{opacity:0;pointer-events:none}.hands .lab text{font-size:2.2px;font-weight:600;fill:#22241f;paint-order:stroke;stroke:#f7f6f2;stroke-width:.9px;stroke-linejoin:round}.hands g[data-h]:is(:hover,:focus-visible,.on) .lab{opacity:1}
+.x3dMain>.x3dViews:not(.inList){margin:14px 18px 0}.x3dMain:has(>.x3dStage.flat)>.x3dBar{display:none}.xFlat svg{stroke:none;fill:none;stroke-width:0}
+.xWearBar{grid-row:4;margin:0 18px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px}.xWearBar button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:600 14px var(--sans);cursor:pointer}.xWearBar button:disabled{opacity:.4;cursor:default}.xWearBar .main{padding:0 22px;border-color:var(--ink);background:var(--ink);color:var(--canvas)}.xWearBar .xSp{flex:1}
+.xWearList{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:18px}.xWearList button{display:grid;gap:6px;padding:0 0 9px;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:none;color:var(--ink);font:600 13px var(--sans);cursor:pointer}.xWearList button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.xWearList img{width:100%;aspect-ratio:1.1;object-fit:cover;display:block}.xWearList span{padding:0 6px}.xWearList button:not(:has(img)){padding-top:9px}
+.xWearItem{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:9px}.xWearItem .top{display:flex;align-items:center;gap:9px;margin-bottom:8px}.xWearItem .top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.xWearItem .top img{width:34px;height:34px;object-fit:contain;border-radius:5px;background:#c9c7bf}.xWearItem .top .xReset{margin:0}.xWearItem .xCtl{margin:0}
+.xWearText{display:flex;gap:8px;margin:0 0 14px}.xWearText input{flex:1;min-width:0;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:16px var(--sans)}.xWearText button{padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+@media(max-width:1100px){.xFlat{grid-template-columns:1fr;padding:14px 8px 8px}.xFlatSide{display:flex}.xFlat figure:not(.on){display:none}.xFlat figcaption{display:none}}@media(pointer:coarse){.xFlatSide button,.xWearBar button{min-height:44px}}
+@media(max-width:520px){.xWearBar{gap:6px;margin:0 12px 12px}.xWearBar button{padding:0 10px;font-size:13px}.xWearBar .main{padding:0 14px}}
