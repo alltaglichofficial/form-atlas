@@ -61,7 +61,7 @@ float surf(int k,vec3 q,vec2 u,vec3 n,inout vec3 c,inout float ro){
  if(k==K_ground){float p=smoothstep(.5-pathS,.5+pathS,vC.a+pathN*(f2(q.xz*(pathS>.05?6.:2.2))-.5));vC2=p;c=mix(c,pathC*(1.+.10*(f2(q.xz*.9)-.5)),p);float a=f2(q.xz*5.),b=n2(q.xz*22.);vec3 w=worley(q.xz*4.6);float pb=smoothstep(.34,.12,w.x)*step(.74,w.z);c*=1.+d*(mix(.32,.12,p)*(a-.5)+.16*(b-.5));c=mix(c,vec3(.68,.61,.5)*(.8+.4*fract(w.z*9.)),d*pb*p*.75);return p*(.012*pb+.006*b+.02*a)+.02*a*(1.-p);}
  if(k==K_pave){vec2 p=q.xz;vec4 w=course(p+.03*vec2(n2(p*2.),n2(p*2.+7.)),vec2(.74,.52),.7);float m=smoothstep(.004,.032,w.x);el=w.y;c=mix(c*vec3(.55,.56,.46),c*(.83+.3*w.y)*mix(vec3(1.),vec3(1.05,1.,.93),fract(w.y*5.)),mix(1.,m,min(1.,d*1.3)));c*=1.-d*.2*(f2(p*7.)-.4);return .02*m+.006*f2(p*13.);}
  if(k==K_rock){float a=f3(q*3.1+vL*9.),b=f3(q*11.),cr=smoothstep(.05,.0,abs(f3(q*1.9+4.)-.5));c*=1.+d*(.36*(a-.5)+.24*(b-.5)-.22*cr);c=mix(c,vec3(.36,.42,.2),d*.55*smoothstep(.35,.85,n.y)*smoothstep(.5,.68,f3(q*2.4+8.)));return .03*a+.013*b-.02*cr;}
- if(k==K_foliage||k==K_grass||k==K_petal){c*=1.+(texel>0.?1.1:.12*d)*(n3(q*(texel>0.?9.:5.))-.5);return 0.;}
+ if(k==K_sprig||k==K_foliage||k==K_grass||k==K_petal){c*=1.+(texel>0.?1.1:.12*d)*(n3(q*(texel>0.?9.:5.))-.5);return 0.;}
  if(k==K_far){float g=f2(vec2(q.x*2.+f2(q.xz*.6)*2.,q.z*26.));c*=1.+.5*(g-.5);return .004*g;}
  if(k==K_cloth){vec2 w=f*vec2(90.);c*=1.-d*.10*(f3(q*7.)-.4);return .0016*(sin(w.x*3.14)*sin(w.y*3.14))+.007*f3(q*8.);}
  if(k==K_leather){vec3 w=worley(f*46.);c*=1.-d*.3*(f3(q*9.)-.45);return .0014*w.x+.004*f3(q*15.);}
@@ -83,7 +83,7 @@ float surf(int k,vec3 q,vec2 u,vec3 n,inout vec3 c,inout float ro){
  if(k==K_yarn){float t=sin((vU.x*2.+vU.y*3.2)*6.283);c*=.86+.14*t+.18*(n3(q*160.)-.5);return .002*t;}
  return 0.;}
 void main(){
- int k=int(vI.x*255.+.5);if(clipC.w>0.&&k!=K_far&&length(vP.xz-clipC.xy)>clipC.w-(k==K_grass||k==K_petal?.02:0.))discard;vec3 n=normalize(vN);if(!gl_FrontFacing&&k!=K_foliage&&k!=K_grass&&k!=K_petal&&k!=K_fur)n=-n;if(!(dot(n,n)>.5))n=vec3(0.,1.,0.);if(k==K_glass&&vC.a>0.){float fz=1.-abs(dot(n,normalize(cameraPosition-vP)));if(glassT>0.){if(vC.a<.6&&fz<.74)discard;}else if(h31(vec3(gl_FragCoord.xy,seedA*7.3+vI.y*91.))>vC.a+(1.-vC.a)*.75*fz*fz*fz)discard;}
+ int k=int(vI.x*255.+.5);if(clipC.w>0.&&k!=K_far&&length(vP.xz-clipC.xy)>clipC.w-(k==K_grass||k==K_petal?.02:0.))discard;vec3 n=normalize(vN);if(!gl_FrontFacing&&k!=K_sprig&&k!=K_foliage&&k!=K_grass&&k!=K_petal&&k!=K_fur)n=-n;if(!(dot(n,n)>.5))n=vec3(0.,1.,0.);if(k==K_glass&&vC.a>0.){float fz=1.-abs(dot(n,normalize(cameraPosition-vP)));if(glassT>0.){if(vC.a<.6&&fz<.74)discard;}else if(h31(vec3(gl_FragCoord.xy,seedA*7.3+vI.y*91.))>vC.a+(1.-vC.a)*.75*fz*fz*fz)discard;}
  vec3 c=vC.rgb;
 #ifdef MAP
  vec4 mt=texture(map,vU);if(mt.a<.5)discard;c*=pow(mt.rgb,vec3(1./2.2));
@@ -147,10 +147,10 @@ void main(){
  // ── 선 ──
  float outer=0.,inner=0.;if(lineW.x>0.||lineW.y>0.){float far=D>0.?clamp(lineD/D,.0,1.):1.;float wv=.62+.76*n2(gl_FragCoord.xy*.013/res.y*900.+seed*0.);
   for(int i=0;i<8;i++){float a=float(i)*.7854;vec2 dir=vec2(cos(a),sin(a));
-   if(lineW.x>0.){vec2 u=v+dir*px*lineW.x*wv*max(.35,far);vec4 h1=textureLod(G1,u,0.),h2=textureLod(G2,u,0.);float dd=h1.w>0.?h1.w:1e5,d0=D>0.?D:1e5;if((thin<.5||d0<=dd)&&(abs(h2.r-g2.r)>.001||(dd>1e4)!=(d0>1e4))){float nr=min(dd,d0);float hit=(dd<1e4&&d0<1e4&&abs(dd-d0)<nr*.012)?.55:1.;int k2=int(textureLod(G0,u,0.).a*255.+.5)&63,k0=int(g0.a*255.+.5)&63;if(k2==K_petal||k0==K_petal)hit*=thin>.5?0.:.22;if(k2==K_grass||k0==K_grass)hit*=.16;if((k2==K_foliage||k0==K_foliage)&&foliageK<.5&&lineK>0.)hit*=lineK;outer=max(outer,hit*step(nr,lineD*3.4)*(d0<=dd*1.0005||true?1.:0.));}
+   if(lineW.x>0.){vec2 u=v+dir*px*lineW.x*wv*max(.35,far);vec4 h1=textureLod(G1,u,0.),h2=textureLod(G2,u,0.);float dd=h1.w>0.?h1.w:1e5,d0=D>0.?D:1e5;if((thin<.5||d0<=dd)&&(abs(h2.r-g2.r)>.001||(dd>1e4)!=(d0>1e4))){float nr=min(dd,d0);float hit=(dd<1e4&&d0<1e4&&abs(dd-d0)<nr*.012)?.55:1.;int k2=int(textureLod(G0,u,0.).a*255.+.5)&63,k0=int(g0.a*255.+.5)&63;if(k2==K_petal||k0==K_petal)hit*=thin>.5?0.:.22;if(k2==K_sprig||k0==K_sprig)hit*=k2==k0||D>0.&&k0!=K_sprig?0.:.8;if(k2==K_grass||k0==K_grass)hit*=.16;if((k2==K_foliage||k0==K_foliage)&&foliageK<.5&&lineK>0.)hit*=lineK;outer=max(outer,hit*step(nr,lineD*3.4)*(d0<=dd*1.0005||true?1.:0.));}
     else if(D>0.){float rel=abs(dd-d0)/d0;if((int(g0.a*255.+.5)&63)!=K_grass){vec2 u2=v-dir*px*lineW.x*wv*max(.35,far);float d2=textureLod(G1,u2,0.).w;float curv=abs(dd+d2-2.*d0)/d0;outer=max(outer,smoothstep(.02,.05,curv)*step(d0,lineD*2.6)*.8);}}}
    if(lineW.y>0.&&D>0.){vec2 u=v+dir*px*lineW.y*wv*max(.4,far);vec4 h1=textureLod(G1,u,0.),h2=textureLod(G2,u,0.);if(abs(h2.r-g2.r)<.001){float ne=smoothstep(creaseT,creaseT+.25,1.-dot(h1.xyz,g1.xyz));float ee=step(.004,abs(h2.g-g2.g));inner=max(inner,max(ne*.9,ee)*smoothstep(lineD*1.5,lineD*.45,D));}}}
-  int kk=int(g0.a*255.+.5)&63;if(kk==K_foliage)inner*=foliageK;if(kk==K_grass){outer*=foliageK*.9;inner=0.;}}
+  int kk=int(g0.a*255.+.5)&63;if(kk==K_sprig)inner=0.;if(kk==K_foliage)inner*=foliageK;if(kk==K_grass){outer*=foliageK*.9;inner=0.;}}
  float edge=float((int(g0.a*255.+.5))>>6)/3.;
  vec3 col;float shadeA=1.,sky=0.,fogOff=0.;
  if(D<=0.){sky=1.;col=skyAt(wd,0.);
@@ -158,7 +158,7 @@ void main(){
   if(bgK>0.)col=mix(col,bgAt(),bgK);
   a0=vec4(col*exposure,1.);a1=vec4(outer,inner,1.,1.);return;}
  int k=int(g0.a*255.+.5)&63;vec3 P=(camW*vec4(vp,1.)).xyz,N=normalize(g1.xyz),V=-wd,L=sunD;vec3 al=toLin(g0.rgb);al=satu(al,sat);float ro=g2.b,em=g2.a*4.;
- bool leaf=k==K_foliage||k==K_grass||k==K_petal;if(!leaf&&dot(N,V)<0.)N=normalize(N-V*dot(N,V)*1.02);
+ bool leaf=k==K_sprig||k==K_foliage||k==K_grass||k==K_petal;if(!leaf&&dot(N,V)<0.)N=normalize(N-V*dot(N,V)*1.02);
  float ndl=dot(N,L),vis=ndl>-.3||leaf?sm(SM,sunM,P+N*bias*3.,bias*.0,0.):0.;
  // ── 가까운 그늘 ──
  float ao=1.;if(aoK>0.){float s=0.,w=0.;float rot=6.283*h21(gl_FragCoord.xy+seed*31.7);vec3 vn=mat3(camV)*N;float R=aoR;for(int i=0;i<10;i++){float f=(float(i)+h21(gl_FragCoord.yx+seed*13.+float(i)))/10.,a=float(i)*2.4+rot;vec2 u=v+vec2(cos(a)*pj.x,sin(a)*pj.y)*.5*R*f/max(D,.001);if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)continue;float d=textureLod(G1,u,0.).w;if(d<=0.){w+=1.;continue;}vec3 e=vpos(u,d)-vp;float l=length(e);s+=max(0.,dot(e,vn)/l-.12)*smoothstep(R*1.6,R*.2,l);w+=1.;}ao=clamp(1.-aoK*1.9*s/max(w,1.),0.,1.);}
@@ -182,7 +182,7 @@ void main(){
   if(rimK>0.){float f=pow(1.-nv,3.)*smoothstep(-.3,.6,dot(N,normalize(L*.4+vec3(0,1,0))));col+=rimK*f*(al*.6+.12)*sunC*.5*ao;}
  }else{
   // ── 만화 채색 ── 빛을 몇 단으로 나누고, 그늘은 어둡게만 하지 않고 색을 기울임
-  float t=(leaf?ndl*.7+.22:ndl)*.5+.5;if(k==K_foliage)t=N.y*.30+ndl*.24+.60-.07*(1.-vis);else if(k==K_grass)t=mix(.40,.8,vis);else t=min(t,mix(.36,1.,vis));if(toonAO>0.)t-=toonAO*(1.-ao)*.5;float f=0.,b=0.;
+  float t=(leaf?ndl*.7+.22:ndl)*.5+.5;if(k==K_foliage||k==K_sprig)t=N.y*.30+ndl*.24+.60-.07*(1.-vis);else if(k==K_grass)t=mix(.40,.8,vis);else t=min(t,mix(.36,1.,vis));if(toonAO>0.)t-=toonAO*(1.-ao)*.5;float f=0.,b=0.;
   float a=smoothstep(th-soft,th+soft,t);float c2=bands>2.5?smoothstep(th*.62-soft,th*.62+soft,t):1.;float hi=bands>3.5?smoothstep(.90-soft,.90+soft,t):0.;
   vec3 s1=al*shade,s2=al*shade2;col=mix(mix(s2,s1,c2),al,a);col=mix(col,min(vec3(1.),al*1.16+.05),hi);shadeA=mix(mix(.0,.45,c2),.85,a)+.15*hi;
   bool shiny=k==K_metal||k==K_brass||k==K_plastic||k==K_glass||k==K_water||ro<.36;if(spec>0.&&shiny){vec3 H=normalize(L+V);float s=smoothstep(.93,.95,dot(N,H)+.02*0.);col=mix(col,min(vec3(1.),col*1.3+.35),s*spec*vis);}
