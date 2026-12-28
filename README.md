@@ -101,7 +101,9 @@ node build.mjs
 | `src/extra/src/wear-ui.js`, `pants-ui.js`, `flatkit.js` | 의류 목업 화면. 점을 끌어 고치는 앞·뒤 도식화와 3D 미리보기를 오가며, 되돌리기와 도식화 SVG 저장을 맡음 |
 | `src/extra/src/sketch.js` | 도식화 그림의 윤곽을 찾아 치수를 재고, 안쪽 선과 그림을 옷에 옮김. 브라우저 안에서만 계산 |
 | `src/blender/render.py`, `glb.js` | 3D 사물의 블렌더 렌더링. 모델과 카메라를 GLB로 뽑아 Cycles로 그린 뒤 `src/baked/cards/blender/`에 저장. 그림이 있는 사물만 보기에 나옴 |
-| `src/blender/models/garment.py`, `hood.py`, `figure.py`, `drape.py` | 의류 목업의 천. 앞·뒤판을 재단해 꿰매고 몸 위에 걸쳐 주름을 계산한 뒤 `src/baked/cloth/`에 저장(Blender 4.5의 `bpy`, numba 필요) |
+| `src/extra/src/body3d.js`, `fit-core.js` | 마네킹 28종(남성 4체형·여성 3체형, S~XL)과 옷 입히기. 몸이나 옷 사이즈를 바꾸면 브라우저가 천을 그 몸 위에 다시 떨어뜨려 계산함(워커에서 몇 초) |
+| `src/blender/models/human.py`, `src/blender/bodies.py` | 마네킹 몸. MakeHuman 기본 인체를 키·가슴·허리·엉덩이 치수에 맞추고 매장 마네킹처럼 다듬어 `src/baked/body/bodies.bin`에 저장(`MHDATA`에 MakeHuman의 `data` 폴더 필요) |
+| `src/blender/models/garment.py`, `hood.py`, `figure.py`, `drape.py` | 의류 목업의 천. 앞·뒤판을 재단해 꿰매고 기준 마네킹 위에 걸쳐 주름을 계산한 뒤 `src/baked/cloth/`에 저장(Blender 4.5의 `bpy`, numba 필요) |
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
 | `src/extra/src/eyewear3d.js` | 안경·선글라스·러닝 선글라스·고글 17종(다리 접기, 렌즈 크기 조절) |
@@ -328,6 +330,8 @@ node build.mjs
 게임 그래픽에서 면을 줄이는 계산은 [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT)를 씁니다. 장면과 캐릭터는 모두 이 프로젝트에서 코드로 만들었습니다.
 
 예시 사진과 목업 장면은 Blender로 직접 만들고 렌더했습니다. 장면의 나무·벽·천 표면에는 Poly Haven(CC0) 소재를 썼고, 예시에 나오는 상표와 문구는 지어낸 것입니다. 글꼴은 모두 SIL Open Font License이며 출처는 `src/fonts25/LICENSES.md`에 있습니다.
+
+의류 목업의 마네킹은 [MakeHuman](https://github.com/makehumancommunity/makehuman)의 기본 인체와 변형 자료(CC0 1.0)를 다듬어 만들었습니다.
 
 지도 미니어처와 지명 목록은 [Overture Maps](https://overturemaps.org) 자료이고, 건물·길·물·지명의 원본은 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL)입니다. 지형은 AWS Open Data의 Terrain Tiles(Mapzen)입니다. 저장한 3MF 파일에도 출처가 들어갑니다. 만든 모형이나 사진을 공개할 때는 `© OpenStreetMap contributors`를 함께 적어 주세요.
 

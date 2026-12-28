@@ -10,10 +10,17 @@ def body(px,py,pz,s,Z,A,B,C,J,G,narrow):
     sg=1. if px>0 else -1.; qx=abs(px)-J[0]; qz=pz-J[1]+(.05*max(qx,0.) if px<0 else 0.)*s; l=qx*J[2]+qz*J[3]; m=len(G)-1; g=min(max(l,-.02),J[4]); w=(g+.02)/(J[4]+.02)*m; i=min(int(w),m-1); r=(G[i]+(G[i+1]-G[i])*(w-i))*(.45+.55*s); ex=qx-J[2]*g; ez=qz-J[3]*g; ey=(py-J[5]*max(0.,g-.22)*s-.004*s)/max(.12,s); L=math.sqrt(ex*ex+ey*ey+ez*ez)+1e-9; d2=L-r; kk=.035; hh=max(kk-abs(d-d2),0.)/kk; mix=.5+.5*(d2-d)/kk; mix=min(max(mix,0.),1.); D=min(d,d2)-hh*hh*kk*.25
     nx=gx*mix+ex/L*sg*(1-mix); ny=gy*mix+ey/L*(1-mix); nz=gz*mix+ez/L*(1-mix); nl=math.sqrt(nx*nx+ny*ny+nz*nz)+1e-9; return D,nx/nl,ny/nl,nz/nl
 @njit(cache=True)
-def run(X,E,R,al,W,steps,dt,grow,Z,A,B,C,J0,J1,G,narrow,mu,thick,grav,drag,self_r,rest,NB,push,fix,gy):
+def look(F,o,h,up,x,y,z):
+    """마네킹 거리 칸에서 거리와 방향을 읽음"""
+    a=(x-o[0])/h; b=(y-o[1])/h; c=(z+up-o[2])/h; a=min(max(a,0.),F.shape[0]-1.001); b=min(max(b,0.),F.shape[1]-1.001); c=min(max(c,0.),F.shape[2]-1.001); i=int(a); j=int(b); k=int(c); a-=i; b-=j; c-=k
+    p00=F[i,j,k]*(1-c)+F[i,j,k+1]*c; p01=F[i,j+1,k]*(1-c)+F[i,j+1,k+1]*c; p10=F[i+1,j,k]*(1-c)+F[i+1,j,k+1]*c; p11=F[i+1,j+1,k]*(1-c)+F[i+1,j+1,k+1]*c
+    q0=p00*(1-b)+p01*b; q1=p10*(1-b)+p11*b; gx=q1-q0; gy=(p01-p00)*(1-a)+(p11-p10)*a; r0=(F[i,j,k+1]-F[i,j,k])*(1-b)+(F[i,j+1,k+1]-F[i,j+1,k])*b; r1=(F[i+1,j,k+1]-F[i+1,j,k])*(1-b)+(F[i+1,j+1,k+1]-F[i+1,j+1,k])*b; gz=r0*(1-a)+r1*a; L=math.sqrt(gx*gx+gy*gy+gz*gz)+1e-9; return q0*(1-a)+q1*a,gx/L,gy/L,gz/L
+@njit(cache=True)
+def run(X,E,R,al,W,steps,dt,grow,Z,A,B,C,J0,J1,G,narrow,mu,thick,grav,drag,self_r,rest,NB,push,fix,gy,FD,fo,fh,up,m0,m1,skin):
+    # m0~m1 걸음 사이에 단순한 몸이 마네킹 모양으로 바뀜. skin: 마네킹 살갗에서 띄울 거리
     n=len(X); V=np.zeros_like(X); P=X.copy(); cell=self_r; HS=1<<17; head=np.empty(HS,np.int64); nxt=np.empty(n,np.int64); J=J0.copy()
     for st in range(steps):
-        s=min(1.,(st+1)/grow); s=s*s*(3-2*s)
+        s=min(1.,(st+1)/grow); s=s*s*(3-2*s); mm=min(1.,max(0.,(st-m0)/(m1-m0))); mm=mm*mm*(3-2*mm)
         for q in range(6): J[q]=J0[q]+(J1[q]-J0[q])*s
         l=math.sqrt(J[2]**2+J[3]**2); J[2]/=l; J[3]/=l; gg=grav*min(1.,max(0.,(st-.5*grow)/(.6*grow))); dmp=drag if st>grow*1.2 else drag*6; dmp=dmp if st<steps*.85 else drag*8; kf=max(0.,1-dmp*dt)
         for i in range(n):
@@ -53,7 +60,10 @@ def run(X,E,R,al,W,steps,dt,grow,Z,A,B,C,J0,J1,G,narrow,mu,thick,grav,drag,self_
                     if lx<1e-6: continue
                     ux,uy,uz=push[i,0]/lx,push[i,1]/lx,push[i,2]/lx; mv=(X[i,0]-P[i,0])*ux+(X[i,1]-P[i,1])*uy+(X[i,2]-P[i,2])*uz; c=(lx*du-mv)*.9; X[i,0]+=ux*c; X[i,1]+=uy*c; X[i,2]+=uz*c
         for i in range(n):
-            d,nx,ny,nz=body(X[i,0],X[i,1],X[i,2],s,Z,A,B,C,J,G,narrow); pen=thick-d
+            d,nx,ny,nz=body(X[i,0],X[i,1],X[i,2],s,Z,A,B,C,J,G,narrow) if mm<1 else (0.,0.,0.,0.)
+            if mm>0:
+                d2,ax,ay,az=look(FD,fo,fh,up,X[i,0],X[i,1],X[i,2]); d2-=skin; d=d*(1-mm)+d2*mm; nx=nx*(1-mm)+ax*mm; ny=ny*(1-mm)+ay*mm; nz=nz*(1-mm)+az*mm; q=math.sqrt(nx*nx+ny*ny+nz*nz)+1e-9; nx/=q; ny/=q; nz/=q
+            pen=thick-d
             if pen>0:
                 pen=min(pen,.006); X[i,0]+=nx*pen; X[i,1]+=ny*pen; X[i,2]+=nz*pen; dx=X[i,0]-P[i,0]; dy=X[i,1]-P[i,1]; dz=X[i,2]-P[i,2]; dn=dx*nx+dy*ny+dz*nz; dx-=dn*nx; dy-=dn*ny; dz-=dn*nz; T=math.sqrt(dx*dx+dy*dy+dz*dz)+1e-12; f=min(1.,mu*pen/T); X[i,0]-=dx*f; X[i,1]-=dy*f; X[i,2]-=dz*f
         for i in range(len(fix)):  # 다른 옷감에 꿰맨 자리
