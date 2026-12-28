@@ -6,17 +6,18 @@ def body(px,py,pz,s,Z,A,B,C,J,G,narrow):
     """몸까지 거리와 방향. s: 0 납작함 → 1 다 부풂. J: 팔 관절·방향, G: 팔 굵기 표"""
     n=len(Z); z=min(max(pz,Z[0]),Z[n-1]); k=int((z-Z[0])/(Z[1]-Z[0])); k=min(max(k,0),n-2); t=(z-Z[k])/(Z[k+1]-Z[k]); a=A[k]+(A[k+1]-A[k])*t; b=(B[k]+(B[k+1]-B[k])*t)*s; c=(C[k]+(C[k+1]-C[k])*t)*s; da=(A[k+1]-A[k])/(Z[1]-Z[0]); a*=narrow+(1-narrow)*s; b=max(b,1e-3); y=py-c; px=px-.006*math.sin((pz-.05)*5)*s; u=abs(px)/a; v=abs(y)/b; pw=2.35; h=u**pw+v**pw+1e-12; f=h**(1/pw); q=h**(1/pw-1); gx=q*u**(pw-1)/a*(1 if px>0 else -1); gy=q*v**(pw-1)/b*(1 if y>0 else -1); gz=-q*u**pw/a*da; gl=math.sqrt(gx*gx+gy*gy+gz*gz)+1e-9; d=(f-1)/gl if f>.3 else -.05; gx/=gl; gy/=gl; gz/=gl
     if pz>Z[n-1]: d=max(d,pz-Z[n-1])
+    if pz<Z[0]: d=max(d,Z[0]-pz)
     sg=1. if px>0 else -1.; qx=abs(px)-J[0]; qz=pz-J[1]+(.05*max(qx,0.) if px<0 else 0.)*s; l=qx*J[2]+qz*J[3]; m=len(G)-1; g=min(max(l,-.02),J[4]); w=(g+.02)/(J[4]+.02)*m; i=min(int(w),m-1); r=(G[i]+(G[i+1]-G[i])*(w-i))*(.45+.55*s); ex=qx-J[2]*g; ez=qz-J[3]*g; ey=(py-J[5]*max(0.,g-.22)*s-.004*s)/max(.12,s); L=math.sqrt(ex*ex+ey*ey+ez*ez)+1e-9; d2=L-r; kk=.035; hh=max(kk-abs(d-d2),0.)/kk; mix=.5+.5*(d2-d)/kk; mix=min(max(mix,0.),1.); D=min(d,d2)-hh*hh*kk*.25
     nx=gx*mix+ex/L*sg*(1-mix); ny=gy*mix+ey/L*(1-mix); nz=gz*mix+ez/L*(1-mix); nl=math.sqrt(nx*nx+ny*ny+nz*nz)+1e-9; return D,nx/nl,ny/nl,nz/nl
 @njit(cache=True)
-def run(X,E,R,al,W,steps,dt,grow,Z,A,B,C,J0,J1,G,narrow,mu,thick,grav,drag,self_r,rest,NB,push):
+def run(X,E,R,al,W,steps,dt,grow,Z,A,B,C,J0,J1,G,narrow,mu,thick,grav,drag,self_r,rest,NB,push,fix,gy):
     n=len(X); V=np.zeros_like(X); P=X.copy(); cell=self_r; HS=1<<17; head=np.empty(HS,np.int64); nxt=np.empty(n,np.int64); J=J0.copy()
     for st in range(steps):
         s=min(1.,(st+1)/grow); s=s*s*(3-2*s)
         for q in range(6): J[q]=J0[q]+(J1[q]-J0[q])*s
         l=math.sqrt(J[2]**2+J[3]**2); J[2]/=l; J[3]/=l; gg=grav*min(1.,max(0.,(st-.5*grow)/(.6*grow))); dmp=drag if st>grow*1.2 else drag*6; dmp=dmp if st<steps*.85 else drag*8; kf=max(0.,1-dmp*dt)
         for i in range(n):
-            V[i,2]-=gg*dt
+            V[i,2]-=gg*dt; V[i,1]+=gy*dt*max(0.,1-st/(steps*.5))
             for c in range(3): V[i,c]*=kf; P[i,c]=X[i,c]; X[i,c]+=V[i,c]*dt
         for e in range(len(E)):
             a,b=E[e,0],E[e,1]; dx=X[a,0]-X[b,0]; dy=X[a,1]-X[b,1]; dz=X[a,2]-X[b,2]; L=math.sqrt(dx*dx+dy*dy+dz*dz)+1e-12; c=L-R[e]; at=al[e]
@@ -55,6 +56,8 @@ def run(X,E,R,al,W,steps,dt,grow,Z,A,B,C,J0,J1,G,narrow,mu,thick,grav,drag,self_
             d,nx,ny,nz=body(X[i,0],X[i,1],X[i,2],s,Z,A,B,C,J,G,narrow); pen=thick-d
             if pen>0:
                 pen=min(pen,.006); X[i,0]+=nx*pen; X[i,1]+=ny*pen; X[i,2]+=nz*pen; dx=X[i,0]-P[i,0]; dy=X[i,1]-P[i,1]; dz=X[i,2]-P[i,2]; dn=dx*nx+dy*ny+dz*nz; dx-=dn*nx; dy-=dn*ny; dz-=dn*nz; T=math.sqrt(dx*dx+dy*dy+dz*dz)+1e-12; f=min(1.,mu*pen/T); X[i,0]-=dx*f; X[i,1]-=dy*f; X[i,2]-=dz*f
+        for i in range(len(fix)):  # 다른 옷감에 꿰맨 자리
+            for c in range(3): X[i,c]=fix[i,c]; P[i,c]=fix[i,c]
         for i in range(n):
             for c in range(3): V[i,c]=(X[i,c]-P[i,c])/dt
             q=math.sqrt(V[i,0]**2+V[i,1]**2+V[i,2]**2)

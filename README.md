@@ -78,7 +78,7 @@ node build.mjs
 | `src/extra/src/fast.js` | 모양 계산용 빠른 거리 함수 |
 | `src/extra/src/shoe3d.js` | 운동화·워커·첼시부츠·로퍼·하이힐·플랫슈즈·슬리퍼 7종 |
 | `src/extra/src/bag3d.js` | 핸드백·보스턴백·벨트·진주 목걸이·벙거지 5종 |
-| `src/extra/src/clothes3d.js` | 후드티·청바지·패딩·원피스 등 옷 10종. 티셔츠와 맨투맨은 `garment3d.js`로 재단 |
+| `src/extra/src/clothes3d.js` | 옷 10종. 티셔츠·맨투맨·후드티·원피스·청바지·패딩은 의류 목업과 같은 재단 옷 |
 | `src/extra/src/mapmini.js` | 지도 미니어처 메뉴. 지구본 → 나라 → 지역 → 핀 → 1km 모형 순서로 고르고, 모형 화면에서 400m부터 16km까지 범위를 바꿈. **이 메뉴만 지도를 받을 때 인터넷을 씀** (버튼을 누르기 전에는 요청 없음) |
 | `src/extra/src/globe.js` | 돌리고 확대하는 지구본. 나라 230여 곳과 지역 4,400여 곳의 경계를 그림. 인터넷 없이 작동 |
 | `src/extra/src/address.js` | 주소로 찾기. 찾기를 누를 때만 적은 주소를 Nominatim으로 보내고, 번지가 없으면 Overture 장소 자료의 주소로 맞춤 |
@@ -97,9 +97,10 @@ node build.mjs
 | `src/extra/src/items3d.js`, `items-names.js` | 3D 모델을 물건별로 나누기(낱개 탭). 닿아 있는 조각끼리 묶고, 땅·나무·사람·차를 건물에서 떼어 내고, 물건마다 색·숨기기·따로 저장. 이름표와 예외는 `items-names.js` |
 | `src/extra/src/shape3d.js` | 3D 사물·동물의 너비·높이·깊이, 머리·다리·통통함, 휘기·비틀기·부풀리기 조절 |
 | `src/extra/src/garments.js`, `garment3d.js` | 의류 목업의 옷 목록과 재단·봉제. 펼친 좌표에서 총장·소매·목·절개선을 자르고 시보리, 박음질, 단추, 지퍼, 주머니, 그림을 붙임 |
-| `src/extra/src/wear-ui.js` | 의류 목업 화면. 점을 끌어 고치는 앞·뒤 도식화와 3D 미리보기를 오가며, 되돌리기와 도식화 SVG 저장을 맡음 |
+| `src/extra/src/pants3d.js`, `hood3d.js`, `cutkit.js` | 바지 재단(허릿단·앞트임·주머니·요크·고리·징), 후드(단·구멍·끈), 옷이 함께 쓰는 자르기·두께·박음질·단추·지퍼 |
+| `src/extra/src/wear-ui.js`, `pants-ui.js`, `flatkit.js` | 의류 목업 화면. 점을 끌어 고치는 앞·뒤 도식화와 3D 미리보기를 오가며, 되돌리기와 도식화 SVG 저장을 맡음 |
 | `src/extra/src/sketch.js` | 도식화 그림의 윤곽을 찾아 치수를 재고, 안쪽 선과 그림을 옷에 옮김. 브라우저 안에서만 계산 |
-| `src/blender/models/garment.py`, `drape.py` | 의류 목업의 천. 앞·뒤판을 재단해 꿰매고 몸 위에 걸쳐 주름을 계산한 뒤 `src/baked/cloth/`에 저장(Blender 4.5의 `bpy`, numba 필요) |
+| `src/blender/models/garment.py`, `hood.py`, `figure.py`, `drape.py` | 의류 목업의 천. 앞·뒤판을 재단해 꿰매고 몸 위에 걸쳐 주름을 계산한 뒤 `src/baked/cloth/`에 저장(Blender 4.5의 `bpy`, numba 필요) |
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
 | `src/extra/src/eyewear3d.js` | 안경·선글라스·러닝 선글라스·고글 17종(다리 접기, 렌즈 크기 조절) |
