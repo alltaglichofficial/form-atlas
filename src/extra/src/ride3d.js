@@ -1,21 +1,18 @@
 // 탈것 9종. 바닥 y=0, 앞이 +x
 import * as THREE from 'three';
-import { soft, lathe, rbox, cyl, ball, tube, sheet, wob } from './geo3d.js';
+import { soft, lathe, rbox, cyl, tube, sheet, wob } from './geo3d.js';
 import { rnd, mix, clamp, ease, move, many, rods, tint, join } from './kit3d.js';
-import { ground, set, egg, pipe } from './food3d.js';
-import { carParts, shell, curve, lift } from './car3d.js';
+import { ground, set, egg } from './food3d.js';
+import { shell, curve, lift } from './car3d.js';
 import { strokeText } from './strokes.js';
 import { hypot } from './fast.js';
 const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, exp, pow, round, sign } = Math, TAU = PI * 2;
 export const RIDES = [], RIDES_GROUP = '탈것';
 const add = (id, ko, en, desc, slots, params, build, cam) => RIDES.push({ id: 'ride_' + id, ko, en, group: RIDES_GROUP, desc, slots, params, build: p => ground(build(p)), cam: { az: 34, el: 13, ...cam } });
-const mix3 = (a, b, t) => a.map((v, i) => mix(v, b[i], t)), TURN = PI / 2, run = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+const TURN = PI / 2, run = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 // 전체 크기를 바꾸고 앞(+x)을 화면 앞(+z)으로 돌림
 const fin = (L, k) => L.map(([s, g]) => { g = g.clone(); g.scale(k, k, k); const t = g.attributes.uv; if (t) for (let i = 0; i < t.count; i++) t.setXY(i, t.getX(i) * k, t.getY(i) * k); g.rotateY(-TURN); return [s, g]; });
 const VEH = { glass: ['창', 'pane', '#1d262c'], tire: ['바퀴·고무', 'rubber', '#232527'], rail: ['금속', 'metal', '#c3c6c4'], plate: ['번호판', 'satin', '#eceae0'], light: ['전조등', 'gloss', '#f6f1e2'], back: ['후미등', 'gloss', '#9c1f1a'] };
-const NAME = { car: 'body', cglass: 'glass', lamp: 'back' }, sedan = () => carParts().map(([s, g]) => [NAME[s] || s, g]);
-add('car', '승용차', 'Sedan', '문틈과 휠까지 있는 승용차. 색을 바꿔 써 보세요.', { body: ['차체', 'gloss', '#9b2f27'], ...VEH }, { s: ['크기', 3, 10, 6, .5] }, p => fin(sedan(), p.s));
-add('taxi', '택시', 'Taxi', '지붕에 표시등을 단 택시.', { body: ['차체', 'gloss', '#d8842a'], sign: ['표시등', 'satin', '#f3ead0'], text: ['글자', 'satin', '#23262a'], ...VEH }, { s: ['크기', 3, 10, 6, .5] }, p => { const T = strokeText('TAXI', .105, .0085), y = 1.462; return fin([...sedan(), ['tire', move(rbox(.20, .03, .62, .012, 3), -.42, y - .008, 0)], ['sign', move(rbox(.15, .155, .56, .045, 5), -.42, y + .02, 0)], ...[1, -1].flatMap(d => T.map(g => ['text', g.clone().scale(1, 1, .4).rotateY(d * TURN).translate(-.42 + d * .076, y + .098, 0)]))], p.s); });
 
 // 바퀴 자리를 도려낸 차체 껍데기
 const bodySheet = (B, WX, WY, WR, SILL, cr, nv = 40) => { const S = [], find = (x, y) => { let a = -1, b = 1; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; B.X(m, y) < x ? a = m : b = m; } return a; }; for (let i = 0; i <= 60; i++) { const a = i / 60, s = -1 + 2 * (a - .13 * sin(a * TAU)); if (!WX.some(w => abs(B.X(s, .8) - w) < WR + .012)) S.push([s, 0]); } for (const w of WX) { for (let i = 0; i <= 22; i++) { const q = i / 22 * PI, y = WY + WR * sin(q); S.push([find(w - WR * cos(q), y), y]); } for (const d of [-1, 1]) S.push([find(w + d * (WR + .002), .5) + d * 1e-4, 0]); } S.sort((a, b) => a[0] - b[0]);

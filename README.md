@@ -99,7 +99,8 @@ node build.mjs
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
 | `src/extra/src/eyewear3d.js` | 안경·선글라스·러닝 선글라스·고글 17종(다리 접기, 렌즈 크기 조절) |
-| `src/extra/src/pro3d.js` | 실제 제품처럼 다시 만든 소품 26종(카메라, 게임패드, 드릴, 토스터, 소파 등) |
+| `src/extra/src/pro3d.js` | 실제 제품처럼 다시 만든 소품 34종(카메라, 게임패드, 드릴, 토스터, 소파, 노트북 등) |
+| `src/extra/src/sedan3d.js` | 승용차·택시의 차체. 옆·위·단면 곡선을 합친 뒤 창, 등, 문틈을 도려냄 |
 | `src/extra/src/pro-kit.js` | 분할선, 나사, 널링, 둥근 성형 몸체를 만드는 제품 모델링 도구 |
 | `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 642종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
