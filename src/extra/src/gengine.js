@@ -147,10 +147,10 @@ void main(){
  // ── 선 ──
  float outer=0.,inner=0.;if(lineW.x>0.||lineW.y>0.){float far=D>0.?clamp(lineD/D,.0,1.):1.;float wv=.62+.76*n2(gl_FragCoord.xy*.013/res.y*900.+seed*0.);
   for(int i=0;i<8;i++){float a=float(i)*.7854;vec2 dir=vec2(cos(a),sin(a));
-   if(lineW.x>0.){vec2 u=v+dir*px*lineW.x*wv*max(.35,far);vec4 h1=textureLod(G1,u,0.),h2=textureLod(G2,u,0.);float dd=h1.w>0.?h1.w:1e5,d0=D>0.?D:1e5;if((thin<.5||d0<=dd)&&(abs(h2.r-g2.r)>.001||(dd>1e4)!=(d0>1e4))){float nr=min(dd,d0);float hit=(dd<1e4&&d0<1e4&&abs(dd-d0)<nr*.012)?.55:1.;int k2=int(textureLod(G0,u,0.).a*255.+.5)&63,k0=int(g0.a*255.+.5)&63;if(k2==K_petal||k0==K_petal)hit*=thin>.5?0.:.22;if(k2==K_sprig||k0==K_sprig)hit*=k2==k0||D>0.&&k0!=K_sprig?0.:.8;if(k2==K_grass||k0==K_grass)hit*=.16;if((k2==K_foliage||k0==K_foliage)&&foliageK<.5&&lineK>0.)hit*=lineK;outer=max(outer,hit*step(nr,lineD*3.4)*(d0<=dd*1.0005||true?1.:0.));}
+   if(lineW.x>0.){vec2 u=v+dir*px*lineW.x*wv*max(.35,far);vec4 h1=textureLod(G1,u,0.),h2=textureLod(G2,u,0.);float dd=h1.w>0.?h1.w:1e5,d0=D>0.?D:1e5;if((thin<.5||d0<=dd)&&(abs(h2.r-g2.r)>.001||(dd>1e4)!=(d0>1e4))){float nr=min(dd,d0);float hit=(dd<1e4&&d0<1e4&&abs(dd-d0)<nr*.012)?.55:1.;int k2=int(textureLod(G0,u,0.).a*255.+.5)&63,k0=int(g0.a*255.+.5)&63;if(k2==K_petal||k0==K_petal)hit*=thin>.5?0.:.22;if(k2==K_sprig||k0==K_sprig)hit*=k2==k0||D>0.&&k0!=K_sprig?0.:.8;if(k2==K_net||k0==K_net)hit=0.;if(k2==K_grass||k0==K_grass)hit*=.16;if((k2==K_foliage||k0==K_foliage)&&foliageK<.5&&lineK>0.)hit*=lineK;outer=max(outer,hit*step(nr,lineD*3.4)*(d0<=dd*1.0005||true?1.:0.));}
     else if(D>0.){float rel=abs(dd-d0)/d0;if((int(g0.a*255.+.5)&63)!=K_grass){vec2 u2=v-dir*px*lineW.x*wv*max(.35,far);float d2=textureLod(G1,u2,0.).w;float curv=abs(dd+d2-2.*d0)/d0;outer=max(outer,smoothstep(.02,.05,curv)*step(d0,lineD*2.6)*.8);}}}
    if(lineW.y>0.&&D>0.){vec2 u=v+dir*px*lineW.y*wv*max(.4,far);vec4 h1=textureLod(G1,u,0.),h2=textureLod(G2,u,0.);if(abs(h2.r-g2.r)<.001){float ne=smoothstep(creaseT,creaseT+.25,1.-dot(h1.xyz,g1.xyz));float ee=step(.004,abs(h2.g-g2.g));inner=max(inner,max(ne*.9,ee)*smoothstep(lineD*1.5,lineD*.45,D));}}}
-  int kk=int(g0.a*255.+.5)&63;if(kk==K_sprig)inner=0.;if(kk==K_foliage)inner*=foliageK;if(kk==K_grass){outer*=foliageK*.9;inner=0.;}}
+  int kk=int(g0.a*255.+.5)&63;if(kk==K_sprig||kk==K_net)inner=0.;if(kk==K_foliage)inner*=foliageK;if(kk==K_grass){outer*=foliageK*.9;inner=0.;}}
  float edge=float((int(g0.a*255.+.5))>>6)/3.;
  vec3 col;float shadeA=1.,sky=0.,fogOff=0.;
  if(D<=0.){sky=1.;col=skyAt(wd,0.);
