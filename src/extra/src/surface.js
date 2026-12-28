@@ -10,6 +10,9 @@ const cells = (u, v, f, s) => { const x = u * f, y = v * f, i = floor(x), j = fl
 const K = {
   plaster: { n: .32, t: 1.5, f: (u, v) => { const a = fbm(u, v, 6, 6, 6, 1), p = step(.74, .8, noise(u, v, 90, 90, 9)); return [a * 1.1 - p * .16, 1, .955 + a * .075 - p * .05]; } },
   grain: { n: .16, t: 3, f: (u, v) => { const a = noise(u, v, 170, 170, 3), b = fbm(u, v, 5, 5, 3, 8); return [a * .22, .9 + b * .1, 1]; } },
+  vdi: { n: .13, t: 5, f: (u, v) => { const a = noise(u, v, 190, 190, 3), b = noise(u, v, 96, 96, 7), c = fbm(u, v, 5, 5, 3, 8); return [a * .22 + b * .2, .93 + c * .07, 1]; } },
+  brushed: { n: .035, t: 2, f: (u, v) => { const a = noise(u, v, 3, 256, 3) * .6 + noise(u, v, 9, 256, 5) * .4, b = fbm(u, v, 4, 4, 3, 8); return [a * .5, .78 + a * .22, .97 + a * .03 + b * .01]; } },
+  smoothcoat: { n: .02, t: 1, f: (u, v) => { const a = fbm(u, v, 7, 7, 2, 5), b = fbm(u, v, 4, 7, 5, 2); return [a, .86 + step(.35, .7, b) * .14, 1]; } },
   peel: { n: .05, t: 1, f: (u, v) => { const a = fbm(u, v, 14, 14, 2, 5), b = fbm(u, v, 4, 7, 5, 2); return [a, .72 + step(.35, .7, b) * .28, 1]; } },
   glaze: { n: .16, t: 1.2, f: (u, v) => { const a = fbm(u, v, 5, 9, 3, 4), r = fbm(u, v, 2, 34, 2, 6), c = cells(u, v, 26, 31), sp = c[2] > .8 ? 1 - step(.05, .13 + c[2] * .05, c[0]) : 0, b = fbm(u, v, 3, 3, 4, 12); return [a * .7 + r * .6, .8 + b * .2, [.965 + b * .05 - sp * .42, .96 + b * .05 - sp * .5, .95 + b * .05 - sp * .58]]; } },
   porcelain: { n: .1, t: .6, f: (u, v) => { const a = fbm(u, v, 5, 6, 3, 4), b = fbm(u, v, 3, 3, 5, 12), c = cells(u + a * .02, v + b * .02, 11, 7), k = 1 - step(0, .025, c[1] - c[0]); return [a - k * .03, .84 + b * .16, [.955 + b * .05 - k * .035, .95 + b * .05 - k * .045, .935 + b * .055 - k * .06]]; } },
