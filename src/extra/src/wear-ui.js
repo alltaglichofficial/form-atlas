@@ -130,7 +130,7 @@ export function wearUI(h) {
       head('상표'); const t = ctl(); chips(t, '목 안쪽', [[1, '있음'], [0, '없음']], () => G.tag, v => set('tag', v)); chips(t, '밑단 옆', [[1, '있음'], [0, '없음']], () => G.hemTag, v => set('hemTag', v)); if (G.tag || G.hemTag) color(t, '상표 색', () => S().mats.tag.c, c => { S().mats.tag.c = c; change(); });
     },
     wman: () => {
-      const G = P_(), base = baseBody(baseOf(G)), id = G.body || base, [sx, sz, bd] = id.split('_'), b = ctl(), view = () => Object.assign(S().cam, { az: 14, el: 4, x: 0, ...h.cam(G.fam, !G.mann || ui.full, !G.mann) }), pick = (s, z, k) => { G.body = [s, z, BUILDS[s].some(q => q[0] === k) ? k : 'reg'].join('_'); if (isP() && s !== sx) G.len = r5(G.len * (s === 'f' ? .965 : 1 / .965)); if (z !== sz || s !== sx) setSize(sizesOf().find(q => q[1] === z)[0]); view(); change(); draw(); };
+      const G = P_(), base = baseBody(baseOf(G)), id = G.body || base, [sx, sz, bd] = id.split('_'), b = ctl(), view = () => Object.assign(S().cam, { az: 14, el: 4, x: 0, ...h.cam(G.fam, !G.mann || ui.full, !G.mann) }), pick = (s, z, k) => { G.body = [s, z, BUILDS[s].some(q => q[0] === k) ? k : 'reg'].join('_'); if (isP() && s !== sx) G.len = r5(G.len * (s === 'f' ? .935 : 1 / .935)); if (z !== sz || s !== sx) setSize(sizesOf().find(q => q[1] === z)[0]); view(); change(); draw(); };
       chips(b, '마네킹', [[1, '있음'], [0, '옷만']], () => G.mann ? 1 : 0, v => { G.mann = v; view(); change(); draw(); });
       if (!bodyInfo(id)) { el(pane, 'p', 'xNote', '마네킹을 불러오는 중이에요.'); loadBodies().then(() => { if (h.sec() === 'wman') draw(); }); return; }
       chips(b, '성별', SEXES, () => sx, v => pick(v, sz, bd)); chips(b, '체형', BUILDS[sx], () => bd, v => pick(sx, sz, v)); chips(b, '사이즈', SIZES, () => sz, v => pick(sx, v, bd));

@@ -10,7 +10,7 @@ export function loadBodies() {
   return busy ||= unzip(window.__body.bodies).then(({ u, H, head }) => {
     const { n, quads } = head; let o = 4 + H; const cut = k => { const s = u.slice(o, o + k); o += k; return s; }, b = cut(quads * 16), m = quads * 4, F = new Uint32Array(m); let v = 0; for (let i = 0; i < m; i++) { v += b[i] | b[m + i] << 8 | b[2 * m + i] << 16 | b[3 * m + i] << 24; F[i] = v; }
     const armW = cut(n), rd = add => { const A = new Int16Array(cut(n * 6).buffer), R = new Float32Array(n * 3); for (let c = 0; c < 3; c++) { let s = 0; for (let i = 0; i < n; i++) { s = (s + A[c * n + i]) << 16 >> 16; R[i * 3 + c] = s / 100 + (add ? add[i * 3 + c] : 0); } } return R; }, base = { m: rd(), f: rd() }, bodies = new Map();
-    for (const x of head.bodies) bodies.set(x.id, { ...x, V: rd(base[x.id[0]]) }); Q = { n, F, eye: head.eye, armW, bodies }; }).catch(e => { busy = null; throw e; });
+    for (const x of head.bodies) bodies.set(x.id, { ...x, V: rd(base[x.id[0]]) }); const hn = head.hair.n, ha = new Int16Array(cut(hn * 6).buffer), hc = cut(hn), hp = new Float32Array(hn * 3), hi = []; for (let c = 0; c < 3; c++) { let s = 0; for (let i = 0; i < hn; i++) { s = (s + ha[c * hn + i]) << 16 >> 16; hp[i * 3 + c] = s / 100; } } let h0 = 0; for (const [a, b] of head.hair.grid) { const f = h0 > 0; for (let i = 0; i < a; i++) for (let j = 0; j < b - 1; j++) { const p = h0 + i * b + j, q = h0 + (i + 1) % a * b + j; f ? hi.push(p, q, q + 1, p, q + 1, p + 1) : hi.push(p, q + 1, q, p, p + 1, q + 1); } h0 += a * b; } Q = { hair: { p: hp, c: hc, i: hi }, n, F, eye: head.eye, armW, bodies }; }).catch(e => { busy = null; throw e; });
 }
 /** 옷 좌표의 0이 바닥에서 얼마나 높은지 */
 export const lift = (body, M) => { const b = bodyInfo(body); return M.rise ? b.crotch - 2 - (M.top - M.rise) : b.joint[2] - 59.8; };
@@ -24,10 +24,15 @@ function fine(V, F) {
   for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { const k = val[i], j = i * 3 + c; P[j] = open[i] ? (bs[j] / 2 + V[j]) / 2 : (fs[j] / k + 2 * es[j] / k + (k - 3) * V[j]) / k; }
   const T = new Uint32Array(idx.length / 4 * 6); for (let i = 0, k = 0; i < idx.length; i += 4) { T[k++] = idx[i]; T[k++] = idx[i + 1]; T[k++] = idx[i + 2]; T[k++] = idx[i]; T[k++] = idx[i + 2]; T[k++] = idx[i + 3]; } return [P, T];
 }
+/** 여성 마네킹의 올림머리. 두상 크기에 맞춰 옮김 */
+function hairOf(b) {
+  const { p, c, i } = Q.hair, M = b.hair, n = c.length, g = new THREE.BufferGeometry(), P = new Float32Array(n * 3), uv = new Float32Array(n * 2), C = new Float32Array(n * 3); for (let k = 0; k < n; k++) { for (let r = 0; r < 3; r++) { P[k * 3 + r] = M[r * 4] * p[k * 3] + M[r * 4 + 1] * p[k * 3 + 1] + M[r * 4 + 2] * p[k * 3 + 2] + M[r * 4 + 3]; C[k * 3 + r] = c[k] / 255; } uv[k * 2] = (P[k * 3] + P[k * 3 + 2]) / 12; uv[k * 2 + 1] = P[k * 3 + 1] / 12; }
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setIndex(i); g.computeVertexNormals(); return g;
+}
 /** 마네킹 모양. up만큼 내려 옷 좌표에 맞춤. under: 옷에 덮인 자리의 점들 — 거기 살은 살짝 들여 얇은 천에 비치지 않게 함 */
 export function mannequin(id, up = 0, stand = 1, under = null) {
   if (!geos.has(id)) { const b = bodyInfo(id), [P, T] = fine(b.V, Q.F), g = new THREE.BufferGeometry(), n = P.length / 3, uv = new Float32Array(n * 2); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setIndex(new THREE.BufferAttribute(T, 1)); g.computeVertexNormals(); for (let i = 0; i < n; i++) { uv[i * 2] = (P[i * 3] + P[i * 3 + 2]) / 12; uv[i * 2 + 1] = P[i * 3 + 1] / 12; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3)); geos.set(id, g); while (geos.size > 6) geos.delete(geos.keys().next().value); }
-  const me = geos.get(id).clone().translate(0, -up, 0), out = [['mann', me]]; if (under?.length) tuck(me, under); if (stand) { const p = new THREE.LatheGeometry([[0, 0], [25.4, 0], [26, .3], [26, .8], [25.4, 1.1], [0, 1.1]].map(q => new THREE.Vector2(...q)), 96); p.translate(0, -1.1 - up, 1); const g = p.toNonIndexed(); g.computeVertexNormals(); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(1), 3)); out.push(['stand', g]); } return out;
+  const me = geos.get(id).clone().translate(0, -up, 0), out = [['mann', me]]; if (under?.length) tuck(me, under); if (bodyInfo(id).hair) out.push(['mann', hairOf(bodyInfo(id)).translate(0, -up, 0)]); if (stand) { const p = new THREE.LatheGeometry([[0, 0], [25.4, 0], [26, .3], [26, .8], [25.4, 1.1], [0, 1.1]].map(q => new THREE.Vector2(...q)), 96); p.translate(0, -1.1 - up, 1); const g = p.toNonIndexed(); g.computeVertexNormals(); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(1), 3)); out.push(['stand', g]); } return out;
 }
 // ── 입히기 ── 같은 몸·같은 치수는 한 번만 계산
 const FAB = { denim: [4e-8, 7e-8, .5, 1.7, 4.4, 1.8e-7], twill: [8e-8, 7e-7, .45, 1.4, 2.6, 1.2e-6], jersey: [2e-7, 3e-6, .45, 1.2, 1.8, 4e-6], fleece: [1e-7, 4e-7, .5, 1.6, 3.6, 5e-7], thin: [2e-7, 8e-6, .4, 1.2, 1.4, 1.2e-5] };
@@ -61,5 +66,5 @@ function tuck(g, U) { // 덮은 천 점이 3cm 안에 있으면 안쪽으로
 }
 /** 켜 두었으면 옷 안의 마네킹 */
 export const stand = ({ G, B, base }, under) => { if (!G.mann) return []; const id = G.body || baseBody(base); return mannequin(id, lift(id, B.meta), G.mann > 1 ? 0 : 1, under); };
-/** 천 끝에서 2.5cm 넘게 들어온 점들 */
-export const under = (c, f) => { const R = []; for (let i = 0; i < c.n; i++) if (f(c.q[i * 2], c.q[i * 2 + 1], c.v[i]) > 2.5) R.push(c.p[i * 3], c.p[i * 3 + 1], c.p[i * 3 + 2]); return R; };
+/** 천 끝에서 1.8cm 넘게 들어온 점들 */
+export const under = (c, f) => { const R = []; for (let i = 0; i < c.n; i++) if (f(c.q[i * 2], c.q[i * 2 + 1], c.v[i]) > 1.8) R.push(c.p[i * 3], c.p[i * 3 + 1], c.p[i * 3 + 2]); return R; };
