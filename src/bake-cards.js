@@ -3,7 +3,7 @@
 //                            node src/bake-cards.js object mug,chair   (고른 것만 다시)
 // 모형·소재·조명을 바꾸면 해당 카드를 다시 찍고 build.js를 실행
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright')
-const SIZE = { object: [560, 440], place: [560, 440], light: [640, 400], scene: [640, 400], text3d: [640, 400], hdri: [640, 400], camera: [640, 400] }
+const SIZE = { object: [560, 440], place: [560, 440], wear: [560, 500], light: [640, 400], scene: [640, 400], text3d: [640, 400], hdri: [640, 400], camera: [640, 400] }
 const [kind, pick, part = '0/1'] = process.argv.slice(2), SITE = process.env.SITE || 'http://localhost:5174/web/', COPY = process.env.COPY // COPY: 굽는 동안 다시 빌드해도 되게 따로 둔 dist/web 사본
 if (!SIZE[kind]) throw Error('묶음 이름: ' + Object.keys(SIZE).join(', '))
 const dir = path.join(__dirname, 'baked/cards', kind); fs.mkdirSync(dir, { recursive: true })

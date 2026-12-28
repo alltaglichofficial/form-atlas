@@ -4,6 +4,7 @@
 const X=window.AtlasExtra;if(!X||!X.list3d)return
 const C={...X.counts3d,mini:X.miniCount},pick=(...a)=>a.find(n=>icons[n])||types.pbr[1],NEW={
  object:['사물',pick('shapes','package','box'),'사물 · '+C.object,'병과 상자, 소품, 타일, 수영 용품, 클라이밍 홀드와 볼륨, 입체 아이콘을 치수까지 바꿀 수 있는 3D 모델로 모았어요. 소재와 조명을 골라 이미지나 GLB로 저장하세요.'],
+ wear:['의류 목업',pick('shirt','scissors','tag'),'의류 목업 · '+C.wear,'옷을 고르고 도식화에서 팔 길이와 봉제선, 단추, 주머니, 그림을 고친 뒤 입체 목업으로 확인하세요. 두 화면을 오가도 고친 값은 그대로 남아요. 가진 도식화를 넣어 시작할 수도 있어요.'],
  place:['도시·자연',pick('trees','building-2','landmark','building'),'도시·자연 · '+C.place,'서울과 전국 랜드마크, 건물, 나무와 공원, 이어 붙이는 도로, 사람, 물과 지형을 3D 모델로 모았어요. 크기와 모양을 바꿔 이미지나 실제 크기의 GLB로 저장하세요.'],
  game:['게임 그래픽',pick('gamepad-2','gamepad','joystick','swords'),'게임 그래픽 · '+C.game,'픽셀 아트부터 HD-2D, 사이버펑크까지 게임 화면의 그림체와 시점, 분위기를 실제 3D 장면으로 만들었어요. 카드를 열어 둘러보고, 그림체와 장면을 섞어 이미지나 영상으로 저장하세요.'],
  mini:['지도 미니어처',pick('map','map-pin','globe'),'지도 미니어처 · '+C.mini,'실제 지도와 지형 자료로 도시와 산을 잘라 3D 프린트용 모형을 만들어요. 동네를 찾아 크기를 정하면 건물, 땅, 강, 등산로가 나뉜 3MF나 STL로 저장돼요. 이 메뉴는 지도를 받을 때 인터넷을 써요.'],
