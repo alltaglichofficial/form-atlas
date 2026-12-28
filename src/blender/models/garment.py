@@ -1,7 +1,7 @@
 # 옷: 도식화처럼 펼친 앞판·뒤판을 재단해 이어 붙이고, 몸 위에 입혀 떨어뜨린 뒤 립·박음질·안감을 붙임
 # 사용: python garment.py <옷 이름> <나갈 파일.bin> [--blend 파일]   좌표는 m, z=0이 밑단
 import bpy, bmesh, math, sys, os, time, random
-sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); from pack import pack
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from mathutils import Vector, Matrix, noise
 from mathutils.geometry import delaunay_2d_cdt
 from mathutils.bvhtree import BVHTree
@@ -11,18 +11,25 @@ def bez(a,b,c,d,n=14): return [tuple(a[k]*(1-t)**3+3*b[k]*t*(1-t)**2+3*c[k]*t*t*
 def add(p,ang,l): return (p[0]+l*math.cos(ang),p[1]+l*math.sin(ang))
 # ── 재단 ── half: 오른쪽 반의 외곽선 [(열림 여부, 점들)] 목 가운데 → 어깨 → 소매 → 옆선 → 밑단 가운데
 def under(si,arm,a): u=math.atan2(si[1]-arm[1],si[0]-arm[0]); l=math.dist(si,arm); return bez(si,add(si,u+math.pi,l*.35),add(arm,u*.5+math.radians(-90)*.5,min(.03,l*.2)),arm,12)
-def top(L=.80,chest=.27,shoulder=.226,sleeve=.27,open_=.185,ang=-38,neck=.080,drop=.082,back=.018,pit=.545,slope=.058,rise=0,pose=-53,fabric='jersey',push=0,ribs=0):
+def top(L=.80,chest=.27,shoulder=.226,sleeve=.27,open_=.185,ang=-38,neck=.080,drop=.082,back=.018,pit=.545,slope=.058,rise=0,pose=-53,fabric='jersey',push=0,ribs=0,flare=0):
     """L 총장(밑단은 화면에서 자르므로 길게), 목은 가장 좁게. 나머지는 핏을 정함"""
     Z0=.71-L; T=.71+rise; h=(neck,T); tip=(shoulder,T-slope*(shoulder-neck)/.15); a=math.radians(ang); so=add(tip,a,sleeve); si=add(so,a-math.pi/2,open_); arm=(chest,pit-.09)
-    def half(d): return [(1,bez((0,T-d),(neck*.62,T-d),(neck*.98,T-d*.62),h)),(0,bez(h,(neck+(tip[0]-neck)*.4,T-(T-tip[1])*.36),(tip[0]-.03,tip[1]+.017),tip)[:-1]+bez(tip,add(tip,a+.22,sleeve*.12),add(tip,a+.02,sleeve*.5),so,16)),(1,[so,si]),(0,under(si,arm,a)),(0,bez(arm,(chest-.003,arm[1]*.7),(chest,Z0+.2),(chest,Z0),10)),(1,[(chest,Z0),(0,Z0)])]
+    def half(d): return [(1,bez((0,T-d),(neck*.62,T-d),(neck*.98,T-d*.62),h)),(0,bez(h,(neck+(tip[0]-neck)*.4,T-(T-tip[1])*.36),(tip[0]-.03,tip[1]+.017),tip)[:-1]+bez(tip,add(tip,a+.22,sleeve*.12),add(tip,a+.02,sleeve*.5),so,16)),(1,[so,si]),(0,under(si,arm,a)),(0,bez(arm,(chest-.003,arm[1]*.7),(chest,Z0+.2),(chest,Z0),10) if not flare else bez(arm,(chest-.035,arm[1]*.62),(chest-.030,arm[1]*.35),(flare,Z0+.03),40)),(1,bez((flare,Z0+.03),(flare*.6,Z0),(flare*.3,Z0),(0,Z0),20) if flare else [(chest,Z0),(0,Z0)])]
     armhole=bez(tip,(shoulder-.010,tip[1]-.06),(shoulder-.022,arm[1]+.05),arm,16); return dict(front=half(drop),back=half(back),seams=[armhole],pose=(ang,pose),fabric=fabric,meta=dict(neck=neck,top=T,drop=drop,back=back,bottom=Z0,tip=tip,ang=ang,pose=pose,sleeve=sleeve,open=open_,arm=arm,chest=chest,push=push,ribs=ribs,armhole=armhole))
+def pants(L=1.04,waist=.205,hip=.248,rise=.345,hem=.225,out=.030,fabric='denim',ribs=0,push=0,elastic=1,knee=0):
+    """바지: 허리 → 옆선 → 밑단 → 안솔기 → 밑위. 앞뒤가 옆선과 안솔기, 밑위 끝에서 만남"""
+    T=.71; Z0=T-L; zc=T-rise; xo=hip+out; xi=xo-hem; h=(waist,T); side=bez(h,(waist+(hip-waist)*.75,T-.05),(hip,T-.13),(hip,T-.22),14)[:-1]+bez((hip,T-.22),(hip+.004,T-.34),(xo-(xo-hip)*.4+knee,Z0+.42),(xo,Z0),24)
+    ins=bez((xi,Z0),(xi-.004+knee*.4,Z0+.32),(.030,zc-.16),(.022,zc-.035),20)[:-1]+bez((.022,zc-.035),(.020,zc-.012),(.011,zc),(0,zc),8)
+    half=[(1,[(0,T),h]),(0,side),(1,[(xo,Z0),(xi,Z0)]),(0,ins)]; cx=(xo+xi)/2; top_=(.135,zc); a=math.degrees(math.atan2(Z0-top_[1],cx-top_[0]))
+    return dict(front=half,back=half,seams=[],pose=(a,-88.2),fabric=fabric,joint=(.088,.455),reach=(.93,0.),elastic=elastic,meta=dict(kind='pants',neck=waist,top=T,drop=0,back=0,bottom=Z0,tip=(5,0),ang=-80,pose=-88.2,sleeve=1,open=0,arm=(hip,zc),chest=hip,push=push,ribs=ribs,armhole=[(hip,T)],rise=rise,hem=hem,xo=xo,xi=xi))
 # 천: [무게, 늘어남(클수록 잘 늘어남), 휨(클수록 부드러움), 마찰, 공기 저항]
-FAB={'jersey':(.16,2e-7,3e-6,.45,1.2),'fleece':(.30,1e-7,4e-7,.5,1.6),'thin':(.12,2e-7,8e-6,.4,1.2)}
+FAB={'denim':(.36,4e-8,7e-8,.5,1.7),'twill':(.24,8e-8,7e-7,.45,1.4),'jersey':(.16,2e-7,3e-6,.45,1.2),'fleece':(.30,1e-7,4e-7,.5,1.6),'thin':(.12,2e-7,8e-6,.4,1.2)}
 LS=dict(sleeve=.64,ang=-54,pose=-64,push=.022); RB=dict(LS,fabric='fleece',ribs=.065,L=.72,push=.045)
-BIG={'jersey':(.018,4e-6),'fleece':(.036,5e-7),'thin':(.014,1.2e-5)}  # 두께감 거리, 부드러움
-GARMENTS={'tee':dict(),'tee_slim':dict(chest=.238,shoulder=.208,open_=.158,pit=.552),'tee_over':dict(chest=.310,shoulder=.285,sleeve=.27,open_=.215,pit=.515,neck=.084,L=.84,ang=-42,pose=-57),
+BIG={'denim':(.044,1.8e-7),'twill':(.026,1.2e-6),'jersey':(.018,4e-6),'fleece':(.036,5e-7),'thin':(.014,1.2e-5)}  # 두께감 거리, 부드러움
+GARMENTS={'tee':dict(),'dress':dict(L=1.14,chest=.236,shoulder=.198,sleeve=.20,open_=.165,pit=.552,flare=.44,fabric='thin'),'tee_slim':dict(chest=.238,shoulder=.208,open_=.158,pit=.552),'tee_over':dict(chest=.310,shoulder=.285,sleeve=.27,open_=.215,pit=.515,neck=.084,L=.84,ang=-42,pose=-57),
  'long':dict(LS,open_=.105),'long_slim':dict(LS,chest=.238,shoulder=.208,open_=.098,pit=.552),'long_over':dict(LS,chest=.310,shoulder=.285,sleeve=.585,open_=.118,pit=.515,neck=.084,L=.84),'sweat':dict(RB,open_=.12,chest=.288,shoulder=.240,pit=.525),'sweat_over':dict(RB,sleeve=.60,open_=.13,chest=.330,shoulder=.295,pit=.495,neck=.084)}
-G=top(**GARMENTS[NAME]); H=float(os.environ.get('GRID','.0075'))
+PANTS={'jean':dict(push=.020),'wide':dict(hip=.255,hem=.285,out=.060,rise=.355,fabric='twill'),'jogger':dict(hip=.258,hem=.185,out=.005,rise=.36,L=1.02,fabric='fleece',ribs=.06,push=.05,elastic=.80,waist=.225)}
+G=pants(**PANTS[NAME]) if NAME in PANTS else top(**GARMENTS[NAME]); H=float(os.environ.get('GRID','.0075'))
 def resample(pts,h):
     L=[0]; [L.append(L[-1]+math.dist(a,b)) for a,b in zip(pts,pts[1:])]; n=max(1,round(L[-1]/h)); out=[]
     for i in range(n+1):
@@ -69,19 +76,15 @@ log('재단','점',len(X),'면',len(FACES))
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
 me=bpy.data.meshes.new('cloth'); me.from_pydata(X,[],FACES); o=bpy.data.objects.new('cloth',me); S.collection.objects.link(o)
 # ── 몸 ── 처음에는 납작했다가 부풀고, 팔이 내려옴
-BODY=[(-.45,.13,.085),(-.20,.158,.102),(-.04,.172,.113),(.05,.172,.113),(.16,.163,.107),(.28,.155,.103),(.38,.158,.107),(.47,.167,.115),(.54,.172,.114),(.59,.170,.105),(.625,.164,.093),(.648,.150,.083),(.668,.128,.075),(.688,.098,.069),(.706,.072,.064),(.726,.060,.060),(.76,.054,.056),(.84,.053,.056),(.86,.03,.03)]
-def fine(L,n=60):
-    out=[]
-    for i in range(n+1):
-        t=i/n*(len(L)-1); k=min(len(L)-2,int(t)); u=t-k; P=[L[max(0,min(len(L)-1,k+j))] for j in(-1,0,1,2)]; out.append(tuple(.5*(2*P[1][c]+(P[2][c]-P[0][c])*u+(2*P[0][c]-5*P[1][c]+4*P[2][c]-P[3][c])*u*u+(3*P[1][c]-P[0][c]-3*P[2][c]+P[3][c])*u**3) for c in range(len(P[0]))))
-    return out
+from figure import BODY, fine, AR, table, save
+if 'joint' in G: BODY=[(.362,.050,.056),(.38,.092,.080),(.405,.128,.096),(.44,.152,.110),(.48,.168,.120),(.52,.172,.122),(.57,.165,.114),(.62,.152,.105),(.67,.142,.099),(.71,.138,.097),(.76,.137,.096)]
 import numpy as np; from drape import run, edges
-B=np.array(fine(BODY,400)); zz=np.linspace(B[0,0],B[-1,0],500); order=np.argsort(B[:,0]); AA=np.interp(zz,B[order,0],B[order,1]); BB=np.interp(zz,B[order,0],B[order,2]); CC=.012*np.sin((zz-.1)*6)
-AR=np.array([r for t,r in fine([(-.02,.050),(.05,.053),(.12,.049),(.21,.042),(.30,.037),(.38,.035),(.50,.027),(.60,.024),(.70,.021)],60)])
+zz,AA,BB,CC=table(BODY)
+if 'joint' in G: AR=np.array([r for t,r in fine([(-.02,.080),(.06,.0865),(.13,.0875),(.2,.084),(.3,.073),(.42,.060),(.5,.057),(.6,.056),(.72,.049),(.85,.041),(.95,.040)],60)])
 def arm(deg,flat):  # 납작할 때는 재단한 소매의 가운데를 지남
-    j=(.150,.598); a=math.radians(deg); d=(math.cos(a),math.sin(a)); so,si=G['front'][2][1]
+    j=G.get('joint',(.150,.598)); a=math.radians(deg); d=(math.cos(a),math.sin(a)); so,si=G['front'][2][1]
     if flat: M=((so[0]+si[0])/2,(so[1]+si[1])/2); l=(M[0]-j[0])*d[0]+(M[1]-j[1])*d[1]; j=(M[0]-d[0]*l,M[1]-d[1]*l)
-    return np.array([j[0],j[1],d[0],d[1],.72,-.10])
+    return np.array([j[0],j[1],d[0],d[1],*G.get('reach',(.72,-.10))])
 # ── 천 계산 ──
 mass,stretch,bend,mu,drag=FAB[G['fabric']]; F=np.array(FACES); E,Bn=edges(FACES); P0=np.array([v[:] for v in X]); flat=np.array(FL); sd=np.zeros(len(P0)); 
 for f,q in zip(FACES,SIDE): sd[f]=1 if q else -1
@@ -104,11 +107,16 @@ if rb:
     e=E; ex=flat[e[:,0]]-flat[e[:,1]]; L0=np.hypot(ex[:,0],ex[:,1])+1e-9; k1=np.clip((rb+.006-uh[e].mean(1))/.006,0,1); c1=np.abs(ex[:,0]/L0); sg_=np.sign(flat[e].mean(1)[:,0]) if 0 else np.sign(flat[e[:,0],0]); c2=np.abs((ex[:,0]*sg_*-dr[1]+ex[:,1]*dr[0])/L0); k2=np.where(on_s[e].all(1),np.clip((rb+.006-us[e].mean(1))/.006,0,1),0); RR_=1-.20*k1*c1**2-.22*k2*c2**2; idx_=np.argsort(sh); RR[idx_[:len(E)]]*=RR_
 pinv=np.zeros((len(P0),4)); ps=math.radians(G['pose'][1]); sgx=np.sign(flat[:,0]); m_=on_s&(us<max(.03,rb*.6)); pinv[m_]=np.stack([-math.cos(ps)*sgx[m_]*M['push'],np.zeros(m_.sum()),np.full(m_.sum(),-math.sin(ps)*M['push']),np.ones(m_.sum())],1)
 if rb: m_=uh<rb*.5; pinv[m_]=(0,0,.016,1)
-Y,V=run(P0.copy(),EE,RR,AL,np.ones(len(P0)),int(T_/dt),dt,int(.9/dt),zz,AA,BB,CC,arm(G['pose'][0],1),arm(G['pose'][1],0),AR,.86,mu,.0025,9.8,drag,min(.0045,H*.8),flat,sd,pinv); log('천 계산 끝 속도 %.3f m/s'%np.abs(V).mean(),'늘어남 %.3f'%(np.linalg.norm(Y[E[:,0]]-Y[E[:,1]],axis=1)/rest(E)).mean()); D=[Vector(v) for v in Y]; me.vertices.foreach_set('co',Y.ravel()); me.update()
-# ── 저장: 점마다 [입은 자리, 펼친 자리, 그늘], 면마다 앞뒤. 재단·립·박음질은 사이트의 garment3d.js가 함
-import json, gzip, struct, numpy as np
-me.color_attributes.new('ao','FLOAT_COLOR','POINT'); S.render.engine='CYCLES'; S.cycles.samples=64; w=bpy.data.worlds.new('w'); S.world=w; w.light_settings.distance=.10; m=bpy.data.materials.new('m'); m.use_nodes=True; me.materials.append(m); o.select_set(True); bpy.context.view_layer.objects.active=o; bpy.ops.object.bake(type='AO',target='VERTEX_COLORS'); A=np.empty(len(D)*4,np.float32); me.color_attributes['ao'].data.foreach_get('color',A); A=A.reshape(-1,4)[:,0]
-idx=np.array(FACES); order=np.argsort(np.array(SIDE),kind='stable'); idx=idx[order]; nf=int(sum(1 for q in SIDE if q==0)); u,f=np.unique(idx.ravel(),return_index=True); perm=u[np.argsort(f)]; new=np.empty(len(D),int); new[perm]=np.arange(len(perm)); idx=new[idx].ravel(); P=np.array([v[:] for v in D])[perm]; P=np.stack([P[:,0],P[:,2],-P[:,1]],1); Q=np.array(FL)[perm]; A=A[perm]
-d=lambda x,k:np.diff(np.round(x).astype(np.int32),axis=0,prepend=0).astype(k); blob=b''.join([d(P*20000,np.int16).T.tobytes(),d(Q*20000,np.int16).T.tobytes(),d(A*255,np.int8).tobytes(),np.diff(idx,prepend=0).astype('<i4').view(np.uint8).reshape(-1,4).T.tobytes()])
-head=json.dumps(dict(n=len(P),m=len(idx),front=nf*3,meta=G['meta'],fabric=G['fabric'])).encode(); z=gzip.compress(struct.pack('<I',len(head))+head+blob,9,mtime=0); open(OUT,'wb').write(z); log('저장',len(P),'점',len(z)//1024,'KB')
+if 'joint' in G:
+    # 밑위 여유: 평면 재단에는 없는 앞뒤 폭을 줄 길이로 더함. 엉덩이 쪽은 세로로 조금 더 길게
+    GR=float(os.environ.get('GR','.05')); md=flat[EE].mean(1); dv=np.abs(flat[EE[:,0]]-flat[EE[:,1]]); cv=dv[:,1]/(np.hypot(dv[:,0],dv[:,1])+1e-9); zc=M['arm'][1]; RR*=1+float(os.environ.get('GUS','.45'))*np.exp(-((md[:,0]/GR)**2+((md[:,1]-zc)/GR)**2)); RR*=1+.10*cv*np.exp(-((md[:,0]/.16)**2+((md[:,1]-zc-.13)/.09)**2))*(sd[EE].sum(1)>0)
+    up=M['top']-flat[:,1]; e=flat[E[:,0]]-flat[E[:,1]]; c1=np.abs(e[:,0])/(np.hypot(e[:,0],e[:,1])+1e-9); k1=np.clip((.045-up[E].mean(1))/.006,0,1); idx_=np.argsort(sh); RR[idx_[:len(E)]]*=1-(1-G['elastic'])*k1*c1**2; m_=up<.036; pinv[m_]=(0,0,.0006,1)
+    if not rb and M['push']: m_=uh<.03; pinv[m_]=(0,0,M['push'],1)
+    if rb: RR[idx_[:len(E)]]*=1-.22*np.clip((rb+.006-uh[E].mean(1))/.006,0,1)*c1**2; m_=uh<rb*.5; pinv[m_]=(0,0,M['push'],1)
+Y,V=run(P0.copy(),EE,RR,AL,np.ones(len(P0)),int(T_/dt),dt,int(.9/dt),zz,AA,BB,CC,arm(G['pose'][0],1),arm(G['pose'][1],0),AR,.86,mu,.0025,9.8,drag,min(.0045,H*.8),flat,sd,pinv,np.zeros((0,3)),0.); log('천 계산 끝 속도 %.3f m/s'%np.abs(V).mean(),'늘어남 %.3f'%(np.linalg.norm(Y[E[:,0]]-Y[E[:,1]],axis=1)/rest(E)).mean())
+if 'joint' in G:   # 옆선·안솔기의 자잘한 삐침을 폄
+    nb=np.zeros((len(Y),1)); np.add.at(nb,E[:,0],1); np.add.at(nb,E[:,1],1); sk=KDTree(int((sd==0).sum())); [sk.insert((x,y,0),i) for i,(x,y) in enumerate(flat[sd==0])]; sk.balance(); ds=np.array([sk.find((x,y,0))[2] for x,y in flat]); lam=(.5*np.clip(1.4-ds/.016,0,1)*np.clip((flat[:,1]-M['bottom'])/.006,0,1)*np.clip((M['top']-.01-flat[:,1])/.01,0,1))[:,None]
+    for _ in range(14): S_=np.zeros_like(Y); np.add.at(S_,E[:,0],Y[E[:,1]]); np.add.at(S_,E[:,1],Y[E[:,0]]); Y=Y+(S_/nb-Y)*lam
+D=[Vector(v) for v in Y]; me.vertices.foreach_set('co',Y.ravel()); me.update()
+save(OUT,me,o,D,FL,FACES,SIDE,G,log)
 if '--blend' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=sys.argv[sys.argv.index('--blend')+1])

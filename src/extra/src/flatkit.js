@@ -1,0 +1,9 @@
+// 도식화 그리는 도구. 상의(wear-ui.js)와 바지(pants-ui.js)가 함께 씀
+const { min, max, round, hypot } = Math;
+export const clamp = (v, a, z) => min(z, max(a, v)), f1 = v => +v.toFixed(2), r5 = v => round(v * 2) / 2;
+export const lum = c => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11) / 255; }, mix = (c, t, k) => '#' + [1, 3, 5].map(i => round(parseInt(c.slice(i, i + 2), 16) * (1 - k) + t * k).toString(16).padStart(2, '0')).join('');
+export const path = (P, z) => 'M' + P.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L') + (z ? 'Z' : ''), mir = P => P.map(([x, y]) => [-x, y]).reverse();
+export const shift = (P, d) => P.map((p, i) => { const a = P[max(0, i - 1)], b = P[min(P.length - 1, i + 1)], x = b[0] - a[0], y = b[1] - a[1], l = hypot(x, y) || 1; return [p[0] + y / l * d, p[1] - x / l * d]; });
+export const inkOn = c => lum(c) < .42 ? mix(c, 255, .62) : '#23241f';
+/** S에 선과 박음질을 그려 넣는 펜 */
+export const pen = S => { const add = (d, a) => S.push(`<path d="${d}" ${a}/>`), seam = (P_, c, w_ = .16) => add(path(P_), `fill="none" stroke="${c}" stroke-width="${w_}"`), dash = (P_, c) => add(path(P_), `fill="none" stroke="${c}" stroke-width=".11" stroke-dasharray=".34 .2"`), sew = (P_, kind, c, dir = 1) => { if (kind === 'none' || P_.length < 2) return; if (kind === 'zigzag') { const q = []; let d = 0; for (let i = 1; i < P_.length; i++) { const a = P_[i - 1], b = P_[i], l = hypot(b[0] - a[0], b[1] - a[1]) || 1, n = max(1, round(l / .3)); for (let k = 0; k < n; k++) { const t = k / n, s = d++ % 2 ? .42 * dir : 0; q.push([a[0] + (b[0] - a[0]) * t + (b[1] - a[1]) / l * s, a[1] + (b[1] - a[1]) * t - (b[0] - a[0]) / l * s]); } } return add(path(q), `fill="none" stroke="${c}" stroke-width=".09"`); } for (const d of kind === 'triple' ? [0, .38, .76] : kind === 'double' ? [0, .58] : [0]) dash(d ? shift(P_, d * dir) : P_, c); }; return { add, seam, dash, sew }; };
