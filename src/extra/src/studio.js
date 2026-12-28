@@ -96,7 +96,7 @@ export function cardList(ctx, { still, heading, desc, groups, state, items, thum
   io?.disconnect(); const g = ctx.grid; g.replaceChildren(); g.className = 'gList xList'; ctx.more.hidden = true; ctx.heading.textContent = heading; ctx.desc.textContent = desc;
   const p = ctx.filters; p.replaceChildren();
   if (views) { const n = el(p, 'div', 'x3dViews inList'); n.setAttribute('aria-label', '보기'); for (const [v, t] of views) { const on = (state.view || 'web') === v, b = el(n, 'button', on ? 'on' : '', t); b.type = 'button'; b.setAttribute('aria-pressed', on); b.onclick = () => { state.view = v; state.relist(); }; } }
-  if (groups) for (const t of ['', ...groups]) { const b = el(p, 'button', state.group === t ? 'on' : '', t || '전체'); if (tally) el(b, 'small', 'fCount', String(tally(t))); b.onclick = () => { state.group = t; state.relist(); }; }
+  if (groups) for (const t of ['', ...groups]) { if (state.view && t && t !== state.group && tally && !tally(t)) continue; const b = el(p, 'button', state.group === t ? 'on' : '', t || '전체'); if (tally) el(b, 'small', 'fCount', String(tally(t))); b.onclick = () => { state.group = t; state.relist(); }; }
   const queue = []; let busy = false;
   const pump = () => { if (busy) return; busy = true; const step = () => { const j = queue.shift(); if (j && j.c.isConnected) { try { paintThumb(j.c, j.it, mod?.picks.get(j.it.id) || 0); j.row?.original(j.c); j.c.parentElement.classList.add('ready'); } catch (e) { if (e.message !== 'later') console.warn(e); } } if (queue.length) setTimeout(step, 0); else busy = false; }; setTimeout(step, 16); };
   io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target._job); pump(); } }, { rootMargin: '300px' });

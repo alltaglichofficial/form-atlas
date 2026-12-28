@@ -16,19 +16,19 @@ def top(L=.80,chest=.27,shoulder=.226,sleeve=.27,open_=.185,ang=-38,neck=.080,dr
     Z0=.71-L; T=.71+rise; h=(neck,T); tip=(shoulder,T-slope*(shoulder-neck)/.15); a=math.radians(ang); so=add(tip,a,sleeve); si=add(so,a-math.pi/2,open_); arm=(chest,pit-.09)
     def half(d): return [(1,bez((0,T-d),(neck*.62,T-d),(neck*.98,T-d*.62),h)),(0,bez(h,(neck+(tip[0]-neck)*.4,T-(T-tip[1])*.36),(tip[0]-.03,tip[1]+.017),tip)[:-1]+bez(tip,add(tip,a+.22,sleeve*.12),add(tip,a+.02,sleeve*.5),so,16)),(1,[so,si]),(0,under(si,arm,a)),(0,bez(arm,(chest-.003,arm[1]*.7),(chest,Z0+.2),(chest,Z0),10) if not flare else bez(arm,(chest-.035,arm[1]*.62),(chest-.030,arm[1]*.35),(flare,Z0+.03),40)),(1,bez((flare,Z0+.03),(flare*.6,Z0),(flare*.3,Z0),(0,Z0),20) if flare else [(chest,Z0),(0,Z0)])]
     armhole=bez(tip,(shoulder-.010,tip[1]-.06),(shoulder-.022,arm[1]+.05),arm,16); return dict(front=half(drop),back=half(back),seams=[armhole],pose=(ang,pose),fabric=fabric,meta=dict(neck=neck,top=T,drop=drop,back=back,bottom=Z0,tip=tip,ang=ang,pose=pose,sleeve=sleeve,open=open_,arm=arm,chest=chest,push=push,ribs=ribs,armhole=armhole))
-def pants(L=1.04,waist=.205,hip=.248,rise=.345,hem=.225,out=.030,fabric='denim',ribs=0,push=0,elastic=1,knee=0):
+def pants(L=1.04,waist=.205,hip=.248,rise=.345,hem=.225,out=.030,fabric='denim',ribs=0,push=0,elastic=1,knee=0,hook=(.5,.8,0,.12)):
     """바지: 허리 → 옆선 → 밑단 → 안솔기 → 밑위. 앞뒤가 옆선과 안솔기, 밑위 끝에서 만남"""
     T=.71; Z0=T-L; zc=T-rise; xo=hip+out; xi=xo-hem; h=(waist,T); side=bez(h,(waist+(hip-waist)*.75,T-.05),(hip,T-.13),(hip,T-.22),14)[:-1]+bez((hip,T-.22),(hip+.004,T-.34),(xo-(xo-hip)*.4+knee,Z0+.42),(xo,Z0),24)
     ins=bez((xi,Z0),(xi-.004+knee*.4,Z0+.32),(.030,zc-.16),(.022,zc-.035),20)[:-1]+bez((.022,zc-.035),(.020,zc-.012),(.011,zc),(0,zc),8)
     half=[(1,[(0,T),h]),(0,side),(1,[(xo,Z0),(xi,Z0)]),(0,ins)]; cx=(xo+xi)/2; top_=(.135,zc); a=math.degrees(math.atan2(Z0-top_[1],cx-top_[0]))
-    return dict(front=half,back=half,seams=[],pose=(a,-88.2),fabric=fabric,joint=(.088,.455),reach=(.93,0.),elastic=elastic,meta=dict(kind='pants',neck=waist,top=T,drop=0,back=0,bottom=Z0,tip=(5,0),ang=-80,pose=-88.2,sleeve=1,open=0,arm=(hip,zc),chest=hip,push=push,ribs=ribs,armhole=[(hip,T)],rise=rise,hem=hem,xo=xo,xi=xi))
+    return dict(front=half,back=half,seams=[],pose=(a,-88.2),fabric=fabric,hook=hook,joint=(.088,.455),reach=(.93,0.),elastic=elastic,meta=dict(kind='pants',neck=waist,top=T,drop=0,back=0,bottom=Z0,tip=(5,0),ang=-80,pose=-88.2,sleeve=1,open=0,arm=(hip,zc),chest=hip,push=push,ribs=ribs,armhole=[(hip,T)],rise=rise,hem=hem,xo=xo,xi=xi))
 # 천: [무게, 늘어남(클수록 잘 늘어남), 휨(클수록 부드러움), 마찰, 공기 저항]
 FAB={'denim':(.36,4e-8,7e-8,.5,1.7),'twill':(.24,8e-8,7e-7,.45,1.4),'jersey':(.16,2e-7,3e-6,.45,1.2),'fleece':(.30,1e-7,4e-7,.5,1.6),'thin':(.12,2e-7,8e-6,.4,1.2)}
 LS=dict(sleeve=.64,ang=-54,pose=-64,push=.022); RB=dict(LS,fabric='fleece',ribs=.065,L=.72,push=.045)
 BIG={'denim':(.044,1.8e-7),'twill':(.026,1.2e-6),'jersey':(.018,4e-6),'fleece':(.036,5e-7),'thin':(.014,1.2e-5)}  # 두께감 거리, 부드러움
 GARMENTS={'tee':dict(),'dress':dict(L=1.14,chest=.236,shoulder=.198,sleeve=.20,open_=.165,pit=.552,flare=.44,fabric='thin'),'tee_slim':dict(chest=.238,shoulder=.208,open_=.158,pit=.552),'tee_over':dict(chest=.310,shoulder=.285,sleeve=.27,open_=.215,pit=.515,neck=.084,L=.84,ang=-42,pose=-57),
  'long':dict(LS,open_=.105),'long_slim':dict(LS,chest=.238,shoulder=.208,open_=.098,pit=.552),'long_over':dict(LS,chest=.310,shoulder=.285,sleeve=.585,open_=.118,pit=.515,neck=.084,L=.84),'sweat':dict(RB,open_=.12,chest=.288,shoulder=.240,pit=.525),'sweat_over':dict(RB,sleeve=.60,open_=.13,chest=.330,shoulder=.295,pit=.495,neck=.084)}
-PANTS={'jean':dict(push=.020),'wide':dict(hip=.255,hem=.285,out=.060,rise=.355,fabric='twill'),'jogger':dict(hip=.258,hem=.185,out=.005,rise=.36,L=1.02,fabric='fleece',ribs=.06,push=.05,elastic=.80,waist=.225)}
+PANTS={'jean':dict(rise=.335),'wide':dict(hip=.255,hem=.285,out=.060,rise=.34,fabric='twill'),'jogger':dict(hip=.258,hem=.185,out=.005,rise=.34,L=1.02,fabric='fleece',ribs=.06,push=.02,hook=(.2,.4,-.05,.05),elastic=.80,waist=.225)}
 G=pants(**PANTS[NAME]) if NAME in PANTS else top(**GARMENTS[NAME]); H=float(os.environ.get('GRID','.0075'))
 def resample(pts,h):
     L=[0]; [L.append(L[-1]+math.dist(a,b)) for a,b in zip(pts,pts[1:])]; n=max(1,round(L[-1]/h)); out=[]
@@ -77,10 +77,10 @@ bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
 me=bpy.data.meshes.new('cloth'); me.from_pydata(X,[],FACES); o=bpy.data.objects.new('cloth',me); S.collection.objects.link(o)
 # ── 몸 ── 처음에는 납작했다가 부풀고, 팔이 내려옴
 from figure import BODY, fine, AR, table, save
-if 'joint' in G: BODY=[(.362,.050,.056),(.38,.092,.080),(.405,.128,.096),(.44,.152,.110),(.48,.168,.120),(.52,.172,.122),(.57,.165,.114),(.62,.152,.105),(.67,.142,.099),(.71,.138,.097),(.76,.137,.096)]
+if 'joint' in G: BODY=[(.388,.045,.050),(.402,.090,.066),(.42,.126,.081),(.445,.150,.095),(.48,.166,.107),(.52,.172,.112),(.57,.165,.108),(.62,.152,.102),(.67,.142,.099),(.71,.138,.097),(.76,.137,.096)]
 import numpy as np; from drape import run, edges
 zz,AA,BB,CC=table(BODY)
-if 'joint' in G: AR=np.array([r for t,r in fine([(-.02,.080),(.06,.0865),(.13,.0875),(.2,.084),(.3,.073),(.42,.060),(.5,.057),(.6,.056),(.72,.049),(.85,.041),(.95,.040)],60)])
+if 'joint' in G: AR=np.array([r for t,r in fine([(-.02,.070),(.06,.0750),(.13,.0735),(.2,.070),(.3,.063),(.42,.055),(.5,.054),(.6,.054),(.72,.049),(.85,.041),(.95,.040)],60)])
 def arm(deg,flat):  # 납작할 때는 재단한 소매의 가운데를 지남
     j=G.get('joint',(.150,.598)); a=math.radians(deg); d=(math.cos(a),math.sin(a)); so,si=G['front'][2][1]
     if flat: M=((so[0]+si[0])/2,(so[1]+si[1])/2); l=(M[0]-j[0])*d[0]+(M[1]-j[1])*d[1]; j=(M[0]-d[0]*l,M[1]-d[1]*l)
@@ -108,8 +108,9 @@ if rb:
 pinv=np.zeros((len(P0),4)); ps=math.radians(G['pose'][1]); sgx=np.sign(flat[:,0]); m_=on_s&(us<max(.03,rb*.6)); pinv[m_]=np.stack([-math.cos(ps)*sgx[m_]*M['push'],np.zeros(m_.sum()),np.full(m_.sum(),-math.sin(ps)*M['push']),np.ones(m_.sum())],1)
 if rb: m_=uh<rb*.5; pinv[m_]=(0,0,.016,1)
 if 'joint' in G:
-    # 밑위 여유: 평면 재단에는 없는 앞뒤 폭을 줄 길이로 더함. 엉덩이 쪽은 세로로 조금 더 길게
-    GR=float(os.environ.get('GR','.05')); md=flat[EE].mean(1); dv=np.abs(flat[EE[:,0]]-flat[EE[:,1]]); cv=dv[:,1]/(np.hypot(dv[:,0],dv[:,1])+1e-9); zc=M['arm'][1]; RR*=1+float(os.environ.get('GUS','.45'))*np.exp(-((md[:,0]/GR)**2+((md[:,1]-zc)/GR)**2)); RR*=1+.10*cv*np.exp(-((md[:,0]/.16)**2+((md[:,1]-zc-.13)/.09)**2))*(sd[EE].sum(1)>0)
+    # 밑위 곡선: 실제 바지는 가랑이 쪽으로 폭이 튀어나오고(뒤가 더 큼) 가운데 솔기가 옆선보다 긺. 펼친 자리는 그대로 두고 줄 길이로만 더함
+    HK=G['hook']; md=flat[EE].mean(1); dv=np.abs(flat[EE[:,0]]-flat[EE[:,1]]); ln=np.hypot(dv[:,0],dv[:,1])+1e-9; bk=(sd[EE].sum(1)>0)+.5*(sd[EE].sum(1)==0); u_=np.abs(md[:,0]); q_=md[:,1]-M['arm'][1]
+    wd=(HK[0]*(1-bk)+HK[1]*bk)*np.exp(-(u_/.10)**2)*np.exp(-(q_/np.where(q_<0,.12,.06))**2); tl=(HK[2]*(1-bk)+HK[3]*bk)*np.exp(-(u_/.07)**2)*np.exp(-((q_-.07)/.10)**2); RR*=np.hypot(dv[:,0]/ln*(1+wd),dv[:,1]/ln*(1+tl))
     up=M['top']-flat[:,1]; e=flat[E[:,0]]-flat[E[:,1]]; c1=np.abs(e[:,0])/(np.hypot(e[:,0],e[:,1])+1e-9); k1=np.clip((.045-up[E].mean(1))/.006,0,1); idx_=np.argsort(sh); RR[idx_[:len(E)]]*=1-(1-G['elastic'])*k1*c1**2; m_=up<.036; pinv[m_]=(0,0,.0006,1)
     if not rb and M['push']: m_=uh<.03; pinv[m_]=(0,0,M['push'],1)
     if rb: RR[idx_[:len(E)]]*=1-.22*np.clip((rb+.006-uh[E].mean(1))/.006,0,1)*c1**2; m_=uh<rb*.5; pinv[m_]=(0,0,M['push'],1)

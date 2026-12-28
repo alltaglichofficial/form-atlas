@@ -9,9 +9,8 @@ function bakedOrbs(){const d=__dirname+"/baked",o={};if(fs.existsSync(d))for(con
 // 미리 찍은 3D 카드 그림(baked/cards/<묶음>/<이름>.webp) 합치기
 // Blender에서 만든 모델(baked/blend/<이름>.bin)과 옷감(baked/cloth)
 function bakedBin(k){const d=__dirname+'/baked/'+k,o={};if(fs.existsSync(d))for(const f of fs.readdirSync(d).sort())if(f.endsWith('.bin'))o[f.slice(0,-4)]='data:application/x-atlas;base64,'+fs.readFileSync(d+'/'+f).toString('base64');return JSON.stringify(o)}
-// 블렌더 보기는 사물 전체의 렌더가 다 찍힌 뒤에 넣음
-const BLENDER_ALL=(()=>{const d=__dirname+'/baked/cards/',n=k=>{try{return fs.readdirSync(d+k).filter(f=>f.endsWith('.webp')).length}catch{return 0}};return n('blender')>=n('object')})()
-function bakedCards(){const d=__dirname+'/baked/cards',o={};if(fs.existsSync(d))for(const k of fs.readdirSync(d).sort()){if(!BLENDER_ALL&&k.startsWith('blend'))continue;o[k]={};for(const f of fs.readdirSync(d+'/'+k).sort())if(f.endsWith('.webp'))o[k][f.slice(0,-5)]='data:image/webp;base64,'+fs.readFileSync(d+'/'+k+'/'+f).toString('base64')}return JSON.stringify(o)}
+// 블렌더 렌더링은 찍은 것부터 나옴. 목록은 그림이 있는 사물만 보여 줌
+function bakedCards(){const d=__dirname+'/baked/cards',o={};if(fs.existsSync(d))for(const k of fs.readdirSync(d).sort()){o[k]={};for(const f of fs.readdirSync(d+'/'+k).sort())if(f.endsWith('.webp'))o[k][f.slice(0,-5)]='data:image/webp;base64,'+fs.readFileSync(d+'/'+k+'/'+f).toString('base64')}return JSON.stringify(o)}
 function once(oldText, newText, label) {
   const i = html.indexOf(oldText)
   if (i < 0) throw Error('못 찾음: ' + label)
@@ -410,7 +409,7 @@ window.__pbrOrbs=${bakedOrbs()};
 ${fs.readFileSync(__dirname + "/v24-overlay.js", "utf8").replace("/*V30*/", () => Object.entries(OV30.shaders).map(([k, [pre, code]]) => `F[${k}]=${pre ? pre + "+" : ""}` + "`" + code + "`").join("\n"))}
 window.__game=${fs.existsSync(__dirname+'/baked/game.json')?fs.readFileSync(__dirname+'/baked/game.json','utf8'):'{}'};
 window.__cards=${bakedCards()};
-window.__blend=${BLENDER_ALL?bakedBin('blend'):'{}'};
+window.__blend=${bakedBin('blend')};
 window.__cloth=${bakedBin('cloth')};
 window.__world='data:application/x-atlas;base64,${fs.readFileSync(__dirname+'/baked/world.bin').toString('base64')}';
 window.__globe='data:image/webp;base64,${fs.readFileSync(__dirname+'/baked/globe.webp').toString('base64')}';

@@ -100,6 +100,7 @@ node build.mjs
 | `src/extra/src/pants3d.js`, `hood3d.js`, `cutkit.js` | 바지 재단(허릿단·앞트임·주머니·요크·고리·징), 후드(단·구멍·끈), 옷이 함께 쓰는 자르기·두께·박음질·단추·지퍼 |
 | `src/extra/src/wear-ui.js`, `pants-ui.js`, `flatkit.js` | 의류 목업 화면. 점을 끌어 고치는 앞·뒤 도식화와 3D 미리보기를 오가며, 되돌리기와 도식화 SVG 저장을 맡음 |
 | `src/extra/src/sketch.js` | 도식화 그림의 윤곽을 찾아 치수를 재고, 안쪽 선과 그림을 옷에 옮김. 브라우저 안에서만 계산 |
+| `src/blender/render.py`, `glb.js` | 3D 사물의 블렌더 렌더링. 모델과 카메라를 GLB로 뽑아 Cycles로 그린 뒤 `src/baked/cards/blender/`에 저장. 그림이 있는 사물만 보기에 나옴 |
 | `src/blender/models/garment.py`, `hood.py`, `figure.py`, `drape.py` | 의류 목업의 천. 앞·뒤판을 재단해 꿰매고 몸 위에 걸쳐 주름을 계산한 뒤 `src/baked/cloth/`에 저장(Blender 4.5의 `bpy`, numba 필요) |
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
