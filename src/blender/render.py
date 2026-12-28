@@ -7,12 +7,13 @@ SRC,OUT=sys.argv[1:3]; IDS=(sys.argv[3].split(',') if len(sys.argv)>3 and sys.ar
 os.makedirs(OUT,exist_ok=True); lin=lambda h:[(c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4) for c in (int(h[i:i+2],16)/255 for i in(1,3,5))]
 Y=Matrix(((1,0,0,0),(0,0,-1,0),(0,1,0,0),(0,0,0,1)))  # three.js(Y 위) → Blender(Z 위)
 def node(m,t): return next((n for n in m.node_tree.nodes if n.type==t),None)
+VMIX=[1]
 def dress(m,vcol):
     """glTF로 옮겨지지 않는 성질을 재질 이름을 보고 채움"""
     k=m.name.split('|')[0]; b=node(m,'BSDF_PRINCIPLED'); T=m.node_tree; I=b.inputs if b else None
     if not b: return
     if vcol:  # 형상에 칠한 색
-        a=T.nodes.new('ShaderNodeVertexColor'); a.layer_name=vcol; x=T.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='MULTIPLY'; x.inputs[0].default_value=1; s=I['Base Color']
+        a=T.nodes.new('ShaderNodeVertexColor'); a.layer_name=vcol; x=T.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='MULTIPLY'; x.inputs[0].default_value=VMIX[0]; s=I['Base Color']
         if s.links: T.links.new(s.links[0].from_socket,x.inputs[6])
         else: x.inputs[6].default_value=s.default_value
         T.links.new(a.outputs[0],x.inputs[7]); T.links.new(x.outputs[2],s)
@@ -28,7 +29,12 @@ def dress(m,vcol):
         q=I['Base Color']; I['Emission Strength'].default_value=.16 if 'fur' in k else .09
         if q.links: T.links.new(q.links[0].from_socket,I['Emission Color'])
         else: I['Emission Color'].default_value=q.default_value
+    if 'fur' not in k and I['Sheen Weight'].default_value>0: I['Sheen Weight'].default_value*=.22   # 웹보다 훨씬 세게 걸려 천 색이 바래는 것을 막음
     if k=='flame': return flame(m)
+    if k=='fire': return fire(m)
+    if k=='light':  # 색이 진한 빛은 세기를 낮춰 하얗게 바래지 않게
+        c=I['Emission Color'].default_value
+        if max(c[:3])>0 and min(c[:3])/max(c[:3])<.25: I['Emission Strength'].default_value=min(1.05,I['Emission Strength'].default_value)
     if k in('shell','drop','cellwing'): return film(m,I['Base Color'].default_value)
     if I['Transmission Weight'].default_value>.5 or I['Transmission Weight'].links: thin(m,b)
 def film(m,c):
@@ -36,6 +42,18 @@ def film(m,c):
     T=m.node_tree; o=node(m,'OUTPUT_MATERIAL'); a=T.nodes.new('ShaderNodeBsdfTransparent'); a.inputs[0].default_value=(*[.62+.36*v for v in c[:3]],1); g=T.nodes.new('ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value=.01; f=T.nodes.new('ShaderNodeFresnel'); f.inputs[0].default_value=1.65; ge=T.nodes.new('ShaderNodeNewGeometry'); q=T.nodes.new('ShaderNodeMath'); q.operation='MULTIPLY_ADD'; q.inputs[1].default_value=-1; q.inputs[2].default_value=1; T.links.new(ge.outputs['Backfacing'],q.inputs[0]); w=T.nodes.new('ShaderNodeMath'); w.operation='MULTIPLY'; T.links.new(f.outputs[0],w.inputs[0]); T.links.new(q.outputs[0],w.inputs[1]); x=T.nodes.new('ShaderNodeMixShader'); T.links.new(w.outputs[0],x.inputs[0]); T.links.new(a.outputs[0],x.inputs[1]); T.links.new(g.outputs[0],x.inputs[2]); T.links.new(x.outputs[0],o.inputs['Surface'])
 def flame(m):
     T=m.node_tree; o=node(m,'OUTPUT_MATERIAL'); w=T.nodes.new('ShaderNodeLayerWeight'); w.inputs[0].default_value=.35; e=T.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=(1,.62,.26,1); e.inputs[1].default_value=5; t=T.nodes.new('ShaderNodeBsdfTransparent'); x=T.nodes.new('ShaderNodeMixShader'); T.links.new(w.outputs['Facing'],x.inputs[0]); T.links.new(e.outputs[0],x.inputs[1]); T.links.new(t.outputs[0],x.inputs[2]); T.links.new(x.outputs[0],o.inputs['Surface'])
+def fire(m):
+    """장작불: 가운데는 밝은 노랑, 가장자리와 위로 갈수록 붉어지며 결을 따라 갈라져 사라짐"""
+    T=m.node_tree; N=T.nodes; L=T.links; o=node(m,'OUTPUT_MATERIAL')
+    def M(op,a,b=None,c=None):
+        n=N.new('ShaderNodeMath'); n.operation=op
+        for i,v in enumerate((a,b,c)):
+            if v is not None: L.new(v,n.inputs[i]) if hasattr(v,'is_output') else setattr(n.inputs[i],'default_value',v)
+        return n.outputs[0]
+    uv=N.new('ShaderNodeUVMap'); sp=N.new('ShaderNodeSeparateXYZ'); L.new(uv.outputs[0],sp.inputs[0]); y=M('SUBTRACT',1,sp.outputs[1]); w=N.new('ShaderNodeLayerWeight'); w.inputs[0].default_value=.5; f=M('SUBTRACT',1,w.outputs['Facing'])
+    mp=N.new('ShaderNodeCombineXYZ'); L.new(M('MULTIPLY',sp.outputs[0],16),mp.inputs[0]); L.new(M('MULTIPLY',y,5),mp.inputs[1]); nz=N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=1; nz.inputs['Detail'].default_value=3; L.new(mp.outputs[0],nz.inputs['Vector']); t=M('SUBTRACT',nz.outputs[0],.5)
+    edge=M('ADD',M('MULTIPLY_ADD',y,-.42,f),M('MULTIPLY',M('MULTIPLY',t,2.2),M('MINIMUM',M('MULTIPLY',y,2.2),1))); heat=M('ADD',M('MULTIPLY_ADD',edge,1.05,.18),M('MULTIPLY',y,-.45)); r=N.new('ShaderNodeValToRGB'); R=r.color_ramp; R.elements[0].position=.05; R.elements[0].color=(.8,.06,.004,1); R.elements[1].position=.95; R.elements[1].color=(1,.80,.42,1); q=R.elements.new(.42); q.color=(1,.27,.025,1); L.new(heat,r.inputs[0])
+    e=N.new('ShaderNodeEmission'); L.new(r.outputs[0],e.inputs[0]); L.new(M('MULTIPLY_ADD',M('MAXIMUM',heat,0),.75,.72),e.inputs[1]); al=N.new('ShaderNodeMapRange'); al.interpolation_type='SMOOTHSTEP'; al.inputs[1].default_value=.10; al.inputs[2].default_value=.42; L.new(edge,al.inputs[0]); x=N.new('ShaderNodeMixShader'); L.new(al.outputs[0],x.inputs[0]); L.new(N.new('ShaderNodeBsdfTransparent').outputs[0],x.inputs[1]); L.new(e.outputs[0],x.inputs[2]); L.new(x.outputs[0],o.inputs['Surface'])
 def thin(m,b):
     """유리: 그늘이 새까맣게 지지 않도록 그림자 광선은 색만 묻혀 통과"""
     T=m.node_tree; o=node(m,'OUTPUT_MATERIAL'); lp=T.nodes.new('ShaderNodeLightPath'); tr=T.nodes.new('ShaderNodeBsdfTransparent'); c=b.inputs['Base Color'].default_value; tr.inputs[0].default_value=(*[.35+.6*v for v in c[:3]],1); x=T.nodes.new('ShaderNodeMixShader'); s=o.inputs['Surface'].links[0].from_socket
@@ -43,6 +61,7 @@ def thin(m,b):
 def light(S,loc,at,size,power,color=(1,1,1)):
     l=bpy.data.lights.new('L','AREA'); l.shape='RECTANGLE'; l.size,l.size_y=size; l.energy=power; l.color=color; o=bpy.data.objects.new('L',l); S.collection.objects.link(o); o.location=loc; o.rotation_euler=(Vector(at)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); o.visible_camera=False; return o
 def one(id):
+    VMIX[0]=.3 if os.path.exists(os.path.join(os.environ.get('BLEND',os.path.join(os.path.dirname(os.path.abspath(__file__)),'../baked/blend')),id+'.bin')) else 1   # 블렌더 모델은 미리 계산한 그늘이 칠해져 있어 겹치지 않게
     t0=time.time(); J=json.load(open(f'{SRC}/{id}.json')); bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
     bpy.ops.import_scene.gltf(filepath=f'{SRC}/{id}.glb',import_shading='NORMALS'); O=[o for o in S.objects if o.type=='MESH']; done=set(); lo=Vector((1e9,)*3); hi=-lo
     for o in O:
