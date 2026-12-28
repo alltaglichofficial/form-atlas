@@ -16,6 +16,7 @@ import { PRO } from './pro3d.js';
 import './tech3d.js';
 import './pack3d.js';
 import './cafe3d.js';
+import './sport3d.js';
 import './bag3d.js';
 import { SHOES, SHOE_GROUP } from './shoe3d.js';
 import { CLOTHES, CLOTHES_GROUP } from './clothes3d.js';
