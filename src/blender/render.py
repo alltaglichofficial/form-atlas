@@ -35,7 +35,7 @@ def dress(m,vcol):
     if k=='light':  # 색이 진한 빛은 세기를 낮춰 하얗게 바래지 않게
         c=I['Emission Color'].default_value
         if max(c[:3])>0 and min(c[:3])/max(c[:3])<.25: I['Emission Strength'].default_value=min(1.05,I['Emission Strength'].default_value)
-    if k in('shell','drop','cellwing'): return film(m,I['Base Color'].default_value)
+    if k in('shell','drop','cellwing','cupglass'): return film(m,I['Base Color'].default_value)
     if I['Transmission Weight'].default_value>.5 or I['Transmission Weight'].links: thin(m,b)
 def film(m,c):
     """얇은 유리 한 겹: 굴절 없이 비치고 가장자리만 반사"""
