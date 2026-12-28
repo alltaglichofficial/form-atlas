@@ -17,6 +17,7 @@ import { list3d, counts3d, reset3d, useMaterials, openStage } from './stage3d.js
 import { listMini, openMini, miniCount, resetMini, bakeMini, MINIS } from './mapmini.js';
 export { list3d, counts3d, reset3d, useMaterials, openStage, listMini, openMini, miniCount, resetMini, bakeMini, MINIS };
 export { bakeCard, bakeList, bakeCut, bakeParts } from './stage3d.js';
+export { toSTL, to3MF } from './print3d.js';
 const fightState = { group: '' };
 
 const el = (p, tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; p && p.append(e); return e; };

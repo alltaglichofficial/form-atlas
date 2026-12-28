@@ -45,7 +45,7 @@ node build.mjs
 | `src/v27-menus.js` | 메뉴 정리. 왼쪽 메뉴를 3D·웹·디자인으로 묶고, UI·버튼·웹 모션을 한 메뉴로 합치고 목업·게임 이펙트·캐릭터 모션을 메뉴에서 뺌 |
 | `src/v28-3d.js` | 사물·도시·자연·게임 그래픽·장면 세트·3D 글자·HDRI 환경·카메라 움직임 메뉴를 앱에 붙이고 3D 소재와 연결하는 부분 |
 | `src/v25-tabs.js` | 원단·패턴, 목업, 글자 효과, 그라디언트, 스티커 메뉴를 앱에 붙이는 부분 |
-| `src/v26-studio.js` | 3D 소재 화면의 조명 셋업 72종과 STL 저장. 추가한 그림자 무늬와 설정은 `src/extra/src/gobos30.js` |
+| `src/v26-studio.js` | 3D 소재 화면의 조명 셋업 72종과 STL·3MF 저장. 추가한 그림자 무늬와 설정은 `src/extra/src/gobos30.js` |
 | `src/v26-design.js`, `src/v26-style.css` | 앱과 샘플의 색·표시 정리, SNS 템플릿 8종 그림, 견본 물건 교체 (`src/baked/objects-20.json`) |
 | `src/assets25/` | 직접 렌더한 예시 사진 12장(`shots/`)과 목업 장면(`mock/`). 장면마다 흰 디자인을 씌운 장, 검은 디자인을 씌운 장, 좌표 장이 하나씩 있음 |
 | `src/fonts25/` | 글자 효과·목업·스티커용 글꼴과 라이선스 |
@@ -86,6 +86,7 @@ node build.mjs
 | `src/extra/src/mini3d.js`, `mapdata.js` | 실제 지형·건물·길·물을 닫힌 입체로 만드는 부분과 지도 자료(벡터 타일·고도 타일)를 읽는 부분 |
 | `src/extra/src/marks.js` | 지도 미니어처에 세우는 유명 건물 42곳. 실제 건물 터의 중심과 방향에 맞춰 도시·자연 모형을 닫힌 입체로 떠서 상자 대신 놓음. `[모형 이름, 경도, 위도, 정면 방위]` 한 줄로 더할 수 있음 |
 | `src/extra/src/spots.js`, `gazetteer.json` | 추천 지역 28곳과 이름 찾기용 지명 7,500여 곳 |
+| `src/extra/src/files3d.js` | 3D가 있는 모든 화면이 함께 쓰는 저장 단추(GLB·STL·3MF). 순서와 이름을 여기서만 정함 |
 | `src/extra/src/print3d.js`, `view3d.js` | 3D 모델을 물 샐 틈 없는 한 덩어리로 다시 뜨기, STL·3MF 쓰기, 프린트 모양 미리보기 |
 | `src/extra/src/gplay.js` | 3D 편집 화면의 '게임' 탭. 물체의 모양과 소재를 읽어 로우 폴리·복셀·종이 접기 등으로 바꾸고 게임 엔진에 넘김 |
 | `src/extra/src/gengine.js`, `gpost.js`, `gpixel.js` | 게임 그래픽을 그리는 부분. 빛·그림자·외곽선, 수채화·코믹북·스케치 같은 마무리, 도트 찍기 |
@@ -97,7 +98,8 @@ node build.mjs
 | `src/extra/src/shape3d.js` | 3D 사물·동물의 너비·높이·깊이, 머리·다리·통통함, 휘기·비틀기·부풀리기 조절 |
 | `src/extra/src/cloth3d.js` | 옷을 매끈한 곡면에서 잘라 내고 안감·시접·박음질을 붙이는 도구 |
 | `src/extra/src/earth.js` | 지구본용 세계 지도. Natural Earth 1:110m(공개 도메인)을 world-atlas(ISC)로 받아 0.5도로 줄임 |
-| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 625종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
+| `src/extra/src/eyewear3d.js` | 안경·선글라스·러닝 선글라스·고글 17종(다리 접기, 렌즈 크기 조절) |
+| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 642종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
 | `src/extra/src/places3d.js` | 도시·자연 902종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/world3d.js`·`world3d2.js`·`world3d3.js` | 세계 랜드마크 16곳(에펠탑, 콜로세움, 타지마할, 히메지성, 금문교 등). 실제 치수를 참고해 m 단위로 만들고 `arch3d.js`의 `fit`으로 줄임 |
