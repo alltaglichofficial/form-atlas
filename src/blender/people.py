@@ -113,9 +113,9 @@ def hair(h,kind,sex):
                 if not free:
                     g=np.array([sgn*(.9 if e2>.9 else .35),-1.0,-.55*(1 if abs(a2)<1.6 else 0)]); tn=un(g-q*(g@q)); q=un(q+tn*1.5/9.8); a2,e2=h.ae(q); lim=1.02 if e2<.35 else .0
                     if e2<h.low(a2) and abs(a2)<1.35: q=h.dir(np.sign(a2 if a2 else sgn)*max(abs(a2),np.interp(e2,[-.6,-.1,.25,.6],[1.12,1.02,.90,.58])),e2)
-                    r=h.on(q,off+.25*np.clip(-e2,0,1)); free=e2<-.20
+                    r=h.on(q,off+.25*np.clip(-e2,0,1)); free=e2<-.20; bk=abs(h.ae(r-h.C)[0])>1.62; x0=r[0]*.72 if bk else np.sign(r[0])*(5.2+6.2*rs.rand())
                 else:
-                    w=np.array([-.10*np.sign(r[0])*(1 if kind=='bob' else .25),-1,.0])+.05*np.sin(i*.9+lay*9)*np.array([1,0,1]); r=r+un(w)*1.6; n=body.find_nearest(Vector(r.tolist()))
+                    w=np.array([-.10*np.sign(r[0])*(1 if kind=='bob' else .25),-1,.0]) if kind=='bob' else np.array([np.clip(x0-r[0],-1.2,1.2)*(.55 if bk else .42),-1,(-.42 if bk else .34)*np.clip((h.ey-8-r[1])/5,0,1)*np.clip((h.ey-24-r[1])/-6,0,1)])+.05*np.sin(i*.9+lay*9)*np.array([1,0,1]); r=r+un(w)*1.6; n=body.find_nearest(Vector(r.tolist()))
                     c,nn,_,dd=n; c=np.array(c); nn=np.array(nn)
                     dd=(r-c)@nn; wt=.35+.45*lay+1.0*np.clip((h.ey-15-r[1])/4,0,1)
                     if dd<wt: r=c+nn*wt
@@ -196,9 +196,9 @@ def main(src,dst):
                 lo=P[:,1].min(); to=3.6 if 'jean' in name else 4.4; m=P[:,1]<48; P[m,1]=48-(48-P[m,1])*(48-to)/(48-lo)
             if pants or dress: W=weigh(P,cKDTree(X[Kt,:3]),Wb[Kt]); side=np.sign(P[:,0])
             else:
-                sl=LB=='sleeve'; W[~sl]=weigh(P[~sl],cKDTree(X[Kt,:3]),Wb[Kt]); W[sl]=weigh(P[sl],KB,Wb)
+                sl=LB=='sleeve'; ob=np.isin(LB,['sleeve','a']); sl=np.where(ob,sl,sl[ob][cKDTree(P[ob]).query(P)[1]]) if sl.any() else sl; W[~sl]=weigh(P[~sl],cKDTree(X[Kt,:3]),Wb[Kt]); W[sl]=weigh(P[sl],KB,Wb)
                 if lin.any() or (LB=='rib').any():   # 안감과 시보리는 가까운 겉감을 따름
-                    m=lin|(LB=='rib'); far=weigh(P[m],KB,Wb); W[m]=far
+                    m=~ob; W[m]=W[ob][cKDTree(P[ob]).query(P[m])[1]]
             hnd=[BONES.index(b+s) for b in('hand','fa','fb','ta','tb') for s in 'LR']; 
             for s in 'LR': W[:,BONES.index('farm'+s)]+=W[:,[BONES.index(b+s) for b in('hand','fa','fb','ta','tb')]].sum(1); W[:,BONES.index('shin'+s)]+=W[:,[BONES.index(b+s) for b in('foot','toe')]].sum(1)
             W[:,hnd]=0; W[:,[BONES.index(b+s) for b in('foot','toe') for s in 'LR']]=0; W[:,2]+=W[:,3]*.75+W[:,4]; W[:,3]*=.25; W[:,4]=0; W/=W.sum(1)[:,None]
