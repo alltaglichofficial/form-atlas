@@ -1,6 +1,6 @@
 # 사람: MakeHuman 기본 인체(CC0)에 뼈대 무게를 달고, 머리카락 다발·눈·눈썹을 만들고, 재단한 옷(src/extra에서 뽑은 것)에 무게를 옮김
 # python people.py <옷 폴더> <나갈 폴더>. 단위 cm, Y 위, Z 앞, 발바닥 0
-# 옷본 길이(cm): 여성 청바지 82, 와이드 팬츠 76. 더 길면 바닥에 접혀 종아리에서 뭉침
+# 여성 긴바지 기장은 body3d.js의 legLen 값으로 뽑을 것. 더 길면 바닥에 접혀 종아리에서 뭉침(people.bin은 천이 늘어나던 때 계산으로 82·76cm에 뽑은 것이라 겉길이는 같음)
 import sys, os, json, numpy as np
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'models')); import human as U
 import bpy

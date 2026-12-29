@@ -24,7 +24,7 @@ const BAND = 1, HEM = 2, BAG = 4;
 export function pants(o) {
   const L_ = planPants(o); if (!L_) return []; const { G, B, fleece, T, W, rb, zc, xo, xi, u, yh, yb, wb, hemW, hemF, warp, pocket: PK, mouth, yokeY } = L_, c = new Cloth(B), thick = fleece ? .10 : B.fabric === 'denim' ? .075 : .05;
   for (let i = 0; i < c.n; i++) { const p = [c.p[i * 3], c.p[i * 3 + 1], c.p[i * 3 + 2]], q = warp(c.q[i * 2], c.q[i * 2 + 1], p); c.q[i * 2] = q[0]; c.q[i * 2 + 1] = q[1]; for (let k = 0; k < 3; k++) c.p[i * 3 + k] = p[k]; }
-  const worn = fitOf(L_); if (worn) c.p = Array.from(worn.p);
+  const worn = fitOf(L_); if (worn) { c.p = Array.from(worn.p); for (const i of worn.cuffs) c.a[i] = max(c.a[i], .86); }
   c.split(hemF, 'drop'); const edge = (f, tag, only) => { for (const e of [-.14, .14]) c.split((x, y, v) => { const q = f(x, y, v); return q === 9 ? 9 : q + e; }, undefined, only); c.split(f, tag, only); }, isF = i => !c.s[i], isB = i => !!c.s[i];
   edge((x, y) => yb - y, BAND); edge((x, y) => y - yh - hemW, HEM); if (PK) edge((x, y) => y > yb - .02 ? 9 : PK.f(x, y), BAG, i => isF(i) && !(c.g[i] & BAND) && c.mid(i)[1] > yb - PK.d - 1);
   const seat = i => { const [x, y] = c.mid(i); return y > zc - 1 && abs(x) < 1 && !(c.g[i] & BAND); }; for (const e of [-.18, 0, .18]) c.split(x => x + e, undefined, seat); if (G.yoke) for (const e of [-.18, 0, .18]) c.split((x, y) => y - yokeY(x) + e, undefined, i => isB(i) && abs(c.mid(i)[1] - yokeY(c.mid(i)[0])) < 2);

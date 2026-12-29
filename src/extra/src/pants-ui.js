@@ -1,5 +1,6 @@
 // 바지 도식화와 설정 칸. 상의와 같은 화면(wear-ui.js)에서 씀
 import { CUTS } from './pants3d.js';
+import { legLen } from './body3d.js';
 import { clamp, f1, r5, lum, mix, path, mir, inkOn, pen } from './flatkit.js';
 const { min, max, abs, round } = Math;
 export const limitsP = (G, P) => ({ len: P?.rb ? [86, 104] : [32, P ? Math.floor(P.T - P.B.meta.bottom) : 104], hemW: P ? [round(P.hem0 * .74 * 2) / 2, round(P.hem0 * 1.28 * 2) / 2] : [16, 34], waist: P ? [round(P.B.meta.neck * 1.69), round(P.B.meta.neck * 2.22)] : [37, 46] });
@@ -41,7 +42,7 @@ export function panesP(h) {
   const { el, pane, ctl, head, chips, slide, select, color, say, draw, set, sl, pickSew, sizeChips, change, KIND, ui, S, P_, item, plan } = h, yn = (b, n, k, v = 1) => chips(b, n, [[v, '있음'], [0, '없음']], () => P_()[k], x => set(k, x)), tone = (b, n, k) => color(b, n, () => S().mats[k].c, c => { S().mats[k].c = c; change(); });
   return {
     wcut: () => {
-      const G = P_(), P = plan(), L = limitsP(G, P), b = ctl(); chips(b, '모양', Object.entries(CUTS), () => G.cut, v => { Object.assign(G, { cut: v, waist: 0, hemW: 0, size: 0 }); if (v === 'jogger') G.len = max(G.len, 92); change(); }); sizeChips(b);
+      const G = P_(), P = plan(), L = limitsP(G, P), b = ctl(); chips(b, '모양', Object.entries(CUTS), () => G.cut, v => { Object.assign(G, { cut: v, waist: 0, hemW: 0, size: 0 }); if (v === 'jogger') G.len = max(G.len, 92); if (G.mann && G.len > 80 && legLen(G)) G.len = clamp(legLen(G), ...limitsP(G, plan()).len); change(); }); sizeChips(b);
       sl(b, '총장', 'len', ...L.len, .5); slide(b, '허리 단면', ...L.waist, .5, () => G.waist || round((P?.W || 20) * 2), v => set('waist', v), 'cm'); if (P && !P.rb) slide(b, '밑단 통', ...L.hemW, .5, () => G.hemW || r5(P.hem0), v => set('hemW', v), 'cm'); sl(b, '허리단 폭', 'wb', 2.4, 7, .1);
     },
     wsew: () => {
