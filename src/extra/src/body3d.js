@@ -13,7 +13,7 @@ export function loadBodies() {
     for (const x of head.bodies) bodies.set(x.id, { ...x, V: rd(base[x.id[0]]) }); const hn = head.hair.n, ha = new Int16Array(cut(hn * 6).buffer), hc = cut(hn), hp = new Float32Array(hn * 3), hi = []; for (let c = 0; c < 3; c++) { let s = 0; for (let i = 0; i < hn; i++) { s = (s + ha[c * hn + i]) << 16 >> 16; hp[i * 3 + c] = s / 100; } } let h0 = 0; for (const [a, b] of head.hair.grid) { const f = h0 > 0; for (let i = 0; i < a; i++) for (let j = 0; j < b - 1; j++) { const p = h0 + i * b + j, q = h0 + (i + 1) % a * b + j; f ? hi.push(p, q, q + 1, p, q + 1, p + 1) : hi.push(p, q + 1, q, p, p + 1, q + 1); } h0 += a * b; } Q = { hair: { p: hp, c: hc, i: hi }, n, F, eye: head.eye, armW, bodies }; }).catch(e => { busy = null; throw e; });
 }
 /** 그 몸에 입혔을 때 밑단이 바닥에 닿지 않는 긴바지 기장(cm) */
-export const legLen = (G, id = G.body || 'm_L_reg') => { const b = bodyInfo(id), f = id[0] === 'f'; return !b ? 0 : id === 'm_L_reg' ? { wide: 90.5, jogger: 98 }[G.cut] || 97 : Math.round((b.crotch + ({ wide: 6.2, jogger: 10 }[G.cut] || (f ? 11 : 10.5))) * 2) / 2; };
+export const legLen = (G, id = G.body || 'm_L_reg') => { const b = bodyInfo(id), f = id[0] === 'f'; return !b ? 0 : id === 'm_L_reg' && G.cut !== 'jogger' ? { wide: 90.5 }[G.cut] || 97 : Math.round((b.crotch + ({ wide: 6.2, jogger: 10 }[G.cut] || (f ? 11 : 10.5))) * 2) / 2; };
 /** 옷 좌표의 0이 바닥에서 얼마나 높은지 */
 export const lift = (body, M) => { const b = bodyInfo(body); return M.rise ? b.crotch - 2 - (M.top - M.rise) : b.joint[2] - 59.8; };
 // 면을 한 번 잘게 나눠 매끈하게(Catmull-Clark)
@@ -39,7 +39,7 @@ export function mannequin(id, up = 0, stand = 1, under = null) {
 // ── 입히기 ── 같은 몸·같은 치수는 한 번만 계산
 const FAB = { denim: [4e-8, 7e-8, .5, 1.7, 4.4, 1.8e-7], twill: [8e-8, 7e-7, .45, 1.4, 2.6, 1.2e-6], jersey: [2e-7, 3e-6, .45, 1.2, 1.8, 4e-6], fleece: [1e-7, 4e-7, .5, 1.6, 3.6, 5e-7], thin: [2e-7, 8e-6, .4, 1.2, 1.4, 1.2e-5] };
 /** plan() 결과 → 열쇠. 기준 몸에 기준 치수면 '' (미리 계산해 둔 것을 그대로 씀) */
-export const fitKey = P => { const { G, base, warpK } = P, body = G.body || baseBody(base); return body === baseBody(base) && warpK.every((k, i) => i === 0 || P.kh && i === 1 ? k > .985 && k < 1.06 : abs(k) < 6.1) ? '' : [base, body, ...warpK.map(k => k.toFixed(3)), G.len, G.sleeve || 0, G.round || 0, G.hood && G.fam === 'sweat' ? 1 : 0].join('|'); };
+export const fitKey = P => { const { G, base, warpK } = P, body = G.body || baseBody(base); return body === baseBody(base) && !(P.B.meta.rise && P.B.meta.ribs) && warpK.every((k, i) => i === 0 || P.kh && i === 1 ? k > .985 && k < 1.06 : abs(k) < 6.1) ? '' : [base, body, ...warpK.map(k => k.toFixed(3)), G.len, G.sleeve || 0, G.round || 0, G.hood && G.fam === 'sweat' ? 1 : 0].join('|'); };
 export const fitOf = P => fits.get(fitKey(P)), fitReady = P => { const k = fitKey(P); return (!P.G.mann && !k) || !!Q && (!k || fits.has(k)); };
 let worker = null, seq = 0; const calls = new Map();
 function run(msg) {
