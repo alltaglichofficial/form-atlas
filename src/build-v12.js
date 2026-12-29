@@ -412,6 +412,7 @@ window.__cards=${bakedCards()};
 window.__blend=${bakedBin('blend')};
 window.__cloth=${bakedBin('cloth')};
 window.__body=${bakedBin('body')};
+window.__people=${bakedBin("people")};
 window.__world='data:application/x-atlas;base64,${fs.readFileSync(__dirname+'/baked/world.bin').toString('base64')}';
 window.__globe='data:image/webp;base64,${fs.readFileSync(__dirname+'/baked/globe.webp').toString('base64')}';
 window.__mini=${fs.existsSync(__dirname+'/baked/mini.json')?fs.readFileSync(__dirname+'/baked/mini.json','utf8'):'{}'};
