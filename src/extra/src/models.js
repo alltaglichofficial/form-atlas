@@ -18,6 +18,8 @@ import './pack3d.js';
 import './cafe3d.js';
 import './sport3d.js';
 import './case3d.js';
+import './snack3d.js';
+import './play3d2.js';
 import './bag3d.js';
 import { SHOES, SHOE_GROUP } from './shoe3d.js';
 import { CLOTHES, CLOTHES_GROUP } from './clothes3d.js';
