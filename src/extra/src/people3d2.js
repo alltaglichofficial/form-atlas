@@ -65,7 +65,7 @@ add('photo', '사진 찍는 사람', 'Taking a photo', '필름 카메라를 눈�
 
 add('coffee', '커피 든 사람', 'Walking with coffee', '테이크아웃 커피를 들고 걷는 사람. 컵 색과 인쇄도 바꿀 수 있어요.', { ...base('#e3d8c4', '#3d4b5c', '#54382a', '#f0ece2'), ...kit('u_', 'cup', '컵') }, { ...H(166), w: ['걸음 폭 (°)', 0, 40, 20, 1], ...hairs(4) }, p => {
   const w = p.w; if (!real()) return lite(p, { girl: 1, hip: [w, -w * .8], knee: [6, w * .7], arm: [24, -w], elbow: [76, 20] });
-  const o = human({ sex: 'f', cm: p.h, top: 'sweat', bottom: 'jean', hair: HAIR[p.hair - 1], hip: [w, -w * .62], knee: [w * .12 + 3, w * .55 + 8], foot: [w * .28, -w * .12], toe: [0, w * .55], turn: w * .2, head: [2, 14], arm: [-w * .6, 16], elbow: [18, 92], out: [8, 12], in2: [0, 18], grip: [.3, .52], palm: [null, [1, 0, .15]] }), h = o.hand[1], c = plus(h.p, [h.n[0] * .34, 0, h.n[2] * .34]); o.push(...prop('u_', 'cup', T([c[0], c[1] - .62, c[2]], [0, 40, 0]))); return o;
+  const o = human({ sex: 'f', cm: p.h, top: 'sweat', bottom: 'jean', hair: HAIR[p.hair - 1], hip: [w, -w * .62], knee: [w * .12 + 3, w * .55 + 8], foot: [w * .28, -w * .12], toe: [0, w * .55], turn: w * .2, head: [2, 14], arm: [-w * .6, 16], elbow: [18, 92], out: [19, 12], in2: [0, 18], grip: [.3, .52], palm: [null, [1, 0, .15]] }), h = o.hand[1], c = plus(h.p, [h.n[0] * .34, 0, h.n[2] * .34]); o.push(...prop('u_', 'cup', T([c[0], c[1] - .62, c[2]], [0, 40, 0]))); return o;
 });
 
 add('laptop', '노트북 하는 사람', 'Working on a laptop', '책상에 앉아 노트북으로 일하는 사람. 노트북 화면에 원하는 그림을 넣을 수 있어요.', { ...base('#7c8b74', '#3f4a57', '#2c211b'), ...kit('n_', 'gear_laptop', '노트북'), ...kit('t_', 'room_desk', '책상'), ...kit('c_', 'chair', '의자') }, { ...H(170), look: ['고개 숙임 (°)', 0, 35, 18, 1], ...hairs(1) }, p => {
