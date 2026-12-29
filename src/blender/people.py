@@ -7,15 +7,15 @@ from mathutils.bvhtree import BVHTree
 from mathutils import Vector
 from scipy.spatial import cKDTree
 import scipy.sparse as sp, scipy.sparse.csgraph
-BONES=['pelvis','spine','chest','neck','head']+[b+s for s in 'LR' for b in('clav','uarm','farm','hand','fa','fb','ta','tb','thigh','shin','foot','toe')]
+FING=['f%d%s'%(i,k) for i in range(1,6) for k in 'abc']   # 손가락 다섯 개의 마디
+BONES=['pelvis','spine','chest','neck','head']+[b+s for s in 'LR' for b in['clav','uarm','farm','hand','thigh','shin','foot','toe']+FING]
 PAR={'pelvis':-1,'spine':'pelvis','chest':'spine','neck':'chest','head':'neck'}
-for s in 'LR': PAR.update({k+s:(v+s if v not in('chest','pelvis') else v) for k,v in dict(clav='chest',uarm='clav',farm='uarm',hand='farm',fa='hand',fb='fa',ta='hand',tb='ta',thigh='pelvis',shin='thigh',foot='shin',toe='foot').items()})
+for s in 'LR': PAR.update({k+s:(v+s if v not in('chest','pelvis') else v) for k,v in dict(clav='chest',uarm='clav',farm='uarm',hand='farm',**{k:'hand' if k[2]=='a' else k[:2]+chr(ord(k[2])-1) for k in FING},thigh='pelvis',shin='thigh',foot='shin',toe='foot').items()})
 HEAD={'pelvis':'root','spine':'spine04','chest':'spine02','neck':'neck01','head':'head'}
-for s in 'LR': HEAD.update({'clav'+s:'clavicle.'+s,'uarm'+s:'upperarm01.'+s,'farm'+s:'lowerarm01.'+s,'hand'+s:'wrist.'+s,'fa'+s:'finger3-1.'+s,'fb'+s:'finger3-2.'+s,'ta'+s:'finger1-1.'+s,'tb'+s:'finger1-2.'+s,'thigh'+s:'upperleg01.'+s,'shin'+s:'lowerleg01.'+s,'foot'+s:'foot.'+s,'toe'+s:'toe1-1.'+s})
+for s in 'LR': HEAD.update({'clav'+s:'clavicle.'+s,'uarm'+s:'upperarm01.'+s,'farm'+s:'lowerarm01.'+s,'hand'+s:'wrist.'+s,**{k+s:'finger%s-%d.%s'%(k[1],'abc'.index(k[2])+1,s) for k in FING},'thigh'+s:'upperleg01.'+s,'shin'+s:'lowerleg01.'+s,'foot'+s:'foot.'+s,'toe'+s:'toe1-1.'+s})
 def group(n):
     s=n[-1] if n[-2:] in('.L','.R') else ''; b=n[:-2] if s else n
-    if b.startswith('finger1'): return ('ta' if b=='finger1-1' else 'tb')+s
-    if b.startswith('finger'): return ('fa' if b.endswith('-1') else 'fb')+s
+    if b.startswith('finger'): return 'f'+b[6]+'abc'[int(b[-1])-1]+s
     for k,g in(('metacarpal','hand'),('wrist','hand'),('lowerarm','farm'),('upperarm','uarm'),('clavicle','clav'),('shoulder','clav'),('upperleg','thigh'),('lowerleg','shin'),('foot','foot'),('toe1','toe'),('toe2','toe'),('toe3','toe'),('toe4','toe'),('toe5','toe')):
         if b.startswith(k): return g+s
     if b in('root','pelvis','spine05'): return 'pelvis'
@@ -175,7 +175,7 @@ def main(src,dst):
         arr[name+'.p']=V.astype('f4'); arr[name+'.t']=T.astype('u4'); arr[name+'.w']=W.astype('f4'); arr[name+'.c']=(np.ones((len(V),3)) if C is None else np.repeat(C[:,None],3,1) if C.ndim==1 else C).astype('f4'); arr[name+'.u']=(np.stack([(V[:,0]+V[:,2])/12,V[:,1]/12],1) if uv is None else uv).astype('f4'); R['parts'][name]=o; print(name,len(V),len(T),flush=True)
     for sex in 'mf':
         V=body(sex); h=Head(V,sex); R['joints'][sex]=[[round(float(x),2) for x in V[U.J[HEAD[b]+'____head']].mean(0)] for b in BONES]; R.setdefault('tips',{})[sex]={s:[round(float(x),2) for x in V[U.J['finger3-3.%s____tail'%s]].mean(0)] for s in 'LR'}
-        lip=np.minimum(1,sum(np.abs(U.tg(f'mouth/mouth-{k}lip-volume-incr')).sum(1) for k in('upper','lower'))/.10); lip=np.clip(lip*1.3-.15,0,1); ck=np.abs(U.tg('cheek/l-cheek-volume-incr')).sum(1)+np.abs(U.tg('cheek/r-cheek-volume-incr')).sum(1); ck/=ck.max(); ear=np.minimum(1,sum(np.abs(U.tg(f'ears/{s}-ear-scale-incr')).sum(1) for s in 'lr')/.1); red=np.clip(W0[:,[BONES.index(x) for x in('fbL','fbR','tbL','tbR')]].sum(1),0,1)
+        lip=np.minimum(1,sum(np.abs(U.tg(f'mouth/mouth-{k}lip-volume-incr')).sum(1) for k in('upper','lower'))/.10); lip=np.clip(lip*1.3-.15,0,1); ck=np.abs(U.tg('cheek/l-cheek-volume-incr')).sum(1)+np.abs(U.tg('cheek/r-cheek-volume-incr')).sum(1); ck/=ck.max(); ear=np.minimum(1,sum(np.abs(U.tg(f'ears/{s}-ear-scale-incr')).sum(1) for s in 'lr')/.1); red=np.clip(W0[:,[BONES.index(x) for x in[k+s for k in FING if k[2]!='a' for s in 'LR']]].sum(1),0,1)
         base=np.ones((n0,3)); mix=lambda C,m,c:C*(1-m[:,None])+np.array(c)*m[:,None]; C=mix(base,lip*(.75 if sex=='m' else .95),[.80,.52,.50] if sex=='m' else [.80,.40,.38]); C=mix(C,ck*.30,[1,.84,.80]); C=mix(C,np.maximum(ear*.35,red*.35),[1,.84,.80]); 
         used,inv=np.unique(BF.ravel(),return_inverse=True); F=inv.reshape(-1,4); A=np.c_[C[used],W0[used]]; X,F1=fine(V[used],F,A); T1=tris(F1); hd=X[:,6+4]>.5; put(sex+'_body',X[:,:3],T1,X[:,6:],X[:,3:6]); KB=cKDTree(X[:,:3]); Wb=X[:,6:]; Bn=nrm(X[:,:3],T1)
         hw=lambda n:np.tile(np.eye(len(BONES))[4],(n,1)); v,c,t=eyes(h); put(sex+'_eye',v,t,hw(len(v)),c); b=brows(h,sex); v=np.concatenate(b[0]); vt=np.concatenate(b[2]); lash=[f for s in 'lr' for k in(1,2) for f in GR[f'helper-{s}-eyelashes-{k}']]; u,i=np.unique(np.array(lash).ravel(),return_inverse=True); o=len(v); v=np.r_[v,V[u]]; vt=np.r_[vt,tris(i.reshape(-1,4))+o]; put(sex+'_brow',v,vt,hw(len(v)),np.r_[np.concatenate(b[1]),np.full(len(u),.55)])
@@ -201,7 +201,7 @@ def main(src,dst):
                     if e: add.append([e[0],e[1],o] )
             if add: TT=np.r_[TT,np.array(add)]
             print('line 구멍',name,nh,'메움',len(add))
-            arm=[BONES.index(b+s) for b in('uarm','farm','hand','fa','fb','ta','tb') for s in 'LR']; aw=Wb[:,arm].sum(1); W=np.zeros((len(P),len(BONES)))
+            arm=[BONES.index(b+s) for b in['uarm','farm','hand']+FING for s in 'LR']; aw=Wb[:,arm].sum(1); W=np.zeros((len(P),len(BONES)))
             trunk=~np.isin(LB,['sleeve']); pants=any(k in name for k in('jean','short','wide')); dress='dress' in name
             Kt=np.where(aw<(.55 if not dress else .05))[0]; Ka=np.where(aw>.25)[0]; lin=LB=='lining'
             if 'jean' in name or 'wide' in name:
@@ -209,11 +209,18 @@ def main(src,dst):
             if pants or dress: W=weigh(P,cKDTree(X[Kt,:3]),Wb[Kt]); side=np.sign(P[:,0])
             else:
                 sl=LB=='sleeve'; ob=np.isin(LB,['sleeve','a']); sl=np.where(ob,sl,sl[ob][cKDTree(P[ob]).query(P)[1]]) if sl.any() else sl; W[~sl]=weigh(P[~sl],cKDTree(X[Kt,:3]),Wb[Kt]); W[sl]=weigh(P[sl],KB,Wb)
+                if sl.any() and (~sl).any():   # 소매와 몸판이 만나는 솔기는 같은 무게로 이어 벌어지지 않게
+                    A,B=np.where(sl)[0],np.where(~sl)[0]; W1=W.copy()
+                    for a_,b_ in((A,B),(B,A)): d_,i_=cKDTree(P[b_]).query(P[a_]); f_=(.5*np.exp(-(np.maximum(0,d_-.35)/1.3)**2))[:,None]; W1[a_]=W[a_]*(1-f_)+W[b_][i_]*f_
+                    W=W1
                 if lin.any() or (LB=='rib').any():   # 안감과 시보리는 가까운 겉감을 따름
                     m=~ob; W[m]=W[ob][cKDTree(P[ob]).query(P[m])[1]]
-            hnd=[BONES.index(b+s) for b in('hand','fa','fb','ta','tb') for s in 'LR']; 
-            for s in 'LR': W[:,BONES.index('farm'+s)]+=W[:,[BONES.index(b+s) for b in('hand','fa','fb','ta','tb')]].sum(1); W[:,BONES.index('shin'+s)]+=W[:,[BONES.index(b+s) for b in('foot','toe')]].sum(1)
+            hnd=[BONES.index(b+s) for b in['hand']+FING for s in 'LR']; 
+            for s in 'LR': W[:,BONES.index('farm'+s)]+=W[:,[BONES.index(b+s) for b in['hand']+FING]].sum(1); W[:,BONES.index('shin'+s)]+=W[:,[BONES.index(b+s) for b in('foot','toe')]].sum(1)
             W[:,hnd]=0; W[:,[BONES.index(b+s) for b in('foot','toe') for s in 'LR']]=0; W[:,2]+=W[:,3]*.75+W[:,4]; W[:,3]*=.25; W[:,4]=0; W/=W.sum(1)[:,None]
+            if not pants and not dress:   # 윗옷 밑단은 가운데에서 갈라지지 않고 두 다리를 고루 따름
+                g=np.clip((P[:,0]/11)*.5+.5,0,1); g=g*g*(3-2*g)
+                for b in('thigh','shin'): l=W[:,[BONES.index(b+'L'),BONES.index(b+'R')]].sum(1); W[:,BONES.index(b+'L')]=l*g; W[:,BONES.index(b+'R')]=l*(1-g)
             if dress:   # 치마는 두 다리 사이가 이어지게
                 g=np.clip((P[:,0]/9)*.5+.5,0,1); leg=W[:,[BONES.index(b+s) for b in('thigh','shin') for s in 'LR']].sum(1); [W.__setitem__((slice(None),BONES.index(b+s)),0) for b in('thigh','shin') for s in 'LR']; W[:,BONES.index('thighL')]=leg*.62*g; W[:,BONES.index('thighR')]=leg*.62*(1-g); W[:,0]+=leg*.38
             if pants:   # 바지통은 이어진 조각끼리 한쪽 다리만 따름
