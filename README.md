@@ -115,12 +115,15 @@ node build.mjs
 | `src/extra/src/sport3d.js` | 스포츠 용품 10종(골프공, 배드민턴, 권투 글러브, 자전거 헬멧, 다트판, 당구공 등) |
 | `src/extra/src/sedan3d.js` | 승용차·택시의 차체. 옆·위·단면 곡선을 합친 뒤 창, 등, 문틈을 도려냄 |
 | `src/extra/src/pro-kit.js` | 분할선, 나사, 널링, 둥근 성형 몸체를 만드는 제품 모델링 도구 |
-| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 690종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
+| `src/extra/src/models.js`, `geo3d.js` | 코드로 만든 3D 사물 714종의 목록과 형태 도구. `stills3d.js` 석고 흉상·기본 도형과 촬영 정물 |
 | `src/extra/src/food3d.js`, `room3d.js`, `gear3d.js`, `icon3d.js` | 음식 26종, 문구·책상 18종, 가구·조명 16종, 전자기기 13종, 악기·놀이 19종, 입체 아이콘 35종 |
 | `src/extra/src/places3d.js` | 도시·자연 912종 목록. `scenery3d.js` 거리 시설과 풍경 지형, `seoul3d.js`·`seoul3d2.js` 서울 랜드마크, `ddp3d.js` 동대문디자인플라자, `korea3d.js` 전국 랜드마크, `nature3d.js` 나무와 공원, `urban3d.js` 놀이터·캠핑·거리 시설, `car3d.js` 자동차, `city3d.js` 건물·물·지형·풍경, `roads3d.js` 이어 붙이는 24m 도로 타일, `people3d.js` 사람 |
 | `src/extra/src/human3d.js`, `people3d.js`, `people3d2.js` | 사람 자세 잡기. 관절 각도로 살과 옷을 움직이고, 손과 발이 손잡이·페달·홀드에 닿도록 각도를 찾음. 걷기·달리기·독서·산책·자전거·우산·한복·수영 등 12종과, 만들어 둔 사물을 들거나 탄 기타·스케이트보드·킥보드·등산·사진·커피·노트북·농구·요가·여행 10종 |
 | `src/extra/src/snack3d.js` | 길거리 간식 4종(핫도그, 탕후루, 어묵 꼬치, 호떡) |
 | `src/extra/src/play3d2.js` | 바이올린과 활, 일렉 기타, 스키와 폴, 스노보드 |
+| `src/extra/src/home3d.js`, `home3d2.js` | 생활 가전 8종: 전기밥솥, 전자레인지, 전기포트, 블렌더, 스팀다리미, 드럼 세탁기, 냉장고, 무선 청소기. 문이 열리고 속까지 만듦 |
+| `src/extra/src/pet3d.js` | 반려동물 용품 8종: 밥그릇, 캣타워, 이동장, 목걸이와 리드줄, 강아지 집, 자동 급식기, 고양이 화장실, 장난감 |
+| `src/extra/src/clean3d.js` | 청소·세탁 용품 8종: 빗자루와 쓰레받기, 대걸레와 양동이, 빨래 바구니, 빨래 건조대, 설거지 도구, 페달 휴지통, 세탁 세제, 테이프 클리너 |
 | `src/extra/src/case3d.js` | 여행 캐리어. 골이 진 껍데기, 지퍼 이빨, 잠금장치, 늘어나는 손잡이 |
 | `src/extra/src/world3d.js`·`world3d2.js`·`world3d3.js` | 세계 랜드마크 16곳(에펠탑, 콜로세움, 타지마할, 히메지성, 금문교 등). 실제 치수를 참고해 m 단위로 만들고 `arch3d.js`의 `fit`으로 줄임 |
 | `src/extra/src/world3d4.js`·`world3d5.js` | 세계 랜드마크 11곳(성 바실리 성당, 판테온, 루브르, 백악관, 타이베이 101, 도쿄 타워 등). `facade`가 평면 곡선을 따라 유리 외벽을 층별로 나눠 만듦 |
