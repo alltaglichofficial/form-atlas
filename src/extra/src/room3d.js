@@ -9,6 +9,8 @@ export const DESK = [], DESK_GROUP = '문구·책상', ROOM = [], ROOM_GROUP = '
 import { hypot } from './fast.js';
 const { sin, cos, PI, max, min, abs, floor, sqrt, atan2, exp, sign, pow, round } = Math, TAU = PI * 2;
 const D = (id, ko, en, desc, slots, params, build0, cam, build = p => ground(build0(p))) => DESK.push({ id: 'desk_' + id, ko, en, group: DESK_GROUP, desc, slots, params, build, cam: { az: -28, el: 22, ...cam } });
+// 네 모서리에 살짝 벌어져 서는 둥근 다리
+const legs = (w, d, h, r0, r1, sp = .06) => many(lathe(soft([[0, 0], [r1, 0, .2], [r0, h * .92], [r0, h], [0, h]]), { seg: 28 }), [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([x, z]) => [[x * w * (1 + sp), 0, z * d * (1 + sp)], [-z * sp * d / h, 0, x * sp * w / h], 1]));
 const F = (id, ko, en, desc, slots, params, build0, cam, build = id === 'pendant' ? build0 : p => ground(build0(p))) => ROOM.push({ id: 'room_' + id, ko, en, group: ROOM_GROUP, desc, slots, params, build, cam: { az: -30, el: 14, ...cam } });
 const hexa = (r, h) => { const g = new THREE.CylinderGeometry(r, r, h, 6, 1); return boxUV(g); };
 // 굵기가 일정한 둥근 철사

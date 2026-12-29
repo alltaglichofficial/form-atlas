@@ -23,6 +23,7 @@ import './korea3d8.js';
 import { PARK2, CITY2 } from './urban3d.js';
 import { PLANTS, PARK } from './nature3d.js';
 import { PEOPLE } from './people3d.js';
+import './people3d2.js';
 import { CITY, WATER, VIEWS } from './city3d.js';
 import { ROADS } from './roads3d.js';
 import { TOWN3, LAND3 } from './scenery3d.js';

@@ -189,6 +189,18 @@ def main(src,dst):
             P=np.concatenate(P);TT=np.concatenate(TT);UV=np.concatenate(UV);CC=np.concatenate(CC); LB=np.array(LB)
             # 겉감만으로 본 옷 가장자리. 안감은 가장자리에서 7cm까지만 남김
             _,q=np.unique(np.round(P*20).astype(int),axis=0,return_inverse=True); q=q.ravel(); ot=LB[TT[:,0]]!='lining'; To=TT[ot]; Eq=np.sort(q[np.concatenate([To[:,[0,1]],To[:,[1,2]],To[:,[2,0]]])],1); Eq=Eq[Eq[:,0]!=Eq[:,1]]; ue,ct=np.unique(Eq,axis=0,return_counts=True); rq=np.unique(ue[ct==1]); rimv=np.isin(q,rq)&(LB!='lining'); KR=cKDTree(P[rimv]); near=KR.query(P)[0]<7; T0=TT; TT=TT[ot|near[TT].all(1)]
+            # 겉감에 난 작은 구멍(둘레가 모두 5cm 안)은 가운데 점을 두고 메움
+            be=ue[ct==1]; ng=q.max()+1; cl=sp.csgraph.connected_components(sp.coo_matrix((np.ones(len(be)),be.T),(ng,ng)),directed=False)[1]; rep=np.full(ng,-1); rep[q[np.unique(To)]]=np.unique(To); add=[]; nh=0
+            hd={}; [hd.setdefault((q[t[i]],q[t[(i+1)%3]]),(t[i],t[(i+1)%3])) for t in To[np.isin(q[To],rq).sum(1)>=2] for i in range(3)]
+            for c in np.unique(cl[rq]):
+                m=be[cl[be[:,0]]==c]; vs=rep[np.unique(m)]; 
+                if len(m)<3 or np.ptp(P[vs],axis=0).max()>5: continue
+                nh+=1; o=len(P); P=np.r_[P,P[vs].mean(0)[None]]; UV=np.r_[UV,UV[vs].mean(0)[None]]; CC=np.r_[CC,CC[vs].mean(0)[None]]; LB=np.r_[LB,LB[vs[:1]]]
+                for x,y in m:
+                    e=hd.get((x,y)); e=(e[1],e[0]) if e else hd.get((y,x))
+                    if e: add.append([e[0],e[1],o] )
+            if add: TT=np.r_[TT,np.array(add)]
+            print('line 구멍',name,nh,'메움',len(add))
             arm=[BONES.index(b+s) for b in('uarm','farm','hand','fa','fb','ta','tb') for s in 'LR']; aw=Wb[:,arm].sum(1); W=np.zeros((len(P),len(BONES)))
             trunk=~np.isin(LB,['sleeve']); pants=any(k in name for k in('jean','short','wide')); dress='dress' in name
             Kt=np.where(aw<(.55 if not dress else .05))[0]; Ka=np.where(aw>.25)[0]; lin=LB=='lining'
