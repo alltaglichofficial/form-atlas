@@ -2,7 +2,7 @@
 import { plan, baseOf, basesOf, NECKS, STITCHES } from './garment3d.js';
 import { WEARS, FITS, wear3d } from './garments.js';
 import { loadCloth, loadCloths, clothOf } from './blend3d.js';
-import { baseBody, bodyInfo, loadBodies, fitReady, SEXES, SIZES, BUILDS } from './body3d.js';
+import { baseBody, bodyInfo, legLen, loadBodies, fitReady, SEXES, SIZES, BUILDS } from './body3d.js';
 import { readSketch, fitSketch, flatten } from './sketch.js';
 import { clamp, f1, r5, lum, mix, path, mir, shift, inkOn, pen } from './flatkit.js';
 import { limitsP, flatPants, handsP, panesP } from './pants-ui.js';
@@ -130,8 +130,8 @@ export function wearUI(h) {
       head('상표'); const t = ctl(); chips(t, '목 안쪽', [[1, '있음'], [0, '없음']], () => G.tag, v => set('tag', v)); chips(t, '밑단 옆', [[1, '있음'], [0, '없음']], () => G.hemTag, v => set('hemTag', v)); if (G.tag || G.hemTag) color(t, '상표 색', () => S().mats.tag.c, c => { S().mats.tag.c = c; change(); });
     },
     wman: () => {
-      const G = P_(), base = baseBody(baseOf(G)), id = G.body || base, [sx, sz, bd] = id.split('_'), b = ctl(), view = () => Object.assign(S().cam, { az: 14, el: 4, x: 0, ...h.cam(G.fam, !G.mann || ui.full, !G.mann) }), pick = (s, z, k) => { G.body = [s, z, BUILDS[s].some(q => q[0] === k) ? k : 'reg'].join('_'); if (isP() && s !== sx) G.len = r5(G.len * (s === 'f' ? .935 : 1 / .935)); if (z !== sz || s !== sx) setSize(sizesOf().find(q => q[1] === z)[0]); view(); change(); draw(); };
-      chips(b, '마네킹', [[1, '있음'], [0, '옷만']], () => G.mann ? 1 : 0, v => { G.mann = v; view(); change(); draw(); });
+      const G = P_(), base = baseBody(baseOf(G)), id = G.body || base, [sx, sz, bd] = id.split('_'), b = ctl(), view = () => Object.assign(S().cam, { az: 14, el: 4, x: 0, ...h.cam(G.fam, !G.mann || ui.full, !G.mann) }), pick = (s, z, k) => { const l0 = G.len, w0 = isP() && legLen(G, id); G.body = [s, z, BUILDS[s].some(q => q[0] === k) ? k : 'reg'].join('_'); if (z !== sz || s !== sx) setSize(sizesOf().find(q => q[1] === z)[0]); if (w0) { const w = legLen(G), P = plan(G) || last; G.len = r5(clamp(l0 > w0 - 6 ? w : l0 * w / w0, ...limits(G, P).len)); } view(); change(); draw(); };
+      chips(b, '마네킹', [[1, '있음'], [0, '옷만']], () => G.mann ? 1 : 0, v => { G.mann = v; view(); if (v && isP()) loadBodies().then(() => { G.len = min(G.len, legLen(G)); change(); draw(); }); change(); draw(); });
       if (!bodyInfo(id)) { el(pane, 'p', 'xNote', '마네킹을 불러오는 중이에요.'); loadBodies().then(() => { if (h.sec() === 'wman') draw(); }); return; }
       chips(b, '성별', SEXES, () => sx, v => pick(v, sz, bd)); chips(b, '체형', BUILDS[sx], () => bd, v => pick(sx, sz, v)); chips(b, '사이즈', SIZES, () => sz, v => pick(sx, v, bd));
       const I = bodyInfo(id), t = el(pane, 'dl', 'xManSize'); t.setAttribute('aria-label', '마네킹 치수'); for (const [n, v] of [['키', I.H], ['가슴', I.girth[0]], ['허리', I.girth[1]], ['엉덩이', I.girth[2]]]) { const r = el(t, 'div'); el(r, 'dt', '', n); el(r, 'dd', '', round(v) + 'cm'); }
