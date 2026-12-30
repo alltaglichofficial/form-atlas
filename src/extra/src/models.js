@@ -24,6 +24,11 @@ import { HOME_GROUP } from './home3d.js';
 import './home3d2.js';
 import { PET_GROUP } from './pet3d.js';
 import { CLEAN_GROUP } from './clean3d.js';
+import { SHIP_GROUP } from './shipkit.js';
+import './ship3d.js';
+import './ship3d2.js';
+import './ship3d3.js';
+import './ship3d4.js';
 import './bag3d.js';
 import { SHOES, SHOE_GROUP } from './shoe3d.js';
 import { CLOTHES, CLOTHES_GROUP } from './clothes3d.js';
@@ -253,6 +258,6 @@ const ANIMAL_GROUPS = [DOG_GROUP, CAT_GROUP, BIRD_GROUP, FARM_GROUP, SMALL_GROUP
 useThings(id => O.find(m => m.id === id)); O.push(...STILLS, ...ZOO, ...TILES, ...SWIM, ...FOOD, ...PRODUCE, ...FLOWERS, ...FINDS, ...COOK, ...TOOLS, ...SEASON, ...BATH, ...CAMP, ...YARD, ...FOLK, ...SCI, ...CLOTHES, ...SHOES, ...WEAR, ...EYE, ...RIDES, ...RIDES2, ...HAND, ...MORE, ...DESK, ...ROOM, ...GEAR, ...PLAY); // 현실적으로 다시 만든 제품은 같은 분류의 맨 앞에 놓음
 for (const m of [...PRO].reverse()) { const i = O.findIndex(q => q.group === m.group); O.splice(i < 0 ? O.length : i, 0, m); }
 export const MODELS = O;
-export const MODEL_GROUPS = [G, S, L, STILL_GROUP, ...ANIMAL_GROUPS, FOOD_GROUP, PRODUCE_GROUP, '한식·카페', FLOWERS_GROUP, FINDS_GROUP, COOK_GROUP, TOOL_GROUP, SEASON_GROUP, BATH_GROUP, CAMP_GROUP, YARD_GROUP, FOLK_GROUP, SCI_GROUP, CLOTHES_GROUP, SHOE_GROUP, WEAR_GROUP, EYE_GROUP, RIDES_GROUP, DESK_GROUP, ROOM_GROUP, HOME_GROUP, CLEAN_GROUP, PET_GROUP, GEAR_GROUP, PLAY_GROUP, TILE_GROUP, '스포츠', SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
+export const MODEL_GROUPS = [G, S, L, STILL_GROUP, ...ANIMAL_GROUPS, FOOD_GROUP, PRODUCE_GROUP, '한식·카페', FLOWERS_GROUP, FINDS_GROUP, COOK_GROUP, TOOL_GROUP, SEASON_GROUP, BATH_GROUP, CAMP_GROUP, YARD_GROUP, FOLK_GROUP, SCI_GROUP, CLOTHES_GROUP, SHOE_GROUP, WEAR_GROUP, EYE_GROUP, RIDES_GROUP, SHIP_GROUP, DESK_GROUP, ROOM_GROUP, HOME_GROUP, CLEAN_GROUP, PET_GROUP, GEAR_GROUP, PLAY_GROUP, TILE_GROUP, '스포츠', SWIM_GROUP, CLIMB_GROUP, FOOT_GROUP, WALL_GROUP, I];
 export const model = id => O.find(m => m.id === id);
 export const defaults = m => Object.fromEntries(Object.entries(m.params).map(([k, v]) => [k, v[3]]));
